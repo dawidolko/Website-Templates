@@ -195,6 +195,11 @@
   text-align: center;
 }
 
+/* An open accessibility panel covers the place of this button, so the button steps aside until the panel closes. */
+body:has(.a11yp__toggle[aria-expanded="true"]) .supb {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .supb__toggle,
   .supb__option {
