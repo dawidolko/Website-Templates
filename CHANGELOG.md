@@ -1,0 +1,55 @@
+# Changelog
+
+What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
+
+## Unreleased
+
+## 4.1 (2026-12-07)
+
+The templates gallery becomes an installable app with support links, and gets a rebuilt home head, an accessibility panel and faster fonts.
+
+### Highlights
+- Installable PWA with support links and a navigation entry.
+- Rebuilt home page head and an accessibility panel.
+- Swap-enabled WOFF2 font subsets for faster text.
+- robots.txt and a sitemap that lists only the home page.
+
+### Added
+- Web app manifest, service worker, install button, support links and a nav entry.
+- Accessibility panel.
+- robots.txt, a sitemap and the Search Console verification file.
+
+### Changed
+- Home page head rebuilt; theme fonts replaced with swap-enabled WOFF2 subsets.
+- README rewritten in the shared format, with a demo.
+
+### Fixed
+- HTML validator errors, with an accessibility note added.
+- Wide tables scroll by keyboard.
+
+**Live demo:** https://templateswebsite.dawidolko.pl
+
+**Full changelog:** https://github.com/dawidolko/Website-Templates/compare/ver4.0...ver4.1
+
+## 4.0 (2026-02-15)
+
+A new appearance for the collection of free, editable HTML5 website templates.
+
+### Highlights
+- New appearance of the gallery.
+- README updates.
+- Issue templates and a sponsor link.
+
+### Added
+- Issue templates and `FUNDING.yml`.
+
+### Changed
+- New appearance; README and template readme files updated.
+
+**Live demo:** https://templateswebsite.dawidolko.pl
+
+**Full changelog:** https://github.com/dawidolko/Website-Templates/compare/%23fresh...ver4.0
+
+## #fresh (2023-11-08)
+
+new version 2.0 (new appearance)

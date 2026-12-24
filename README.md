@@ -4,7 +4,7 @@
 
 # Website Templates
 
-> 🎨 **170 templates, all of them openable** — a browsable library of free HTML5 and Bootstrap templates, each one live
+> **170 templates, all of them openable** — a browsable library of free HTML5 and Bootstrap templates, each one live
 
 **Website Templates** is a collection of 170 free, editable HTML templates — portfolios, business sites, blogs, shops, agencies, restaurants, photography and more. Every one of them is checked in whole, and every one has a working preview: the whole repository is published through GitHub Pages, so a template can be opened and judged before it is downloaded.
 
@@ -18,21 +18,17 @@ There is nothing to install and nothing to build. Each directory is a complete s
 
 **Browse them all:** [templateswebsite.dawidolko.pl](https://templateswebsite.dawidolko.pl/)
 
-**[Live site](https://templateswebsite.dawidolko.pl/)** · [Screenshots](#️-screenshots)
+**[Live site](https://templateswebsite.dawidolko.pl/)** · [Screenshots](#screenshots)
 
----
+## What Is Here
 
-## 🎯 What Is Here
+- **Every template previewable**: the whole collection is served by GitHub Pages, so the table below links to a running page rather than a screenshot.
+- **Complete sites, not fragments**: each directory holds its own markup, stylesheets, scripts and images, and works when opened on its own.
+- **Responsive throughout**: the collection is built around Bootstrap and hand-written responsive CSS.
+- **Free to edit**: take a directory, change the content and the palette, and publish it. Nothing here needs a build step or a licence key.
+- **Categorised by purpose**: portfolios, agencies, shops, restaurants, education, health, real estate, photography and one-page landings.
 
-- **Every template previewable** — the whole collection is served by GitHub Pages, so the table below links to a running page rather than a screenshot.
-- **Complete sites, not fragments** — each directory holds its own markup, stylesheets, scripts and images, and works when opened on its own.
-- **Responsive throughout** — the collection is built around Bootstrap and hand-written responsive CSS.
-- **Free to edit** — take a directory, change the content and the palette, and publish it. Nothing here needs a build step or a licence key.
-- **Categorised by purpose** — portfolios, agencies, shops, restaurants, education, health, real estate, photography and one-page landings.
-
----
-
-## 🚀 Using a Template
+## Using a Template
 
 ```bash
 git clone https://github.com/dawidolko/Website-Templates.git
@@ -42,9 +38,7 @@ open index.html          # or serve the directory
 
 Copy the single directory you want into your own project — nothing in a template depends on the rest of the repository.
 
----
-
-## 📑 The Templates
+## The Templates
 
 | LP. | Template Name                                                      | Live Example                                                                                                              |
 | --- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
@@ -218,37 +212,33 @@ Copy the single directory you want into your own project — nothing in a templa
 | 169 | zenlike                                                            | [live example](https://templateswebsite.dawidolko.pl/zenlike/)                                                            |
 | 170 | reveal                                                             | [live example](https://templateswebsite.dawidolko.pl/reveal/)                                                             |
 
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 <p align="center">
   <img src="docs/readme/desktop.webp" alt="Website Templates on a desktop screen" width="74%">
   <img src="docs/readme/mobile.webp" alt="Website Templates on a phone" width="22%">
 </p>
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
-## 🎬 Demo
+## Demo
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="Website Templates: a short scroll through the live site" width="80%">
 </p>
 
----
+## Support
 
-## 📄 License
+If Website Templates was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-MIT © [Dawid Olko](https://dawidolko.pl)
+## License
 
----
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl).
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
