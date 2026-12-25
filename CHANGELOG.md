@@ -4,6 +4,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- The live examples of `lazydays`, `metropolis` and `simple-sidebar` open again; their addresses had typing errors.
+
 ## 4.1 (2026-12-07)
 
 The templates gallery becomes an installable app with support links, and gets a rebuilt home head, an accessibility panel and faster fonts.

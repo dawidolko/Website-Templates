@@ -167,11 +167,11 @@ Copy the single directory you want into your own project — nothing in a templa
 | 124 | interio                                                            | [live example](https://templateswebsite.dawidolko.pl/interio/)                                                            |
 | 125 | internet-portal                                                    | [live example](https://templateswebsite.dawidolko.pl/internet-portal/)                                                    |
 | 126 | kavin-corporate-bootstrap-responsive-web-template                  | [live example](https://templateswebsite.dawidolko.pl/kavin-corporate-bootstrap-responsive-web-template/)                  |
-| 127 | lazydays                                                           | [live example](https://templateswebsite.dawidolko.pl/hazydays/)                                                           |
+| 127 | lazydays                                                           | [live example](https://templateswebsite.dawidolko.pl/lazydays/)                                                           |
 | 128 | learn-educational-free-responsive-web-template                     | [live example](https://templateswebsite.dawidolko.pl/learn-educational-free-responsive-web-template/)                     |
 | 129 | line-free-app-landing-page-responsive-web-template                 | [live example](https://templateswebsite.dawidolko.pl/line-free-app-landing-page-responsive-web-template/)                 |
 | 130 | medplus-medical                                                    | [live example](https://templateswebsite.dawidolko.pl/medplus-medical/)                                                    |
-| 131 | metropolis                                                         | [live example](https://templateswebsite.dawidolko.pl/https://learning-zone.github.io/website-templates/metropolis/)       |
+| 131 | metropolis                                                         | [live example](https://templateswebsite.dawidolko.pl/metropolis/)                                                         |
 | 132 | missunderstood                                                     | [live example](https://templateswebsite.dawidolko.pl/missunderstood/)                                                     |
 | 133 | my-portfolio-two                                                   | [live example](https://templateswebsite.dawidolko.pl/my-portfolio-two/)                                                   |
 | 134 | ninja-business-consulting-html-responsive-web-template             | [live example](https://templateswebsite.dawidolko.pl/ninja-business-consulting-html-responsive-web-template/)             |
@@ -187,7 +187,7 @@ Copy the single directory you want into your own project — nothing in a templa
 | 144 | sb-admin                                                           | [live example](https://templateswebsite.dawidolko.pl/sb-admin/)                                                           |
 | 145 | scenic-photo                                                       | [live example](https://templateswebsite.dawidolko.pl/scenic-photo/)                                                       |
 | 146 | school-educational-html5-template                                  | [live example](https://templateswebsite.dawidolko.pl/school-educational-html5-template/)                                  |
-| 147 | simple-sidebar                                                     | [live example](https://templateswebsite.dawidolko.pl/himple-sidebar/)                                                     |
+| 147 | simple-sidebar                                                     | [live example](https://templateswebsite.dawidolko.pl/simple-sidebar/)                                                     |
 | 148 | sinorca                                                            | [live example](https://templateswebsite.dawidolko.pl/sinorca/)                                                            |
 | 149 | skytouch-onepage-bootstrap-responsive-web-template                 | [live example](https://templateswebsite.dawidolko.pl/skytouch-onepage-bootstrap-responsive-web-template/)                 |
 | 150 | smart-interior-designs-html5-bootstrap-web-template                | [live example](https://templateswebsite.dawidolko.pl/smart-interior-designs-html5-bootstrap-web-template/)                |
