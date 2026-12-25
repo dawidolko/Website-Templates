@@ -5,6 +5,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 ## Unreleased
 
 - The live examples of `lazydays`, `metropolis` and `simple-sidebar` open again; their addresses had typing errors.
+- Shared links have a new picture: the page itself above a band with the logo, the name and the address.
 
 ## 4.1 (2026-12-07)
 
