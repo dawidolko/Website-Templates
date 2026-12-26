@@ -5,12 +5,12 @@
  * only installs through Share > Add to Home Screen), "installed" or unset.
  * The stylesheet shows the button only for "prompt" and "ios", so it stays
  * hidden when the app is installed or the browser cannot install it.
+ * Inside another site's frame (an embedded CV, a preview) there is nothing to install, so the script stays
+ * out of the way.
+ * Check for a new deploy whenever the tab comes back into view. The worker activates at once and pages are
+ * fetched network-first, so the next navigation already shows the new version.
  */
 (function () {
-  /*
-   * Inside another site's frame (an embedded CV, a preview) there is
-   * nothing to install, so the script stays out of the way.
-   */
   if (window.self !== window.top) return;
   var root = document.documentElement;
   var script = document.currentScript;
@@ -67,11 +67,6 @@
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register(swUrl).then(function (registration) {
-        /*
-         * Check for a new deploy whenever the tab comes back into view. The
-         * worker activates at once and pages are fetched network-first, so
-         * the next navigation already shows the new version.
-         */
         document.addEventListener('visibilitychange', function () {
           if (document.visibilityState === 'visible') registration.update().catch(function () {});
         });
