@@ -2,7 +2,9 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
-## Unreleased
+## 4.2 (2026-12-26)
+
+Three live examples open again, and new pictures for shared links.
 
 - The live examples of `lazydays`, `metropolis` and `simple-sidebar` open again; their addresses had typing errors.
 - Shared links have a new picture: the page itself above a band with the logo, the name and the address.
