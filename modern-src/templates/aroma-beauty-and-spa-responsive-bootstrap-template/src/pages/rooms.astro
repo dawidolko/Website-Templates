@@ -1,0 +1,40 @@
+---
+/* The rooms: four round pictures of the plants the rooms are named after, and how a visit goes. */
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import hydrangea from '../assets/hydrangea.jpg';
+import orchid from '../assets/orchid.jpg';
+import stone from '../assets/stone.jpg';
+import violet from '../assets/violet.jpg';
+import { rooms } from '../site.config';
+
+const photos: Record<string, ImageMetadata> = { orchid, violet, hydrangea, stone };
+const visit = [
+  ['Come ten minutes early', 'The yard is quiet and the kettle is on. If you are late, we shorten the hour, not the next guest.'],
+  ['Wear what you like', 'You get a robe, slippers and a key. Everything else stays in your locker.'],
+  ['Tell us what to leave out', 'An oil you cannot stand, a shoulder nobody should touch, nuts, wool. We write it down.'],
+  ['Pay at the end', 'Card or cash. If you cancel by the evening before, it costs nothing.'],
+];
+---
+
+<Layout title="Rooms and the house | Aroma" description="Four rooms named after plants, for one, for two and for up to four, and what to know before you come." current="/rooms.html">
+  <div class="wrap page">
+    <h1>Four rooms, four plants</h1>
+    <ul class="rooms">
+      {rooms.map((room) => (
+        <li>
+          <div class="rooms__pic"><Shot src={photos[room.id]} alt={room.alt} sizes="(min-width: 64rem) 34vw, 80vw" /></div>
+          <div class="rooms__text"><h2>{room.name}</h2><p class="rooms__for">{room.people}</p><p>{room.text}</p></div>
+        </li>
+      ))}
+    </ul>
+    <section class="visit" id="visit">
+      <h2>Before you come</h2>
+      <dl>{visit.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+    <section class="reach">
+      <h2>Getting in</h2>
+      <p>Through the gate, across the first yard and past the bicycles. There is no step, the doors are 90 cm wide, and the steam room has a bench you can roll up to. Ring once; we take a moment because we walk slowly here.</p>
+    </section>
+  </div>
+</Layout>

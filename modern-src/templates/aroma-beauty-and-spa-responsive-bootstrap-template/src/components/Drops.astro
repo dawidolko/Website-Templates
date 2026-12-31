@@ -1,0 +1,24 @@
+---
+/* Three drops on water. Each note has its own rhythm of rings, and the rings mix where they meet. */
+import { notes } from '../site.config';
+import { pick } from '../lib/blend';
+import { start } from '../site.config';
+
+const first = pick(start);
+---
+
+<div class="water">
+  {
+    notes.map((note, index) => (
+      <div class:list={['drop', `drop--${note.id}`]} data-drop={note.id} style={`--c:${first[index].color}`}>
+        <svg viewBox="-450 -450 900 900" aria-hidden="true">
+          {Array.from({ length: note.rings }, (_, ring) => {
+            const step = (330 - note.wide / 2) / note.rings;
+            return <circle r={Math.round(106 + note.wide / 2 + step * ring)} stroke-width={note.wide} style={`--i:${ring};--o:${(1 - (ring / note.rings) * 0.72).toFixed(2)}`} />;
+          })}
+        </svg>
+        <p class="drop__name" data-name>{first[index].name}</p>
+      </div>
+    ))
+  }
+</div>

@@ -1,0 +1,35 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+orchid.jpg
+  Author: https://profiles.wordpress.org/mariel0398/
+  Source: https://wordpress.org/photos/photo/2466affe13/
+  Licence: CC0 1.0
+
+violet.jpg
+  Author: https://profiles.wordpress.org/mariel0398/
+  Source: https://wordpress.org/photos/photo/8986afb8fe/
+  Licence: CC0 1.0
+
+hydrangea.jpg
+  Author: https://profiles.wordpress.org/muroki/
+  Source: https://wordpress.org/photos/photo/7326b23d3a/
+  Licence: CC0 1.0
+
+stone.jpg
+  Author: https://profiles.wordpress.org/swethabc9/
+  Source: https://wordpress.org/photos/photo/8966b114c2/
+  Licence: CC0 1.0
+
+DRAWINGS
+The rings, the dial and the waves were drawn for this template.
+Licence: MIT.
+
+FONTS
+Poiret One, copyright 2011 The Poiret One Project Authors.
+Figtree, copyright 2022 The Figtree Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

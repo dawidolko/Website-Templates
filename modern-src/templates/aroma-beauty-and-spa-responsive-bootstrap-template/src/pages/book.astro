@@ -1,0 +1,63 @@
+---
+/* Asking for an hour: the oils and the treatments come along from the other pages. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { begin, notes, oils, rooms, start, treatments } from '../site.config';
+import { pick, title } from '../lib/blend';
+
+const first = pick(start);
+---
+
+<Layout title="Ask for an hour | Aroma" description="Ask for a day and a time. Your blend and your treatments are already on the slip." current="/book.html">
+  <div class="wrap page book">
+    <div>
+      <h1>Ask for an hour</h1>
+      <DemoForm button="Ask for this hour" done="Everything is filled in. In a real shop this would now be sent. Here nothing left your device." label="Ask for an hour">
+        <div class="book__two">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write what we should call you." />
+          <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+          <Field id="day" label="Day" type="date" required data-missing="Choose a day, Tuesday to Saturday." />
+          <Field id="time" label="Time" options={['Morning', 'Around noon', 'Afternoon', 'Evening']} required />
+        </div>
+        <Field id="room" label="Room" options={['Any that is free', ...rooms.map((room) => `${room.name}, ${room.people.toLowerCase()}`)]} />
+        <Field id="note" label="What should we leave out?" type="textarea" hint="An oil, a shoulder, a subject." />
+      </DemoForm>
+    </div>
+    <aside class="slip" aria-label="Your slip">
+      <svg viewBox="-200 -90 400 180" aria-hidden="true" data-rings>
+        {notes.map((note, index) => <g transform={`translate(${(index - 1) * 82})`} style={`--c:${first[index].color}`} data-ring={note.id}>{[18, 38, 58, 78].slice(0, 5 - index).map((r) => <circle r={r} stroke-width={[5, 9, 14][index]} />)}</g>)}
+      </svg>
+      <h2 data-title>{title(first)}</h2>
+      <ul data-oils>{first.map((oil) => <li>{oil.name}</li>)}</ul>
+      <h3>To do</h3>
+      <ul data-do>{begin.map((id) => <li>{treatments.find((item) => item.id === id)!.name}</li>)}</ul>
+      <p class="slip__sum" data-sum></p>
+      <p><a class="link" href="/index.html">Change the oils</a><a class="link" href="/treatments.html">Change the hour</a></p>
+    </aside>
+  </div>
+</Layout>
+
+<script>
+  import { begin, notes, site, treatments } from '../site.config';
+  import { pick, saved, title } from '../lib/blend';
+  import { length } from '../lib/hour';
+
+  const query = new URLSearchParams(location.search);
+  const blend = pick(query.get('oil')?.split(',') ?? saved());
+  const asked = (query.get('do')?.split(',') ?? begin).flatMap((id) => treatments.find((item) => item.id === id) ?? []);
+  const items = asked.length ? asked : treatments.filter((item) => begin.includes(item.id));
+  const lines = (place: string, texts: string[]) =>
+    document.querySelector(place)!.replaceChildren(...texts.map((text) => Object.assign(document.createElement('li'), { textContent: text })));
+
+  blend.forEach((oil, index) => document.querySelector<HTMLElement>(`[data-ring="${notes[index].id}"]`)!.style.setProperty('--c', oil.color));
+  document.querySelector('[data-title]')!.textContent = title(blend);
+  lines('[data-oils]', blend.map((oil) => oil.name));
+  lines('[data-do]', items.map((item) => item.name));
+  const sum = (field: 'minutes' | 'price') => items.reduce((total, item) => total + item[field], 0);
+  document.querySelector('[data-sum]')!.textContent = `${length(sum('minutes'))}, ${site.currency}${sum('price')}`;
+
+  const day = document.querySelector<HTMLInputElement>('#day')!;
+  const today = new Date();
+  day.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+</script>

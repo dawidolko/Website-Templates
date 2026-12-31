@@ -1,0 +1,90 @@
+---
+/* The treatments: a filter, and an hour that is put together on a dial with minutes and a price. */
+import Layout from '../layouts/Layout.astro';
+import { begin, parts, site, treatments } from '../site.config';
+import { dial, length } from '../lib/hour';
+
+const chosen = begin.map((id) => treatments.find((item) => item.id === id)!);
+const minutes = chosen.reduce((sum, item) => sum + item.minutes, 0);
+const price = chosen.reduce((sum, item) => sum + item.price, 0);
+---
+
+<Layout title="Treatments and prices | Aroma" description="Eleven treatments with minutes and prices. Put your own hour together and see it on the dial." current="/treatments.html">
+  <div class="wrap page">
+    <h1>Put an hour together</h1>
+    <div class="hour">
+      <div>
+        <form class="sift" data-sift>
+          <fieldset class="sift__parts">
+            <legend class="sr-only">Show</legend>
+            {parts.map((part) => <label><input type="radio" name="part" value={part.id} checked={part.id === 'all'} /><span>{part.name}</span></label>)}
+          </fieldset>
+          <label class="tick"><input type="checkbox" name="two" /> Only what two can do together</label>
+          <p class="sr-only" role="status" data-count></p>
+        </form>
+        <ul class="cures">
+          {treatments.map((item) => (
+            <li id={item.id} data-cure={item.id} data-part={item.part} data-two={String(item.two)}>
+              <div><h2>{item.name}</h2><p>{item.text}</p></div>
+              <p class="cures__cost"><span>{item.minutes} min</span><span>{site.currency}{item.price}</span></p>
+              <button type="button" class="add" aria-pressed={String(begin.includes(item.id))} data-add={item.id}><span class="sr-only">{item.name}: </span><span data-word>{begin.includes(item.id) ? 'Take out' : 'Put in'}</span></button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <aside class="dial" aria-label="Your hour">
+        <div class="dial__face">
+          <svg viewBox="-180 -180 360 360" aria-hidden="true"><g class="dial__ticks">{Array.from({ length: 12 }, (_, index) => <path d="M0 -176v8" transform={`rotate(${index * 30})`} />)}</g><g class="dial__arcs" data-arcs set:html={dial(chosen.map((item) => item.minutes))} /></svg>
+          <p><output data-minutes>{length(minutes)}</output><span data-price>{site.currency}{price}</span></p>
+        </div>
+        <ol data-list>{chosen.map((item) => <li>{item.name}</li>)}</ol>
+        <p class="dial__say" data-say role="status"></p>
+        <a class="btn" href="/book.html" data-take>Ask for this hour</a>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { begin, site, treatments } from '../site.config';
+  import { dial, length } from '../lib/hour';
+
+  let chosen = [...begin];
+  const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+
+  const show = () => {
+    const items = chosen.map((id) => treatments.find((item) => item.id === id)!);
+    const minutes = items.reduce((sum, item) => sum + item.minutes, 0);
+    find('[data-arcs]').innerHTML = dial(items.map((item) => item.minutes));
+    find('[data-minutes]').textContent = length(minutes);
+    find('[data-price]').textContent = site.currency + items.reduce((sum, item) => sum + item.price, 0);
+    find('[data-list]').replaceChildren(...items.map((item) => Object.assign(document.createElement('li'), { textContent: item.name })));
+    find('[data-say]').textContent = !minutes ? 'Nothing in it yet. Also a kind of rest.' : minutes > 120 ? 'That is a long lie-down. We will bring soup.' : '';
+    const take = find<HTMLAnchorElement>('[data-take]');
+    take.href = `book.html?do=${chosen.join(',')}`;
+    take.hidden = !minutes;
+    for (const button of document.querySelectorAll<HTMLElement>('[data-add]')) {
+      const inside = chosen.includes(button.dataset.add!);
+      button.setAttribute('aria-pressed', String(inside));
+      button.querySelector('[data-word]')!.textContent = inside ? 'Take out' : 'Put in';
+    }
+  };
+  document.addEventListener('click', (event) => {
+    const id = (event.target as HTMLElement).closest<HTMLElement>('[data-add]')?.dataset.add;
+    if (!id) return;
+    chosen = chosen.includes(id) ? chosen.filter((item) => item !== id) : [...chosen, id];
+    show();
+  });
+
+  const form = find<HTMLFormElement>('[data-sift]');
+  form.addEventListener('change', () => {
+    const data = new FormData(form);
+    let count = 0;
+    for (const item of document.querySelectorAll<HTMLElement>('[data-cure]')) {
+      item.hidden = (data.get('part') !== 'all' && data.get('part') !== item.dataset.part) || (data.has('two') && item.dataset.two !== 'true');
+      if (!item.hidden) count += 1;
+    }
+    find('[data-count]').textContent = `${count} treatments shown`;
+  });
+  show();
+</script>
