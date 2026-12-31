@@ -1,0 +1,45 @@
+---
+/* The colour test: five questions, one after the other on one page, and a room in three colours. */
+import Layout from '../layouts/Layout.astro';
+import { questions } from '../site.config';
+---
+
+<Layout title="Test | Interio" description="Five questions and a scheme of three colours for your room." current="/test.html">
+  <div class="wrap page test">
+    <form id="test">
+      <h1>Five questions, one wall</h1>
+      {questions.map((question) => <fieldset><legend>{question.ask}</legend>{question.picks.map(([value, label]) => <label class="tick"><input type="radio" name={question.id} value={value} /><span>{label}</span></label>)}</fieldset>)}
+    </form>
+    <div class="scheme" aria-live="polite">
+      <svg viewBox="0 0 600 600" role="img" aria-label="A wall in the three colours of your answers"><rect class="scheme__main" width="600" height="600" /><path class="scheme__quiet" d="M0 430h600v170H0z" /><path class="scheme__quiet" d="M330 90h190v250H330z" /><path class="scheme__accent" d="M352 112h146v206H352zM120 300c0-26 16-40 44-40h72c28 0 44 14 44 40v60h20c18 0 24 12 24 28v90H76v-90c0-16 6-28 24-28h20z" /></svg>
+      <h2>Still white</h2>
+      <p>Answer the first question and the wall gets its colour.</p>
+      <p class="scheme__do" hidden><a class="btn" href="/tins.html">Count the tins</a></p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { family, partners, throws } from '../lib/paint';
+  import { keep } from '../lib/wall';
+  import { paints, questions } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#test')!;
+  const root = document.querySelector<HTMLElement>('.scheme')!;
+  form.addEventListener('change', () => {
+    const answers = [...new FormData(form).values()].map(String);
+    const wish = (word: string) => answers.filter((answer) => answer === word).length;
+    const goal = { light: 62, middle: 28, dark: 6 };
+    const levels = answers.filter((answer): answer is keyof typeof goal => answer in goal);
+    const aim = levels.length ? levels.reduce((sum, level) => sum + goal[level], 0) / levels.length : 40;
+    const [main] = [...paints].sort((one, two) => (Math.abs(throws(one.hex) - aim) / 18 - wish(family(one.hex))) - (Math.abs(throws(two.hex) - aim) / 18 - wish(family(two.hex))));
+    const { quiet, accent } = partners(main, paints);
+    for (const [name, paint] of Object.entries({ main, quiet, third: accent })) root.style.setProperty(`--${name}`, paint.hex);
+    const open = questions.length - answers.length;
+    root.querySelector('h2')!.textContent = main.name;
+    root.querySelector('p')!.textContent = `${main.say} Sixty parts of it, thirty of ${quiet.name}, ten of ${accent.name}.${open ? ` ${open === 1 ? 'One question' : `${open} questions`} left, it may still change.` : ''}`;
+    root.querySelector<HTMLElement>('.scheme__do')!.hidden = open > 0;
+    root.querySelector('.btn')!.setAttribute('href', `tins.html?colour=${main.id}`);
+    if (!open) keep(main.id);
+  });
+</script>

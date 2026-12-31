@@ -1,0 +1,29 @@
+Interio, a free website template
+Code, texts and drawings: Dawid Olko, MIT License
+Wallpapers, chairs and the colour fan are drawn by the page itself.
+
+Photos (all CC0 1.0, WordPress Photo Directory)
+
+redchair.jpg
+  Author: https://profiles.wordpress.org/wprashed/
+  Source: https://wordpress.org/photos/photo/67569a12ba/
+  Licence: CC0 1.0
+
+windows.jpg
+  Author: https://profiles.wordpress.org/foadadeli/
+  Source: https://wordpress.org/photos/photo/46904f5ae9/
+  Licence: CC0 1.0
+
+spiral.jpg
+  Author: https://profiles.wordpress.org/saniul1693/
+  Source: https://wordpress.org/photos/photo/8468e5710d/
+  Licence: CC0 1.0
+
+stool.jpg
+  Author: https://profiles.wordpress.org/appealdahal/
+  Source: https://wordpress.org/photos/photo/6856a256c9/
+  Licence: CC0 1.0
+
+Fonts, SIL Open Font License 1.1 (licences in licenses/)
+Syne, The Syne Project Authors, https://github.com/bonjour-monde/syne-typeface
+DM Sans, The DM Sans Project Authors, https://github.com/googlefonts/dm-fonts

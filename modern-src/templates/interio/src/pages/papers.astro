@@ -1,0 +1,54 @@
+---
+/* Papers: choose a pattern, two colours and a size, see it on a wall and count the rolls. */
+import Layout from '../layouts/Layout.astro';
+import { tiles } from '../lib/pattern';
+import { papers, paints, site } from '../site.config';
+---
+
+<Layout title="Papers | Interio" description="Six wallpapers in any two colours of the fan, with the number of rolls for your wall." current="/papers.html">
+  <form id="papers" class="papers">
+    <div class="papers__wall" role="img" aria-label="Wall with the chosen paper"></div>
+    <div class="papers__desk">
+      <h1>Six papers</h1>
+      <fieldset class="papers__pick"><legend>Pattern</legend>{papers.map((paper, index) => <label><input type="radio" name="paper" value={paper.id} checked={index === 0} /><span><svg viewBox="0 0 160 80" aria-hidden="true"><g set:html={tiles[paper.id]} /><g transform="translate(80)" set:html={tiles[paper.id]} /></svg>{paper.name}</span></label>)}</fieldset>
+      <p class="papers__say" role="status"></p>
+      <div class="papers__row">
+        {[['base', 'Ground', 'rhubarb'], ['ink', 'Pattern in', 'berry']].map(([name, label, value]) => <div class="field"><label for={name}>{label}</label><span class="field__select"><select id={name} name={name}>{paints.map((paint) => <option value={paint.id} selected={paint.id === value}>{paint.name}</option>)}</select></span></div>)}
+        <div class="field"><label for="size">Size of the pattern</label><input id="size" name="size" type="range" min="40" max="240" step="10" value="120" /></div>
+        <div class="field"><label for="wide">Wall, metres wide</label><input id="wide" name="wide" type="number" min="1" max="30" step="0.1" value="4" inputmode="decimal" /></div>
+      </div>
+      <p class="papers__do"><button type="button" class="link" id="swap">Swap the two</button><a class="btn" href="/contact.html">Ask for a sample</a></p>
+    </div>
+  </form>
+</Layout>
+
+<script>
+  import { paper } from '../lib/pattern';
+  import { chosen } from '../lib/wall';
+  import { paintOf, papers, site } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#papers')!;
+  const wall = form.querySelector<HTMLElement>('.papers__wall')!;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const show = () => {
+    const kind = papers.find((entry) => entry.id === field('paper').value)!;
+    const base = paintOf(field('base').value)!;
+    const ink = paintOf(field('ink').value)!;
+    const wide = Number(field('wide').value);
+    wall.style.background = `${paper(kind.id, ink.hex, Number(field('size').value))} ${base.hex}`;
+    wall.setAttribute('aria-label', `Wall with ${kind.name}, ${ink.name} on ${base.name}`);
+    const strips = Math.ceil(wide / 0.53);
+    const rolls = Math.ceil(strips / 3);
+    form.querySelector('.papers__say')!.textContent = `${kind.say} ${wide > 0 && wide <= 30 ? `${rolls} ${rolls === 1 ? 'roll' : 'rolls'} for ${wide} m, ${site.currency}${rolls * kind.roll}. Three strips fit on a roll, up to 2.70 m high.` : 'Write a width between 1 and 30 metres.'}`;
+    form.querySelector('.btn')!.setAttribute('href', `contact.html?paper=${kind.id}`);
+  };
+  form.addEventListener('input', show);
+  form.querySelector('#swap')!.addEventListener('click', () => {
+    [field('base').value, field('ink').value] = [field('ink').value, field('base').value];
+    show();
+  });
+  const start = chosen().id;
+  field('base').value = start;
+  if (field('ink').value === start) field('ink').value = 'paper';
+  show();
+</script>
