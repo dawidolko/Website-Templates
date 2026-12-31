@@ -1,0 +1,48 @@
+---
+/* For visitors: why it is dark, what your eyes can do after how many minutes, and the hours of the day that is a night. */
+import Face from '../components/Face.astro';
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="In the house | Night House" description="Hours, rules and what your eyes can see after twenty minutes in the dark." current="/house.html">
+  <section class="wait" data-wait aria-labelledby="wait-title">
+    <div class="wait__cages" aria-hidden="true">{['potto', 'bushbaby', 'tarsier', 'slender-loris', 'aye-aye'].map((id) => <Face id={id} />)}</div>
+    <div class="wait__words">
+      <h1 id="wait-title">Give your eyes twenty minutes</h1>
+      <label for="wait">You came in <strong data-minutes>12 minutes</strong> ago</label>
+      <input type="range" id="wait" min="0" max="25" value="12" />
+      <p role="status" data-see={JSON.stringify(site.eyes)}></p>
+    </div>
+  </section>
+  <div class="rules wrap">{site.rules.map((rule) => <section><h2>{rule.title}</h2><p>{rule.text}</p></section>)}</div>
+  <section class="hours wrap" aria-labelledby="hours-title">
+    <h2 id="hours-title">A day that is a night</h2>
+    <ol>{site.hours.map((hour) => <li><time>{hour.time}</time><p>{hour.text}</p></li>)}</ol>
+  </section>
+  <section class="come wrap" aria-labelledby="come-title">
+    <div><h2 id="come-title">Come with a class</h2><p>Up to 24 people, in three groups, each with a keeper and no torch. We write back with two dates.</p></div>
+    <DemoForm button="Ask for two dates" label="Come with a class" done="A keeper would write to you after dark. This is a template, so nothing was sent.">
+      <Field id="who" label="Class or group" required data-missing="Write who is coming." />
+      <Field id="many" label="How many?" type="number" min="5" max="24" required inputmode="numeric" hint="From 5 to 24." data-missing="Write how many people come." />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our answer." />
+    </DemoForm>
+  </section>
+</Layout>
+
+<script>
+  /* The faces come out of the dark while the minutes go by. */
+  const slider = document.querySelector<HTMLInputElement>('#wait')!;
+  const seen = document.querySelector<HTMLElement>('[data-see]')!;
+  const steps: { from: number; text: string }[] = JSON.parse(seen.dataset.see!);
+  const show = () => {
+    const minutes = Number(slider.value);
+    document.querySelector<HTMLElement>('[data-wait]')!.style.setProperty('--seen', String(Math.min(1, minutes / 20)));
+    document.querySelector('[data-minutes]')!.textContent = `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+    seen.textContent = steps.findLast((step) => minutes >= step.from)!.text;
+  };
+  slider.addEventListener('input', show);
+  show();
+</script>

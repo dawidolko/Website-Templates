@@ -1,0 +1,38 @@
+---
+/* A page of the handbook: chapters on the left, the text in the middle, notes in the margin on the line they belong to. */
+import Face from '../../components/Face.astro';
+import Layout from '../../layouts/Layout.astro';
+import { animals } from '../../lib/animals';
+import { site } from '../../site.config';
+
+export const getStaticPaths = () => animals.map((animal, index) => ({ params: { id: animal.id }, props: { animal, next: animals[(index + 1) % animals.length] } }));
+const { animal, next } = Astro.props;
+const other = animals.find(({ id }) => id === animal.alike[0])!;
+const say = (id: string) => site.questions.find((question) => question.id === id)!.answers.find(([value]) => value === animal.fits[id])![1];
+const groups = [...new Set(animals.map(({ group }) => group))];
+---
+
+<Layout title={`${animal.name} | Night House`} description={animal.lead}>
+  <div class="book">
+    <nav class="chapters" aria-label="Animals">
+      {groups.map((group) => <div><h2>{group}</h2><ul>{animals.filter((item) => item.group === group).map((item) => <li><a href={`/animals/${item.id}.html`} aria-current={item.id === animal.id ? 'page' : undefined}>{item.name}</a></li>)}</ul></div>)}
+    </nav>
+    <article class="leaf">
+      <header class="leaf__head"><div><h1>{animal.name}</h1><p lang="la">{animal.latin}</p></div><Face id={animal.id} /></header>
+      <p class="leaf__lead">{animal.lead}</p>
+      {animal.parts.map((part) => (
+        <section class="leaf__part"><h2>{part.title}</h2><p>{part.text}</p>{part.note && <div role="note" aria-label="Note from the keeper"><p>{part.note}</p></div>}</section>
+      ))}
+      <section class="leaf__part leaf__facts"><h2>In short</h2>
+        <dl>
+          <div><dt>Weight</dt><dd>about {animal.grams >= 1000 ? `${animal.grams / 1000} kg` : `${animal.grams} g`}</dd></div>
+          <div><dt>Length without tail</dt><dd>about {animal.long} cm</dd></div>
+          <div><dt>Tail</dt><dd>{say('tail')}</dd></div>
+          <div><dt>At home in</dt><dd>{animal.where}</dd></div>
+        </dl>
+        <div role="note" aria-label="Easy to mix up"><p><strong>Easy to mix up:</strong> <a href={`/animals/${other.id}.html`}>{other.name}</a>. {animal.alike[1]}</p></div>
+      </section>
+      <p class="leaf__next"><a href={`/animals/${next.id}.html`}><span>Next door</span> {next.name}</a></p>
+    </article>
+  </div>
+</Layout>

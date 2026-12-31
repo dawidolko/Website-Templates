@@ -1,0 +1,55 @@
+---
+/* The key: nine pairs of eyes in the dark and five questions, then all animals side by side. */
+import Face from '../components/Face.astro';
+import Layout from '../layouts/Layout.astro';
+import { animals } from '../lib/animals';
+import { site } from '../site.config';
+
+const weight = (grams: number) => (grams >= 1000 ? `${(grams / 1000).toLocaleString('en-GB')} kg` : `${grams} g`);
+const longest = Math.max(...animals.map((animal) => animal.long));
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="key" aria-labelledby="key-title">
+    <div class="night" data-night>
+      <h1 id="key-title">Whose eyes are these?</h1>
+      <ul class="cages">
+        {animals.map((animal) => (
+          <li data-cage data-name={animal.name} data-lead={animal.lead} {...Object.fromEntries(Object.entries(animal.fits).map(([question, value]) => [`data-${question}`, value]))}>
+            <a href={`/animals/${animal.id}.html`}><Face id={animal.id} /><span>{animal.name}</span></a>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="night__light" data-light aria-pressed="false">White light</button>
+    </div>
+    <form class="questions" data-key-form aria-label="Questions about the animal">
+      <div class="questions__say" role="status"><h2 data-answer>Nine pairs of eyes</h2><p data-lead>Answer what you know and leave out the rest.</p></div>
+      {site.questions.map((question) => (
+        <fieldset><legend>{question.ask}</legend>
+          <label><input type="radio" name={question.id} value="" checked /><span>I cannot say</span></label>
+          {question.answers.map(([value, label]) => <label><input type="radio" name={question.id} value={value} /><span>{label}</span></label>)}
+        </fieldset>
+      ))}
+      <button type="reset" class="btn">Start again</button>
+    </form>
+  </section>
+
+  <section class="side wrap" id="table" aria-labelledby="table-title">
+    <div class="side__head"><h2 id="table-title">All nine, side by side</h2><p>The bars show the length without the tail. Press a heading to put the animals in another order.</p></div>
+    <table data-sort-table>
+      <thead><tr><th scope="col" aria-sort="none"><button type="button" data-sort="name">Name</button></th><th scope="col">Family</th><th scope="col" aria-sort="none"><button type="button" data-sort="grams">Weight</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="long">Length</button></th><th scope="col">At home in</th></tr></thead>
+      <tbody>
+        {animals.map((animal) => (
+          <tr data-name={animal.name} data-grams={animal.grams} data-long={animal.long}>
+            <th scope="row"><a href={`/animals/${animal.id}.html`}>{animal.name}</a></th><td>{animal.group}</td><td>{weight(animal.grams)}</td>
+            <td class="side__long"><span style={`--part:${animal.long / longest}`}><i aria-hidden="true"></i><b>{animal.long} cm</b></span></td><td>{animal.where}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/key';
+</script>
