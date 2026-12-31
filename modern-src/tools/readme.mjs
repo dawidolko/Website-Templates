@@ -31,7 +31,7 @@ const row = (template) => {
 
 const parts = {
   new: [
-    `**${renewed.length < planned ? `${renewed.length} of ${planned}` : `All ${planned}`} new versions are ready.** They stand for ${covered} of the ${templates.length} old templates, because templates of the same kind share one.`,
+    `**${renewed.length < planned ? `${renewed.length} of ${planned}` : `All ${planned}`} new versions are ready.** They stand for ${covered === templates.length ? `all ${templates.length}` : `${covered} of the ${templates.length}`} old templates, because templates of the same kind share one.`,
     '',
     '<table>',
     ...pairs.map((pair) => `<tr>\n${pair.map(card).join('\n')}\n</tr>`),

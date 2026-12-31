@@ -8,13 +8,13 @@
 
 **Website Templates** is a collection of 170 free, editable HTML templates — portfolios, business sites, blogs, shops, agencies, restaurants, photography and more. Every one of them is checked in whole, and every one has a working preview: the whole repository is published through GitHub Pages, so a template can be opened and judged before it is downloaded.
 
-A second set is growing next to them in `modern/`: the same kinds of site, designed again and written with Astro, Tailwind CSS 4 and TypeScript. Each has light and dark, three palettes to choose from, and works on a phone, by keyboard and with a screen reader. The old ones stay exactly as they are.
+A second set stands next to them in `modern/`: the same kinds of site, designed again and written with Astro, Tailwind CSS 4 and TypeScript. Each has light and dark, three palettes to choose from, and works on a phone, by keyboard and with a screen reader. The old ones stay exactly as they are.
 
 ## New Versions
 
 <!-- new:start -->
 
-**All 68 new versions are ready.** They stand for 170 of the 170 old templates, because templates of the same kind share one.
+**All 68 new versions are ready.** They stand for all 170 old templates, because templates of the same kind share one.
 
 <table>
 <tr>
