@@ -1,0 +1,20 @@
+---
+/* The start page is the street, from No. 1 to No. 16. */
+import Street from '../components/Street.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="start">
+    <div class="road" aria-hidden="true"></div>
+    <div class="wrap start__in">
+      <h1 class="plate sign">Street Life</h1>
+      <div class="start__card">
+        <p class="lead">One street, sixteen doors, one day. Odd numbers on the left, even numbers on the right. You walk down the middle, there is no traffic.</p>
+        <form class="find" data-find novalidate><label for="number">Which number do you live at?</label><input id="number" type="number" min="1" max="999" inputmode="numeric" /><button type="submit" class="btn">Take me there</button><p role="status"></p></form>
+      </div>
+    </div>
+  </div>
+  <Street />
+</Layout>
