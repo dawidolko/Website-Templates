@@ -1,0 +1,28 @@
+---
+/* The six parks: each with its piece of the map, what is in it and the homes nearby. */
+import Town from '../components/Town';
+import Layout from '../layouts/Layout.astro';
+import { lawns, nearest, parks } from '../lib/city';
+import { homes } from '../site.config';
+
+const list = parks.map((park, index) => ({ ...park, middle: lawns[index].middle, near: homes.map((home) => ({ home, minutes: nearest(home.at).find((entry) => entry.park.id === park.id)!.minutes })).filter(({ minutes }) => minutes <= 4).sort((one, two) => one.minutes - two.minutes) }));
+---
+
+<Layout title="Six parks | Park City" description="Six parks, what you find in them and which homes are around the corner." current="/parks.html">
+  <div class="wrap page">
+    <h1>Six parks</h1>
+    <div class="parks">
+      {list.map((park) => (
+        <section id={park.id} class="park">
+          <div class="park__map"><Town label={`Map of ${park.name}`} strong={park.id} box={`${park.middle[0] - 230} ${park.middle[1] - 170} 460 340`} /></div>
+          <div>
+            <h2>{park.name}</h2>
+            <p>{park.text}</p>
+            <ul class="park__things">{park.things.map((thing) => <li>{thing}</li>)}</ul>
+            {park.near.length > 0 && <p class="park__near">{park.near.map(({ home, minutes }) => <a class="link" href={`/${home.id}.html`}>{home.street}, {minutes} min</a>)}</p>}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Layout>

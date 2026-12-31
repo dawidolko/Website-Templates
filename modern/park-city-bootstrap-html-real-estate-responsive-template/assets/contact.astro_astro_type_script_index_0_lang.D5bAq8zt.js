@@ -1,0 +1,1 @@
+import{n as e}from"./site.config.CuVuSzdi.js";var t=e.find(e=>e.id===new URLSearchParams(location.search).get(`home`));t&&(document.querySelector(`#about`).value=t.street);

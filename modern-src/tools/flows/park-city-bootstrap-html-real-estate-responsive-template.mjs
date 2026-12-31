@@ -1,0 +1,30 @@
+/* Park City: the map with its walks, the filters, the loan and the form. */
+export const walk = async ({ open, is, shot }) => {
+  const page = await open('index.html');
+  const pins = page.locator('.pins button');
+  const count = await pins.count();
+  await is('homes stand on the map', async () => count > 1);
+  await page.locator('#walk').focus();
+  await page.keyboard.press('Home');
+  await is('one minute to a park leaves fewer homes', async () => (await pins.count()) < count);
+  await page.keyboard.press('End');
+  await pins.last().click();
+  await is('one home is chosen', async () => (await page.locator('.pins button[aria-pressed=true]').count()) === 1);
+  await shot(page, 'map');
+  await page.locator('.tab input').last().check({ force: true });
+  await is('the budget becomes a rent', async () => /a month/.test(await page.locator('label[for=budget]').textContent()));
+  const parks = await open('parks.html');
+  await parks.locator('.park__near a').first().click();
+  await is('a park leads to a home', async () => (await parks.locator('.home__facts li').count()) > 2);
+  const start = await open('index.html');
+  await start.locator('.finder a[href*=".html"]').first().click();
+  await is('the home counts a loan', async () => /\d/.test(await start.locator('.loan__sum strong').textContent()));
+  const month = await start.locator('.loan__sum strong').textContent();
+  await start.locator('#own').focus();
+  await start.keyboard.press('End');
+  await is('more money of your own, a smaller month', async () => (await start.locator('.loan__sum strong').textContent()) !== month);
+  await start.locator('.home__do .btn').click();
+  await is('the form knows the home', async () => (await start.locator('#about').inputValue()) !== 'A home I have not found yet');
+  await start.locator('form .btn[type=submit]').click();
+  await is('an empty form shows an error', async () => (await start.locator('.field__error:visible').count()) > 0);
+};

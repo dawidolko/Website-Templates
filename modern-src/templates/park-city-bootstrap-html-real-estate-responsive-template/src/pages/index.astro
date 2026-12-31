@@ -1,0 +1,14 @@
+---
+/* The start page is the search itself. */
+import Finder from '../components/Finder';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <Finder client:load />
+  <section class="wrap how">
+    <h2>We count streets, not circles</h2>
+    <p>A circle on a map goes through walls and over water. Our minutes go around the block and over the bridge, at the pace of somebody with a bag. There are three bridges. You will notice.</p>
+  </section>
+</Layout>

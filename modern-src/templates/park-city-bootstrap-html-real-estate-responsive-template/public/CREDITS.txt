@@ -1,0 +1,7 @@
+Park City, a free website template
+Code, texts and drawings: Dawid Olko, MIT License
+The town does not exist. Its map is drawn by the page itself (src/lib/city.ts).
+
+Font
+Epilogue, The Epilogue Project Authors, SIL Open Font License 1.1
+https://github.com/Etcetera-Type-Co/Epilogue (licence in licenses/)
