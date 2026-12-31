@@ -1,0 +1,24 @@
+---
+/* The deck cut across: who goes where, with the widths in metres. */
+const parts = [
+  { from: 0, to: 2.2, name: 'Feet', wide: '2.2 m' },
+  { from: 2.2, to: 2.6, name: '', wide: '' },
+  { from: 2.6, to: 5.2, name: 'Wheels', wide: '2.6 m' },
+];
+const x = (metre: number) => 80 + metre * 100;
+---
+
+<svg class="cut" viewBox="0 0 680 420" role="img" aria-label="The deck from the end: 2.2 metres for people on foot, 2.6 metres for bicycles, a low step between them and railings on both sides">
+  <path class="cut__steel" d="M56 300h568v26H56zM110 326h460l-60 42H170z"></path>
+  <path class="cut__steel" d="M60 180h10v120H60zM610 180h10v120h-10zM50 172h30v10H50zM600 172h30v10h-30z"></path>
+  <path class="cut__steel" d="M300 288h40v12h-40z"></path>
+  <g class="cut__people">
+    <circle cx="150" cy="132" r="15"></circle><path d="M150 156v66M150 222l-14 74M150 222l16 74M150 166l-24 44M150 166l24 42"></path>
+    <circle cx="224" cy="196" r="13"></circle><path d="M224 216v38M224 254l-9 42M224 254l11 42M224 224l-50-14M224 224l20 28"></path>
+    <circle cx="470" cy="128" r="15"></circle><path d="M470 150v62M470 212l-12 44M470 212l14 32M470 164l-34 24M470 164l34 24M428 186h84"></path>
+    <path d="M470 196v98"></path><ellipse cx="470" cy="266" rx="7" ry="31"></ellipse>
+  </g>
+  {parts.filter((part) => part.name).map((part) => (
+    <g class="cut__size"><path d={`M${x(part.from)} 60v30M${x(part.to)} 60v30M${x(part.from)} 75H${x(part.to)}`}></path><text x={(x(part.from) + x(part.to)) / 2} y="50">{part.name} {part.wide}</text></g>
+  ))}
+</svg>

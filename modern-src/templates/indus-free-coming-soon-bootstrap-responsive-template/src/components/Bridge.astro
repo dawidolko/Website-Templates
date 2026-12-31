@@ -1,0 +1,42 @@
+---
+/* The bridge with one piece of deck for every day, and a slider that walks through the days. */
+import { cable, deck, line, place, towers, width } from '../lib/span';
+import { site } from '../site.config';
+
+const { pieces } = site;
+const wide = width / pieces;
+const list = Array.from({ length: pieces }, (_, index) => {
+  const x = place(index + 1, pieces) * wide;
+  return { number: index + 1, x, y: deck(x + wide / 2), top: cable(x + wide / 2) };
+});
+const waves = Array.from({ length: 46 }, (_, index) => `M${(index * 397) % 1600} ${548 + ((index * 53) % 118)}h${24 + ((index * 31) % 70)}`).join('');
+---
+
+<div class="works" data-bridge={JSON.stringify({ pieces, opening: site.opening, names: site.names, ferry: site.ferry })}>
+  <div class="river" data-river>
+    <svg viewBox="0 0 1600 670" aria-hidden="true">
+      <path d="M0 400l90-40 130 18 150-70 120 60 170-40 140 50 180-90 150 66 130-34 140 52 100-30 100 34v250H0Z" fill="var(--far)"></path>
+      <path d="M0 470h60v-46h44v22h70v-60h36v72h90v-28h80v40h700v-54h52v30h60v-66h40v66h90v-34h70v58h208v140H0Z" fill="var(--near)"></path>
+      <path d="M0 520h1600v150H0Z" fill="var(--water)"></path>
+      <path d={waves} class="waves"></path>
+      <g data-boat class="boat"><path d="M-46 0h92l-12 20h-68z"></path><path d="M-28-16h50v16h-50zM-10-28h22v12h-22z"></path></g>
+      <path d={line(cable)} class="cable"></path>
+      {towers.map((x) => <g fill="var(--steel)"><path d={`M${x - 15} 84h8v440h-8zM${x + 7} 84h8v440h-8z`}></path><path d={`M${x - 15} 84h30v14h-30zM${x - 15} 190h30v8h-30zM${x - 15} 290h30v8h-30z`}></path><path fill="var(--bank)" d={`M${x - 44} 512h88l10 40h-108z`}></path></g>)}
+      <g class="pieces">
+        {list.map(({ number, x, y, top }) => (
+          <g class="piece" data-piece={number}>
+            <path class="piece__rope" d={`M${(x + wide / 2).toFixed(1)} ${top.toFixed(1)}V${y.toFixed(1)}`}></path>
+            <rect x={(x + 0.8).toFixed(1)} y={y.toFixed(1)} width={(wide - 1.6).toFixed(1)} height="16"></rect>
+          </g>
+        ))}
+      </g>
+      <g class="lift" data-lift><path class="lift__rope" d="M-10-86V0M10-86V0"></path><rect x="-9" y="0" width="18" height="16"></rect><path fill="var(--bank)" d="M-70 74H70l-14 22H-56z"></path><path fill="var(--bank)" d="M-30 46h26v28h-26z"></path></g>
+      <path fill="var(--bank)" d="M0 418h54l22 100h26v44H0zM1600 418h-54l-22 100h-26v44h102z"></path>
+    </svg>
+  </div>
+  <div class="wrap days">
+    <div class="days__top"><label for="day">Go through the days</label><button type="button" class="link" data-today hidden>Back to today</button></div>
+    <input type="range" id="day" min="0" max={pieces} value={pieces} />
+    <p class="days__text" data-text aria-live="polite">One piece a day.</p>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+---
+/* The launch page: days as pieces of a bridge, the ferry until then, the deck, loud days and the plate. */
+import Bridge from '../components/Bridge.astro';
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Section from '../components/Section.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const { ferry } = site;
+const quays = [
+  { id: 'west', from: ferry.west, to: ferry.east },
+  { id: 'east', from: ferry.east, to: ferry.west },
+];
+---
+
+<Layout title={site.title} description={site.description}>
+  <div class="wrap hero">
+    <h1><span data-left>Some</span> pieces to go</h1>
+    <div class="hero__side">
+      <p>{site.hero.text}</p>
+      <p class="hero__date">Open on <span data-opening>a Saturday soon</span></p>
+      <a class="btn" href="#plate">Put your name on a piece</a>
+    </div>
+  </div>
+  <Bridge />
+
+  <section class="wrap section" id="ferry">
+    <h2>Until then, the ferry</h2>
+    <div class="quays">
+      {quays.map((quay) => (
+        <div data-quay={quay.id}>
+          <h3>{quay.from} to {quay.to}</h3>
+          <p class="quays__wait" data-wait>Every {ferry.every} minutes</p>
+          <p data-next>From {ferry.first}:00 to {ferry.last}:00</p>
+        </div>
+      ))}
+    </div>
+    <p class="quays__note">Six minutes across, bicycles free. The boat in the picture above is where the real one would be by your clock.</p>
+  </section>
+
+  <section class="band" id="deck">
+    <div class="wrap section deck">
+      <div>
+        <h2>Room for feet and wheels</h2>
+        <p>Two lanes, one low step between them. You can feel the step with a stick and with a front wheel.</p>
+        <dl>
+          <div><dt>Bank to bank</dt><dd>240 m</dd></div>
+          <div><dt>Above the water</dt><dd>9 m</dd></div>
+          <div><dt>Steepest part</dt><dd>4 in 100</dd></div>
+        </dl>
+      </div>
+      <Section />
+    </div>
+  </section>
+
+  <section class="wrap section loud">
+    <h2>Three loud days</h2>
+    <ul>
+      {site.loud.map((item) => <li><p class="loud__date" data-before={item.before}>{item.before} days before</p><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}
+    </ul>
+  </section>
+
+  <section class="order" id="plate">
+    <div class="wrap section order__row">
+      <div>
+        <h2>One of them is yours</h2>
+        <p class="order__text">Every piece carries a small steel plate at the railing. Write what should stand on it.</p>
+        <div class="plate" aria-hidden="true"><i></i><i></i><i></i><i></i><p data-plate-words>Your words here</p><p class="plate__number" data-plate-number>Piece still to choose</p></div>
+      </div>
+      <DemoForm button="Ask for this plate" label="A name on a piece" done="The plate looks good. This is a template, so nothing was ordered and nobody will write.">
+        <Field id="words" label="Words on the plate" required maxlength="28" data-missing="Write a name or a few words." hint="Up to 28 letters." />
+        <Field id="number" label="Piece" type="number" required min="1" max={site.pieces} />
+        <p class="field__hint -mt-3" data-free></p>
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our answer." />
+      </DemoForm>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/works';
+</script>
