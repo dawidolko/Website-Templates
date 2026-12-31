@@ -1,0 +1,13 @@
+PICTURES
+None. Receipts, tickets and labels are made of text and CSS. The barcode is a Code 39 made in code.
+Licence: MIT.
+
+FONTS
+Martian Mono, copyright 2022 The Martian Mono Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+Ida Amsel, her employers and her projects are made up.

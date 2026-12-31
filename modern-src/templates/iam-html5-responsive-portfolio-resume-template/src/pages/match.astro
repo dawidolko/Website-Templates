@@ -1,0 +1,30 @@
+---
+/* Paste a job advert and get a receipt of what fits. */
+import Till from '../components/Till.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="Your advert: I am Ida" description="Paste your job advert and see which of the wanted skills Ida has, and which she does not." current="/match.html">
+  <div class="counter wrap">
+    <div class="counter__ask advert">
+      <h1>Paste your advert</h1>
+      <p>The till reads it here, on your device, and prints what I have and what I do not. Nothing is sent.</p>
+      <div class="field"><label for="advert">The job advert</label><textarea id="advert" rows="9" data-stock={JSON.stringify({ skills: site.skills, missing: site.missing, advert: site.advert })}></textarea></div>
+      <p class="do"><button type="button" class="btn" data-example>Try an example</button><button type="button" class="link" data-clear>Empty the field</button></p>
+    </div>
+    <Till screen="Waiting for your advert">
+      <div class="paper" data-paper hidden>
+        <section><p class="paper__name">Your order</p></section>
+        <section><h2>In the bag</h2><ul data-found></ul></section>
+        <section data-some><h2>Sorry</h2><ul data-none></ul></section>
+        <section><p class="line total"><span>Total</span><span data-total></span></p><p data-advice></p></section>
+        <section><p>Counted by simple words, not by a clever machine. <a href="/contact.html" style="text-decoration:underline">Ask Ida</a> if it looks wrong.</p></section>
+      </div>
+    </Till>
+  </div>
+</Layout>
+
+<script>
+  import '../lib/match';
+</script>

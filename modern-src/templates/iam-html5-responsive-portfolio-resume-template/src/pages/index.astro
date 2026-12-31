@@ -1,0 +1,55 @@
+---
+/* The question and the receipt. Each block of the receipt says from which level on it is printed. */
+import Barcode from '../components/Barcode.astro';
+import Till from '../components/Till.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const years = (from: number, to: number | null) => (to ?? site.year) - from;
+const total = site.shifts.reduce((sum, shift) => sum + years(shift.from, shift.to), 0);
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="counter wrap">
+    <div class="counter__ask">
+      <h1>I am Ida. How long have you got?</h1>
+      <p>I write the software inside tills. This one prints my CV, as long or as short as you can use it.</p>
+      <div class="time">
+        <label for="time">You have</label>
+        <input type="range" id="time" min="1" max="4" step="1" value="2" data-stops={JSON.stringify(site.stops)} />
+        <div class="stops">{site.stops.map((stop, index) => <button type="button" data-stop={index + 1} aria-pressed={index === 1 ? 'true' : 'false'}>{stop}</button>)}</div>
+      </div>
+      <p class="do"><button type="button" class="btn" data-print>Tear it off and print</button><a class="link" href="/match.html">Check it against your advert</a></p>
+    </div>
+    <Till screen="One moment">
+      <div class="paper" data-paper>
+        <section>
+          <p class="paper__name">{site.name}</p>
+          <p>Developer. Tills, printers and the money between them.</p>
+          <p class="line"><span>Free from</span><span>{site.free}</span></p>
+          <p>{site.email}</p>
+        </section>
+        <section data-level="2">
+          <h2>Worked</h2>
+          <ul class="roomy">{site.shifts.map((shift) => <li><p class="line"><span>1 x {shift.title}</span><span>{years(shift.from, shift.to)} years</span></p><p style="margin:0"><small>{shift.place}, {shift.from} to {shift.to ?? 'today'}</small></p><p style="margin:0">{shift.did}</p></li>)}</ul>
+        </section>
+        <section data-level="2" class="paper__joined"><p class="line total"><span>Total</span><span>{total} years</span></p></section>
+        <section data-level="3">
+          <h2>In stock</h2>
+          <ul>{site.skills.map((skill) => <li class="line"><span>{skill.name}</span><span>{skill.years} years</span></li>)}</ul>
+        </section>
+        <section data-level="4">
+          <h2>What was in the bags</h2>
+          <ul class="roomy">{site.shifts.map((shift) => <li><strong>{shift.place}.</strong> {shift.more}</li>)}</ul>
+        </section>
+        <section data-level="4"><h2>Returned goods</h2><ul class="roomy">{site.refunds.map((text) => <li>{text}</li>)}</ul></section>
+        <section data-level="4"><h2>School</h2><ul class="roomy">{site.school.map((text) => <li>{text}</li>)}</ul></section>
+        <section><Barcode text="Ida Amsel" /><p data-level="3" style="text-align:center">Thank you for reading. Exchange within 14 days, with this receipt.</p></section>
+      </div>
+    </Till>
+  </div>
+</Layout>
+
+<script>
+  import '../lib/receipt';
+</script>
