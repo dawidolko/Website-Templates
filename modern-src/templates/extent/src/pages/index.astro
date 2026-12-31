@@ -1,0 +1,43 @@
+---
+/* The front page. Without scripts every story stands there in full; lib/setting.ts makes it fit the time. */
+import Photo from '../components/Photo.astro';
+import Layout from '../layouts/Layout.astro';
+import { lengths, stories } from '../lib/stories';
+import { site } from '../site.config';
+
+const whole = Math.ceil(stories.reduce((sum, story) => sum + lengths(story).full, 0) / site.pace);
+const start = 3;
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="time" aria-labelledby="time-title">
+    <h1 id="time-title"><label for="minutes">I have <b data-say="minutes">{start}</b> <span data-say="unit">minutes</span></label></h1>
+    <div class="time__rule">
+      <input type="range" id="minutes" min="1" max={whole} step="1" value={start} />
+      <p class="time__marks" aria-hidden="true">{Array.from({ length: whole }, (_, index) => <span>{index + 1}</span>)}</p>
+    </div>
+    <p class="time__sum" data-say="sum" role="status">All stories in full</p>
+    <fieldset class="topics"><legend>With news from</legend>{site.topics.map((topic) => <label><input type="checkbox" name="topic" value={topic} checked /><span>{topic}</span></label>)}</fieldset>
+  </section>
+
+  <section class="page" data-page aria-label="Front page">
+    {stories.map((story, index) => {
+      const long = lengths(story);
+      return (
+        <article class="story" data-story data-level="full" data-topic={story.topic} data-line={long.line} data-brief={long.brief} data-full={long.full} data-lead={index === 0 ? '' : undefined}>
+          <div class="story__in">
+            {story.photo && <Photo name={story.photo} alt={story.alt ?? ''} eager={index === 0} />}
+            <p class="story__topic">{story.topic}</p>
+            <h2><a href={`/stories/${story.id}.html`}>{story.line}</a></h2>
+            <p class="story__breath">{story.breath}</p>
+            <div class="story__text">{story.text.map((text) => <p>{text}</p>)}</div>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+</Layout>
+
+<script>
+  import '../lib/setting';
+</script>

@@ -1,0 +1,27 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped, scaled and turned grey.
+
+heron.jpg
+  Author: https://wordpress.org/photos/author/heybran/
+  Source: https://wordpress.org/photos/photo/6206ac83af/
+sheep.jpg
+  Author: https://wordpress.org/photos/author/laxmann/
+  Source: https://wordpress.org/photos/photo/6156a22d7c/
+bridge.jpg
+  Author: https://wordpress.org/photos/author/khtanvir/
+  Source: https://wordpress.org/photos/photo/99667249f5/
+bread.jpg
+  Author: https://wordpress.org/photos/author/vishnuchandra/
+  Source: https://wordpress.org/photos/photo/5126a2a565/
+
+FONTS
+Frank Ruhl Libre
+Sofia Sans
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+The valley, its people and all the news are made up. The photos do not show the places in the stories.

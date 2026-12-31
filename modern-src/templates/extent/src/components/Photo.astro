@@ -1,0 +1,12 @@
+---
+/* A newspaper photo: grey, printed into the paper, with the dots of a coarse screen over it. */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { name: string; alt: string; eager?: boolean }
+const { name, alt, eager = false } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../images/*.jpg', { eager: true });
+const { default: image } = files[`../images/${name}.jpg`];
+---
+
+<div class="photo"><Picture src={image} alt={alt} formats={['avif', 'webp']} widths={[480, 900, 1360]} sizes="(min-width: 64rem) 46rem, 100vw" loading={eager ? 'eager' : 'lazy'} quality={58} /></div>

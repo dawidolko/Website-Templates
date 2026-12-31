@@ -1,0 +1,36 @@
+---
+/* For readers who know something: how the paper works and a form that counts the headline. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="Tell us news | The Extent" description="How The Extent works and a form for people who saw something." current="/write.html">
+  <div class="write">
+    <div class="write__words"><h1>You saw it. We print it.</h1>{site.rules.map((rule) => <div><h2>{rule.title}</h2><p>{rule.text}</p></div>)}</div>
+    <DemoForm button="Send it to the desk" label="Tell us news" done="The desk would ring you back now. This is a template, so nothing was sent.">
+      <Field id="line" label="Your headline" required maxlength="70" data-missing="Try it in seven words." hint="Up to nine words. It is harder than the story." />
+      <p class="write__proof" aria-hidden="true"><span class="story__topic" data-proof-topic>River</span><b data-proof>Your headline in print</b></p>
+      <Field id="topic-of" label="Topic" options={site.topics} />
+      <Field id="what" label="What happened, where, when?" type="textarea" rows="5" required minlength="40" data-missing="Write what you saw." />
+      <Field id="phone" label="Telephone" type="tel" required autocomplete="tel" pattern="[0-9 +\\-]{6,}" data-missing="Leave a number. We ring back before we print." data-pattern="Use digits, spaces and a plus." />
+    </DemoForm>
+  </div>
+</Layout>
+
+<script>
+  /* The headline is set in type while it is written. */
+  const line = document.querySelector<HTMLInputElement>('#line')!;
+  const topic = document.querySelector<HTMLSelectElement>('#topic-of')!;
+  const hint = document.querySelector('#line-hint')!;
+  const usual = hint.textContent;
+  const show = () => {
+    const count = line.value.trim().split(/\s+/).filter(Boolean).length;
+    document.querySelector('[data-proof]')!.textContent = line.value.trim() || 'Your headline in print';
+    document.querySelector('[data-proof-topic]')!.textContent = topic.value;
+    hint.textContent = count > 9 ? `${count} words. We would cut ${count - 9}.` : count ? `${count} ${count === 1 ? 'word' : 'words'}. That fits.` : usual;
+  };
+  line.addEventListener('input', show);
+  topic.addEventListener('change', show);
+</script>
