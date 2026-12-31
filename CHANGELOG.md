@@ -2,6 +2,15 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
+## Unreleased
+
+The old templates get new versions next to them. The first six are ready, and both links stand side by side.
+
+- New versions of six templates: a coffee shop, a hotel, a clinic, a blog, a coming soon page and an admin panel. Each has several pages, a working part, three palettes with light and dark, and works on a phone, by keyboard and with a screen reader.
+- The list of templates is sorted by kind and shows the old and the new link in one row. On the home page it can be searched and filtered.
+- The old templates are unchanged and keep their addresses.
+- The sources of the new versions are in `modern-src`, one folder each, with colours and texts in one file. The recipe for the next ones is in `.docs/modern-templates.md`.
+
 ## 4.2 (2026-12-26)
 
 Three live examples open again, and new pictures for shared links.

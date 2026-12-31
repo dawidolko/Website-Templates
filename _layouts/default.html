@@ -66,6 +66,10 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script src="/pwa.js" defer></script>
     <script src="/support/support-button.js" defer></script>
+    {%- if home %}
+    <link rel="stylesheet" href="/assets/css/library.css">
+    <script src="/assets/js/library.js" defer></script>
+    {%- endif %}
     {% include head-custom.html %}
   </head>
   <body>
@@ -96,7 +100,16 @@
         </div>
 
         {% if entry.h1 %}<h1>{{ entry.h1 | escape }}</h1>{% endif %}
-        {{ body | replace: "<hh", "<h" | replace: "</hh", "</h" | replace: "<pre", '<pre tabindex="0"' | replace: "<table", '<table tabindex="0"' }}
+        {%- assign body = body | replace: "<hh", "<h" | replace: "</hh", "</h" | replace: "<pre", '<pre tabindex="0"' -%}
+        {%- assign before = body | split: "<!-- templates:start -->" -%}
+        {%- if home and before.size > 1 -%}
+        {%- assign after = before[1] | split: "<!-- templates:end -->" %}
+        {{ before[0] }}
+        {% include library.html %}
+        {{ after[1] | replace: "<table", '<table tabindex="0"' }}
+        {%- else %}
+        {{ body | replace: "<table", '<table tabindex="0"' }}
+        {%- endif %}
 
       </section>
       <footer class="site-foot">

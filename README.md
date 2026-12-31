@@ -10,6 +10,8 @@
 
 There is nothing to install and nothing to build. Each directory is a complete static site: open its `index.html`, or click its live example in the table below.
 
+A second set is growing next to them in `modern/`: the same kinds of site, designed again on present-day tools. Each has light and dark, three palettes to choose from, and works on a phone, by keyboard and with a screen reader. The old ones stay exactly as they are. [Compare the old and the new](#the-templates).
+
 ![HTML5](https://img.shields.io/badge/HTML5-170%20templates-E34F26?logo=html5&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-responsive-7952B3?logo=bootstrap&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-editable-1572B6?logo=css3&logoColor=white)
@@ -25,7 +27,8 @@ There is nothing to install and nothing to build. Each directory is a complete s
 - **Every template previewable**: the whole collection is served by GitHub Pages, so the table below links to a running page rather than a screenshot.
 - **Complete sites, not fragments**: each directory holds its own markup, stylesheets, scripts and images, and works when opened on its own.
 - **Responsive throughout**: the collection is built around Bootstrap and hand-written responsive CSS.
-- **Free to edit**: take a directory, change the content and the palette, and publish it. Nothing here needs a build step or a licence key.
+- **Old and new side by side**: where a new version exists, both links stand in one row. The new ones load nothing from other servers and name every picture and font in a `CREDITS.txt`.
+- **Free to edit**: take a directory, change the content and the palette, and publish it. No template needs a licence key, and the old ones have no build step.
 - **Categorised by purpose**: portfolios, agencies, shops, restaurants, education, health, real estate, photography and one-page landings.
 
 ## Using a Template
@@ -38,179 +41,331 @@ open index.html          # or serve the directory
 
 Copy the single directory you want into your own project — nothing in a template depends on the rest of the repository.
 
+The new versions are ready to use as well: copy one directory from `modern/` to any static host. To change the texts, colours or pages, work in its source:
+
+```bash
+cd Website-Templates/modern-src
+npm install
+npm run dev --workspace templates/<template-name>    # texts and palettes: src/site.config.ts
+npm run build -- <template-name>                     # writes modern/<template-name>
+```
+
+Templates with a working calendar, form or dashboard (marked with React, Vue or Svelte) load script modules, which a browser allows only from a server. Open those through a host or `npx serve`, not by a double click.
+
 ## The Templates
 
-| LP. | Template Name                                                      | Live Example                                                                                                              |
-| --- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| 01  | 3-col-portfolio                                                    | [live example](https://templateswebsite.dawidolko.pl/3-col-portfolio/)                                                    |
-| 02  | above-educational-bootstrap-responsive-template                    | [live example](https://templateswebsite.dawidolko.pl/above-educational-bootstrap-responsive-template/)                    |
-| 03  | add-life-health-fitness-free-bootstrap-html5-template              | [live example](https://templateswebsite.dawidolko.pl/add-life-health-fitness-free-bootstrap-html5-template/)              |
-| 04  | aerosky-real-estate-html-responsive-website-template               | [live example](https://templateswebsite.dawidolko.pl/aerosky-real-estate-html-responsive-website-template/)               |
-| 05  | agile-agency-free-bootstrap-web-template                           | [live example](https://templateswebsite.dawidolko.pl/agile-agency-free-bootstrap-web-template/)                           |
-| 06  | amaze-photography-bootstrap-html5-template                         | [live example](https://templateswebsite.dawidolko.pl/amaze-photography-bootstrap-html5-template/)                         |
-| 07  | aroma-beauty-and-spa-responsive-bootstrap-template                 | [live example](https://templateswebsite.dawidolko.pl/aroma-beauty-and-spa-responsive-bootstrap-template/)                 |
-| 08  | avenger-multi-purpose-responsive-html5-bootstrap-template          | [live example](https://templateswebsite.dawidolko.pl/avenger-multi-purpose-responsive-html5-bootstrap-template/)          |
-| 09  | b-school-free-education-html5-website-template                     | [live example](https://templateswebsite.dawidolko.pl/b-school-free-education-html5-website-template/)                     |
-| 10  | basic-free-html5-template-for-multi-purpose                        | [live example](https://templateswebsite.dawidolko.pl/basic-free-html5-template-for-multi-purpose/)                        |
-| 11  | beauty-salon-bootstrap-html5-template                              | [live example](https://templateswebsite.dawidolko.pl/beauty-salon-bootstrap-html5-template/)                              |
-| 12  | bestro-restaurant-bootstrap-html5-template                         | [live example](https://templateswebsite.dawidolko.pl/bestro-restaurant-bootstrap-html5-template/)                         |
-| 13  | businessline-corporate-portfolio-bootstrap-responsive-web-template | [live example](https://templateswebsite.dawidolko.pl/businessline-corporate-portfolio-bootstrap-responsive-web-template/) |
-| 14  | cloud-hosting-free-bootstrap-responsive-website-template           | [live example](https://templateswebsite.dawidolko.pl/cloud-hosting-free-bootstrap-responsive-website-template/)           |
-| 15  | coffee-shop-free-html5-template                                    | [live example](https://templateswebsite.dawidolko.pl/coffee-shop-free-html5-template/)                                    |
-| 16  | creative-bee-corporate-free-html5-web-template                     | [live example](https://templateswebsite.dawidolko.pl/creative-bee-corporate-free-html5-web-template/)                     |
-| 17  | creative-free-responsive-html5-business-template                   | [live example](https://templateswebsite.dawidolko.pl/creative-free-responsive-html5-business-template/)                   |
-| 18  | delight-multi-purpose-free-html5-website-template                  | [live example](https://templateswebsite.dawidolko.pl/delight-multi-purpose-free-html5-website-template/)                  |
-| 19  | delite-music-html5-bootstrap-responsive-web-template               | [live example](https://templateswebsite.dawidolko.pl/delite-music-html5-bootstrap-responsive-web-template/)               |
-| 20  | eat-restaurant-bootstrap-html5-template                            | [live example](https://templateswebsite.dawidolko.pl/eat-restaurant-bootstrap-html5-template/)                            |
-| 21  | elegant-free-multi-purpose-bootstrap-responsive-template           | [live example](https://templateswebsite.dawidolko.pl/elegant-free-multi-purpose-bootstrap-responsive-template/)           |
-| 22  | enlive-corporate-free-html5-bootstrap-web-template                 | [live example](https://templateswebsite.dawidolko.pl/enlive-corporate-free-html5-bootstrap-web-template/)                 |
-| 23  | everest-corporate-business-bootstrap-template                      | [live example](https://templateswebsite.dawidolko.pl/everest-corporate-business-bootstrap-template/)                      |
-| 24  | fit-healthy-fitness-and-gym-html5-bootstrap-theme                  | [live example](https://templateswebsite.dawidolko.pl/fit-healthy-fitness-and-gym-html5-bootstrap-theme/)                  |
-| 25  | fitness-zone-html5-bootstrap-responsive-web-template               | [live example](https://templateswebsite.dawidolko.pl/fitness-zone-html5-bootstrap-responsive-web-template/)               |
-| 26  | foodz-mobile-app-bootstrap-landing-page                            | [live example](https://templateswebsite.dawidolko.pl/foodz-mobile-app-bootstrap-landing-page/)                            |
-| 27  | frames-corporate-bootstrap-free-html5-template                     | [live example](https://templateswebsite.dawidolko.pl/frames-corporate-bootstrap-free-html5-template/)                     |
-| 28  | free-bootstrap-admin-template-dream                                | [live example](https://templateswebsite.dawidolko.pl/free-bootstrap-admin-template-dream/)                                |
-| 29  | free-bootstrap-template-real-estate-my-home                        | [live example](https://templateswebsite.dawidolko.pl/free-bootstrap-template-real-estate-my-home/)                        |
-| 30  | free-bootstrap-template-restaurant-website-treehut                 | [live example](https://templateswebsite.dawidolko.pl/free-bootstrap-template-restaurant-website-treehut/)                 |
-| 31  | free-bootstrap-template-rockline-business                          | [live example](https://templateswebsite.dawidolko.pl/free-bootstrap-template-rockline-business/)                          |
-| 32  | free-bootstrap-template-for-multi-purpose-ladder                   | [live example](https://templateswebsite.dawidolko.pl/free-bootstrap-template-for-multi-purpose-ladder/)                   |
-| 33  | free-portfolio-html5-responsive-website-sam                        | [live example](https://templateswebsite.dawidolko.pl/free-portfolio-html5-responsive-website-sam/)                        |
-| 34  | getdoctor-free-bootstrap-responsive-website-template               | [live example](https://templateswebsite.dawidolko.pl/getdoctor-free-bootstrap-responsive-website-template/)               |
-| 35  | golden-hotel-free-html5-bootstrap-web-template                     | [live example](https://templateswebsite.dawidolko.pl/golden-hotel-free-html5-bootstrap-web-template/)                     |
-| 36  | grand-free-bootstrap-responsive-website-template                   | [live example](https://templateswebsite.dawidolko.pl/grand-free-bootstrap-responsive-website-template/)                   |
-| 37  | html5-responsive-coming-soon-page                                  | [live example](https://templateswebsite.dawidolko.pl/html5-responsive-coming-soon-page/)                                  |
-| 38  | hybrid-bootstrap-admin-template                                    | [live example](https://templateswebsite.dawidolko.pl/hybrid-bootstrap-admin-template/)                                    |
-| 39  | iam-html5-responsive-portfolio-resume-template                     | [live example](https://templateswebsite.dawidolko.pl/iam-html5-responsive-portfolio-resume-template/)                     |
-| 40  | icon-real-estate-developers-free-responsive-html-template          | [live example](https://templateswebsite.dawidolko.pl/icon-real-estate-developers-free-responsive-html-template/)          |
-| 41  | ideal-interior-design-free-bootstrap-website-template              | [live example](https://templateswebsite.dawidolko.pl/ideal-interior-design-free-bootstrap-website-template/)              |
-| 42  | indus-free-coming-soon-bootstrap-responsive-template               | [live example](https://templateswebsite.dawidolko.pl/indus-free-coming-soon-bootstrap-responsive-template/)               |
-| 43  | insight-free-bootstrap-html5-admin-template                        | [live example](https://templateswebsite.dawidolko.pl/insight-free-bootstrap-html5-admin-template/)                        |
-| 44  | john-bootstrap-one-page-html5-free-resume-template                 | [live example](https://templateswebsite.dawidolko.pl/john-bootstrap-one-page-html5-free-resume-template/)                 |
-| 45  | johndoe-portfolio-resume-bootstrap-template                        | [live example](https://templateswebsite.dawidolko.pl/johndoe-portfolio-resume-bootstrap-template/)                        |
-| 46  | light-coming-soon-html-responsive-template                         | [live example](https://templateswebsite.dawidolko.pl/light-coming-soon-html-responsive-template/)                         |
-| 47  | lovely-wedding-bootstrap-free-website-template                     | [live example](https://templateswebsite.dawidolko.pl/lovely-wedding-bootstrap-free-website-template/)                     |
-| 48  | matrix-free-bootstrap-admin-template                               | [live example](https://templateswebsite.dawidolko.pl/matrix-free-bootstrap-admin-template/)                               |
-| 49  | me-resume-personal-portfolio-responsive-template                   | [live example](https://templateswebsite.dawidolko.pl/me-resume-personal-portfolio-responsive-template/)                   |
-| 50  | mentor-free-html5-bootstrap-coming-soon-template                   | [live example](https://templateswebsite.dawidolko.pl/mentor-free-html5-bootstrap-coming-soon-template/)                   |
-| 51  | midway-free-html5-website-template-for-multi-purpose               | [live example](https://templateswebsite.dawidolko.pl/midway-free-html5-website-template-for-multi-purpose/)               |
-| 52  | mobile-app-landing-page-html5-template                             | [live example](https://templateswebsite.dawidolko.pl/mobile-app-landing-page-html5-template/)                             |
-| 53  | mobile-app-free-one-page-responsive-html5-landing-page             | [live example](https://templateswebsite.dawidolko.pl/mobile-app-free-one-page-responsive-html5-landing-page/)             |
-| 54  | moon-free-bootstrap-coming-soon-template                           | [live example](https://templateswebsite.dawidolko.pl/moon-free-bootstrap-coming-soon-template/)                           |
-| 55  | moto-business-html5-responsive-web-template                        | [live example](https://templateswebsite.dawidolko.pl/moto-business-html5-responsive-web-template/)                        |
-| 56  | next-responsive-coming-soon-bootstrap-template                     | [live example](https://templateswebsite.dawidolko.pl/next-responsive-coming-soon-bootstrap-template/)                     |
-| 57  | orange-coming-soon-html-responsive-template                        | [live example](https://templateswebsite.dawidolko.pl/orange-coming-soon-html-responsive-template/)                        |
-| 58  | park-city-bootstrap-html-real-estate-responsive-template           | [live example](https://templateswebsite.dawidolko.pl/park-city-bootstrap-html-real-estate-responsive-template/)           |
-| 59  | real-estate-builders-free-responsive-website-templates-adesign     | [live example](https://templateswebsite.dawidolko.pl/real-estate-builders-free-responsive-website-templates-adesign/)     |
-| 60  | relax-interior-free-bootstrap-responsive-website-template          | [live example](https://templateswebsite.dawidolko.pl/relax-interior-free-bootstrap-responsive-website-template/)          |
-| 61  | retro-free-consulting-responsive-html5-website-template            | [live example](https://templateswebsite.dawidolko.pl/retro-free-consulting-responsive-html5-website-template/)            |
-| 62  | rider-free-multi-purpose-bootstrap-template                        | [live example](https://templateswebsite.dawidolko.pl/rider-free-multi-purpose-bootstrap-template/)                        |
-| 63  | rocket-business-bootstrap-free-responsive-web-theme                | [live example](https://templateswebsite.dawidolko.pl/rocket-business-bootstrap-free-responsive-web-theme/)                |
-| 64  | simply-bootstrap-coming-soon-template                              | [live example](https://templateswebsite.dawidolko.pl/simply-bootstrap-coming-soon-template/)                              |
-| 65  | speed-hosting-bootstrap-free-html5-template                        | [live example](https://templateswebsite.dawidolko.pl/speed-hosting-bootstrap-free-html5-template/)                        |
-| 66  | styleinn-bootstrap-interior-design-website-template                | [live example](https://templateswebsite.dawidolko.pl/styleinn-bootstrap-interior-design-website-template/)                |
-| 67  | swifty-business-html5-website-template                             | [live example](https://templateswebsite.dawidolko.pl/swifty-business-html5-website-template/)                             |
-| 68  | target-multipurpose-free-bootstrap-responsive-template             | [live example](https://templateswebsite.dawidolko.pl/target-multipurpose-free-bootstrap-responsive-template/)             |
-| 69  | team-business-flat-bootstrap-html5-template                        | [live example](https://templateswebsite.dawidolko.pl/team-business-flat-bootstrap-html5-template/)                        |
-| 70  | tech-city-free-coming-soon-bootstrap-responsive-template           | [live example](https://templateswebsite.dawidolko.pl/tech-city-free-coming-soon-bootstrap-responsive-template/)           |
-| 71  | techking-free-html5-template-for-corporate-business                | [live example](https://templateswebsite.dawidolko.pl/techking-free-html5-template-for-corporate-business/)                |
-| 72  | techro                                                             | [live example](https://templateswebsite.dawidolko.pl/techro/)                                                             |
-| 73  | the-best-wedding-free-bootstrap-template                           | [live example](https://templateswebsite.dawidolko.pl/the-best-wedding-free-bootstrap-template/)                           |
-| 74  | themer-bootstrap-responsive-web-template                           | [live example](https://templateswebsite.dawidolko.pl/themer-bootstrap-responsive-web-template/)                           |
-| 75  | times-corporate-portfolio-bootstrap-responsive-web-template        | [live example](https://templateswebsite.dawidolko.pl/times-corporate-portfolio-bootstrap-responsive-web-template/)        |
-| 76  | touch-hospital-medical-bootstrap-html5-template                    | [live example](https://templateswebsite.dawidolko.pl/touch-hospital-medical-bootstrap-html5-template/)                    |
-| 77  | traveller-bootstrap-responsive-web-template                        | [live example](https://templateswebsite.dawidolko.pl/traveller-bootstrap-responsive-web-template/)                        |
-| 78  | trendset-coming-soon-responsive-theme                              | [live example](https://templateswebsite.dawidolko.pl/trendset-coming-soon-responsive-theme/index.html)                    |
-| 79  | trendy-free-bootstrap-responsive-website-template                  | [live example](https://templateswebsite.dawidolko.pl/trendy-free-bootstrap-responsive-website-template/)                  |
-| 80  | vento-coming-soon-responsive-theme                                 | [live example](https://templateswebsite.dawidolko.pl/vento-coming-soon-responsive-theme/)                                 |
-| 81  | vibe-free-html5-template-for-corporate-website                     | [live example](https://templateswebsite.dawidolko.pl/vibe-free-html5-template-for-corporate-website/)                     |
-| 82  | vibrant-corporate-bootstrap-responsive-website-template            | [live example](https://templateswebsite.dawidolko.pl/vibrant-corporate-bootstrap-responsive-website-template/)            |
-| 83  | victory-educational-institution-free-html5-bootstrap-template      | [live example](https://templateswebsite.dawidolko.pl/victory-educational-institution-free-html5-bootstrap-template/)      |
-| 84  | wedding-bells-free-responsive-html5-template                       | [live example](https://templateswebsite.dawidolko.pl/wedding-bells-free-responsive-html5-template/)                       |
-| 85  | wow-portfolio-multi-purpose-html5-template                         | [live example](https://templateswebsite.dawidolko.pl/wow-portfolio-multi-purpose-html5-template/)                         |
-| 86  | ace-responsive-coming-soon-template                                | [live example](https://templateswebsite.dawidolko.pl/ace-responsive-coming-soon-template/)                                |
-| 87  | alive-responsive-coming-soon-template                              | [live example](https://templateswebsite.dawidolko.pl/alive-responsive-coming-soon-template/)                              |
-| 88  | atlanta-free-business-bootstrap-template                           | [live example](https://templateswebsite.dawidolko.pl/atlanta-free-business-bootstrap-template/)                           |
-| 89  | blazer-responsive-html5-coming-soon-template                       | [live example](https://templateswebsite.dawidolko.pl/blazer-responsive-html5-coming-soon-template/)                       |
-| 90  | brand-html5-app-landing-page-responsive-web-template               | [live example](https://templateswebsite.dawidolko.pl/brand-html5-app-landing-page-responsive-web-template/)               |
-| 91  | businessr-corporate-bootstrap-responsive-web-template              | [live example](https://templateswebsite.dawidolko.pl/businessr-corporate-bootstrap-responsive-web-template/)              |
-| 92  | car-care-auto-mobile-html5-bootstrap-web-template                  | [live example](https://templateswebsite.dawidolko.pl/car-care-auto-mobile-html5-bootstrap-web-template/)                  |
-| 93  | car-repair-html5-bootstrap-template                                | [live example](https://templateswebsite.dawidolko.pl/car-repair-html5-bootstrap-template/)                                |
-| 94  | car-zone-automobile-bootstrap-responsive-web-template              | [live example](https://templateswebsite.dawidolko.pl/car-zone-automobile-bootstrap-responsive-web-template/)              |
-| 95  | city-square-bootstrap-responsive-web-template                      | [live example](https://templateswebsite.dawidolko.pl/city-square-bootstrap-responsive-web-template/)                      |
-| 96  | clouds-html5-multipurpose-landing-page-template                    | [live example](https://templateswebsite.dawidolko.pl/clouds-html5-multipurpose-landing-page-template/)                    |
-| 97  | coming-soon-responsive-theme-jack                                  | [live example](https://templateswebsite.dawidolko.pl/coming-soon-responsive-theme-jack/)                                  |
-| 98  | css3-bw                                                            | [live example](https://templateswebsite.dawidolko.pl/css3-bw/)                                                            |
-| 99  | css3-drop-shadows                                                  | [live example](https://templateswebsite.dawidolko.pl/css3-drop-shadows/)                                                  |
-| 101 | css3-photo-two                                                     | [live example](https://templateswebsite.dawidolko.pl/css3-photo-two/)                                                     |
-| 102 | css3-seascape-two                                                  | [live example](https://templateswebsite.dawidolko.pl/css3-seascape-two/)                                                  |
-| 103 | css3-seascape                                                      | [live example](https://templateswebsite.dawidolko.pl/css3-seascape/)                                                      |
-| 104 | darktouch-corporate-portfolio-bootstrap-responsive-web-template    | [live example](https://templateswebsite.dawidolko.pl/darktouch-corporate-portfolio-bootstrap-responsive-web-template/)    |
-| 105 | dreamy                                                             | [live example](https://templateswebsite.dawidolko.pl/dreamy/)                                                             |
-| 106 | drifting                                                           | [live example](https://templateswebsite.dawidolko.pl/drifting/)                                                           |
-| 107 | droll                                                              | [live example](https://templateswebsite.dawidolko.pl/droll/)                                                              |
-| 108 | endure-html5-responsive-coming-soon-template                       | [live example](https://templateswebsite.dawidolko.pl/endure-html5-responsive-coming-soon-template/)                       |
-| 109 | extent                                                             | [live example](https://templateswebsite.dawidolko.pl/extent/)                                                             |
-| 110 | fiber-hosting-bootstrap-website-template                           | [live example](https://templateswebsite.dawidolko.pl/fiber-hosting-bootstrap-website-template/)                           |
-| 111 | full-slider                                                        | [live example](https://templateswebsite.dawidolko.pl/full-slider/)                                                        |
-| 112 | funky-cool-blue                                                    | [live example](https://templateswebsite.dawidolko.pl/funky-cool-blue/)                                                    |
-| 113 | gila                                                               | [live example](https://templateswebsite.dawidolko.pl/gila/index.html)                                                     |
-| 114 | glips-responsive-free-coming-soon-bootstrap-template               | [live example](https://templateswebsite.dawidolko.pl/glips-responsive-free-coming-soon-bootstrap-template/)               |
-| 115 | grandure-bootstrap-free-coming-soon-template                       | [live example](https://templateswebsite.dawidolko.pl/grandure-bootstrap-free-coming-soon-template/)                       |
-| 116 | grass-stains                                                       | [live example](https://templateswebsite.dawidolko.pl/grass-stains/)                                                       |
-| 117 | green-corp-flat-free-responsive-mobile-website                     | [live example](https://templateswebsite.dawidolko.pl/green-corp-flat-free-responsive-mobile-website/)                     |
-| 118 | greenery                                                           | [live example](https://templateswebsite.dawidolko.pl/greenery/)                                                           |
-| 119 | gunmetal-portal                                                    | [live example](https://templateswebsite.dawidolko.pl/gunmetal-portal/)                                                    |
-| 120 | half-slider                                                        | [live example](https://templateswebsite.dawidolko.pl/half-slider/)                                                        |
-| 121 | html5-portfolio                                                    | [live example](https://templateswebsite.dawidolko.pl/html5-portfolio/)                                                    |
-| 122 | iclick-photography-bootstrap-free-website-template                 | [live example](https://templateswebsite.dawidolko.pl/iclick-photography-bootstrap-free-website-template/)                 |
-| 123 | idata-hosting-free-bootstrap-responsive-website-template           | [live example](https://templateswebsite.dawidolko.pl/idata-hosting-free-bootstrap-responsive-website-template/)           |
-| 124 | interio                                                            | [live example](https://templateswebsite.dawidolko.pl/interio/)                                                            |
-| 125 | internet-portal                                                    | [live example](https://templateswebsite.dawidolko.pl/internet-portal/)                                                    |
-| 126 | kavin-corporate-bootstrap-responsive-web-template                  | [live example](https://templateswebsite.dawidolko.pl/kavin-corporate-bootstrap-responsive-web-template/)                  |
-| 127 | lazydays                                                           | [live example](https://templateswebsite.dawidolko.pl/lazydays/)                                                           |
-| 128 | learn-educational-free-responsive-web-template                     | [live example](https://templateswebsite.dawidolko.pl/learn-educational-free-responsive-web-template/)                     |
-| 129 | line-free-app-landing-page-responsive-web-template                 | [live example](https://templateswebsite.dawidolko.pl/line-free-app-landing-page-responsive-web-template/)                 |
-| 130 | medplus-medical                                                    | [live example](https://templateswebsite.dawidolko.pl/medplus-medical/)                                                    |
-| 131 | metropolis                                                         | [live example](https://templateswebsite.dawidolko.pl/metropolis/)                                                         |
-| 132 | missunderstood                                                     | [live example](https://templateswebsite.dawidolko.pl/missunderstood/)                                                     |
-| 133 | my-portfolio-two                                                   | [live example](https://templateswebsite.dawidolko.pl/my-portfolio-two/)                                                   |
-| 134 | ninja-business-consulting-html-responsive-web-template             | [live example](https://templateswebsite.dawidolko.pl/ninja-business-consulting-html-responsive-web-template/)             |
-| 135 | one-page-wonder                                                    | [live example](https://templateswebsite.dawidolko.pl/one-page-wonder/)                                                    |
-| 136 | photo-art                                                          | [live example](https://templateswebsite.dawidolko.pl/photo-art/)                                                          |
-| 137 | photo-style-two                                                    | [live example](https://templateswebsite.dawidolko.pl/photo-style-two/)                                                    |
-| 138 | plain                                                              | [live example](https://templateswebsite.dawidolko.pl/plain/)                                                              |
-| 139 | portfolio-item                                                     | [live example](https://templateswebsite.dawidolko.pl/portfolio-item/)                                                     |
-| 140 | prosimii                                                           | [live example](https://templateswebsite.dawidolko.pl/prosimii/)                                                           |
-| 141 | relic-portal                                                       | [live example](https://templateswebsite.dawidolko.pl/relic-portal/)                                                       |
-| 142 | sample_site                                                        | [live example](https://templateswebsite.dawidolko.pl/sample_site/)                                                        |
-| 143 | sb-admin-2                                                         | [live example](https://templateswebsite.dawidolko.pl/sb-admin-2/)                                                         |
-| 144 | sb-admin                                                           | [live example](https://templateswebsite.dawidolko.pl/sb-admin/)                                                           |
-| 145 | scenic-photo                                                       | [live example](https://templateswebsite.dawidolko.pl/scenic-photo/)                                                       |
-| 146 | school-educational-html5-template                                  | [live example](https://templateswebsite.dawidolko.pl/school-educational-html5-template/)                                  |
-| 147 | simple-sidebar                                                     | [live example](https://templateswebsite.dawidolko.pl/simple-sidebar/)                                                     |
-| 148 | sinorca                                                            | [live example](https://templateswebsite.dawidolko.pl/sinorca/)                                                            |
-| 149 | skytouch-onepage-bootstrap-responsive-web-template                 | [live example](https://templateswebsite.dawidolko.pl/skytouch-onepage-bootstrap-responsive-web-template/)                 |
-| 150 | smart-interior-designs-html5-bootstrap-web-template                | [live example](https://templateswebsite.dawidolko.pl/smart-interior-designs-html5-bootstrap-web-template/)                |
-| 151 | smartapp-free-html5-landing-page                                   | [live example](https://templateswebsite.dawidolko.pl/smartapp-free-html5-landing-page/)                                   |
-| 152 | startbootstrap-agency-1.0.2                                        | [live example](https://templateswebsite.dawidolko.pl/startbootstrap-agency-1.0.2/)                                        |
-| 153 | startbootstrap-clean-blog-1.0.2                                    | [live example](https://templateswebsite.dawidolko.pl/startbootstrap-clean-blog-1.0.2/)                                    |
-| 154 | startbootstrap-freelancer-1.0.2                                    | [live example](https://templateswebsite.dawidolko.pl/startbootstrap-freelancer-1.0.2/)                                    |
-| 155 | startbootstrap-grayscale-1.0.3                                     | [live example](https://templateswebsite.dawidolko.pl/startbootstrap-grayscale-1.0.3/)                                     |
-| 156 | startbootstrap-sb-admin-1.0.2                                      | [live example](https://templateswebsite.dawidolko.pl/startbootstrap-sb-admin-1.0.2/)                                      |
-| 157 | startbootstrap-sb-admin-2-1.0.5                                    | [live example](https://templateswebsite.dawidolko.pl/startbootstrap-sb-admin-2-1.0.5/)                                    |
-| 158 | startbootstrap-stylish-portfolio-1.0.2                             | [live example](https://templateswebsite.dawidolko.pl/startbootstrap-stylish-portfolio-1.0.2/)                             |
-| 159 | street-life                                                        | [live example](https://templateswebsite.dawidolko.pl/street-life/)                                                        |
-| 160 | stylish-bootstrap-coming-soon-template                             | [live example](https://templateswebsite.dawidolko.pl/stylish-bootstrap-coming-soon-template/)                             |
-| 161 | stylish-portfolio                                                  | [live example](https://templateswebsite.dawidolko.pl/stylish-portfolio/)                                                  |
-| 162 | thin-green-line                                                    | [live example](https://templateswebsite.dawidolko.pl/thin-green-line/)                                                    |
-| 163 | unique-free-responsive-html5-template                              | [live example](https://templateswebsite.dawidolko.pl/unique-free-responsive-html5-template/)                              |
-| 164 | vcare-free-html5-template-hospital-website                         | [live example](https://templateswebsite.dawidolko.pl/vcare-free-html5-template-hospital-website/)                         |
-| 165 | vone-free-business-html5-responsive-website                        | [live example](https://templateswebsite.dawidolko.pl/vone-free-business-html5-responsive-website/)                        |
-| 166 | vteam-a-corporate-multipurpose-free-bootstrap-responsive-template  | [live example](https://templateswebsite.dawidolko.pl/vteam-a-corporate-multipurpose-free-bootstrap-responsive-template/)  |
-| 167 | viver-free-html5-bootstrap-coming-soon-template                    | [live example](https://templateswebsite.dawidolko.pl/viver-free-html5-bootstrap-coming-soon-template/)                    |
-| 168 | webtrends-free-bootstrap-responsive-web-template                   | [live example](https://templateswebsite.dawidolko.pl/webtrends-free-bootstrap-responsive-web-template/)                   |
-| 169 | zenlike                                                            | [live example](https://templateswebsite.dawidolko.pl/zenlike/)                                                            |
-| 170 | reveal                                                             | [live example](https://templateswebsite.dawidolko.pl/reveal/)                                                             |
+<!-- templates:start -->
+
+The old templates stay as they were made. Next to them grows a second set: the same kinds of site, designed again and written with Astro, Tailwind CSS 4 and TypeScript. 6 of 170 have a new version so far. Both are live, so open the two and take the one you like.
+
+### New versions
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/coffee-shop-free-html5-template/"><img src="assets/modern/coffee-shop-free-html5-template.webp" alt="Start page of Second Crack" width="100%"></a><br>
+<b>Second Crack</b> (Astro)<br>
+A coffee bar with a drink explorer, a menu with filters and a grind guide.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/coffee-shop-free-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/coffee-shop-free-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/coffee-shop-free-html5-template">Source</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/"><img src="assets/modern/getdoctor-free-bootstrap-responsive-website-template.webp" alt="Start page of GetDoctor" width="100%"></a><br>
+<b>GetDoctor</b> (Astro + React)<br>
+A clinic found by the line on the floor: six departments, doctors, a floor plan and an appointment form.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/getdoctor-free-bootstrap-responsive-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/getdoctor-free-bootstrap-responsive-website-template">Source</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/"><img src="assets/modern/golden-hotel-free-html5-bootstrap-web-template.webp" alt="Start page of Golden Hotel" width="100%"></a><br>
+<b>Golden Hotel</b> (Astro + Vue)<br>
+A seaside hotel that moves through the day, four rooms and a booking calendar.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/golden-hotel-free-html5-bootstrap-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/golden-hotel-free-html5-bootstrap-web-template">Source</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/"><img src="assets/modern/moon-free-bootstrap-coming-soon-template.webp" alt="Start page of Moon Hill" width="100%"></a><br>
+<b>Moon Hill</b> (Astro)<br>
+A coming soon page that counts down to a real full moon, with an almanac of every night until then.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/moon-free-bootstrap-coming-soon-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/moon-free-bootstrap-coming-soon-template">Source</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/sb-admin-2/"><img src="assets/modern/sb-admin-2.webp" alt="Start page of Stockroom" width="100%"></a><br>
+<b>Stockroom</b> (Astro + Svelte)<br>
+A working panel for a small shop: orders, a packing bench, shelves, customers and reports.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/sb-admin-2/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/sb-admin-2/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/sb-admin-2">Source</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/"><img src="assets/modern/startbootstrap-clean-blog-1.0.2.webp" alt="Start page of Margin Notes" width="100%"></a><br>
+<b>Margin Notes</b> (Astro)<br>
+A blog about mending things, with an archive that searches, reading progress in the margin and drawings.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/startbootstrap-clean-blog-1.0.2/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/startbootstrap-clean-blog-1.0.2">Source</a>
+</td>
+</tr>
+</table>
+
+### Restaurants and cafés
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 15 | **Coffee Shop**<br>coffee-shop-free-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/coffee-shop-free-html5-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/coffee-shop-free-html5-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/coffee-shop-free-html5-template/"><img src="assets/modern/coffee-shop-free-html5-template.webp" alt="" width="160"></a> |
+| 12 | **Bestro**<br>bestro-restaurant-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/bestro-restaurant-bootstrap-html5-template/) | planned | | |
+| 20 | **Eat**<br>eat-restaurant-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/eat-restaurant-bootstrap-html5-template/) | planned | | |
+| 30 | **TreeHut**<br>free-bootstrap-template-restaurant-website-treehut | [open the old one](https://templateswebsite.dawidolko.pl/free-bootstrap-template-restaurant-website-treehut/) | planned | | |
+
+### Hotels and travel
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 35 | **Golden Hotel**<br>golden-hotel-free-html5-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/golden-hotel-free-html5-bootstrap-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/) | Astro + Vue | <a href="https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/"><img src="assets/modern/golden-hotel-free-html5-bootstrap-web-template.webp" alt="" width="160"></a> |
+| 77 | **Traveller**<br>traveller-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/traveller-bootstrap-responsive-web-template/) | planned | | |
+
+### Health
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 34 | **GetDoctor**<br>getdoctor-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/getdoctor-free-bootstrap-responsive-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/) | Astro + React | <a href="https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/"><img src="assets/modern/getdoctor-free-bootstrap-responsive-website-template.webp" alt="" width="160"></a> |
+| 76 | **Touch Hospital**<br>touch-hospital-medical-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/touch-hospital-medical-bootstrap-html5-template/) | planned | | |
+| 130 | **MedPlus**<br>medplus-medical | [open the old one](https://templateswebsite.dawidolko.pl/medplus-medical/) | planned | | |
+| 164 | **vCare**<br>vcare-free-html5-template-hospital-website | [open the old one](https://templateswebsite.dawidolko.pl/vcare-free-html5-template-hospital-website/) | planned | | |
+
+### Fitness and beauty
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 03 | **Add Life**<br>add-life-health-fitness-free-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/add-life-health-fitness-free-bootstrap-html5-template/) | planned | | |
+| 07 | **Aroma**<br>aroma-beauty-and-spa-responsive-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/aroma-beauty-and-spa-responsive-bootstrap-template/) | planned | | |
+| 11 | **Beauty Salon**<br>beauty-salon-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/beauty-salon-bootstrap-html5-template/) | planned | | |
+| 24 | **Fit Healthy**<br>fit-healthy-fitness-and-gym-html5-bootstrap-theme | [open the old one](https://templateswebsite.dawidolko.pl/fit-healthy-fitness-and-gym-html5-bootstrap-theme/) | planned | | |
+| 25 | **Fitness Zone**<br>fitness-zone-html5-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/fitness-zone-html5-bootstrap-responsive-web-template/) | planned | | |
+
+### Schools and courses
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 02 | **Above**<br>above-educational-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/above-educational-bootstrap-responsive-template/) | planned | | |
+| 09 | **B-School**<br>b-school-free-education-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/b-school-free-education-html5-website-template/) | planned | | |
+| 83 | **Victory**<br>victory-educational-institution-free-html5-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/victory-educational-institution-free-html5-bootstrap-template/) | planned | | |
+| 128 | **Learn**<br>learn-educational-free-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/learn-educational-free-responsive-web-template/) | planned | | |
+| 146 | **School**<br>school-educational-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/school-educational-html5-template/) | planned | | |
+
+### Property and interiors
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 04 | **Aerosky**<br>aerosky-real-estate-html-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/aerosky-real-estate-html-responsive-website-template/) | planned | | |
+| 29 | **My Home**<br>free-bootstrap-template-real-estate-my-home | [open the old one](https://templateswebsite.dawidolko.pl/free-bootstrap-template-real-estate-my-home/) | planned | | |
+| 40 | **Icon**<br>icon-real-estate-developers-free-responsive-html-template | [open the old one](https://templateswebsite.dawidolko.pl/icon-real-estate-developers-free-responsive-html-template/) | planned | | |
+| 41 | **Ideal Interior**<br>ideal-interior-design-free-bootstrap-website-template | [open the old one](https://templateswebsite.dawidolko.pl/ideal-interior-design-free-bootstrap-website-template/) | planned | | |
+| 58 | **Park City**<br>park-city-bootstrap-html-real-estate-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/park-city-bootstrap-html-real-estate-responsive-template/) | planned | | |
+| 59 | **Real Estate Builders**<br>real-estate-builders-free-responsive-website-templates-adesign | [open the old one](https://templateswebsite.dawidolko.pl/real-estate-builders-free-responsive-website-templates-adesign/) | planned | | |
+| 60 | **Relax Interior**<br>relax-interior-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/relax-interior-free-bootstrap-responsive-website-template/) | planned | | |
+| 66 | **StyleInn**<br>styleinn-bootstrap-interior-design-website-template | [open the old one](https://templateswebsite.dawidolko.pl/styleinn-bootstrap-interior-design-website-template/) | planned | | |
+| 124 | **Interio**<br>interio | [open the old one](https://templateswebsite.dawidolko.pl/interio/) | planned | | |
+| 150 | **Smart Interior**<br>smart-interior-designs-html5-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/smart-interior-designs-html5-bootstrap-web-template/) | planned | | |
+
+### Cars
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 92 | **Car Care**<br>car-care-auto-mobile-html5-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/car-care-auto-mobile-html5-bootstrap-web-template/) | planned | | |
+| 93 | **Car Repair**<br>car-repair-html5-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/car-repair-html5-bootstrap-template/) | planned | | |
+| 94 | **Car Zone**<br>car-zone-automobile-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/car-zone-automobile-bootstrap-responsive-web-template/) | planned | | |
+
+### Shops
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 112 | **Funky Cool Blue**<br>funky-cool-blue | [open the old one](https://templateswebsite.dawidolko.pl/funky-cool-blue/) | planned | | |
+
+### Weddings and music
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 19 | **Delite Music**<br>delite-music-html5-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/delite-music-html5-bootstrap-responsive-web-template/) | planned | | |
+| 47 | **Lovely Wedding**<br>lovely-wedding-bootstrap-free-website-template | [open the old one](https://templateswebsite.dawidolko.pl/lovely-wedding-bootstrap-free-website-template/) | planned | | |
+| 73 | **The Best Wedding**<br>the-best-wedding-free-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/the-best-wedding-free-bootstrap-template/) | planned | | |
+| 84 | **Wedding Bells**<br>wedding-bells-free-responsive-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/wedding-bells-free-responsive-html5-template/) | planned | | |
+
+### Photography
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 06 | **Amaze Photography**<br>amaze-photography-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/amaze-photography-bootstrap-html5-template/) | planned | | |
+| 121 | **HTML5 Portfolio**<br>html5-portfolio | [open the old one](https://templateswebsite.dawidolko.pl/html5-portfolio/) | planned | | |
+| 122 | **iClick**<br>iclick-photography-bootstrap-free-website-template | [open the old one](https://templateswebsite.dawidolko.pl/iclick-photography-bootstrap-free-website-template/) | planned | | |
+| 136 | **Photo Art**<br>photo-art | [open the old one](https://templateswebsite.dawidolko.pl/photo-art/) | planned | | |
+| 137 | **Photo Style Two**<br>photo-style-two | [open the old one](https://templateswebsite.dawidolko.pl/photo-style-two/) | planned | | |
+| 145 | **Scenic Photo**<br>scenic-photo | [open the old one](https://templateswebsite.dawidolko.pl/scenic-photo/) | planned | | |
+| 159 | **Street Life**<br>street-life | [open the old one](https://templateswebsite.dawidolko.pl/street-life/) | planned | | |
+
+### Portfolios and CVs
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 01 | **Three Column Portfolio**<br>3-col-portfolio | [open the old one](https://templateswebsite.dawidolko.pl/3-col-portfolio/) | planned | | |
+| 33 | **Sam**<br>free-portfolio-html5-responsive-website-sam | [open the old one](https://templateswebsite.dawidolko.pl/free-portfolio-html5-responsive-website-sam/) | planned | | |
+| 39 | **Iam**<br>iam-html5-responsive-portfolio-resume-template | [open the old one](https://templateswebsite.dawidolko.pl/iam-html5-responsive-portfolio-resume-template/) | planned | | |
+| 44 | **John**<br>john-bootstrap-one-page-html5-free-resume-template | [open the old one](https://templateswebsite.dawidolko.pl/john-bootstrap-one-page-html5-free-resume-template/) | planned | | |
+| 45 | **Johndoe**<br>johndoe-portfolio-resume-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/johndoe-portfolio-resume-bootstrap-template/) | planned | | |
+| 49 | **Me**<br>me-resume-personal-portfolio-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/me-resume-personal-portfolio-responsive-template/) | planned | | |
+| 85 | **Wow**<br>wow-portfolio-multi-purpose-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/wow-portfolio-multi-purpose-html5-template/) | planned | | |
+| 133 | **My Portfolio Two**<br>my-portfolio-two | [open the old one](https://templateswebsite.dawidolko.pl/my-portfolio-two/) | planned | | |
+| 139 | **Portfolio Item**<br>portfolio-item | [open the old one](https://templateswebsite.dawidolko.pl/portfolio-item/) | planned | | |
+| 154 | **Freelancer**<br>startbootstrap-freelancer-1.0.2 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-freelancer-1.0.2/) | planned | | |
+| 158 | **Stylish Portfolio 1.0.2**<br>startbootstrap-stylish-portfolio-1.0.2 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-stylish-portfolio-1.0.2/) | planned | | |
+| 161 | **Stylish Portfolio**<br>stylish-portfolio | [open the old one](https://templateswebsite.dawidolko.pl/stylish-portfolio/) | planned | | |
+
+### Blogs and news
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 153 | **Clean Blog**<br>startbootstrap-clean-blog-1.0.2 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-clean-blog-1.0.2/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/"><img src="assets/modern/startbootstrap-clean-blog-1.0.2.webp" alt="" width="160"></a> |
+| 105 | **Dreamy**<br>dreamy | [open the old one](https://templateswebsite.dawidolko.pl/dreamy/) | planned | | |
+| 106 | **Drifting**<br>drifting | [open the old one](https://templateswebsite.dawidolko.pl/drifting/) | planned | | |
+| 109 | **Extent**<br>extent | [open the old one](https://templateswebsite.dawidolko.pl/extent/) | planned | | |
+| 116 | **Grass Stains**<br>grass-stains | [open the old one](https://templateswebsite.dawidolko.pl/grass-stains/) | planned | | |
+| 118 | **Greenery**<br>greenery | [open the old one](https://templateswebsite.dawidolko.pl/greenery/) | planned | | |
+| 119 | **Gunmetal**<br>gunmetal-portal | [open the old one](https://templateswebsite.dawidolko.pl/gunmetal-portal/) | planned | | |
+| 125 | **Internet Portal**<br>internet-portal | [open the old one](https://templateswebsite.dawidolko.pl/internet-portal/) | planned | | |
+| 127 | **Lazydays**<br>lazydays | [open the old one](https://templateswebsite.dawidolko.pl/lazydays/) | planned | | |
+| 131 | **Metropolis**<br>metropolis | [open the old one](https://templateswebsite.dawidolko.pl/metropolis/) | planned | | |
+| 132 | **Missunderstood**<br>missunderstood | [open the old one](https://templateswebsite.dawidolko.pl/missunderstood/) | planned | | |
+| 141 | **Relic**<br>relic-portal | [open the old one](https://templateswebsite.dawidolko.pl/relic-portal/) | planned | | |
+| 162 | **Thin Green Line**<br>thin-green-line | [open the old one](https://templateswebsite.dawidolko.pl/thin-green-line/) | planned | | |
+| 169 | **Zenlike**<br>zenlike | [open the old one](https://templateswebsite.dawidolko.pl/zenlike/) | planned | | |
+
+### Companies and agencies
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 05 | **Agile Agency**<br>agile-agency-free-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/agile-agency-free-bootstrap-web-template/) | planned | | |
+| 08 | **Avenger**<br>avenger-multi-purpose-responsive-html5-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/avenger-multi-purpose-responsive-html5-bootstrap-template/) | planned | | |
+| 10 | **Basic**<br>basic-free-html5-template-for-multi-purpose | [open the old one](https://templateswebsite.dawidolko.pl/basic-free-html5-template-for-multi-purpose/) | planned | | |
+| 13 | **Businessline**<br>businessline-corporate-portfolio-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/businessline-corporate-portfolio-bootstrap-responsive-web-template/) | planned | | |
+| 16 | **Creative Bee**<br>creative-bee-corporate-free-html5-web-template | [open the old one](https://templateswebsite.dawidolko.pl/creative-bee-corporate-free-html5-web-template/) | planned | | |
+| 17 | **Creative**<br>creative-free-responsive-html5-business-template | [open the old one](https://templateswebsite.dawidolko.pl/creative-free-responsive-html5-business-template/) | planned | | |
+| 18 | **Delight**<br>delight-multi-purpose-free-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/delight-multi-purpose-free-html5-website-template/) | planned | | |
+| 21 | **Elegant**<br>elegant-free-multi-purpose-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/elegant-free-multi-purpose-bootstrap-responsive-template/) | planned | | |
+| 22 | **Enlive**<br>enlive-corporate-free-html5-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/enlive-corporate-free-html5-bootstrap-web-template/) | planned | | |
+| 23 | **Everest**<br>everest-corporate-business-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/everest-corporate-business-bootstrap-template/) | planned | | |
+| 27 | **Frames**<br>frames-corporate-bootstrap-free-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/frames-corporate-bootstrap-free-html5-template/) | planned | | |
+| 31 | **Rockline**<br>free-bootstrap-template-rockline-business | [open the old one](https://templateswebsite.dawidolko.pl/free-bootstrap-template-rockline-business/) | planned | | |
+| 32 | **Ladder**<br>free-bootstrap-template-for-multi-purpose-ladder | [open the old one](https://templateswebsite.dawidolko.pl/free-bootstrap-template-for-multi-purpose-ladder/) | planned | | |
+| 36 | **Grand**<br>grand-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/grand-free-bootstrap-responsive-website-template/) | planned | | |
+| 51 | **Midway**<br>midway-free-html5-website-template-for-multi-purpose | [open the old one](https://templateswebsite.dawidolko.pl/midway-free-html5-website-template-for-multi-purpose/) | planned | | |
+| 55 | **Moto**<br>moto-business-html5-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/moto-business-html5-responsive-web-template/) | planned | | |
+| 61 | **Retro**<br>retro-free-consulting-responsive-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/retro-free-consulting-responsive-html5-website-template/) | planned | | |
+| 62 | **Rider**<br>rider-free-multi-purpose-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/rider-free-multi-purpose-bootstrap-template/) | planned | | |
+| 63 | **Rocket**<br>rocket-business-bootstrap-free-responsive-web-theme | [open the old one](https://templateswebsite.dawidolko.pl/rocket-business-bootstrap-free-responsive-web-theme/) | planned | | |
+| 67 | **Swifty**<br>swifty-business-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/swifty-business-html5-website-template/) | planned | | |
+| 68 | **Target**<br>target-multipurpose-free-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/target-multipurpose-free-bootstrap-responsive-template/) | planned | | |
+| 69 | **Team**<br>team-business-flat-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/team-business-flat-bootstrap-html5-template/) | planned | | |
+| 71 | **TechKing**<br>techking-free-html5-template-for-corporate-business | [open the old one](https://templateswebsite.dawidolko.pl/techking-free-html5-template-for-corporate-business/) | planned | | |
+| 72 | **Techro**<br>techro | [open the old one](https://templateswebsite.dawidolko.pl/techro/) | planned | | |
+| 74 | **Themer**<br>themer-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/themer-bootstrap-responsive-web-template/) | planned | | |
+| 75 | **Times**<br>times-corporate-portfolio-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/times-corporate-portfolio-bootstrap-responsive-web-template/) | planned | | |
+| 79 | **Trendy**<br>trendy-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/trendy-free-bootstrap-responsive-website-template/) | planned | | |
+| 81 | **Vibe**<br>vibe-free-html5-template-for-corporate-website | [open the old one](https://templateswebsite.dawidolko.pl/vibe-free-html5-template-for-corporate-website/) | planned | | |
+| 82 | **Vibrant**<br>vibrant-corporate-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/vibrant-corporate-bootstrap-responsive-website-template/) | planned | | |
+| 88 | **Atlanta**<br>atlanta-free-business-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/atlanta-free-business-bootstrap-template/) | planned | | |
+| 91 | **Businessr**<br>businessr-corporate-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/businessr-corporate-bootstrap-responsive-web-template/) | planned | | |
+| 95 | **City Square**<br>city-square-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/city-square-bootstrap-responsive-web-template/) | planned | | |
+| 104 | **DarkTouch**<br>darktouch-corporate-portfolio-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/darktouch-corporate-portfolio-bootstrap-responsive-web-template/) | planned | | |
+| 107 | **Droll**<br>droll | [open the old one](https://templateswebsite.dawidolko.pl/droll/) | planned | | |
+| 117 | **Green Corp**<br>green-corp-flat-free-responsive-mobile-website | [open the old one](https://templateswebsite.dawidolko.pl/green-corp-flat-free-responsive-mobile-website/) | planned | | |
+| 126 | **Kavin**<br>kavin-corporate-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/kavin-corporate-bootstrap-responsive-web-template/) | planned | | |
+| 134 | **Ninja**<br>ninja-business-consulting-html-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/ninja-business-consulting-html-responsive-web-template/) | planned | | |
+| 142 | **Sample Site**<br>sample_site | [open the old one](https://templateswebsite.dawidolko.pl/sample_site/) | planned | | |
+| 149 | **SkyTouch**<br>skytouch-onepage-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/skytouch-onepage-bootstrap-responsive-web-template/) | planned | | |
+| 152 | **Agency**<br>startbootstrap-agency-1.0.2 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-agency-1.0.2/) | planned | | |
+| 163 | **Unique**<br>unique-free-responsive-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/unique-free-responsive-html5-template/) | planned | | |
+| 165 | **vOne**<br>vone-free-business-html5-responsive-website | [open the old one](https://templateswebsite.dawidolko.pl/vone-free-business-html5-responsive-website/) | planned | | |
+| 166 | **vTeam**<br>vteam-a-corporate-multipurpose-free-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/vteam-a-corporate-multipurpose-free-bootstrap-responsive-template/) | planned | | |
+| 168 | **WebTrends**<br>webtrends-free-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/webtrends-free-bootstrap-responsive-web-template/) | planned | | |
+| 170 | **Reveal**<br>reveal | [open the old one](https://templateswebsite.dawidolko.pl/reveal/) | planned | | |
+
+### App pages
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 26 | **Foodz**<br>foodz-mobile-app-bootstrap-landing-page | [open the old one](https://templateswebsite.dawidolko.pl/foodz-mobile-app-bootstrap-landing-page/) | planned | | |
+| 52 | **Mobile App**<br>mobile-app-landing-page-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/mobile-app-landing-page-html5-template/) | planned | | |
+| 53 | **Mobile App One Page**<br>mobile-app-free-one-page-responsive-html5-landing-page | [open the old one](https://templateswebsite.dawidolko.pl/mobile-app-free-one-page-responsive-html5-landing-page/) | planned | | |
+| 90 | **Brand**<br>brand-html5-app-landing-page-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/brand-html5-app-landing-page-responsive-web-template/) | planned | | |
+| 96 | **Clouds**<br>clouds-html5-multipurpose-landing-page-template | [open the old one](https://templateswebsite.dawidolko.pl/clouds-html5-multipurpose-landing-page-template/) | planned | | |
+| 129 | **Line**<br>line-free-app-landing-page-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/line-free-app-landing-page-responsive-web-template/) | planned | | |
+| 151 | **SmartApp**<br>smartapp-free-html5-landing-page | [open the old one](https://templateswebsite.dawidolko.pl/smartapp-free-html5-landing-page/) | planned | | |
+
+### Hosting
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 14 | **Cloud Hosting**<br>cloud-hosting-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/cloud-hosting-free-bootstrap-responsive-website-template/) | planned | | |
+| 65 | **Speed Hosting**<br>speed-hosting-bootstrap-free-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/speed-hosting-bootstrap-free-html5-template/) | planned | | |
+| 110 | **Fiber Hosting**<br>fiber-hosting-bootstrap-website-template | [open the old one](https://templateswebsite.dawidolko.pl/fiber-hosting-bootstrap-website-template/) | planned | | |
+| 123 | **iData Hosting**<br>idata-hosting-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/idata-hosting-free-bootstrap-responsive-website-template/) | planned | | |
+
+### Coming soon
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 54 | **Moon**<br>moon-free-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/moon-free-bootstrap-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/"><img src="assets/modern/moon-free-bootstrap-coming-soon-template.webp" alt="" width="160"></a> |
+| 37 | **Matrix Soon**<br>html5-responsive-coming-soon-page | [open the old one](https://templateswebsite.dawidolko.pl/html5-responsive-coming-soon-page/) | planned | | |
+| 42 | **Indus**<br>indus-free-coming-soon-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/indus-free-coming-soon-bootstrap-responsive-template/) | planned | | |
+| 46 | **Light**<br>light-coming-soon-html-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/light-coming-soon-html-responsive-template/) | planned | | |
+| 50 | **Mentor**<br>mentor-free-html5-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/mentor-free-html5-bootstrap-coming-soon-template/) | planned | | |
+| 56 | **Next**<br>next-responsive-coming-soon-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/next-responsive-coming-soon-bootstrap-template/) | planned | | |
+| 57 | **Orange**<br>orange-coming-soon-html-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/orange-coming-soon-html-responsive-template/) | planned | | |
+| 64 | **Simply**<br>simply-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/simply-bootstrap-coming-soon-template/) | planned | | |
+| 70 | **Tech City**<br>tech-city-free-coming-soon-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/tech-city-free-coming-soon-bootstrap-responsive-template/) | planned | | |
+| 78 | **Trendset**<br>trendset-coming-soon-responsive-theme | [open the old one](https://templateswebsite.dawidolko.pl/trendset-coming-soon-responsive-theme/) | planned | | |
+| 80 | **Vento**<br>vento-coming-soon-responsive-theme | [open the old one](https://templateswebsite.dawidolko.pl/vento-coming-soon-responsive-theme/) | planned | | |
+| 86 | **Ace**<br>ace-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/ace-responsive-coming-soon-template/) | planned | | |
+| 87 | **Alive**<br>alive-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/alive-responsive-coming-soon-template/) | planned | | |
+| 89 | **Blazer**<br>blazer-responsive-html5-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/blazer-responsive-html5-coming-soon-template/) | planned | | |
+| 97 | **Jack**<br>coming-soon-responsive-theme-jack | [open the old one](https://templateswebsite.dawidolko.pl/coming-soon-responsive-theme-jack/) | planned | | |
+| 108 | **Endure**<br>endure-html5-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/endure-html5-responsive-coming-soon-template/) | planned | | |
+| 114 | **Glips**<br>glips-responsive-free-coming-soon-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/glips-responsive-free-coming-soon-bootstrap-template/) | planned | | |
+| 115 | **Grandure**<br>grandure-bootstrap-free-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/grandure-bootstrap-free-coming-soon-template/) | planned | | |
+| 160 | **Stylish Soon**<br>stylish-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/stylish-bootstrap-coming-soon-template/) | planned | | |
+| 167 | **Viver**<br>viver-free-html5-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/viver-free-html5-bootstrap-coming-soon-template/) | planned | | |
+
+### Admin panels
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 143 | **SB Admin 2**<br>sb-admin-2 | [open the old one](https://templateswebsite.dawidolko.pl/sb-admin-2/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/sb-admin-2/) | Astro + Svelte | <a href="https://templateswebsite.dawidolko.pl/modern/sb-admin-2/"><img src="assets/modern/sb-admin-2.webp" alt="" width="160"></a> |
+| 28 | **Dream**<br>free-bootstrap-admin-template-dream | [open the old one](https://templateswebsite.dawidolko.pl/free-bootstrap-admin-template-dream/) | planned | | |
+| 38 | **Hybrid**<br>hybrid-bootstrap-admin-template | [open the old one](https://templateswebsite.dawidolko.pl/hybrid-bootstrap-admin-template/) | planned | | |
+| 43 | **Insight**<br>insight-free-bootstrap-html5-admin-template | [open the old one](https://templateswebsite.dawidolko.pl/insight-free-bootstrap-html5-admin-template/) | planned | | |
+| 48 | **Matrix Admin**<br>matrix-free-bootstrap-admin-template | [open the old one](https://templateswebsite.dawidolko.pl/matrix-free-bootstrap-admin-template/) | planned | | |
+| 144 | **SB Admin**<br>sb-admin | [open the old one](https://templateswebsite.dawidolko.pl/sb-admin/) | planned | | |
+| 156 | **SB Admin 1.0.2**<br>startbootstrap-sb-admin-1.0.2 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-sb-admin-1.0.2/) | planned | | |
+| 157 | **SB Admin 2 1.0.5**<br>startbootstrap-sb-admin-2-1.0.5 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-sb-admin-2-1.0.5/) | planned | | |
+
+### Layout studies
+
+| No. | Template | Old version | New version | Built with | Preview |
+| --- | --- | --- | --- | --- | --- |
+| 98 | **CSS3 Black and White**<br>css3-bw | [open the old one](https://templateswebsite.dawidolko.pl/css3-bw/) | planned | | |
+| 99 | **CSS3 Drop Shadows**<br>css3-drop-shadows | [open the old one](https://templateswebsite.dawidolko.pl/css3-drop-shadows/) | planned | | |
+| 100 | **Theme Changer**<br>theme-changer-template | [open the old one](https://templateswebsite.dawidolko.pl/theme-changer-template/) | planned | | |
+| 101 | **CSS3 Photo Two**<br>css3-photo-two | [open the old one](https://templateswebsite.dawidolko.pl/css3-photo-two/) | planned | | |
+| 102 | **CSS3 Seascape Two**<br>css3-seascape-two | [open the old one](https://templateswebsite.dawidolko.pl/css3-seascape-two/) | planned | | |
+| 103 | **CSS3 Seascape**<br>css3-seascape | [open the old one](https://templateswebsite.dawidolko.pl/css3-seascape/) | planned | | |
+| 111 | **Full Slider**<br>full-slider | [open the old one](https://templateswebsite.dawidolko.pl/full-slider/) | planned | | |
+| 113 | **Gila**<br>gila | [open the old one](https://templateswebsite.dawidolko.pl/gila/) | planned | | |
+| 120 | **Half Slider**<br>half-slider | [open the old one](https://templateswebsite.dawidolko.pl/half-slider/) | planned | | |
+| 135 | **One Page Wonder**<br>one-page-wonder | [open the old one](https://templateswebsite.dawidolko.pl/one-page-wonder/) | planned | | |
+| 138 | **Plain**<br>plain | [open the old one](https://templateswebsite.dawidolko.pl/plain/) | planned | | |
+| 140 | **Prosimii**<br>prosimii | [open the old one](https://templateswebsite.dawidolko.pl/prosimii/) | planned | | |
+| 147 | **Simple Sidebar**<br>simple-sidebar | [open the old one](https://templateswebsite.dawidolko.pl/simple-sidebar/) | planned | | |
+| 148 | **Sinorca**<br>sinorca | [open the old one](https://templateswebsite.dawidolko.pl/sinorca/) | planned | | |
+| 155 | **Grayscale**<br>startbootstrap-grayscale-1.0.3 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-grayscale-1.0.3/) | planned | | |
+
+<!-- templates:end -->
 
 ## Screenshots
 

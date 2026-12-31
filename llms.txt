@@ -4,7 +4,13 @@
 
 ## Pages
 
-- [Template library](https://templateswebsite.dawidolko.pl/): The full list of 170 templates with a link to the live example of each one.
+- [Template library](https://templateswebsite.dawidolko.pl/): The full list of 170 templates with a link to the live example of each one, the old and, where it exists, the new version.
+- [Second Crack](https://templateswebsite.dawidolko.pl/modern/coffee-shop-free-html5-template/): A coffee bar with a drink explorer, a menu with filters and a grind guide. Built with Astro.
+- [GetDoctor](https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/): A clinic found by the line on the floor: six departments, doctors, a floor plan and an appointment form. Built with Astro + React.
+- [Golden Hotel](https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/): A seaside hotel that moves through the day, four rooms and a booking calendar. Built with Astro + Vue.
+- [Moon Hill](https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/): A coming soon page that counts down to a real full moon, with an almanac of every night until then. Built with Astro.
+- [Stockroom](https://templateswebsite.dawidolko.pl/modern/sb-admin-2/): A working panel for a small shop: orders, a packing bench, shelves, customers and reports. Built with Astro + Svelte.
+- [Margin Notes](https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/): A blog about mending things, with an archive that searches, reading progress in the margin and drawings. Built with Astro.
 
 ## Source
 

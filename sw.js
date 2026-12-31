@@ -4,7 +4,7 @@
  * are served cache-first. Cross-origin requests are never cached. Bump
  * VERSION to drop every old cache on the next activation.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PREFIX = 'templates';
 const STATIC_CACHE = `${PREFIX}-static-${VERSION}`;
 const PAGES_CACHE = `${PREFIX}-pages-${VERSION}`;
