@@ -1,0 +1,42 @@
+---
+/* Concerts: the dates of the season, each with a calendar link, and a few words for the shy. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import Shot from '../components/Shot.astro';
+import drums from '../assets/drums.jpg';
+import piano from '../assets/piano.jpg';
+import { concerts, instruments, site } from '../site.config';
+
+const part = (iso: string, options: Intl.DateTimeFormatOptions) => new Date(iso).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+---
+
+<Layout title={`Concerts: ${site.name}`} description="Three evenings and one noon of this season, played by the people who learn here." current="/concerts.html">
+  <div class="wrap page">
+    <h1>We play, you clap</h1>
+    <ol class="dates">
+      {
+        concerts.map((entry, index) => (
+          <li style={`--band:var(--${instruments[index % 4].id})`}>
+            <time datetime={`${entry.date}T${entry.time}`}><b>{part(entry.date, { day: 'numeric' })}</b> {part(entry.date, { month: 'long' })}<small>{part(entry.date, { weekday: 'long' })}, {entry.time}</small></time>
+            <div><h2>{entry.title}</h2><p>{entry.text}</p><p><strong>{entry.where}</strong>, free entry</p></div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <section class="wrap stage" aria-labelledby="stage">
+    <Shot src={drums} alt="A drum kit and tall lamps on a dark stage" sizes="(min-width: 64rem) 40vw, 92vw" />
+    <div>
+      <h2 id="stage">Too shy for a stage?</h2>
+      <p class="mt-4">Half of us are. You may play behind the curtain, and one of our best clarinets always does. Nobody has to be in a concert, but everybody is in the last song.</p>
+      <Shot src={piano} alt="Piano keys close up in soft light" sizes="(min-width: 64rem) 36vw, 92vw" class="stage__second" />
+    </div>
+  </section>
+  <section class="wrap letter" aria-labelledby="letter">
+    <div><h2 id="letter">One letter before each concert</h2><p class="mt-3">Date, place, who brings the cake. Nothing else.</p></div>
+    <DemoForm button="Write to me" label="Concert letter" done="That address looks right. This is a template, so it was not saved anywhere.">
+      <Field id="email" label="Email" type="email" autocomplete="email" required data-missing="Write your email first." />
+    </DemoForm>
+  </section>
+</Layout>

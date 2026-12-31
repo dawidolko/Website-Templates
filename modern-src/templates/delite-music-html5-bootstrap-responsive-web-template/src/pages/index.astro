@@ -1,0 +1,55 @@
+---
+/* The start page: the stave to play with, four instruments, the first month and the next concert. */
+import Instrument from '../components/Instrument.svelte';
+import Layout from '../layouts/Layout.astro';
+import Shot from '../components/Shot.astro';
+import Stave from '../components/Stave.svelte';
+import guitar from '../assets/guitar.jpg';
+import strum from '../assets/strum.jpg';
+import { concerts, instruments, site } from '../site.config';
+
+const next = concerts[0];
+const weeks = [
+  ['One tune', 'You bring the song. We find the easy version of it.'],
+  ['Both hands', 'Or hand and bow, or fingers and breath. This is the week of faces.'],
+  ['With others', 'You sit in on a group. Nobody looks at you, they are counting.'],
+  ['Out loud', 'You play the tune for one person you like. Then we talk about going on.'],
+];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="wrap hero"><h1>Move the notes. Press play. That was music.</h1></div>
+  <Stave client:load />
+
+  <section class="four" aria-labelledby="four">
+    <h2 class="wrap" id="four">Now do it with your hands</h2>
+    {
+      instruments.map((entry) => (
+        <article class="band" style={`--band:var(--${entry.id})`}>
+          <div class="wrap band__in">
+            <Instrument what={entry.id} />
+            <div><h3>{entry.name}</h3><p class="band__line">{entry.line}</p></div>
+            <div class="band__text"><p>{entry.text}</p><p><strong>{entry.age}.</strong> {entry.rent}.</p><a class="link" href={`/lessons.html?for=${entry.id}`}>{entry.name} groups</a></div>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="wrap month" aria-labelledby="month">
+    <div class="month__pictures"><Shot src={strum} alt="Hands on an acoustic guitar in front of a microphone" sizes="(min-width: 64rem) 44vw, 92vw" /><Shot src={guitar} alt="A guitar on a stand next to a gramophone" sizes="(min-width: 64rem) 22vw, 60vw" /></div>
+    <div>
+      <h2 id="month">Your first month</h2>
+      <ol>{weeks.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
+      <a class="btn" href="/contact.html">Try one lesson</a>
+    </div>
+  </section>
+
+  <section class="soon" aria-labelledby="soon">
+    <div class="lines" aria-hidden="true"></div>
+    <div class="wrap soon__in">
+      <p class="soon__date"><time datetime={`${next.date}T${next.time}`}>{new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}</time></p>
+      <div><h2 id="soon">{next.title}</h2><p>{next.text} {next.where}, {next.time}.</p><a class="link" href="/concerts.html">All concerts</a></div>
+    </div>
+  </section>
+</Layout>
