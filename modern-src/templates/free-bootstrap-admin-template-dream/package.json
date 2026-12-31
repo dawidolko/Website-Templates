@@ -1,0 +1,20 @@
+{
+  "name": "free-bootstrap-admin-template-dream-modern",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.7",
+    "@fontsource-variable/encode-sans": "^6.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "svelte": "^5.64.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.0"
+  }
+}

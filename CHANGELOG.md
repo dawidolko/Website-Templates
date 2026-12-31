@@ -4,11 +4,12 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
-The old templates get new versions next to them. The first eighteen are ready, and both links stand side by side.
+The old templates get new versions next to them. The first twenty-four are ready, and both links stand side by side.
 
 - New versions of six templates: a coffee shop, a hotel, a clinic, a blog, a coming soon page and an admin panel. Each has several pages, a working part, three palettes with light and dark, and works on a phone, by keyboard and with a screen reader.
 - Five new coming soon pages and a second blog: a pool with a countdown in tiles, a lamp shop with a pull cord, a bridge that grows by a piece a day, a mentoring service with a sentence to fill in, a newsletter as an envelope and a walking blog under one green line.
 - Food, travel and parties: a bistro where you lay your own table, a street food van printed in two inks, a restaurant in a tree that changes with the season, walking trips drawn as courses on a map, a wedding page of two threads and a music school with a stave you can play.
+- Two new admin panels, two app pages and two hosting sites: a control room for night trains, a harbour desk with a tide, a map app that walks in the shade, a fridge that knows what to cook, a boarding house for websites and a cable with twelve threads to twelve cities.
 - The new versions stand near the top of the home page and the README, with a line that says how many are ready.
 - An old template that is a near-duplicate of another one links to the new version they share, in the README and on the home page.
 - The list of templates is sorted by kind and shows the old and the new link in one row. On the home page it can be searched and filtered.

@@ -1,0 +1,36 @@
+---
+/* The first page: the cable with its cities, what you get, how it feels, the plans in short. */
+import Cable from '../components/Cable.astro';
+import Threads from '../components/Threads.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero__words">
+      <h1 id="title">Your site, at the speed of light in glass</h1>
+      <p data-say role="status">Choose a city and see how far away it is.</p>
+      <p class="hero__do"><a class="btn" href="/plans.html">Find a plan</a><a class="link" href="/network.html">Where the threads run</a></p>
+    </div>
+    <Cable />
+  </section>
+  <section class="wrap part two" aria-labelledby="honest">
+    <h2 id="honest">Nobody can sell you less than that</h2>
+    <div class="text"><p>The numbers above are physics: the shortest way over the globe, there and back, through glass. Real cables follow coasts and railways, so a real answer takes about half as long again.</p><p>What we can do is not to waste any of it. Your pages wait in memory, your pictures wait near the reader, and nothing on our side takes longer than the trip to Vienna.</p></div>
+  </section>
+  <section class="band">
+    <div class="wrap part two">
+      <h2>In every plan</h2>
+      <ul class="lines">{site.included.map((line, index) => <li style={`--t:var(--t${[1, 3, 9, 7, 12][index]})`}>{line}</li>)}</ul>
+    </div>
+  </section>
+  <section class="wrap part" aria-labelledby="short">
+    <div class="two"><h2 id="short">From one thread to all twelve</h2><div class="text"><p>The same machines, the same people on the phone. You only choose how much of the cable is yours.</p></div></div>
+    <ul class="short">{site.plans.map((plan) => <li><a href={`./plans.html?plan=${plan.id}`}><Threads count={plan.threads} /><strong>{plan.name}</strong><span>{plan.text}</span><b>€{plan.price} a month</b></a></li>)}</ul>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/cable';
+</script>

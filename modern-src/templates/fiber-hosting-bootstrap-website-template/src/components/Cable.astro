@@ -1,0 +1,27 @@
+---
+/* The threads and the list of cities. The lines are drawn in lib/cable.ts to meet the rows of the list. */
+import { back, far } from '../lib/light';
+import { site } from '../site.config';
+
+const cities = site.cities.map((city) => {
+  const km = far(site.home.at, city.at);
+  return { ...city, km, ms: back(km) };
+});
+---
+
+<div class="cable" data-cable>
+  <svg aria-hidden="true">
+    <path class="cable__sheath" data-sheath></path>
+    {cities.map((_, index) => <path class="thread" style={`stroke:var(--t${index + 1})`}></path>)}
+    {cities.map(() => <path class="spark"></path>)}
+    <path class="cable__yarn" data-yarn></path>
+    <text class="cable__print" data-print>FIBER TWELVE 12F 9/125</text>
+  </svg>
+  <ul class="cities" aria-label="Twelve cities and the time to them">
+    {cities.map((city, index) => (
+      <li data-city data-ms={city.ms.toFixed(1)} data-say={`${city.name} is ${Math.round(city.km).toLocaleString('en-GB')} km from our machines. Light in glass needs ${city.ms < 10 ? city.ms.toFixed(1) : Math.round(city.ms)} ms there and back.`}>
+        <button type="button" aria-pressed={String(index === 3)}><i style={`background:var(--t${index + 1})`} aria-hidden="true"></i><span>{city.name}</span><b>{city.ms < 10 ? city.ms.toFixed(1) : Math.round(city.ms)} ms</b></button>
+      </li>
+    ))}
+  </ul>
+</div>

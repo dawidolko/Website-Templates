@@ -1,0 +1,54 @@
+---
+/* Three sliders look for the smallest plan that fits; the table shows all of them. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Threads from '../components/Threads.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const n = (value: number) => value.toLocaleString('en-GB');
+---
+
+<Layout title="Plans and prices: Fiber Twelve" description="Say what you need and find the smallest plan that fits. Four plans from one thread to the whole cable, by the month or by the year." current="/plans.html">
+  <section class="wrap page" data-plans={JSON.stringify(site.plans)}>
+    <h1>What do you need?</h1>
+    <div class="finder">
+      <div class="finder__asks">
+        {[['sites', 'Websites', '0', '100', '15'], ['space', 'Space', '0', '100', '35'], ['mail', 'Mailboxes', '0', '100', '30']].map(([id, label, min, max, value]) => (
+          <div class="dial"><label for={id}>{label}</label><output for={id} data-out={id}></output><input type="range" id={id} min={min} max={max} value={value} /></div>
+        ))}
+        <fieldset class="chips"><legend>Pay</legend><label><input type="radio" name="pay" value="month" checked /><span>by the month</span></label><label><input type="radio" name="pay" value="year" /><span>by the year, two months free</span></label></fieldset>
+      </div>
+      <div class="finder__answer" role="status">
+        <span class="strands strands--big" data-strands aria-hidden="true">{Array.from({ length: 12 }, () => <i></i>)}</span>
+        <p class="finder__name" data-name>A pair</p><p class="finder__price" data-price>€9 a month</p><p data-why></p>
+        <a class="btn" href="/plans.html#order">Order it</a>
+      </div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap part">
+    <h2>All four, side by side</h2>
+    <div class="wide" tabindex="0" role="region" aria-label="Plans side by side"><table class="compare">
+      <thead><tr><td></td>{site.plans.map((plan) => <th scope="col" data-col={plan.id}><Threads count={plan.threads} />{plan.name}</th>)}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Price</th>{site.plans.map((plan) => <td data-col={plan.id}><b data-cost={plan.price}>€{plan.price} a month</b></td>)}</tr>
+        <tr><th scope="row">Websites</th>{site.plans.map((plan) => <td data-col={plan.id}>{plan.sites}</td>)}</tr>
+        <tr><th scope="row">Space</th>{site.plans.map((plan) => <td data-col={plan.id}>{n(plan.space)} GB</td>)}</tr>
+        <tr><th scope="row">Mailboxes</th>{site.plans.map((plan) => <td data-col={plan.id}>{n(plan.mail)}</td>)}</tr>
+        <tr><th scope="row">Good for</th>{site.plans.map((plan) => <td data-col={plan.id}>{plan.text}</td>)}</tr>
+      </tbody>
+    </table></div>
+  </div></section>
+  <section class="wrap part two" id="order" aria-labelledby="order-title">
+    <div><h2 id="order-title">Order</h2><p>The first month costs nothing, so you can move in and look around. We need no card for it.</p></div>
+    <DemoForm button="Start the free month" label="Order a plan" done="Your threads would be lit in a few minutes. This is a template, so nothing was ordered.">
+      <Field id="plan" label="Plan" options={site.plans.map((plan) => plan.name)} />
+      <Field id="domain" label="Domain" hint="With an address you have already, or one you would like." autocomplete="off" placeholder="example.com" />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for the login." />
+    </DemoForm>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/plans';
+</script>

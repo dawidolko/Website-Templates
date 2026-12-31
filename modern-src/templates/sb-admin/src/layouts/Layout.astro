@@ -1,0 +1,45 @@
+---
+/* The frame of every page: head, saved colours, the menu, the footer. */
+import '../styles/global.css';
+import Again from '../components/Again.svelte';
+import LookSwitch from '../components/LookSwitch.astro';
+import Toasts from '../components/Toasts.svelte';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  current: string;
+  wide?: boolean;
+}
+const { title, current, wide = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${title}: ${site.name}`}</title>
+    <meta name="description" content={site.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/index.html">{site.name}</a>
+      <nav aria-label="Main">
+        <ul>{site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" class={wide ? undefined : "wrap"} tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <p>The harbour, its tide and its boats are made up. Not for navigation. Changes stay in this tab. <Again client:load /></p>
+      <p><a class="link" href="/CREDITS.txt">Credits</a> <a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+    </footer>
+    <Toasts client:load />
+  </body>
+</html>

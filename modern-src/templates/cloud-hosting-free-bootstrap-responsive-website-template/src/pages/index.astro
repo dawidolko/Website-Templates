@@ -1,0 +1,83 @@
+---
+/* The page of the house: sliders and the house, all rooms, the bell board, how it is run, moving in, the letter. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import House from '../components/House.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const say = (value: number) => value.toLocaleString('en-GB');
+---
+
+<Layout title={site.title} description={site.description}>
+  <section class="hero" data-rooms={JSON.stringify({ rooms: site.rooms, taken: site.taken, endings: site.endings })} aria-labelledby="title">
+    <div class="hero__desk">
+      <h1 id="title">Your website needs a room</h1>
+      <p class="hero__text">Tell us who visits and what you bring. The room that is big enough turns its lamp on.</p>
+      <div class="dial"><label for="visits">Visitors on a busy day</label><output for="visits" data-visits>2,000</output><input type="range" id="visits" min="0" max="100" value="52" /></div>
+      <div class="dial"><label for="luggage">Luggage: pictures, files, mail</label><output for="luggage" data-luggage>4 GB</output><input type="range" id="luggage" min="0" max="100" value="36" /></div>
+      <p class="hero__room" role="status"><strong data-name>Single room</strong> <span data-price>€5 a month</span></p>
+      <p><a class="btn" href="/index.html#letter">Ask for this room</a></p>
+    </div>
+    <House />
+  </section>
+
+  <section class="wrap part" id="rooms" aria-labelledby="rooms-title">
+    <h2 id="rooms-title">Every room we let</h2>
+    <ul class="list">
+      {site.rooms.map((room) => (
+        <li data-row={room.id}>
+          <h3>{room.name}</h3>
+          <p class="list__text">{room.text}</p>
+          <p class="list__has">{room.visits ? `Up to ${say(room.visits)} visitors a day` : 'Any number of visitors'}, {room.luggage ? `${room.luggage} GB` : 'all the luggage you have'}, {room.has.join(', ')}</p>
+          <p class="list__price"><strong>€{room.price}</strong> a month</p>
+          <button type="button" class="link" data-look-at={room.id} aria-label={`Look at it: ${room.name}`}>Look at it</button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bell" id="bell" aria-labelledby="bell-title">
+    <div class="wrap part bell__row">
+      <div>
+        <h2 id="bell-title">What should stand at the bell?</h2>
+        <form class="bell__form" data-bell><label for="plate">Name of your site</label><input id="plate" autocomplete="off" spellcheck="false" maxlength="40" value="Otter and Sons" aria-describedby="plate-hint" /><p id="plate-hint" data-hint role="status"></p></form>
+        <p class="bell__note">Sample names: this board does not ask a registry.</p>
+      </div>
+      <div class="board">
+        <p class="board__plate"><span data-plate>otter-and-sons</span></p>
+        <ul class="board__ends" data-ends aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="house" aria-labelledby="house-title">
+    <h2 id="house-title">House rules</h2>
+    <dl class="rules">{site.rules.map((rule) => <div><dt>{rule.title}</dt><dd>{rule.text}</dd></div>)}</dl>
+    <div class="night">
+      <div><h3>Were the lights on?</h3><p>We write down every minute of darkness, also the ones nobody saw.</p></div>
+      <ol>{site.week.map((day) => <li class={day.bad ? 'night__bad' : undefined}><strong>{day.day}</strong><i aria-hidden="true"></i><span>{day.text}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="move" aria-labelledby="move-title">
+    <div class="wrap part">
+      <h2 id="move-title">Moving in takes an afternoon</h2>
+      <ol class="move__steps">{site.moving.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+      <p class="move__cellar">The machines stand in our own cellar. What they give off as heat goes through the boiler and warms the water of the launderette next door.</p>
+    </div>
+  </section>
+
+  <section class="wrap part letter" id="letter" aria-labelledby="letter-title">
+    <div><h2 id="letter-title">Write to the desk</h2><p>Somebody sits there from seven in the morning until ten at night. After that the bell wakes Olga, so please ring only if the lights are out.</p></div>
+    <DemoForm button="Ask for the room" label="Ask for a room" done="The desk would answer today. This is a template, so nothing was sent.">
+      <Field id="room" label="Room" options={site.rooms.map((room) => room.name)} />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our answer." />
+      <Field id="now" label="Where does the site live now?" hint="An address, or nothing if it is new." />
+    </DemoForm>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/rooms';
+</script>

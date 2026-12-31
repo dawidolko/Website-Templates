@@ -1,0 +1,1 @@
+import{t}from"./store.svelte.C2qkTTRE.js";import"./legacy.mh2jxpAf.js";import{P as e,S as n,b as r,w as i}from"./client.Chd63UXB.js";var a=n(`<button type="button" class="link">Bring the sample day back</button>`);function o(e){var n=a();i(`click`,n,function(...e){t?.apply(this,e)}),r(e,n)}e([`click`]);export{o as default};

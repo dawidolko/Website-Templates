@@ -1,0 +1,59 @@
+---
+/*
+ * The house cut open. Every room knows which kind it is, so the page can light the ones that fit.
+ * Wallpapers are patterns, the furniture is a handful of shapes used again and again.
+ */
+interface Room { kind: string; x: number; y: number; w: number; h: number; paper: string; things: string }
+const bed = (x: number, y: number, w = 86, cover = 'var(--brand)') => `<path d="M${x} ${y}v-46h8v24h${w - 16}v-10h8v32h-7v-10h-${w - 14}v10z" fill="#5b3a2c"/><path d="M${x + 9} ${y - 22}h${w - 18}v-9q0-7-8-7h-${w - 48}l-6 8h-12z" fill="${cover}"/><path d="M${x + 10} ${y - 30}q0-8 10-8h8q6 0 6 8z" fill="#fff"/>`;
+const lamp = (x: number, y: number) => `<g class="lamp"><path d="M${x} ${y}v22" stroke="#1c2145" stroke-width="3"/><path class="lamp__shade" d="M${x - 16} ${y + 40}l8-19h16l8 19z"/></g>`;
+const desk = (x: number, y: number) => `<path d="M${x} ${y}v-36h64v36h-6v-30h-52v30z" fill="#7a4b33"/><path d="M${x + 14} ${y - 38}h30v-22h-30z" fill="#1c2145"/><path d="M${x + 17} ${y - 41}h24v-16h-24z" fill="#cfeaf5"/><path d="M${x + 8} ${y - 36}h42v-3h-42z" fill="#1c2145"/>`;
+const plant = (x: number, y: number) => `<path d="M${x - 9} ${y}l-3-18h24l-3 18z" fill="#d8583f"/><path d="M${x} ${y - 18}q-18-10-16-32 14 6 16 24 0-26 10-36 8 18-4 38 10-14 20-12-4 16-20 18z" fill="#2f8f5a"/>`;
+const windowAt = (x: number, y: number) => `<path d="M${x} ${y}h44v58h-44z" fill="#fff"/><path d="M${x + 4} ${y + 4}h16v50h-16zM${x + 24} ${y + 4}h16v50h-16z" fill="var(--bg)"/>`;
+const rooms: Room[] = [
+  { kind: 'attic', x: 352, y: 128, w: 216, h: 118, paper: 'dots', things: bed(440, 246, 84, '#2c6fb8') + desk(364, 246) + lamp(460, 128) },
+  { kind: 'single', x: 96, y: 262, w: 232, h: 142, paper: 'stripes', things: windowAt(116, 296) + bed(214, 404) + lamp(212, 262) + plant(190, 404) },
+  { kind: 'single', x: 340, y: 262, w: 240, h: 142, paper: 'leaves', things: bed(352, 404, 90, '#2f8f5a') + desk(500, 404) + lamp(470, 262) + windowAt(446, 296) },
+  { kind: 'single', x: 592, y: 262, w: 232, h: 142, paper: 'dots', things: windowAt(760, 296) + desk(604, 404) + bed(716, 404, 92, '#d8583f') + lamp(700, 262) },
+  { kind: 'double', x: 96, y: 418, w: 358, h: 158, paper: 'leaves', things: windowAt(118, 456) + windowAt(170, 456) + bed(236, 576, 118, '#d8a114') + desk(374, 576) + lamp(300, 418) + plant(150, 576) },
+  { kind: 'double', x: 466, y: 418, w: 358, h: 158, paper: 'stripes', things: windowAt(706, 456) + windowAt(758, 456) + bed(560, 576, 118, '#2c6fb8') + desk(480, 576) + lamp(620, 418) + plant(780, 576) },
+  { kind: 'shop', x: 96, y: 590, w: 484, h: 180, paper: 'dots', things: `${lamp(230, 590)}${lamp(430, 590)}<path d="M120 640h170v8H120zM120 684h170v8H120z" fill="#7a4b33"/><path d="M130 640v-26h22v26zM160 640v-18h30v18zM200 640v-32h16v32zM226 640v-22h26v22zM262 640v-28h18v28zM128 684v-22h34v22zM172 684v-30h18v30zM200 684v-18h26v18zM236 684v-27h40v27z" fill="var(--brand)"/><path d="M320 770v-62h210v62z" fill="#7a4b33"/><path d="M312 700h226v10H312z" fill="#5b3a2c"/><path d="M340 700v-26h46v26z" fill="#1c2145"/><path d="M345 695v-16h36v16z" fill="#cfeaf5"/><circle cx="470" cy="672" r="13" fill="#f2c9a4"/><path d="M446 700q0-16 24-16t24 16z" fill="#2f8f5a"/>` },
+];
+const stairs = Array.from({ length: 9 }, (_, step) => `h14v18`).join('');
+---
+
+<svg class="house" viewBox="0 0 920 1062" role="img" aria-label="A boarding house cut open: an attic room, three single rooms, two doubles, a shop, the hall and the cellar with the servers. The rooms that fit your site are lit.">
+  <defs>
+    <pattern id="stripes" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="var(--paper1)"></rect><path d="M0 0h9v26H0z" fill="#fff" opacity=".55"></path></pattern>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="var(--paper2)"></rect><path d="M7 3l4 4-4 4-4-4zM21 17l4 4-4 4-4-4z" fill="#fff" opacity=".7"></path></pattern>
+    <pattern id="leaves" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="var(--paper3)"></rect><path d="M8 26Q4 12 16 6 20 18 8 26zM26 30q-4-10 4-16 6 8-4 16z" fill="#fff" opacity=".6"></path></pattern>
+  </defs>
+  <g class="sign"><path d="M300 74V20M620 74V20" stroke="var(--ink)" stroke-width="5"></path><path d="M270 6h380v58H270z" fill="var(--surface)" stroke="var(--ink)" stroke-width="5"></path><text x="460" y="49">Rooms for websites</text></g>
+  <path d="M700 150V74h44v104z" fill="var(--wall)" stroke="var(--ink)" stroke-width="5"></path>
+  <path d="M40 252L300 74h320l260 178z" fill="var(--roof)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"></path>
+  <path d="M82 252h756v532H82z" fill="var(--wall)" stroke="var(--ink)" stroke-width="5"></path>
+  {rooms.map((room) => (
+    <g class="room" data-kind={room.kind}>
+      <rect x={room.x} y={room.y} width={room.w} height={room.h} fill={`url(#${room.paper})`}></rect>
+      <path d={`M${room.x} ${room.y + room.h}h${room.w}`} stroke="var(--ink)" stroke-width="7"></path>
+      <g set:html={room.things}></g>
+      <rect class="room__dark" x={room.x} y={room.y} width={room.w} height={room.h}></rect>
+    </g>
+  ))}
+  <g class="hall">
+    <rect x="592" y="590" width="232" height="180" fill="url(#stripes)"></rect>
+    <path d={`M606 770V608${stairs}H606z`} fill="var(--dim)" opacity=".85"></path>
+    <path d="M752 770V652h60v118z" fill="var(--brand)" stroke="var(--ink)" stroke-width="4"></path><path d="M762 664h40v36h-40z" fill="var(--bg)"></path><circle cx="802" cy="718" r="4" fill="var(--on-brand)"></circle>
+    <path d="M592 770h232" stroke="var(--ink)" stroke-width="7"></path>
+  </g>
+  <g class="balcony"><path d="M82 576H26v-44M26 532h56M40 532v44M54 532v44M68 532v44M838 576h56v-44M894 532h-56M880 532v44M866 532v44M852 532v44" fill="none" stroke="var(--ink)" stroke-width="4"></path></g>
+  <path d="M-900 848H1820v216H-900z" fill="var(--street)"></path>
+  <path d="M-900 784H1820v64H-900z" fill="var(--line)"></path><path d="M-900 784H1820M-900 848H1820" stroke="var(--ink)" stroke-width="5"></path>
+  <g class="cellar" transform="translate(0 66)">
+    <path d="M82 806h756v126H82z" fill="var(--dim)" stroke="var(--ink)" stroke-width="5"></path>
+    {[120, 210, 300, 390].map((x, index) => <g><path d={`M${x} 926v-100h70v100z`} fill="#10162f"></path>{[0, 1, 2, 3, 4].map((row) => <path d={`M${x + 8} ${838 + row * 17}h54v9h-54z`} fill="#3d4a7d"></path>)}{[0, 1, 2, 3, 4].map((row) => <circle class={`blink blink--${(index + row) % 4}`} cx={x + 55} cy={842.500 + row * 17} r="3"></circle>)}</g>)}
+    <path d="M460 850h110q20 0 20 20v0q0 20 20 20h60" fill="none" stroke="#e8743b" stroke-width="12"></path>
+    <path d="M670 926v-84q0-14 14-14h74q14 0 14 14v84z" fill="#c9d3e4"></path><circle cx="721" cy="862" r="16" fill="#fff" stroke="#10162f" stroke-width="4"></circle><path d="M721 862l8-9" stroke="#b3163c" stroke-width="4"></path>
+    <text x="721" y="912">boiler</text>
+  </g>
+  <g data-people class="people"></g>
+</svg>

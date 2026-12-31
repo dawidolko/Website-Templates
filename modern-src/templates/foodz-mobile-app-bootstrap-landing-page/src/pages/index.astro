@@ -1,0 +1,83 @@
+---
+/* The landing page of the app, built like a fridge: the door on top, shelves, drawers, and the kitchen below. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import LookSwitch from '../components/LookSwitch.astro';
+import Thing from '../components/Thing.astro';
+import Layout from '../layouts/Layout.astro';
+import { foods } from '../lib/food';
+import { site } from '../site.config';
+
+const keeps = (days: number) => (days === 1 ? 'today' : days > 60 ? 'months' : `${days} days`);
+---
+
+<Layout title={site.title} description={site.description}>
+  <div class="fridge">
+    <header class="door">
+      <div class="door__top">
+        <a class="badge" href="/index.html">{site.name}</a>
+        <nav aria-label="Main">{site.nav.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
+        <LookSwitch />
+      </div>
+      <div class="door__words">
+        <h1>One egg, three potatoes, dinner</h1>
+        <div><p>Last Egg is an app that looks into your fridge and cooks from what has to go. Open the door and try it with ours.</p><a class="btn" href="/index.html#get">Get the app</a></div>
+      </div>
+      <i class="door__grip" aria-hidden="true"></i>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="inside" id="shelves" aria-labelledby="shelves-title">
+        <div class="inside__left">
+          <div class="inside__head"><h2 id="shelves-title">Take out what you like</h2><p class="inside__do"><button type="button" class="btn btn--quiet" data-first>What goes off first</button><button type="button" class="btn btn--quiet" data-back>Put it all back</button></p></div>
+          <ul class="shelves">
+            {foods.map((food) => (
+              <li><button type="button" data-food={food.id} aria-pressed={String(site.start.includes(food.id))}><Thing id={food.id} /><span class="tag"><b>{food.label}</b><small class={food.days < 3 ? 'soon' : undefined}>{keeps(food.days)}</small></span></button></li>
+            ))}
+          </ul>
+        </div>
+        <div class="note" data-note aria-live="polite">
+          <i class="note__pin" aria-hidden="true"></i>
+          <p class="note__table" data-table></p>
+          <h3 data-dish></h3>
+          <div class="note__rest">
+            <p class="note__time" data-time></p>
+            <ol data-steps></ol>
+            <button type="button" class="btn" data-more>Also take out</button>
+            <h4>Or</h4>
+            <ul class="note__others" data-others></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="drawers" aria-labelledby="drawers-title">
+        <h2 id="drawers-title" class="sr-only">How the app works</h2>
+        {site.drawers.map((drawer, index) => (
+          <details open={index === 0}><summary><h3>{drawer.title}</h3><i aria-hidden="true"></i></summary><div>{drawer.text.map((text) => <p>{text}</p>)}</div></details>
+        ))}
+      </section>
+    </main>
+  </div>
+
+  <div class="kitchen">
+    <section class="week" id="week" aria-labelledby="week-title">
+      <h2 id="week-title">Shop once, cook until Thursday</h2>
+      <ol>{site.week.map((day) => <li><h3>{day.day}</h3><p><strong>{day.cook}</strong></p><p class="week__left">Left over: {day.left}</p></li>)}</ol>
+    </section>
+    <section class="price" id="price" aria-labelledby="price-title">
+      <h2 id="price-title">Cheaper than one forgotten lettuce</h2>
+      <dl>{site.plans.map((plan) => <div><dt>{plan.name}</dt><dd class="price__sum">{plan.price}</dd><dd>{plan.text}</dd></div>)}</dl>
+    </section>
+    <section class="get" id="get" aria-labelledby="get-title">
+      <div><h2 id="get-title">Put it on your phone</h2><p>We send you one letter with the link. The app needs a camera for the receipts and nothing else.</p><p>It is made by Marta, who cooks, and Ivo, who eats and writes the code.</p></div>
+      <DemoForm button="Send me the link" label="Get the app" done="The link would be on its way. This is a template, so nothing was sent.">
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for the link." />
+        <Field id="always" label="What is always left in your fridge?" hint="We will cook the most common answer on Friday." maxlength="80" />
+      </DemoForm>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  import '../lib/fridge';
+</script>
