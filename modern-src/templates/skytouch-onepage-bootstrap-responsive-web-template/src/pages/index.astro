@@ -1,0 +1,60 @@
+---
+/* The page is a tower. The climber hangs in the middle of the screen; what is above him is clean. */
+import Climber from '../components/Climber.astro';
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Floor from '../components/Floor.astro';
+import Layout from '../layouts/Layout.astro';
+import { shapes } from '../lib/rooms';
+import { site } from '../site.config';
+
+const { floors, wind } = site;
+let place = 0;
+const row = site.buildings.map((building) => { const x = place; place += 76; return { ...building, x }; });
+---
+
+<Layout>
+  <div class="tower" data-tower data-height={floors.top * site.floor}>
+    <div class="rope" aria-hidden="true"><div class="rope__man"><div class="rope__swing"><Climber /></div><p data-metres></p></div></div>
+
+    <Floor id="top" floor={floors.top} strip={0}><h1>We start at the top</h1><p class="lead">Two ropes, a bucket and a very good view. We clean and mend what a ladder does not reach. Scroll, and we come down with you.</p><p><a class="btn" href="#yours">What would yours cost?</a></p></Floor>
+
+    <Floor id="work" floor={floors.work} strip={1}><h2>What we do up here</h2><dl class="work">{site.work.map((work) => <div><dt>{work.name}</dt><dd>{work.text}</dd></div>)}</dl></Floor>
+
+    <Floor id="yours" floor={floors.yours} strip={2}><h2>Your building, on two ropes</h2>
+      <div class="yours" data-sums={JSON.stringify(site.sums)}>
+        <div>
+          <div class="slide"><label for="floors">Floors</label><output for="floors" data-floors></output><input type="range" id="floors" min="3" max="50" value="14" /></div>
+          <div class="slide"><label for="wide">Length of all sides together</label><output for="wide" data-wide></output><input type="range" id="wide" min="20" max="240" step="10" value="90" /></div>
+          <fieldset><legend>What is it made of?</legend><label><input type="radio" name="kind" value="glass" checked />Mostly glass</label><label><input type="radio" name="kind" value="wall" />Mostly wall</label></fieldset>
+        </div>
+        <svg viewBox="0 0 300 220" role="img" aria-label="A drawing of your building with one rope for each climber" data-drawing></svg>
+        <dl class="sum"><div><dt>Climbers</dt><dd data-people></dd></div><div><dt>Days</dt><dd data-days></dd></div><div><dt>Price, about</dt><dd data-price></dd></div></dl>
+        <p class="sr-only" role="status" data-say></p>
+      </div>
+    </Floor>
+
+    <Floor id="seen" floor={floors.seen} strip={3}><h2>Five views we know well</h2>
+      <svg class="row" viewBox="0 -158 380 162" aria-hidden="true">{row.map((building) => <g transform={`translate(${building.x} 0)`} set:html={shapes[building.shape]!(building.metres)} />)}<path class="ground" d="M-20 0h430v4H-20z" /></svg>
+      <ul class="seen">{site.buildings.map((building) => <li><h3>{building.name}</h3><p><b>{building.metres} m</b><br />{building.text}</p></li>)}</ul>
+    </Floor>
+
+    <Floor id="crew" floor={floors.crew} strip={4}><h2>Three hang, one stands</h2><ul class="crew">{site.crew.map((person) => <li><h3>{person.name}</h3><p>{person.text}</p></li>)}</ul></Floor>
+
+    <Floor id="wind" floor={floors.wind} strip={5}><h2>When we stay on the ground</h2>
+      <div class="wind" data-wind={JSON.stringify(wind)}><div><p class="lead" role="status" data-verdict></p><div class="slide"><label for="gusts">Gusts today</label><output for="gusts" data-gusts></output><input type="range" id="gusts" min="0" max="80" value="18" /></div><p>These are our own limits. The person on the rope may always say no earlier.</p></div>
+        <svg viewBox="0 0 220 170" aria-hidden="true"><path class="ground" d="M0 164h220v6H0z" /><path class="pole" d="M40 164V14" /><path class="sock" data-sock /></svg></div>
+    </Floor>
+
+    <Floor id="street" floor={floors.street} strip={0}><div class="street"><div><h2>Come down and talk</h2><p class="lead">Send us the address. We look at it from below, for nothing, and from above, if you have the key to the roof.</p><p><a href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+      <DemoForm button="Ask for an offer" label="Ask for an offer" done="Ilka would look up the roof on a map now. This is a template, so nothing was sent.">
+        <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address for the offer." />
+        <Field id="note" label="The building" type="textarea" required data-missing="Where is it, and what should be done?" />
+      </DemoForm></div></Floor>
+  </div>
+</Layout>
+
+<script>
+  import '../lib/tower';
+</script>

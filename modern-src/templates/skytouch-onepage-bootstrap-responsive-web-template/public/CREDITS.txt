@@ -1,0 +1,13 @@
+PICTURES
+None from outside. The tower, the rooms, the climber and the buildings are drawn in code.
+Licence: MIT.
+
+FONTS
+Antonio, copyright 2013 The Antonio Project Authors.
+Schibsted Grotesk, copyright 2023 The Schibsted Grotesk Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The company, its people, its buildings and its prices are made up.

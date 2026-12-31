@@ -1,0 +1,45 @@
+---
+/* The whole page: rain in nine languages, the work, growing buttons, the price of a text, people, the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const { languages, buttons, sums } = site;
+const first = 1;
+---
+
+<Layout>
+  <section class="rain" id="rain" data-words={JSON.stringify({ languages, buttons, sums })} aria-labelledby="title">
+    <div class="rain__sky" aria-hidden="true" data-sky></div>
+    <div class="wrap rain__text"><h1 id="title">We say what you mean</h1>
+      <div role="status"><p class="rain__says" lang={languages[first]!.id} data-says>{languages[first]!.says}</p><p class="rain__means"><span data-in>{languages[first]!.name}, word by word:</span> <b data-means>{languages[first]!.means}</b></p></div>
+      <fieldset class="picks"><legend>It pours. In which language?</legend>{languages.map((language, index) => <label><input type="radio" name="language" value={index} checked={index === first} /><span>{language.name}</span></label>)}</fieldset></div>
+    <div class="rain__puddle" aria-hidden="true"></div>
+  </section>
+
+  <section class="surface" id="work"><div class="wrap part work"><h2>We translate the sense and leave the wheelbarrows at home</h2><dl>{site.work.map((work) => <div><dt>{work.name}</dt><dd>{work.text}</dd></div>)}</dl></div></section>
+
+  <section class="wrap part grow" id="buttons"><div><h2>Buttons grow when they travel</h2><p class="lead">A design that is drawn in English gets tight in Greek. Try it before your customers do.</p>
+      <fieldset class="picks"><legend>Words on the button</legend>{buttons.map((button, index) => <label><input type="radio" name="phrase" value={index} checked={!index} /><span>{button.en}</span></label>)}</fieldset>
+      <div class="slide"><label for="width">Width of the button</label><output for="width" data-width></output><input type="range" id="width" min="70" max="240" value="150" /></div><p class="grow__say" role="status" data-bad></p></div>
+    <ul>{languages.map((language) => <li data-button={language.id}><span>{language.name}</span><b lang={language.id}>{buttons[0]![language.id]}</b><small></small></li>)}</ul></section>
+
+  <section class="surface" id="price"><div class="wrap part price"><div><h2>Count your text</h2><p class="lead">Put it in here. It is counted in your browser and goes nowhere.</p><label for="text">Your text</label><textarea id="text" rows="8" spellcheck="false">Dear guests, the lift is being repaired. Please use the stairs, and ring the bell on the third floor if you need a hand with your bags.</textarea></div>
+    <div><fieldset class="picks"><legend>Into</legend>{languages.map((language) => <label><input type="checkbox" name="into" value={language.id} checked={['de', 'fr'].includes(language.id)} /><span>{language.name}</span></label>)}</fieldset>
+      <div role="group" aria-label="Result"><dl class="price__sum"><div><dt>Words</dt><dd data-count></dd></div><div><dt>Working days</dt><dd data-days></dd></div><div><dt>Price, about</dt><dd data-price></dd></div></dl></div><p>At least €{sums.least} for each language. Every text is read by a second person, that is in the price.</p><p><a class="btn" href="#write">Send it to us</a></p></div></div></section>
+
+  <section class="wrap part" id="people"><div class="years"><h2>Since a jar of jam</h2><ol>{site.years.map(([year, text]) => <li><b>{year}</b><span>{text}</span></li>)}</ol></div>
+    <ul class="people">{site.people.map((person) => <li><h3>{person.name}</h3><p>{person.text}</p></li>)}</ul></section>
+
+  <section class="surface" id="write"><div class="wrap part price"><div><h2>It is nice to meet you</h2><p class="lead">Write in any of our nine languages. We answer in the same one.</p><p><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br /><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p></div>
+    <DemoForm button="Send" label="Write to us" done="Berenike would read this over her second coffee. This is a template, so nothing was sent.">
+      <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address for the answer." />
+      <Field id="note" label="What is it about?" type="textarea" required data-missing="One sentence is enough." />
+    </DemoForm></div></section>
+</Layout>
+
+<script>
+  import '../lib/words';
+</script>

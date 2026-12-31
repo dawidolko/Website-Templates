@@ -1,0 +1,12 @@
+PICTURES
+None from outside. The acrobats and the room are drawn in code for this template. Licence: MIT.
+
+FONTS
+Bowlby One, copyright 2011 Vernon Adams.
+Familjen Grotesk, copyright 2021 The Familjen Grotesk Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The agency, its artists, the dates and the prices are made up.

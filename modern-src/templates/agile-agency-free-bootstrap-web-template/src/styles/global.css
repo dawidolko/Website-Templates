@@ -1,0 +1,44 @@
+/*
+ * The look of Agile: one loud ground, fat poster letters and people made of thick lines. The ceiling is a
+ * dark slab that comes down over the first picture.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Bowlby One"; src: url("@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url("@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --font-sans: "Familjen Grotesk", "Helvetica Neue", sans-serif;
+  --font-head: "Bowlby One", "Arial Black", sans-serif;
+}
+
+@layer base {
+  :root { --side: max(clamp(1.1rem, 4vw, 3.5rem), calc(50vw - 43rem)); --focus: var(--ink); }
+  body { font-family: var(--font-sans); font-size: 1.2rem; line-height: 1.45; }
+  h1, h2 { font-family: var(--font-head); font-weight: 400; line-height: 1; letter-spacing: -.02em; text-wrap: balance; } h1 { font-size: clamp(2.6rem, 1.2rem + 5.2vw, 6.2rem); } h2 { font-size: clamp(2.1rem, 1.4rem + 2.8vw, 4rem); } h3 { font-weight: 700; font-size: 1.5rem; }
+}
+
+@layer components {
+  .wrap { padding-inline: var(--side); } .part { padding-block: clamp(3.5rem, 7vw, 6.5rem); } .surface { background: var(--surface); } .lead { font-size: 1.45rem; margin-block: 1rem 1.5rem; max-width: 30rem; outline-offset: .3rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: .4rem 1.7rem; background: var(--brand); color: var(--on-brand); font-weight: 700; } .btn:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .25em; } .btn:disabled { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); cursor: default; } .link { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; min-height: 2.75rem; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.8rem; padding-block: .9rem .4rem; } .top__name { margin-right: auto; font-family: var(--font-head); font-size: 1.8rem; min-height: 2.75rem; display: inline-flex; align-items: center; } .top nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; } .top nav a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 700; } .top nav a:hover { text-decoration: underline; text-underline-offset: .3em; } @media (max-width: 55.99rem) { .top nav { order: 3; flex-basis: 100%; gap: 0 1.3rem; } }
+
+  .room { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding-block: clamp(1rem, 2.5vw, 2rem) clamp(3rem, 6vw, 5rem); } .room__head p { font-size: 1.35rem; max-width: 34rem; margin-top: .8rem; }
+  @media (min-width: 64rem) { .room { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } .room { grid-template-rows: auto 1fr; } .room__see { grid-column: 1; grid-row: 1 / span 2; } .room__head, .room__pick { grid-column: 2; } .room__head h1 { font-size: clamp(2.8rem, 4.3vw, 4.3rem); } .room__head p { font-size: 1.2rem; } }
+  .room__see svg { display: block; width: 100%; background: var(--slab); } .hall { fill: var(--hall); } .slab { fill: var(--slab); } .ground { fill: var(--coat); } .mark { stroke: var(--ink); stroke-width: 5; fill: none; stroke-linecap: round; } .over { stroke: var(--second); stroke-width: 8; stroke-dasharray: 20 16; } .act--off { opacity: .35; } .room__set { display: grid; gap: 1rem 2.5rem; margin-top: 1rem; } @media (min-width: 40rem) { .room__set { grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: no-preference) { .act .turn { transform-origin: 0 -104px; animation: turn 7s linear infinite; } @keyframes turn { to { transform: rotate(360deg); } } }
+  .slide { display: grid; grid-template-columns: 1fr auto; font-weight: 700; } .slide input { grid-column: 1 / -1; width: 100%; height: 2.3rem; margin: 0; accent-color: var(--ink); }
+  .room__pick { display: grid; gap: 1.5rem; align-content: start; } .room__pick fieldset { display: flex; flex-wrap: wrap; gap: .45rem; } .room__pick legend { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: .7rem; } .room__pick label { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: .2rem 1rem; border: 2px solid var(--ink); font-weight: 700; cursor: pointer; } .room__pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .room__pick label:hover { text-decoration: underline; text-underline-offset: .2em; } .room__pick label[data-off] { border-style: dotted; font-weight: 500; text-decoration: line-through; } .room__pick label:has(:checked) { background: var(--ink); color: var(--bg); } .room__pick label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .card { background: var(--surface); padding: 1.6rem; } .card h2 { font-size: 2.2rem; outline-offset: .3rem; } .card__who { font-weight: 700; margin-block: .4rem .7rem; } .card__need { margin-block: 1rem 1.2rem; padding-top: .9rem; border-top: 2px solid var(--line); font-weight: 700; }
+
+  .evening { display: grid; gap: 2rem clamp(2rem, 7vw, 7rem); } @media (min-width: 60rem) { .evening { grid-template-columns: 1fr 1.2fr; } } .evening__list li { display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: center; gap: 1.25rem; padding-block: .8rem; border-bottom: 2px solid var(--line); } .evening__list svg { width: 5.5rem; height: 5.5rem; background: var(--hall); } .evening__list b { display: block; font-size: 1.4rem; line-height: 1.2; } .evening__list small { font-size: 1.1rem; }
+  .dates { display: grid; gap: 2rem; } .dates li { display: grid; gap: .1rem 2rem; padding-block: 1.1rem; border-top: 3px solid var(--ink); } .dates time { font-family: var(--font-head); font-size: 1.6rem; line-height: 1.2; } .dates b { font-size: 1.35rem; } @media (min-width: 52rem) { .dates li { grid-template-columns: 1fr 1fr 1.3fr; align-items: baseline; } }
+  .parade svg { display: block; width: 100%; height: clamp(12rem, 22vw, 26rem); } .plans { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); } @media (min-width: 60rem) { .plans { grid-template-columns: 1fr 1.7fr; } } .plans div { padding-block: 1.2rem; border-top: 3px solid var(--ink); display: grid; gap: .2rem 2rem; } @media (min-width: 40rem) { .plans div { grid-template-columns: 1fr auto; } .plans dd:last-child { grid-column: 1 / -1; } } .plans dt, .plans__sum { font-weight: 700; font-size: 1.5rem; }
+  .us ul { display: grid; gap: 2rem 3rem; margin-top: 2.5rem; } @media (min-width: 52rem) { .us ul { grid-template-columns: repeat(3, 1fr); } } .form { --field: var(--surface); --field-line: var(--ink); }
+  .foot { padding-block: 2.5rem; display: grid; gap: 1.2rem 4rem; } .foot address { font-style: normal; display: grid; } .foot a { text-decoration: underline; text-underline-offset: .2em; } @media (min-width: 60rem) { .foot { grid-template-columns: auto 1fr auto; } }
+}

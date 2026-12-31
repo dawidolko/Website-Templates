@@ -1,0 +1,11 @@
+PICTURES
+None from outside. The cars, the town and the parking disc are drawn in code for this template. Licence: MIT.
+
+FONTS
+Sofia Sans and Sofia Sans Extra Condensed, copyright 2019 The Sofia Sans Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The company, its cars, the places and the prices are made up.

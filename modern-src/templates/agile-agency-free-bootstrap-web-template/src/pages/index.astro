@@ -1,0 +1,40 @@
+---
+/* The whole page: the room with its ceiling, the evening, dates, prices, the agency, the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { drawings } from '../lib/acts';
+import { site } from '../site.config';
+
+const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+
+<Layout>
+  <section class="wrap room" id="room" data-acts={JSON.stringify(site.acts)} aria-labelledby="title">
+    <div class="room__head"><h1 id="title">How high is your ceiling?</h1><p>We send acrobats to weddings, factories and birthdays. The ceiling decides which ones.</p></div>
+    <div class="room__see"><svg viewBox="-560 -880 1120 920" role="img" aria-label="Your room from the side, with the chosen act in its real size" data-hall></svg>
+      <div class="room__set"><div class="slide"><label for="high">Ceiling</label><output for="high" data-high></output><input type="range" id="high" min="160" max="860" step="10" value="520" /></div><div class="slide"><label for="wide">Free floor</label><output for="wide" data-wide></output><input type="range" id="wide" min="200" max="1040" step="20" value="820" /></div></div></div>
+    <div class="room__pick"><fieldset><legend data-count>Acts</legend>{site.acts.map((act, index) => <label><input type="radio" name="act" value={index} checked={!index} /><span>{act.name}<span class="sr-only" data-fit></span></span></label>)}</fieldset>
+      <div class="card"><h2 data-name tabindex="-1"></h2><p class="card__who" data-who></p><p data-text></p><p class="card__need" role="status" data-need></p><button type="button" class="btn" data-add>Take it</button><p class="sr-only" role="status" data-said></p></div></div>
+  </section>
+
+  <section class="surface" id="evening"><div class="wrap part evening"><div><h2>Your evening</h2><p class="lead" data-sum tabindex="-1"></p><p><a class="btn" href="#write">Send it to us</a></p></div><div><p data-empty>Choose an act above and take it. It then stands here, with its minutes and its price.</p><ul class="evening__list" data-list></ul></div></div></section>
+
+  <section class="wrap part dates" id="dates"><h2>See them before you book them</h2><ul>{site.dates.map((date) => <li><time datetime={date.date}>{day(date.date)}</time><b>{date.what}</b><span>{date.where}</span></li>)}</ul></section>
+
+  <section class="parade" aria-hidden="true"><svg viewBox="-160 -500 2980 512" preserveAspectRatio="xMidYMax slice">{['juggle', 'tower', 'fold', 'hands', 'wheel'].map((id, index) => <g transform={`translate(${[60, 420, 800, 1180, 1580][index]} 0)`} set:html={drawings[id]} />)}<g transform="translate(2330 0)" set:html={drawings.wire} /></svg></section>
+  <section class="surface"><div class="wrap part plans"><h2>What it costs</h2><dl>{site.plans.map((plan) => <div><dt>{plan.name}</dt><dd class="plans__sum">{plan.price}</dd><dd>{plan.text}</dd></div>)}</dl></div></section>
+
+  <section class="wrap part us" id="us"><h2>We only send people we have caught ourselves</h2><ul>{site.people.map((person) => <li><h3>{person.name}</h3><p>{person.text}</p></li>)}</ul></section>
+
+  <section class="surface" id="write"><div class="wrap part evening"><div><h2>Hup!</h2><p class="lead">Send us a photo of the ceiling. No joke, that is the first thing we ask for.</p><p><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br /><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p></div>
+    <DemoForm button="Ask for this evening" label="Ask for an evening" done="Petra would look for her measuring tape now. This is a template, so nothing was sent.">
+      <Field id="day" label="Day" type="date" required data-missing="Choose a day, even if it may still change." />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address for the answer." />
+      <Field id="note" label="Your evening" type="textarea" required data-missing="Who should come, and what is being celebrated?" />
+    </DemoForm></div></section>
+</Layout>
+
+<script>
+  import '../lib/room';
+</script>

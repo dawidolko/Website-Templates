@@ -1,0 +1,50 @@
+/*
+ * The look of Reveal: the page is the wall. Every part has the colour of one coat and a headline in
+ * letters of its time, and a torn edge shows a strip of the old pattern.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Hanken Grotesk"; src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Shrikhand"; src: url("@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Limelight"; src: url("@fontsource/limelight/files/limelight-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Elsie Swash Caps"; src: url("@fontsource/elsie-swash-caps/files/elsie-swash-caps-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", sans-serif;
+}
+
+@layer base {
+  :root { --side: max(clamp(1.1rem, 4vw, 3.5rem), calc(50vw - 43rem)); --focus: var(--ink); }
+  body { font-family: var(--font-sans); font-size: 1.15rem; line-height: 1.5; }
+  h1 { font-weight: 300; font-size: clamp(2.5rem, 1.5rem + 3.7vw, 4.9rem); line-height: 1.02; letter-spacing: -.035em; } h2 { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 4.1rem); line-height: 1.05; } h3 { font-weight: 700; font-size: 1.4rem; line-height: 1.25; }
+}
+
+@layer components {
+  .wrap { padding-inline: var(--side); } .part { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 6rem); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.2rem; padding: .4rem 1.6rem; background: var(--brand); color: var(--on-brand); font-weight: 700; } .btn:hover { text-decoration: underline; text-underline-offset: .25em; } .link { white-space: nowrap; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; } button.link { min-height: 2.75rem; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.8rem; padding-block: .8rem .4rem; } .top__name { margin-right: auto; font-weight: 300; letter-spacing: -.03em; font-size: 2rem; min-height: 2.75rem; display: inline-flex; align-items: center; } .top nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; } .top nav a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; } .top nav a:hover { text-decoration: underline; text-underline-offset: .3em; } @media (max-width: 55.99rem) { .top nav { order: 3; flex-basis: 100%; gap: 0 1.3rem; } }
+
+  .intro { display: grid; gap: .8rem 4rem; align-items: end; padding-block: clamp(.8rem, 2vw, 1.8rem) clamp(1.2rem, 2.4vw, 2rem); } .intro p { max-width: 26rem; } @media (min-width: 64rem) { .intro { grid-template-columns: 1.7fr 1fr; } .intro h1 { max-width: 48rem; } }
+  .wall { position: relative; height: clamp(24rem, 62vh, 38rem); overflow: hidden; background: var(--w5); cursor: crosshair; touch-action: pan-y; border-block: 1px solid var(--line); user-select: none; } .wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .wall canvas:not(:first-child) { filter: drop-shadow(0 1.5px 1.5px rgb(0 0 0 / .35)); } [data-theme="dark"] .wall, [data-theme="dark"] .tear canvas { filter: brightness(.86); }
+  .tools { display: grid; gap: 1rem 2.5rem; align-items: center; padding-block: 1.3rem 2.8rem; } .tools fieldset { display: flex; flex-wrap: wrap; align-items: center; } .tools legend { float: left; font-weight: 700; margin-right: 1rem; } .tools > p { min-height: 3.5rem; display: flex; align-items: center; } .tools__do { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; } @media (min-width: 72rem) { .tools { grid-template-columns: auto 1fr auto; } }
+  .tools label, .rooms__pick label, .kinds label { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .85rem; font-weight: 600; } .tools input, .rooms__pick input, .kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } :is(.tools, .rooms__pick, .kinds) label:hover { text-decoration: underline; text-underline-offset: .25em; } :is(.tools, .rooms__pick, .kinds) label:has(:checked) { background: var(--ink); color: var(--bg); } :is(.tools, .rooms__pick, .kinds) label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .tear { position: relative; height: clamp(6.5rem, 11vw, 10rem); } .tear canvas { display: block; width: 100%; height: 100%; } .tear svg { position: absolute; inset: -1px 0 auto; width: 100%; height: 3.2rem; max-width: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .35)); }
+  .era--1998 { background: var(--s1); } .era--1974 { background: var(--s2); } .era--1936 { background: var(--s3); } .era--1998 h2 { font-weight: 300; letter-spacing: -.035em; } .era--1974 h2, .sum__big { font-family: "Shrikhand", "Cooper Black", serif; font-weight: 400; } .era--1936 h2 { font-family: "Limelight", "Broadway", serif; font-weight: 400; } .era--1891 h2 { font-family: "Elsie Swash Caps", "Bodoni 72", serif; font-weight: 900; }
+  .era--1891 { background: var(--s4); --ink: var(--on-s4); --muted: var(--on-s4); --line: var(--on-s4); --focus: var(--on-s4); --brand: var(--on-s4); --on-brand: var(--s4); --surface: transparent; --field-line: var(--on-s4); --error: #ffc9bf; color: var(--ink); } .era--1891 option { background: var(--s4); }
+
+  .rooms { display: grid; gap: 1.6rem clamp(2rem, 5vw, 5rem); } .rooms__pick fieldset { display: flex; flex-wrap: wrap; gap: .3rem; margin-left: -.85rem; } .rooms__text { font-size: 1.3rem; max-width: 34rem; } .rooms__text b { display: block; font-weight: 300; font-size: 2.4rem; letter-spacing: -.03em; line-height: 1.2; } @media (min-width: 64rem) { .rooms { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); } .rooms h2 { grid-column: 1; } .rooms__pick { grid-column: 2; grid-row: 2; align-self: start; } .rooms__pick label { display: flex; width: fit-content; } .rooms__pick fieldset { display: grid; } .rooms__see { grid-row: 2 / span 2; grid-column: 1; } .rooms__text { grid-column: 2; grid-row: 3; align-self: end; } }
+  .pair { position: relative; cursor: ew-resize; touch-action: pan-y; user-select: none; } .pair svg { display: block; width: 100%; } .pair .pair__now { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut, 62%)) 0 0); } .pair i { position: absolute; inset: 0 auto 0 var(--cut, 62%); width: 4px; margin-left: -2px; background: var(--ink); } .pair__set { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; font-weight: 600; } .pair__set input { flex: 1; min-width: 0; height: 2.4rem; accent-color: var(--ink); }
+  [data-room="hall"] { --rw: #1f6152; --rd: #10382f; --ra: #b5713d; --rl: #f1dfae; --rg: #e7b94a; --rp: #d9583f; } [data-room="station"] { --rw: #8d2436; --rd: #3f1019; --ra: #b06a35; --rl: #f6dfc0; --rg: #f0c569; --rp: #2f7f72; } [data-room="kitchen"] { --rw: #f3cf5b; --rd: #255a8c; --ra: #b57a45; --rl: #fbfaf4; --rg: #d6533a; --rp: #255a8c; }
+
+  .sum { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); } @media (min-width: 64rem) { .sum { grid-template-columns: 1fr 1.1fr; } } .sum__ask { display: grid; gap: 1.4rem; align-content: start; } .slide { display: grid; grid-template-columns: 1fr auto; font-weight: 700; } .slide input { grid-column: 1 / -1; width: 100%; height: 2.4rem; margin: 0; accent-color: var(--ink); } .tick { display: flex; align-items: center; gap: .8rem; min-height: 2.75rem; font-weight: 600; } .tick input { width: 1.4rem; height: 1.4rem; flex: none; accent-color: var(--ink); } .kinds { display: flex; flex-wrap: wrap; gap: .3rem; } .kinds legend { font-weight: 700; margin-bottom: .4rem; } .kinds label { box-shadow: inset 0 0 0 2px var(--ink); }
+  .sum__say { display: grid; gap: 1.2rem; align-content: start; } .sum__big { font-size: clamp(3rem, 2rem + 5vw, 6rem); line-height: 1; } .sum__price { font-size: 1.6rem; font-weight: 700; margin-block: .4rem .6rem; } .sum__say svg { width: 100%; height: 13rem; } .scale__wall { fill: var(--surface); } .scale__open { fill: var(--w5); } .scale__week { stroke: var(--w1); stroke-width: 4; } .scale__who { fill: var(--ink); } .scale__floor { stroke: var(--ink); stroke-width: 6; }
+  .steps { display: grid; gap: 1.8rem 2.5rem; margin-top: 2.5rem; } .steps li { border-top: 6px double var(--ink); padding-top: 1rem; } .steps h3 { margin-bottom: .4rem; } @media (min-width: 40rem) { .steps { grid-template-columns: 1fr 1fr; } } @media (min-width: 72rem) { .steps { grid-template-columns: repeat(4, 1fr); } .steps li { margin-top: calc(var(--n) * 2.2rem); } }
+  .last { display: grid; gap: 3.5rem clamp(2rem, 7vw, 7rem); } @media (min-width: 64rem) { .last { grid-template-columns: 1fr 1fr; } } .people { display: grid; gap: 1.6rem; margin-top: 2rem; max-width: 30rem; } .people h3 { font-family: "Elsie Swash Caps", serif; font-size: 1.7rem; } .write > p { margin-block: 1rem 1.6rem; } .write .write__title { font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.8rem); }
+  .foot { padding-block: 2.5rem; display: grid; gap: 1.2rem 4rem; } .foot address { font-style: normal; display: grid; } .foot a { text-decoration: underline; text-underline-offset: .2em; } @media (min-width: 60rem) { .foot { grid-template-columns: auto 1fr auto; } }
+}
