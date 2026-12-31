@@ -1,0 +1,29 @@
+---
+/* The four plays, each as a small model box with its ground plan. */
+import Layout from '../layouts/Layout.astro';
+import Plan from '../components/Plan.astro';
+import Stage from '../components/Stage.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Plays: ${site.name}`} description="Four sets with the question they had to answer, the changes and the ground plan." current="/plays.html">
+  <div class="wrap part">
+    <h1>Four plays, four floors</h1>
+    <p class="lead">What the director asked, what went on the lorry, and where each flat stood.</p>
+  </div>
+  <div class="wrap">
+    {site.plays.map((play) => (
+      <article class="play" id={play.id}>
+        <div class="play__box"><Stage id={`box-${play.id}`} plays={[play.id]} light={play.light} label={`The set of ${play.title}: ${play.flats.join(', ')}.`} /></div>
+        <div class="play__text">
+          <h2>{play.title}</h2>
+          <p>{play.by}. {play.house}, {play.year}, directed by {play.director}.</p>
+          <dl class="facts"><dt>Asked</dt><dd>{play.problem}</dd><dt>Built</dt><dd>{play.answer}</dd><dt>Changes</dt><dd>{play.change}</dd></dl>
+          <Plan play={play.id} names={play.flats} />
+          <ol style="columns:2;list-style:decimal inside">{play.flats.map((flat) => <li>{flat}</li>)}</ol>
+          <p><a class="link" href={`/index.html?play=${play.id}`}>Sit down in front of it</a></p>
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>

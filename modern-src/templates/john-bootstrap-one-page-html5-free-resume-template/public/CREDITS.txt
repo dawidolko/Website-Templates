@@ -1,0 +1,14 @@
+PICTURES
+None. The theatre and its four sets are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Ultra, copyright 2011 Astigmatic. Licence: Apache License 2.0.
+Gantari, copyright 2022 The Gantari Project Authors. Licence: SIL Open Font License 1.1.
+Full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+John Quill, the plays, the theatres and the people are made up.

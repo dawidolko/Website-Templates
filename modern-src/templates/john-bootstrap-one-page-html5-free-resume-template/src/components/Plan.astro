@@ -1,0 +1,12 @@
+---
+/* The ground plan of a set from above: one line per flat, at its true depth, with the sight line from the worst seat. */
+import { sets } from '../lib/sets';
+const { play, names } = Astro.props;
+const flats = [...sets[play]!].reverse();
+---
+
+<svg class="plan" viewBox="0 0 360 270" role="img" aria-label={`Ground plan. From the front: ${names.join(', ')}.`}>
+  <path d="M20 210V20H340V210" stroke-width="5"></path><path d="M20 210h40M300 210h40" stroke-width="5"></path>
+  {flats.map((flat, index) => <g><path d={`M${64 + index * 6} ${204 - flat.depth * 34}H${296 - index * 6}`} stroke-width="4" style="stroke:var(--brand)"></path><text x="306" y={209 - flat.depth * 34}>{index + 1}</text></g>)}
+  <path d="M36 262L296 24" stroke-width="1.500" stroke-dasharray="6 5"></path><circle cx="36" cy="258" r="6" fill="var(--ink)"></circle><text x="50" y="264">worst seat</text>
+</svg>

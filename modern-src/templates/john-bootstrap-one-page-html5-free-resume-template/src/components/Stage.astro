@@ -1,0 +1,38 @@
+---
+/* The proscenium with one or more sets behind it, the curtain, the light and the heads of the front rows. */
+import { sets } from '../lib/sets';
+interface Props { plays: string[]; light: string; id: string; label: string; heads?: boolean }
+const { plays, light, id, label, heads = false } = Astro.props;
+const fold = (x: number, width: number, way: number) => Array.from({ length: 5 }, (_, index) => `<path d="M${x + way * index * width} -10h${way * width * 0.42}q${way * -4} 300 ${way * -10} 620h${way * -width * 0.42}z" fill="var(--curtain2)"/>`).join('');
+const swag = Array.from({ length: 7 }, (_, index) => `<path d="M${index * 143} 0h143q-6 96-71 96T${index * 143} 0z" fill="var(--curtain)"/><path d="M${index * 143 + 16} 0h111q-6 62-55 62t-56-62z" fill="var(--curtain2)" opacity=".55"/><path d="M${index * 143} 0q6 96 72 96t71-96" fill="none" stroke="var(--trim)" stroke-width="6"/>`).join('');
+const row = (y: number, size: number, shift: number) => Array.from({ length: 14 }, (_, index) => {
+  const x = shift + index * 92;
+  const empty = (index * 7 + shift) % 5 === 1;
+  return `${empty ? '' : `<circle cx="${x}" cy="${y - 34 * size}" r="${19 * size}"/>`}<path d="M${x - 36} ${y + 90}v-84q0-20 20-20h32q20 0 20 20v84z"/>`;
+}).join('');
+---
+
+<svg class="stage" viewBox="0 0 1160 780" role="img" aria-label={label} data-stage data-light={light}>
+  <defs><clipPath id={`${id}-hole`}><path d="M80 660V150Q80 60 170 60H990q90 0 90 90V660z"></path></clipPath></defs>
+  <path d="M56 690V148Q56 36 168 36H992q112 0 112 112V690z" fill="var(--trim)"></path>
+  <path d="M68 690V148Q68 48 168 48H992q100 0 100 100V690z" fill="var(--house2)"></path>
+  <g clip-path={`url(#${id}-hole)`}>
+    <g transform="translate(80 90)">
+      <rect x="-20" y="-60" width="1040" height="660" fill="#1b1414"></rect>
+      {plays.map((play, index) => (
+        <g class="set" data-set={play} data-on={index === 0 ? '' : undefined}>
+          {sets[play]!.map((flat) => <g class="flat" style={`--depth:${flat.depth}`} set:html={flat.draw}></g>)}
+        </g>
+      ))}
+      <rect class="gel" x="-20" y="-60" width="1040" height="660"></rect>
+      <g class="spot"><path d="M300-60L120 640H640L420-60z" fill="#fff4cf"></path></g>
+      <g transform="translate(0 -30)">
+        <g class="drape drape--left"><path d="M-20-10H132q-4 330-34 620H-20z" fill="var(--curtain)"></path><g set:html={fold(-14, 30, 1)}></g></g>
+        <g class="drape drape--right"><path d="M1020-10H868q4 330 34 620h118z" fill="var(--curtain)"></path><g set:html={fold(1014, 30, -1)}></g></g>
+        <g set:html={swag}></g>
+      </g>
+    </g>
+  </g>
+  <path d="M30 660H1130v34H30z" fill="var(--trim)"></path><path d="M30 672H1130v40H30z" fill="var(--house2)"></path>
+  {heads && <g class="heads" fill="var(--heads)"><g data-near style="--near:1" opacity=".8" set:html={row(716, 0.9, 20)}></g><g data-near style="--near:2" set:html={row(760, 1.1, -26)}></g></g>}
+</svg>
