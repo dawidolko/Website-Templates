@@ -4,7 +4,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
-The old templates get new versions next to them. The first fifty-six are ready, and both links stand side by side.
+The old templates get new versions next to them. The first sixty-two are ready, and both links stand side by side.
 
 - New versions of six templates: a coffee shop, a hotel, a clinic, a blog, a coming soon page and an admin panel. Each has several pages, a working part, three palettes with light and dark, and works on a phone, by keyboard and with a screen reader.
 - Five new coming soon pages and a second blog: a pool with a countdown in tiles, a lamp shop with a pull cord, a bridge that grows by a piece a day, a mentoring service with a sentence to fill in, a newsletter as an envelope and a walking blog under one green line.
@@ -15,6 +15,7 @@ The old templates get new versions next to them. The first fifty-six are ready, 
 - Six people with their work and a CV that prints: a designer whose skills are a pocket knife, a stage designer with a theatre you can light, a developer whose CV is a till receipt, a wallpaper designer with three rolls to pull down, a potter whose clay you shape yourself and a sign writer with the year on the wall.
 - Six more companies: climbers who clean the windows while you scroll down their tower, fireworks written as a score, acrobats who depend on your ceiling, translators for whom it rains wheelbarrows, restorers with a wall you can scrape and car sharing in a car park seen from above.
 - Eight layout studies as real sites: a box workshop that folds your box, a funfair paid with a strip of tokens, a desktop with five small programs, a newspaper that fits your minutes, a handbook of night animals, a watch house with a woodcut sea, a paper maker whose samples dye the page and a seed library in a cabinet.
+- Homes: a builder whose house grows with a crane along a slider, a street of doors that open on a plan with moving sun, homes on a town map by the minutes on foot to a park, an interior studio that takes things out of the room, a fan of 24 paints for the wall, and a school that is its own yard with a day in ten hops.
 - The new versions stand near the top of the home page and the README, with a line that says how many are ready.
 - An old template that is a near-duplicate of another one links to the new version they share, in the README and on the home page.
 - The list of templates is sorted by kind and shows the old and the new link in one row. On the home page it can be searched and filtered.
