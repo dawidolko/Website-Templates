@@ -1,0 +1,60 @@
+---
+/* Clubs: a filter by class and day, ticks for the week and a warning when two are at the same time. */
+import Marks from '../components/Marks.astro';
+import Layout from '../layouts/Layout.astro';
+import { clubs, clubSlots, days, lessons, site } from '../site.config';
+---
+
+<Layout title="Clubs | Sample Street School" description="Ten clubs after lessons. Tick a week together and see the price and the clashes." current="/clubs.html">
+  <div class="page">
+    <Marks kind="key" />
+    <form class="wrap clubs" id="clubs">
+      <div class="clubs__main">
+        <h1>After two o’clock</h1>
+        <fieldset><legend>I am in class</legend><label class="pick"><input type="radio" name="class" value="" checked /><span>Any</span></label>{Object.keys(lessons).map((name) => <label class="pick pick--round"><input type="radio" name="class" value={name} /><span>{name}</span></label>)}</fieldset>
+        <ul class="clubs__list">
+          {clubs.map((club) => (
+            <li data-club={club.id}>
+              <label><input type="checkbox" name="club" value={club.id} /><strong>{club.name}</strong></label>
+              <p>{club.text}</p>
+              <p class="clubs__when">{days[club.day]}, {clubSlots[club.slot]}<br />Class {club.from} to {club.to}, {site.currency}{club.price} a month</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="clubs__mine">
+        <h2>My week</h2>
+        <ol>{days.map((day) => <li><b>{day}</b><span>free</span></li>)}</ol>
+        <p class="clubs__sum" role="status">Nothing ticked yet. Free afternoons are fine too.</p>
+        <a class="btn" href="/contact.html?about=club">Tell the office</a>
+      </div>
+    </form>
+  </div>
+</Layout>
+
+<script>
+  import { clubs, days, site } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#clubs')!;
+  const show = () => {
+    const level = Number((form.elements.namedItem('class') as RadioNodeList).value);
+    for (const club of clubs) {
+      const row = form.querySelector<HTMLElement>(`[data-club="${club.id}"]`)!;
+      row.hidden = Boolean(level) && (level < club.from || level > club.to);
+      if (row.hidden) row.querySelector('input')!.checked = false;
+    }
+    const mine = clubs.filter((club) => form.querySelector<HTMLInputElement>(`[value="${club.id}"][name="club"]`)!.checked);
+    form.querySelectorAll('.clubs__mine li').forEach((row, day) => {
+      const here = mine.filter((club) => club.day === day);
+      row.classList.toggle('is-on', here.length > 0);
+      row.querySelector('span')!.textContent = here.map((club) => club.name).join(' and ') || 'free';
+    });
+    const clash = mine.flatMap((club, index) => mine.slice(index + 1).filter((other) => other.day === club.day && other.slot === club.slot).map((other) => `${club.name} and ${other.name} are both on ${days[club.day]} at the same time. Choose one.`));
+    form.querySelector('.clubs__sum')!.textContent = !mine.length ? 'Nothing ticked yet. Free afternoons are fine too.' : `${clash.join(' ')} ${mine.length === 1 ? 'One club' : `${mine.length} clubs`}, ${site.currency}${mine.reduce((sum, club) => sum + club.price, 0)} a month.`.trim();
+    form.querySelector('.clubs__sum')!.classList.toggle('is-clash', clash.length > 0);
+    form.querySelector('.btn')!.setAttribute('href', `contact.html?about=club${mine.length ? `&clubs=${mine.map((club) => club.id).join(',')}` : ''}`);
+  };
+  form.addEventListener('change', show);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  show();
+</script>

@@ -1,0 +1,65 @@
+---
+/* Lessons: the week of a class, one subject at a time if you like, the lesson that is on now, and the bag for a day. */
+import Marks from '../components/Marks.astro';
+import Layout from '../layouts/Layout.astro';
+import { days, lessons, slots, subjects } from '../site.config';
+import type { Subject } from '../site.config';
+---
+
+<Layout title="Lessons | Sample Street School" description="The week of every class, the lesson that is on now and the things for the bag." current="/lessons.html">
+  <div class="page">
+    <Marks kind="corner" />
+    <form class="wrap" id="week">
+      <h1>The week of class <span id="class-name">1</span></h1>
+      <div class="week__ask">
+        <fieldset><legend>Class</legend>{Object.keys(lessons).map((name) => <label class="pick pick--round"><input type="radio" name="class" value={name} checked={name === '1'} /><span>{name}</span></label>)}</fieldset>
+        <fieldset><legend>Show only</legend><label class="pick"><input type="radio" name="subject" value="" checked /><span>Everything</span></label>{Object.entries(subjects).map(([key, subject]) => <label class="pick"><input type="radio" name="subject" value={key} /><span>{subject.name}</span></label>)}</fieldset>
+      </div>
+      <p class="week__say" role="status"></p>
+      <table class="week">
+        <thead><tr><th scope="col"><span class="sr-only">Day</span></th>{slots.map(([from, to]) => <th scope="col">{from}<span> to {to}</span></th>)}</tr></thead>
+        <tbody>{days.map((day, row) => <tr><th scope="row">{day}</th>{slots.map(([from], place) => { const subject = subjects[lessons['1'][row][place] as Subject]; return <td data-time={from}><span class={`fill-${subject.paint}`}>{subject.name}</span></td>; })}</tr>)}</tbody>
+      </table>
+      <fieldset class="bag"><legend>What goes in the bag</legend>
+        <div>{days.map((day, index) => <label class="pick"><input type="radio" name="day" value={index} checked={index === 0} /><span>{day}</span></label>)}</div>
+        <ul aria-live="polite"></ul>
+      </fieldset>
+    </form>
+  </div>
+</Layout>
+
+<script>
+  import { minutes, nextDay, now } from '../lib/clock';
+  import { lessons, slots, subjects } from '../site.config';
+  import type { Subject } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#week')!;
+  const rows = [...form.querySelectorAll('tbody tr')];
+  const value = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
+  const clock = now();
+  const show = () => {
+    const plan = lessons[value('class')];
+    const only = value('subject');
+    form.querySelector('#class-name')!.textContent = value('class');
+    let current = '';
+    rows.forEach((row, day) => [...row.querySelectorAll('td')].forEach((cell, place) => {
+      const key = plan[day][place] as Subject;
+      const tile = cell.firstElementChild!;
+      const here = day === clock.day && clock.minute >= minutes(slots[place][0]) && clock.minute < minutes(slots[place][1]);
+      if (here) current = subjects[key].name;
+      tile.textContent = subjects[key].name;
+      tile.className = only && only !== key ? 'week__off' : `fill-${subjects[key].paint}`;
+      cell.classList.toggle('week__now', here);
+      if (here) tile.append(Object.assign(document.createElement('b'), { textContent: 'Now' }));
+    }));
+    const times = plan.join('').split(only).length - 1;
+    form.querySelector('.week__say')!.textContent = only
+      ? times ? `${subjects[only as Subject].name}: ${times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`} a week.` : `Class ${value('class')} has no ${subjects[only as Subject].name} this year.`
+      : current ? `Now: ${current}.` : 'No lesson is on now.';
+    const things = ['water', 'something to eat', ...[...new Set(plan[Number(value('day'))])].map((key) => subjects[key as Subject].bag)];
+    form.querySelector('.bag ul')!.replaceChildren(...things.map((thing) => Object.assign(document.createElement('li'), { textContent: thing })));
+  };
+  (form.elements.namedItem('day') as RadioNodeList).value = String(nextDay());
+  form.addEventListener('change', show);
+  show();
+</script>

@@ -1,0 +1,51 @@
+---
+/* The office: what it is about changes the question, and a list of clubs can come along from the clubs page. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Marks from '../components/Marks.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="Office | Sample Street School" description="Say that a child stays at home, ask about a club or come to look." current="/contact.html">
+  <div class="page">
+    <Marks kind="corner" />
+    <div class="wrap office">
+      <div>
+        <h1>Knock, it is open</h1>
+        <DemoForm button="Tell the office" done="Understood, all fields are fine. This office is painted on the ground, so nothing was sent." label="Write to the office">
+          <Field id="about" label="It is about" options={['My child stays at home today', 'A club', 'A visit on Thursday', 'Something else']} required />
+          <div class="two">
+            <Field id="name" label="Your name" required autocomplete="name" data-missing="Write your name." />
+            <Field id="reach" label="Your email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+          </div>
+          <Field id="text" label="Name and class of the child" type="textarea" required data-missing="One line is enough." />
+        </DemoForm>
+      </div>
+      <div class="office__sign">
+        <h2>The office</h2>
+        <address>{site.address.map((line) => <span>{line}</span>)}<a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><a class="link" href={`mailto:${site.email}`}>{site.email}</a></address>
+        <dl><div><dt>Gate</dt><dd>07:30 to 17:00</dd></div><div><dt>Office</dt><dd>07:45 to 15:00</dd></div><div><dt>A child is ill</dt><dd>before 08:00</dd></div></dl>
+        <p>The bell is the yellow one. The red one is the fire alarm and is pressed about once a year by somebody’s little brother.</p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { clubs } from '../site.config';
+
+  const about = document.querySelector<HTMLSelectElement>('#about')!;
+  const label = document.querySelector<HTMLLabelElement>('label[for="text"]')!;
+  const text = document.querySelector<HTMLTextAreaElement>('#text')!;
+  const ask = ['Name and class of the child', 'Name and class of the child, and the club', 'Who is coming, and how many small chairs?', 'What is it?'];
+  const query = new URLSearchParams(location.search);
+  if (query.get('about') === 'club') {
+    about.selectedIndex = 1;
+    const chosen = (query.get('clubs') ?? '').split(',').flatMap((id) => clubs.find((club) => club.id === id)?.name ?? []);
+    if (chosen.length) text.value = `Clubs: ${chosen.join(', ')}. Child: `;
+  }
+  const show = () => (label.textContent = ask[about.selectedIndex]);
+  about.addEventListener('change', show);
+  show();
+</script>

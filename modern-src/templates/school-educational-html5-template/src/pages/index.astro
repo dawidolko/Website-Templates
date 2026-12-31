@@ -1,0 +1,97 @@
+---
+/* The start page: the day as a hopscotch, with a stone to throw and a square that knows the time. */
+import Marks from '../components/Marks.astro';
+import Layout from '../layouts/Layout.astro';
+import { fees, hops, site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="day">
+    <Marks kind="centre" />
+    <div class="wrap day__head">
+      <h1>A day in ten hops</h1>
+      <p>Throw the stone or press a square. Where there are two, one foot goes in each.</p>
+      <button type="button" class="btn" id="throw">Throw the stone</button>
+    </div>
+    <div class="wrap day__yard">
+      <ol class="hop" id="hop">
+        {hops.map((hop, index) => (
+          <li class={`hop__${index + 1}`}><button type="button" aria-pressed={String(index === 0)} class:list={[hop.paint && `fill-${hop.paint}`]}><span class="hop__no">{index + 1}</span><span class="hop__name">{hop.name}</span></button></li>
+        ))}
+        <li class="hop__stone" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M12 38C6 24 18 10 32 11c16 1 22 14 18 26-4 14-32 16-38 1z" /></svg></li>
+      </ol>
+      <div class="hop__card" aria-live="polite">
+        <p class="hop__time">{hops[0].from}</p><div><h2>{hops[0].name}</h2><p class="hop__text">{hops[0].text}</p></div>
+      </div>
+      <p class="hop__now"></p>
+    </div>
+  </section>
+  <section class="wrap part ways">
+    <a class="way fill-sun" href="/lessons.html"><strong>What do I need tomorrow?</strong><span>The week of every class, and the bag</span></a>
+    <a class="way way--line" href="/clubs.html"><strong>Who is still here at four?</strong><span>Ten clubs</span></a>
+    <a class="way way--line" href="/dinner.html"><strong>Are there peas?</strong><span>Dinner for two weeks</span></a>
+    <a class="way fill-sky" href="/admission.html"><strong>We are new</strong><span>From the first look to the first day</span></a>
+  </section>
+  <section class="part rules">
+    <Marks kind="lanes" />
+    <div class="wrap rules__in">
+      <h2>Rules of the yard</h2>
+      <ol><li>Whoever falls gets a hand.</li><li>Whoever asks to play, plays.</li><li>Stop means stop, the first time.</li><li>Teachers may hop as well.</li></ol>
+    </div>
+  </section>
+  <section class="wrap part cost">
+    <h2>What it costs</h2>
+    <dl>{fees.map((fee) => <div><dt>{fee.name}</dt><dd>{fee.price}</dd></div>)}</dl>
+    <p>If a price is a problem, write one word to the office: “help”. Nobody else will hear of it.</p>
+  </section>
+</Layout>
+
+<script>
+  import { minutes, now } from '../lib/clock';
+  import { hops } from '../site.config';
+
+  const list = document.querySelector<HTMLElement>('#hop')!;
+  const squares = [...list.querySelectorAll<HTMLButtonElement>('button')];
+  const stone = list.querySelector<HTMLElement>('.hop__stone')!;
+  const line = document.querySelector<HTMLElement>('.hop__now')!;
+  let at = 0;
+  const lay = () => {
+    const box = squares[at].parentElement!;
+    stone.style.transform = `translate(${box.offsetLeft + box.offsetWidth - 46}px, ${box.offsetTop + 8}px)`;
+  };
+  const go = (index: number) => {
+    at = index;
+    squares.forEach((square, place) => square.setAttribute('aria-pressed', String(place === index)));
+    const hop = hops[index];
+    document.querySelector('.hop__time')!.textContent = hop.from;
+    document.querySelector('.hop__card h2')!.textContent = hop.name;
+    document.querySelector('.hop__text')!.textContent = hop.text;
+    lay();
+  };
+  squares.forEach((square, index) => {
+    square.addEventListener('click', () => go(index));
+    square.addEventListener('keydown', (event) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = squares[index + step];
+      next?.focus();
+      if (next) go(index + step);
+    });
+  });
+  document.querySelector('#throw')!.addEventListener('click', () => go((at + 1 + Math.floor(Math.random() * (squares.length - 1))) % squares.length));
+
+  const { day, minute } = now();
+  const passed = hops.filter((hop) => minutes(hop.from) <= minute);
+  const open = day >= 0 && day < 5 && minute >= minutes(hops[0].from) && minute < 16 * 60;
+  if (open) {
+    const from = passed[passed.length - 1].from;
+    hops.forEach((hop, index) => squares[index].classList.toggle('hop__here', hop.from === from));
+    line.textContent = `By your clock it is a school day and we are at ${hops.filter((hop) => hop.from === from).map((hop) => hop.name.toLowerCase()).join(' and ')}.`;
+    go(hops.findIndex((hop) => hop.from === from));
+  } else {
+    line.textContent = 'By your clock the gate is closed now. The squares stay outside all night.';
+    go(0);
+  }
+  new ResizeObserver(lay).observe(list);
+</script>
