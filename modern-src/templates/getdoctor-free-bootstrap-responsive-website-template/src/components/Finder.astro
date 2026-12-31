@@ -1,0 +1,90 @@
+---
+/*
+ * The start page's floor: one bundle of lines that splits towards six doors. Typing a word or
+ * pointing at a door makes its line stand out. The lines are decoration, the doors are links.
+ */
+import Sign from './Sign.astro';
+import { departments, floorName, site } from '../site.config';
+
+const count = departments.length;
+const row = 100 / count;
+const wide = departments.map((_, index) => {
+  const from = 34 + index * 5.5;
+  const to = row * index + row / 2;
+  const turn = 40 + (index < count / 2 ? index : count - 1 - index) * 9;
+  return { from, to, turn };
+});
+---
+
+<div data-finder>
+  <div class="grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.15fr_1fr]">
+    <h1>{site.hero.title}</h1>
+    <div>
+      <p class="max-w-lg text-xl">{site.hero.text}</p>
+      <div class="field mt-5 max-w-lg">
+        <label for="about">What is it about?</label>
+        <input id="about" type="search" autocomplete="off" placeholder="knee, rash, vaccination" aria-describedby="about-result about-note" />
+        <p id="about-result" class="min-h-7 font-semibold" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="floor mt-6 lg:mt-10" id="departments">
+    <svg class="floor__wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {departments.map((department, index) => <path data-line={department.id} stroke={`var(--${department.line})`} d={`M0 ${wide[index].from}H${wide[index].turn}L${wide[index].turn + 12} ${wide[index].to}H100`} />)}
+    </svg>
+    <svg class="floor__narrow" viewBox="0 0 60 600" preserveAspectRatio="none" aria-hidden="true">
+      {departments.map((department, index) => { const x = 50 - index * 8; const y = index * 100 + 50; return <path data-line={department.id} stroke={`var(--${department.line})`} d={`M${x} 0V${y - 12}Q${x} ${y} ${x + 6} ${y}H60`} />; })}
+    </svg>
+    <p class="floor__here" aria-hidden="true">You are here</p>
+    <ul class="floor__doors">
+      {
+        departments.map((department) => (
+          <li>
+            <a class="door" href={`/departments/${department.id}.html`} data-door={department.id} data-words={`${department.name} ${department.words}`.toLowerCase()} style={`--l:var(--${department.line})`}>
+              <span class="door__sign"><Sign id={department.id} class="h-8 w-8" /></span>
+              <span class="min-w-0"><span class="door__name">{department.name}</span><span class="door__text">{department.short}</span></span>
+              <span class="door__room">{department.room}<span class="sr-only">, {floorName(department.floor)}</span></span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p id="about-note" class="mt-4 text-muted">The search only points to a door, it is not medical advice. In an emergency call your local emergency number.</p>
+</div>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('[data-finder]');
+  if (finder) {
+    const input = finder.querySelector<HTMLInputElement>('#about')!;
+    const result = finder.querySelector<HTMLElement>('#about-result')!;
+    const doors = [...finder.querySelectorAll<HTMLAnchorElement>('[data-door]')];
+    const lines = [...finder.querySelectorAll<SVGPathElement>('[data-line]')];
+    let found: string[] = [];
+
+    const light = (ids: string[]) => {
+      for (const element of [...doors, ...lines]) {
+        const id = element.dataset.door ?? element.dataset.line ?? '';
+        element.toggleAttribute('data-off', ids.length > 0 && !ids.includes(id));
+        element.toggleAttribute('data-on', ids.includes(id));
+      }
+    };
+
+    input.addEventListener('input', () => {
+      const words = input.value.toLowerCase().split(/[^a-z’'-]+/).filter((word) => word.length > 2);
+      found = doors.filter((door) => words.some((word) => door.dataset.words!.split(/\s+/).some((own) => own.startsWith(word) || (word.length > 4 && word.startsWith(own) && own.length > 3)))).map((door) => door.dataset.door!);
+      light(found);
+      const names = found.map((id) => doors.find((door) => door.dataset.door === id)!.querySelector('.door__name')!.textContent);
+      result.textContent = !words.length ? '' : names.length ? `Follow the line to ${names.join(' or ')}.` : 'Not on our list. General practice is a good first door.';
+      if (words.length && !names.length) light(['general']);
+    });
+
+    for (const door of doors) {
+      door.addEventListener('pointerenter', () => light([door.dataset.door!]));
+      door.addEventListener('pointerleave', () => light(found));
+      door.addEventListener('focus', () => light([door.dataset.door!]));
+      door.addEventListener('blur', () => light(found));
+    }
+  }
+</script>

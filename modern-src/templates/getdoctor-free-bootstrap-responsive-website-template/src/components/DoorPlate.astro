@@ -1,0 +1,20 @@
+---
+/* A doctor as the plate beside the door: room, name, days. No portraits, the people are made up. */
+import { departments, floorName, type Doctor } from '../site.config';
+
+const { doctor, heading: Heading = 'h2' } = Astro.props as { doctor: Doctor; heading?: 'h2' | 'h3' };
+const department = departments.find((entry) => entry.id === doctor.department)!;
+const names = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const full = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+---
+
+<article class="plate" style={`--l:var(--${department.line})`}>
+  <p class="plate__room"><span class="sr-only">Room </span>{doctor.room}</p>
+  <div class="plate__who">
+    <Heading class="plate__name">{doctor.name}</Heading>
+    <p>{doctor.focus}</p>
+  </div>
+  <p class="plate__where text-muted"><a class="link" href={`/departments/${department.id}.html`}>{department.name}</a>, {floorName(department.floor).toLowerCase()}<br />Speaks {doctor.languages.join(' and ')}</p>
+  <p class="days"><span class="sr-only">In on {doctor.days.map((day) => full[day - 1]).join(', ')}</span>{names.map((name, index) => <span aria-hidden="true" data-in={doctor.days.includes(index + 1) ? '' : undefined}>{name}</span>)}</p>
+  <a class="btn plate__book" href={`/book.html?doctor=${doctor.id}`}>Book<span class="sr-only"> with {doctor.name}</span></a>
+</article>

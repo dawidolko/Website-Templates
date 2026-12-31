@@ -1,0 +1,48 @@
+---
+/* The plan of three floors. Choosing a department shows the way from the entrance to its room. */
+import { departments, floorName } from '../site.config';
+
+const rooms: Record<string, { x: number; y: number; route: string }> = {
+  general: { x: 250, y: 470, route: 'M70 640V590H305V566' },
+  children: { x: 560, y: 470, route: 'M70 640V590H615V566' },
+  heart: { x: 250, y: 270, route: 'M70 640V590H805V390H305V366' },
+  women: { x: 560, y: 270, route: 'M70 640V590H805V390H615V366' },
+  skin: { x: 250, y: 70, route: 'M70 640V590H805V190H305V166' },
+  joints: { x: 560, y: 70, route: 'M70 640V590H805V190H615V166' },
+};
+---
+
+<div class="grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_2fr]" data-plan>
+  <fieldset>
+    <legend class="mb-3 text-xl font-bold">Show me the way to</legend>
+    <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+      {departments.map((department, index) => (
+        <label class="choice" style={`--l:var(--${department.line})`}><input type="radio" name="way" value={department.id} checked={index === 1} /><span class="text-xl font-light tabular-nums">{department.room}</span><span class="font-bold">{department.name}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div>
+    <svg class="plan h-auto w-full" viewBox="0 0 900 680" aria-hidden="true">
+      {[0, 1, 2].map((floor) => { const y = 40 + (2 - floor) * 200; return (
+        <><rect x="20" y={y} width="860" height="180" rx="8" fill="none" stroke="var(--muted)" stroke-width="4" /><text x="44" y={y + 38} font-size="24" font-weight="800" fill="var(--ink)">{floorName(floor)}</text></>
+      ); })}
+      <g><rect x="760" y="50" width="100" height="560" rx="6" fill="var(--surface)" /><text x="810" y="90" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">Lift</text></g>
+      {departments.map((department) => <path class="route" data-route={department.id} d={rooms[department.id].route} stroke={`var(--${department.line})`} />)}
+      {departments.map((department) => { const room = rooms[department.id]; return (
+        <g data-room={department.id} style={`--l:var(--${department.line})`}><rect class="roomshape" x={room.x - 5} y={room.y - 12} width="180" height="106" rx="6" /><text x={room.x + 14} y={room.y + 44} font-size="46" font-weight="300" fill="var(--ink)">{department.room}</text><text x={room.x + 14} y={room.y + 76} font-size="19" font-weight="700" fill="var(--ink)">{department.name}</text></g>
+      ); })}
+      <g transform="translate(70 640)"><circle r="17" fill="var(--ink)" /><circle r="7" fill="var(--bg)" /><text x="30" y="8" font-size="21" font-weight="800" fill="var(--ink)">Entrance and desk</text></g>
+    </svg>
+    <p class="mt-4 text-xl font-semibold" role="status" data-way></p>
+  </div>
+</div>
+
+<script define:vars={{ ways: Object.fromEntries(departments.map((department) => [department.id, `${department.floor === 0 ? 'From the desk go straight ahead' : `From the desk go to the lift, up to the ${floorName(department.floor).toLowerCase()}`}, room ${department.room}. No steps on the way.`])) }}>
+  const plan = document.querySelector('[data-plan]');
+  const show = (id) => {
+    for (const part of plan.querySelectorAll('[data-route], [data-room]')) part.toggleAttribute('data-on', (part.dataset.route ?? part.dataset.room) === id);
+    plan.querySelector('[data-way]').textContent = ways[id];
+  };
+  plan.addEventListener('change', (event) => show(event.target.value));
+  show(plan.querySelector('input:checked').value);
+</script>

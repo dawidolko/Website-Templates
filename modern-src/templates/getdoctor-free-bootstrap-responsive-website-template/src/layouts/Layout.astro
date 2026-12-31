@@ -1,0 +1,49 @@
+---
+/* The frame of every page: head, saved colours, the sign board on top, the footer with hours. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { credit, site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top__row">
+        <a class="top__name" href="/index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M4 0h24a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Zm9 6v7H6v6h7v7h6v-7h7v-6h-7V6Z" fill-rule="evenodd"></path></svg><span class="pt-1">{site.name}</span></a>
+        <nav aria-label="Main">{site.nav.map((item) => <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>)}</nav>
+        <LookSwitch />
+        <a class="btn" href="/book.html" aria-current={current === '/book.html' ? 'page' : undefined}>Book a visit</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="mt-28 bg-surface">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-3">
+        <div><p class="text-2xl font-black tracking-tight">{site.name}</p><p class="mt-2 max-w-xs text-muted">Sample content. The clinic, its doctors and its fees are made up for this template.</p></div>
+        <dl class="grid content-start gap-1">{site.hours.map((entry) => <div class="flex justify-between gap-4 border-b border-line py-1.5"><dt>{entry.days}</dt><dd>{entry.time}</dd></div>)}</dl>
+        <div>
+          <address class="not-italic">{site.address.map((line) => <span class="block">{line}</span>)}<a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></address>
+          <p class="mt-4"><a class="link" href={credit.href}>{credit.text}</a><br /><a class="link" href="/CREDITS.txt">Font credits</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
