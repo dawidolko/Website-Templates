@@ -1,0 +1,76 @@
+---
+/*
+ * A cup as a cross-section. The layers are plain blocks behind the shape of the cup; the explorer
+ * on the start page moves them by changing their transform.
+ */
+import type { Layer } from '../site.config';
+
+interface Props {
+  layers: [Layer, number][];
+  small?: boolean;
+  id: string;
+}
+const { layers, small = false, id } = Astro.props;
+const colours: Record<Layer, string> = {
+  espresso: '#3a1a10',
+  coffee: '#5a2c18',
+  water: '#a9dbe6',
+  milk: '#f7dcc0',
+  foam: '#ffffff',
+  chocolate: '#7a4427',
+  ice: '#d8f1f7',
+  tea: '#c4632b',
+  mint: '#b9dc8f',
+  lemon: '#ffe98a',
+};
+const order: Layer[] = ['chocolate', 'ice', 'water', 'coffee', 'tea', 'espresso', 'milk', 'foam'];
+let base = 0;
+const placed = new Map(layers.map(([layer, part]) => [layer, { from: (base += part) - part, part }]));
+const list = small ? layers.map(([layer]) => layer) : order;
+---
+
+<svg class="cup" viewBox={small ? '0 0 100 80' : '0 0 460 400'} aria-hidden="true" data-cup={small ? undefined : ''}>
+  <defs>
+    <clipPath id={`${id}-inside`}>
+      {small ? <path d="M10 14h60l-5 38q-2 14-15 14H30Q17 66 15 52Z" /> : <path d="M34 60h270l-22 210q-7 62-68 62h-90q-61 0-68-62Z" />}
+    </clipPath>
+  </defs>
+  {
+    small ? (
+      <path d="M69 24h9q14 0 13 13t-17 13h-8" fill="none" stroke="currentColor" stroke-width="5" />
+    ) : (
+      <path d="M298 104h34q58 0 54 56t-72 56h-22" fill="none" stroke="var(--glass)" stroke-width="22" />
+    )
+  }
+  <g clip-path={`url(#${id}-inside)`}>
+    <rect width="100%" height="100%" fill={small ? 'transparent' : 'color-mix(in srgb, var(--glass) 28%, transparent)'}></rect>
+    {
+      list.map((layer) => {
+        const place = placed.get(layer);
+        const [top, height] = small ? [14, 52] : [60, 272];
+        return (
+          <rect
+            class="cup__layer"
+            data-layer={layer}
+            x="0"
+            y={top}
+            width={small ? 80 : 320}
+            height={height}
+            fill={colours[layer]}
+            style={`transform-origin:0 ${top + height}px;transform:translateY(${-((place?.from ?? 0) / 100) * height}px) scaleY(${(place?.part ?? 0) / 100})`}
+          />
+        );
+      })
+    }
+  </g>
+  {
+    small ? (
+      <path d="M10 14h60l-5 38q-2 14-15 14H30Q17 66 15 52Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+    ) : (
+      <>
+        <path d="M34 60h270l-22 210q-7 62-68 62h-90q-61 0-68-62Z" fill="none" stroke="var(--glass)" stroke-width="16" stroke-linejoin="round" />
+        <path d="M20 372h298" stroke="var(--glass)" stroke-width="22" stroke-linecap="round" />
+      </>
+    )
+  }
+</svg>

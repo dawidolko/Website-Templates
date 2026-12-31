@@ -1,0 +1,109 @@
+---
+/* The frame of every page: head, saved colours, header with the menu, footer with the hours. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top__row">
+        <a class="top__name" href="/index.html">{site.name}</a>
+        <p class="open-state" data-hours={JSON.stringify(site.hours.map((entry) => entry.open))}></p>
+        <nav class="top__nav" id="menu" aria-label="Main">
+          <ul>
+            {
+              site.nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <LookSwitch />
+        <button type="button" class="top__menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="mt-24 border-t-2 border-line">
+      <div class="wrap grid gap-x-12 gap-y-8 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p class="font-sign text-3xl">{site.name}</p>
+          <p class="mt-3 max-w-sm text-muted">Sample content. The shop, the prices and the address are made up for this template.</p>
+        </div>
+        <address class="not-italic">
+          {site.address.map((line) => <span class="block">{line}</span>)}
+          <a class="link mt-2 inline-block" href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <ul class="grid content-start gap-2">
+          <li><a class="link" href="/visit.html#hours">Opening hours</a></li>
+          <li><a class="link" href="/visit.html#table">Book a table</a></li>
+          <li><a class="link" href="/CREDITS.txt">Picture credits</a></li>
+          <li><a class="link" href={site.credit.href}>{site.credit.text}</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.top__menu');
+  const header = document.querySelector<HTMLElement>('.top');
+  const setMenu = (open: boolean) => {
+    header?.classList.toggle('menu-open', open);
+    button?.setAttribute('aria-expanded', String(open));
+    if (button) button.textContent = open ? 'Close' : 'Menu';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  button?.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header?.classList.contains('menu-open')) {
+      setMenu(false);
+      button?.focus();
+    }
+  });
+  header?.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && !header.contains(next)) setMenu(false);
+  });
+  matchMedia('(min-width: 48rem)').addEventListener('change', () => setMenu(false));
+
+  const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, '0')}:${hour % 1 ? '30' : '00'}`;
+  for (const place of document.querySelectorAll<HTMLElement>('[data-hours]')) {
+    const week: number[][] = JSON.parse(place.dataset.hours ?? '[]');
+    const now = new Date();
+    const hour = now.getHours() + now.getMinutes() / 60;
+    const today = week[now.getDay()] ?? [];
+    const isOpen = today.length === 2 && hour >= today[0] && hour < today[1];
+    let text = isOpen ? `Open until ${clock(today[1])}` : '';
+    for (let step = 0; !text && step < 8; step += 1) {
+      const day = week[(now.getDay() + step) % 7] ?? [];
+      if (day.length !== 2 || (step === 0 && hour >= day[0])) continue;
+      const name = new Date(now.getTime() + step * 864e5).toLocaleDateString('en-GB', { weekday: 'long' });
+      text = `Opens ${step === 0 ? 'today' : step === 1 ? 'tomorrow' : name} at ${clock(day[0])}`;
+    }
+    place.textContent = text;
+    place.dataset.open = String(isOpen);
+  }
+</script>

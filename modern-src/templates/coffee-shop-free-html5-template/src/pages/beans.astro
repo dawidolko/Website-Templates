@@ -1,0 +1,160 @@
+---
+/* The bean shop: filter by roast, choose size and grind, collect an order that is never sent. */
+import Bag from '../components/Bag.astro';
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+import hopper from '../assets/hopper.jpg';
+
+const profile = [['sweet', 'Sweet'], ['body', 'Heavy'], ['bright', 'Bright']] as const;
+---
+
+<Layout title={`Beans: ${site.name}`} description="Five sample coffees with their taste, a choice of size and grind, and an order list." current="/beans.html">
+  <div class="wrap pt-12 lg:pt-16">
+    <div class="grid items-end gap-8 lg:grid-cols-[1fr_22rem]">
+      <div>
+        <h1>Beans</h1>
+        <p class="mt-5 max-w-xl text-lg text-muted">Roasted on Monday, best from Thursday on. Choose how you brew and we grind to match.</p>
+        <fieldset class="mt-8" data-roast>
+          <legend class="mb-2 font-bold">Roast</legend>
+          <div class="flex flex-wrap gap-2">
+            {['All', 'Light', 'Medium', 'Dark'].map((roast, index) => (
+              <label class="chip"><input type="radio" name="roast" value={roast} checked={index === 0} />{roast}</label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <div class="blob aspect-[4/3] max-lg:hidden"><Shot src={hopper} alt="Dark beans in the clear hopper of a grinder" sizes="22rem" eager /></div>
+    </div>
+
+    <div class="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_22rem]">
+      <ul class="grid" data-beans data-currency={site.currency}>
+        {
+          site.beans.map((bean) => (
+            <li class="grid gap-x-8 gap-y-5 border-t-2 border-line py-8 sm:grid-cols-[9.5rem_1fr]" data-roast-of={bean.roast}>
+              <Bag bean={bean} class="w-36 sm:w-full" />
+              <form class="grid content-between gap-5" data-bean={bean.name} data-price={bean.price}>
+                <div class="flex flex-wrap justify-between gap-x-10 gap-y-4">
+                  <div>
+                    <h2 class="text-3xl lg:text-4xl">{bean.name}</h2>
+                    <p class="mt-2 font-bold">{bean.origin}, {bean.roast.toLowerCase()} roast</p>
+                    <p class="text-muted">{bean.taste}</p>
+                  </div>
+                  <dl class="grid w-48 content-start gap-1.5 text-[.95rem]">
+                    {profile.map(([key, label]) => (
+                      <div class="grid grid-cols-[4rem_1fr] items-center gap-2">
+                        <dt>{label}</dt>
+                        <dd><span class="sr-only">{bean[key]} of 5</span><span class="steps" aria-hidden="true">{[1, 2, 3, 4, 5].map((step) => <i data-on={step <= bean[key] ? '' : undefined} />)}</span></dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+                <div class="flex flex-wrap items-end gap-3">
+                  <div class="field w-28">
+                    <label for={`size-${bean.id}`}>Size</label>
+                    <span class="field__select">
+                      <select id={`size-${bean.id}`} name="size">
+                        {site.sizes.map((size) => <option value={size.factor}>{size.grams < 1000 ? `${size.grams} g` : `${size.grams / 1000} kg`}</option>)}
+                      </select>
+                    </span>
+                  </div>
+                  <div class="field w-46">
+                    <label for={`grind-${bean.id}`}>Grind</label>
+                    <span class="field__select">
+                      <select id={`grind-${bean.id}`} name="grind">{site.grinds.map((grind) => <option>{grind}</option>)}</select>
+                    </span>
+                  </div>
+                  <button class="btn" type="submit">Add <span class="sr-only">{bean.name}</span>&nbsp;<output data-out>{site.currency}{bean.price.toFixed(2)}</output></button>
+                </div>
+              </form>
+            </li>
+          ))
+        }
+      </ul>
+
+      <aside class="rounded-[2rem] bg-accent p-7 text-on-accent [--focus:var(--on-accent)] lg:sticky lg:top-6" aria-labelledby="order-title" data-order>
+        <h2 id="order-title" class="text-3xl lg:text-4xl">Your order</h2>
+        <p class="mt-3" data-none>No bags yet. Add one and it will wait here.</p>
+        <ul class="mt-4 grid" data-lines></ul>
+        <p class="mt-4 flex justify-between border-t-2 border-current pt-3 font-sign text-2xl" data-sum hidden><span>Together</span><span data-total></span></p>
+        <button type="button" class="btn mt-5 w-full" data-send disabled>Order for pick-up</button>
+        <p class="mt-3 text-[.95rem]" role="status" data-status>This is a template. The list stays on this page and no order is sent.</p>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  interface Line {
+    name: string;
+    detail: string;
+    price: number;
+    count: number;
+  }
+  const list = document.querySelector<HTMLElement>('[data-beans]');
+  const order = document.querySelector<HTMLElement>('[data-order]');
+  if (list && order) {
+    const part = (name: string) => order.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const money = (value: number) => `${list.dataset.currency}${value.toFixed(2)}`;
+    const lines: Line[] = [];
+    const say = (text: string) => (part('status').textContent = text);
+
+    const draw = () => {
+      part('lines').replaceChildren(
+        ...lines.map((line, index) => {
+          const row = document.createElement('li');
+          row.className = 'grid grid-cols-[1fr_auto] gap-x-3 border-t-2 border-current/30 py-3';
+          const name = document.createElement('span');
+          name.className = 'font-bold';
+          name.textContent = `${line.count} × ${line.name}`;
+          const price = document.createElement('span');
+          price.className = 'tabular-nums';
+          price.textContent = money(line.price * line.count);
+          const detail = document.createElement('span');
+          detail.textContent = line.detail;
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'link min-h-8 text-right';
+          remove.textContent = 'Remove';
+          remove.setAttribute('aria-label', `Remove ${line.name}, ${line.detail}`);
+          remove.addEventListener('click', () => {
+            lines.splice(index, 1);
+            draw();
+            say(`${line.name} removed.`);
+            (part('lines').querySelector('button') ?? list.querySelector('select'))?.focus();
+          });
+          row.append(name, price, detail, remove);
+          return row;
+        }),
+      );
+      part('none').hidden = lines.length > 0;
+      part('sum').hidden = lines.length === 0;
+      (part('send') as HTMLButtonElement).disabled = lines.length === 0;
+      part('total').textContent = money(lines.reduce((sum, line) => sum + line.price * line.count, 0));
+    };
+
+    const priceOf = (form: HTMLFormElement) => Number(form.dataset.price) * Number(new FormData(form).get('size'));
+    list.addEventListener('change', (event) => {
+      const form = (event.target as HTMLElement).closest('form');
+      if (form) form.querySelector('[data-out]')!.textContent = money(priceOf(form));
+    });
+    list.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.target as HTMLFormElement;
+      const size = form.querySelector<HTMLSelectElement>('[name="size"]')!;
+      const detail = `${size.selectedOptions[0].text}, ${String(new FormData(form).get('grind')).toLowerCase()}`;
+      const name = form.dataset.bean ?? '';
+      const same = lines.find((line) => line.name === name && line.detail === detail);
+      if (same) same.count += 1;
+      else lines.push({ name, detail, price: priceOf(form), count: 1 });
+      draw();
+      say(`${name}, ${detail}, added.`);
+    });
+    part('send').addEventListener('click', () => say('All set, but nothing was sent: this is a template. Connect your own shop here.'));
+
+    document.querySelector('[data-roast]')?.addEventListener('change', (event) => {
+      const roast = (event.target as HTMLInputElement).value;
+      for (const row of list.querySelectorAll<HTMLElement>('[data-roast-of]')) row.hidden = roast !== 'All' && row.dataset.roastOf !== roast;
+    });
+  }
+</script>

@@ -1,0 +1,111 @@
+---
+/* The menu: filters by group and by diet, one list per group. */
+import Cup from '../components/Cup.astro';
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+import flatwhite from '../assets/flatwhite.jpg';
+import iced from '../assets/iced.jpg';
+
+const groups = Object.entries(site.groups);
+---
+
+<Layout title={`Menu: ${site.name}`} description="Coffee, tea, cold drinks and things from the oven, with filters for diets." current="/menu.html">
+  <div class="wrap pt-12 lg:pt-16" data-menu>
+    <div class="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+      <h1>Menu</h1>
+      <p class="max-w-sm text-lg text-muted lg:pb-3">Oat or soy milk costs nothing extra. Tell us about allergies, the kitchen is small and shares its tools.</p>
+    </div>
+
+    <form class="mt-10 grid gap-5 lg:grid-cols-[auto_1fr] lg:gap-10" aria-label="Filter the menu">
+      <fieldset>
+        <legend class="mb-2 font-bold">Show</legend>
+        <div class="flex flex-wrap gap-2">
+          {[['all', 'Everything'], ...groups].map(([value, label], index) => (
+            <label class="chip"><input type="radio" name="group" value={value} checked={index === 0} />{label}</label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="mb-2 font-bold">Only</legend>
+        <div class="flex flex-wrap gap-2">
+          {Object.entries(site.diets).map(([value, label]) => (
+            <label class="chip"><input type="checkbox" name="diet" value={value} />{label}</label>
+          ))}
+        </div>
+      </fieldset>
+    </form>
+    <p class="mt-5 text-muted" role="status" data-count>{site.items.length} things on the menu</p>
+
+    {
+      groups.map(([group, label], index) => (
+        <section class="mt-14" data-group={group}>
+          <div class="grid gap-8 lg:grid-cols-[18rem_1fr] lg:gap-14">
+            <div>
+              <h2 class="lg:sticky lg:top-8">{label}</h2>
+              {index === 0 && <div class="blob mt-24 hidden aspect-square lg:block"><Shot src={flatwhite} alt="A red cup of flat white beside a croissant" sizes="18rem" /></div>}
+              {group === 'cold' && <div class="blob mt-8 hidden aspect-[4/3] lg:block"><Shot src={iced} alt="Iced coffee with lemon on a cafe table" sizes="18rem" /></div>}
+            </div>
+            <ul>
+              {site.items
+                .filter((item) => item.group === group)
+                .map((item, row) => (
+                  <li class="grid grid-cols-[3.25rem_1fr_auto] items-center gap-x-4 border-t-2 border-line py-4 sm:gap-x-6" data-diet={item.diet.join(' ')}>
+                    <span class="w-13">{item.layers ? <Cup id={`${group}-${row}`} layers={item.layers} small /> : <svg viewBox="0 0 100 80" class="w-full" aria-hidden="true"><circle cx="44" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="5" /><circle cx="44" cy="40" r="18" fill="var(--pop)" /></svg>}</span>
+                    <div>
+                      <h3>{item.name}</h3>
+                      <p class="text-muted">{item.text}</p>
+                      <p class="text-[.95rem]">{item.diet.filter((diet) => diet !== 'no-nuts').map((diet, index) => (index ? site.diets[diet].toLowerCase() : site.diets[diet])).join(', ')}</p>
+                    </div>
+                    <p class="font-sign text-2xl tabular-nums sm:text-3xl">{site.currency}{item.price.toFixed(2)}</p>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+    <div class="mt-14 rounded-[2rem] bg-accent p-8 text-on-accent" data-empty hidden>
+      <p class="font-sign text-3xl">Nothing fits all of that.</p>
+      <p class="mt-2">Take one filter off, or ask at the bar. We can often change a recipe.</p>
+      <button type="button" class="btn mt-5" data-reset>Clear the filters</button>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const form = menu?.querySelector('form');
+  if (menu && form) {
+    const count = menu.querySelector<HTMLElement>('[data-count]')!;
+    const empty = menu.querySelector<HTMLElement>('[data-empty]')!;
+    const apply = () => {
+      const values = new FormData(form);
+      const group = String(values.get('group'));
+      const diets = values.getAll('diet').map(String);
+      let total = 0;
+      for (const section of menu.querySelectorAll<HTMLElement>('[data-group]')) {
+        let shown = 0;
+        for (const row of section.querySelectorAll<HTMLElement>('[data-diet]')) {
+          const own = (row.dataset.diet ?? '').split(' ');
+          row.hidden = !diets.every((diet) => own.includes(diet));
+          if (!row.hidden) shown += 1;
+        }
+        section.hidden = shown === 0 || (group !== 'all' && section.dataset.group !== group);
+        if (!section.hidden) total += shown;
+      }
+      count.textContent = total === 1 ? '1 thing on the menu' : `${total} things on the menu`;
+      empty.hidden = total > 0;
+    };
+    form.addEventListener('change', apply);
+    menu.querySelector('[data-reset]')?.addEventListener('click', () => {
+      form.reset();
+      apply();
+      form.querySelector('input')?.focus();
+    });
+    const wanted = location.hash.slice(1);
+    const radio = form.querySelector<HTMLInputElement>(`input[name="group"][value="${CSS.escape(wanted)}"]`);
+    if (radio) radio.checked = true;
+    apply();
+  }
+</script>

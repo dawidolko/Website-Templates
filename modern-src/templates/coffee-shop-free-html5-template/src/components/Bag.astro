@@ -1,0 +1,31 @@
+---
+/* A bag of beans. Its colour and pattern come from the bean in site.config.ts. */
+const { bean, class: className } = Astro.props;
+const fills: Record<string, [string, string, string]> = {
+  brand: ['#0c5643', '#ffd84f', '#eefaf1'],
+  accent: ['#ff9fb2', '#b0143a', '#3d0c1b'],
+  pop: ['#ffd84f', '#e8663c', '#3a2408'],
+  ink: ['#1c3a5e', '#9fd6ea', '#eef6ff'],
+  surface: ['#cdbff2', '#4a2d8f', '#24124f'],
+};
+const [paper, shape, text] = fills[bean.colour];
+const id = `bag-${bean.id}`;
+const lines = bean.name.split(' ');
+---
+
+<svg viewBox="0 0 220 300" class={className} role="img" aria-label={`Bag of ${bean.name}`}>
+  <defs><clipPath id={id}><path d="M22 34 198 34 206 280Q206 290 196 290H24Q14 290 14 280Z"></path></clipPath></defs>
+  <g clip-path={`url(#${id})`}>
+    <rect width="220" height="300" fill={paper}></rect>
+    {bean.shape === 'sun' && <><circle cx="110" cy="262" r="62" fill={shape} />{Array.from({ length: 13 }, (_, i) => <path d="M110 176v-22" stroke={shape} stroke-width="9" stroke-linecap="round" transform={`rotate(${-90 + i * 15} 110 262)`} />)}</>}
+    {bean.shape === 'hills' && <><path d="M0 230q50-56 108-14t112-18v120H0Z" fill={shape} /><path d="M0 262q70-40 130-6t90-10v60H0Z" fill={text} opacity=".85" /></>}
+    {bean.shape === 'stripes' && [0, 1, 2, 3, 4].map((i) => <rect x="0" y={176 + i * 25} width="220" height="12" fill={shape} />)}
+    {bean.shape === 'rain' && Array.from({ length: 24 }, (_, i) => <path d="m0 0-9 24" stroke={shape} stroke-width="7" stroke-linecap="round" transform={`translate(${28 + (i % 6) * 34 + (Math.floor(i / 6) % 2) * 14} ${172 + Math.floor(i / 6) * 32})`} />)}
+    {bean.shape === 'moon' && <><circle cx="110" cy="226" r="46" fill={shape} /><circle cx="130" cy="212" r="42" fill={paper} /></>}
+    <rect y="34" width="220" height="26" fill="#000" opacity=".12"></rect>
+  </g>
+  <path d="M18 12h184v26H18z" fill={text}></path>
+  <text x="110" y={lines.length > 1 ? 100 : 116} text-anchor="middle" fill={text} font-family="Bagel Fat One" font-size="33">
+    {lines.map((word: string, index: number) => <tspan x="110" dy={index ? 33 : 0}>{word}</tspan>)}
+  </text>
+</svg>
