@@ -1,0 +1,56 @@
+---
+/* The whole page goes down through the wall: today, 1998, 1974, 1936, 1891. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Tear from '../components/Tear.astro';
+import Layout from '../layouts/Layout.astro';
+import { rooms } from '../lib/rooms';
+import { site } from '../site.config';
+
+const kinds = [['find', 'Find out what is there'], ['strip', 'Open one strip'], ['whole', 'Uncover the whole wall']];
+---
+
+<Layout>
+  <section id="wall" aria-labelledby="title">
+    <div class="wrap intro"><h1 id="title">There is another wall behind this one</h1><p>We take paint off old rooms, one coat at a time, until somebody says stop. Go on, scrape.</p></div>
+    <div class="wall" data-wall>{[5, 4, 3, 2, 1, 0].map((coat) => <canvas data-coat={coat} aria-hidden="true"></canvas>)}</div>
+    <div class="wrap tools"><fieldset><legend>Scrape down to</legend>{site.layers.map((layer, index) => <label><input type="radio" name="year" value={index + 1} checked={index === 4} /><span>{layer.year}</span></label>)}</fieldset><p data-layer role="status"></p><div class="tools__do"><button type="button" class="btn" data-patch>Open a patch</button><button type="button" class="link" data-over>Paint it over</button></div><p class="sr-only" role="status" data-told></p></div>
+  </section>
+
+  <Tear coat={1} from="bg" seed={3} />
+  <section class="era era--1998" id="rooms"><div class="wrap part rooms">
+    <h2>Three rooms, before and after</h2>
+    <div class="rooms__pick"><fieldset><legend class="sr-only">Room</legend>{site.rooms.map((room, index) => <label><input type="radio" name="room" value={room.id} checked={!index} /><span>{room.name}</span></label>)}</fieldset></div>
+    <div class="rooms__see"><div class="pair" data-pair>{site.rooms.map((room, index) => <div data-room={room.id} hidden={index > 0}><svg viewBox="0 0 900 520" role="img" aria-label={`${room.name}, left as it is now, right as we found it`}><g set:html={rooms[room.id](false)} /></svg><svg class="pair__now" viewBox="0 0 900 520" aria-hidden="true"><g set:html={rooms[room.id](true)} /></svg></div>)}<i></i></div>
+      <div class="pair__set"><label for="line">Move the line</label><input type="range" id="line" min="0" max="100" value="62" /></div></div>
+    {site.rooms.map((room, index) => <p class="rooms__text" data-room={room.id} hidden={index > 0}><b>{room.time}</b>{room.text}</p>)}
+  </div></section>
+
+  <Tear coat={2} from="s1" seed={5} />
+  <section class="era era--1974" id="sum"><div class="wrap part sum">
+    <div class="sum__ask"><h2>How long will your wall take?</h2>
+      <div class="slide"><label for="metres">Wall</label><output for="metres" data-metres></output><input type="range" id="metres" min="2" max="40" value="14" /></div>
+      <div class="slide"><label for="coats">Coats of paint, a guess is fine</label><output for="coats" data-coats></output><input type="range" id="coats" min="1" max="12" value="6" /></div>
+      <label class="tick"><input type="checkbox" id="papered" /> There is wallpaper in between, it comes off faster</label>
+      <fieldset class="kinds"><legend>What should we do?</legend>{kinds.map(([id, label], index) => <label><input type="radio" name="kind" value={id} checked={index === 2} /><span>{label}</span></label>)}</fieldset></div>
+    <div class="sum__say"><div data-scale></div><div role="status"><p class="sum__big"><span data-days></span></p><p class="sum__price" data-price></p><p data-why></p></div><p><a class="btn" href="#write">Ask us to look at it</a></p></div>
+  </div></section>
+
+  <Tear coat={4} from="s2" seed={8} />
+  <section class="era era--1936" id="self"><div class="wrap part"><h2>Look behind your own paint</h2><ol class="steps">{site.steps.map((step, index) => <li style={`--n:${index}`}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol></div></section>
+
+  <Tear coat={5} from="s3" seed={11} />
+  <section class="era era--1891" id="people"><div class="wrap part last">
+    <div><h2>Three people and one very long ladder</h2><ul class="people">{site.people.map((person) => <li><h3>{person.name}</h3><p>{person.text}</p></li>)}</ul></div>
+    <div id="write" class="write"><h2 class="write__title">Show us your wall</h2><p>The first look costs nothing if we can reach you by train. <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>, <a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+      <DemoForm button="Send it" label="Show us your wall" done="Hanne would now look up the next train to you. This is a template, so nothing was sent.">
+        <Field id="built" label="Year the house was built" type="number" min="1500" max="2026" hint="A guess is fine." />
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address for the answer." />
+        <Field id="note" label="Your wall" type="textarea" required data-missing="Which room is it, and what do you hope to find?" />
+      </DemoForm></div>
+  </div></section>
+</Layout>
+
+<script>
+  import '../lib/start';
+</script>

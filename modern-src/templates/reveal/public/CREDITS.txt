@@ -1,0 +1,14 @@
+PICTURES
+None from outside. The wall with its patterns and the three rooms are drawn in code for this template. Licence: MIT.
+
+FONTS
+Hanken Grotesk, copyright 2021 The Hanken Grotesk Project Authors.
+Shrikhand, copyright 2015 Jonny Pinhorn.
+Limelight, copyright 2011 Sorkin Type Co.
+Elsie Swash Caps, copyright 2010 to 2012 Alejandro Inler, reserved font name "Elsie".
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The workshop, its rooms, its people and the prices are made up. The note about lead in old paint is real.

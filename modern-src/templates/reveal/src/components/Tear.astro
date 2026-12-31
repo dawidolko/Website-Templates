@@ -1,0 +1,15 @@
+---
+/* A torn edge: the colour of the part above hangs over a strip of the old wall below. */
+interface Props { coat: number; from: string; seed: number }
+const { coat, from, seed } = Astro.props;
+let turn = seed * 7919;
+const next = () => ((turn = (turn * 16807) % 2147483647) - 1) / 2147483646;
+let edge = 'M0 0H1600V26';
+for (let x = 1600; x > 0; x -= 6 + next() * 26) edge += `L${x.toFixed(0)} ${(20 + Math.sin(x / 130 + seed) * 11 + next() * 13).toFixed(1)}`;
+edge += 'L0 24z';
+---
+
+<div class="tear" aria-hidden="true">
+  <canvas data-strip={coat}></canvas>
+  <svg viewBox="0 0 1600 50" preserveAspectRatio="none"><path d={edge} fill="var(--rim)" transform="translate(0 4)" /><path d={edge} style={`fill:var(--${from})`} /></svg>
+</div>
