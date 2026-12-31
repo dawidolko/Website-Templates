@@ -2,7 +2,7 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 18 are done, 50 are left.
+170 old templates come down to 68 new ones. 24 are done, 44 are left.
 
 ## Batch 1: done
 
@@ -75,16 +75,16 @@ Five short pages, so one larger blog fits in. Covers 28 old templates.
 - [x] Next (56), Glips (114)
 - [x] Dreamy (105), Drifting (106), Grass Stains (116), Greenery (118), Lazydays (127), Metropolis (131), Missunderstood (132), Thin Green Line (162), Zenlike (169)
 
-## Batch 8: panels and apps
+## Batch 8: panels and apps, done
 
 Two dashboards with other jobs than the stockroom. Covers 17 old templates.
 
-- [ ] Dream (28), Hybrid (38), Insight (43), Matrix Admin (48)
-- [ ] SB Admin (144), SB Admin 1.0.2 (156)
-- [ ] Mobile App (52), Brand (90), Clouds (96), Line (129), SmartApp (151)
-- [ ] Foodz (26), Mobile App One Page (53)
-- [ ] Cloud Hosting (14), Speed Hosting (65), iData Hosting (123)
-- [ ] Fiber Hosting (110)
+- [x] Dream (28), Hybrid (38), Insight (43), Matrix Admin (48)
+- [x] SB Admin (144), SB Admin 1.0.2 (156)
+- [x] Mobile App (52), Brand (90), Clouds (96), Line (129), SmartApp (151)
+- [x] Foodz (26), Mobile App One Page (53)
+- [x] Cloud Hosting (14), Speed Hosting (65), iData Hosting (123)
+- [x] Fiber Hosting (110)
 
 ## Batch 9: companies, first part
 
