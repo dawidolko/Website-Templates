@@ -94,6 +94,9 @@
         <div id="title">
           {% if home %}<h1>{{ site.title | default: site.github.repository_name }}</h1>{% else %}<p class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title | default: site.github.repository_name }}</a></p>{% endif %}
           <p>{{ site.description | default: site.github.project_tagline }}</p>
+          {%- if home %}
+          <p><a href="#new-versions">See the new versions</a> or <a href="#the-templates">the full list</a></p>
+          {%- endif %}
           <hr>
           <span class="credits left">Project maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a></span>
           <span class="credits right">Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/dawidolko">dawidolko</a></span>
@@ -104,7 +107,11 @@
         {%- assign before = body | split: "<!-- templates:start -->" -%}
         {%- if home and before.size > 1 -%}
         {%- assign after = before[1] | split: "<!-- templates:end -->" %}
-        {{ before[0] }}
+        {%- assign top = before[0] | split: "<!-- new:start -->" -%}
+        {%- assign rest = top[1] | split: "<!-- new:end -->" %}
+        {{ top[0] }}
+        {% include library-new.html %}
+        {{ rest[1] }}
         {% include library.html %}
         {{ after[1] | replace: "<table", '<table tabindex="0"' }}
         {%- else %}

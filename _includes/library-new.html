@@ -1,0 +1,24 @@
+{%- comment -%} The new versions near the top of the home page, with the line that says how many are ready. Old templates of one family share one new version, so 170 rows need fewer. Everything comes from _data/templates.json. {%- endcomment -%}
+{%- assign rows = site.data.templates.templates -%}
+{%- assign renewed = rows | where_exp: "item", "item.modern" -%}
+{%- assign families = rows | map: "family" | compact | uniq -%}
+{%- assign single = rows | where_exp: "item", "item.family == nil" -%}
+{%- assign planned = families.size | plus: single.size -%}
+{%- assign covered = 0 -%}
+{%- for item in renewed -%}
+  {%- if item.family -%}{%- assign share = rows | where: "family", item.family -%}{%- assign covered = covered | plus: share.size -%}{%- else -%}{%- assign covered = covered | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+<div class="library">
+  <p class="library__ready"><strong>{{ renewed.size }} of {{ planned }}</strong> new versions are ready. They stand for {{ covered }} of the {{ rows.size }} old templates, because templates of the same kind share one. <a href="#the-templates">Go to the full list</a></p>
+  <ul class="library__new">
+    {%- for item in renewed %}
+    <li>
+      <a class="library__shot" href="/modern/{{ item.slug }}/" tabindex="-1" aria-hidden="true"><img src="/assets/modern/{{ item.slug }}.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+      <h4>{{ item.modern.name }}</h4>
+      <p class="library__stack">{{ item.modern.stack }}, instead of {{ item.name }}</p>
+      <p>{{ item.modern.text }}</p>
+      <p class="library__pair"><a class="library__go" href="/modern/{{ item.slug }}/">New version<span class="library__sr">: {{ item.modern.name }}</span></a> <a href="/{{ item.slug }}/">Old version<span class="library__sr">: {{ item.name }}</span></a> <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/{{ item.slug }}">Source<span class="library__sr"> of {{ item.modern.name }}</span></a></p>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

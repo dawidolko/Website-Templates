@@ -6,13 +6,12 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { categories, covered, planned, renewed, templates } from './list.mjs';
+import { root } from './server.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const live = 'https://templateswebsite.dawidolko.pl';
 const limit = 3 * 1024 * 1024;
 const problems = [];
-const { categories, templates } = JSON.parse(readFileSync(join(root, '_data', 'templates.json'), 'utf8'));
 const walk = (folder) => readdirSync(folder, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(join(folder, entry.name)) : [join(folder, entry.name)]));
 
 const seen = new Set();
@@ -24,6 +23,8 @@ for (const template of templates) {
   if (template.modern && !existsSync(join(root, 'modern', template.slug, 'index.html'))) problems.push(`${template.slug}: the new version is not built`);
   if (template.modern && !existsSync(join(root, 'assets', 'modern', `${template.slug}.webp`))) problems.push(`${template.slug}: the preview is missing`);
 }
+
+for (const template of renewed) if (renewed.some((other) => other !== template && template.family && other.family === template.family)) problems.push(`${template.slug}: its family has two new versions`);
 
 const pages = new Map();
 const read = (file) => pages.get(file) ?? pages.set(file, readFileSync(file, 'utf8')).get(file);
@@ -80,5 +81,5 @@ if (process.argv.includes('--live')) {
 }
 
 for (const problem of problems) console.log(problem);
-console.log(`${templates.length} rows, ${templates.filter((template) => template.modern).length} new versions, ${links} addresses, ${problems.length} problems`);
+console.log(`${templates.length} rows, ${renewed.length} of ${planned} new versions for ${covered} old templates, ${links} addresses, ${problems.length} problems`);
 process.exit(problems.length ? 1 : 0);

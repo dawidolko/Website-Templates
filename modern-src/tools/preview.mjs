@@ -2,17 +2,15 @@
  * Takes the small pictures of the new versions for README.md and the home page and puts them in
  * assets/modern. Usage: node tools/preview.mjs [slug ...]
  */
-import { mkdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { serve } from './server.mjs';
+import { renewed } from './list.mjs';
+import { root, serve } from './server.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const { templates } = JSON.parse(readFileSync(join(root, '_data', 'templates.json'), 'utf8'));
 const wanted = process.argv.slice(2);
-const slugs = templates.filter((template) => template.modern && (!wanted.length || wanted.includes(template.slug))).map((template) => template.slug);
+const slugs = renewed.filter((template) => !wanted.length || wanted.includes(template.slug)).map((template) => template.slug);
 const folder = join(root, 'assets', 'modern');
 mkdirSync(folder, { recursive: true });
 

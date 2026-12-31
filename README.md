@@ -8,57 +8,13 @@
 
 **Website Templates** is a collection of 170 free, editable HTML templates — portfolios, business sites, blogs, shops, agencies, restaurants, photography and more. Every one of them is checked in whole, and every one has a working preview: the whole repository is published through GitHub Pages, so a template can be opened and judged before it is downloaded.
 
-There is nothing to install and nothing to build. Each directory is a complete static site: open its `index.html`, or click its live example in the table below.
+A second set is growing next to them in `modern/`: the same kinds of site, designed again and written with Astro, Tailwind CSS 4 and TypeScript. Each has light and dark, three palettes to choose from, and works on a phone, by keyboard and with a screen reader. The old ones stay exactly as they are.
 
-A second set is growing next to them in `modern/`: the same kinds of site, designed again on present-day tools. Each has light and dark, three palettes to choose from, and works on a phone, by keyboard and with a screen reader. The old ones stay exactly as they are. [Compare the old and the new](#the-templates).
+## New Versions
 
-![HTML5](https://img.shields.io/badge/HTML5-170%20templates-E34F26?logo=html5&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-responsive-7952B3?logo=bootstrap&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-editable-1572B6?logo=css3&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-every%20template%20live-222222?logo=githubpages&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
+<!-- new:start -->
 
-**Browse them all:** [templateswebsite.dawidolko.pl](https://templateswebsite.dawidolko.pl/)
-
-**[Live site](https://templateswebsite.dawidolko.pl/)** · [Screenshots](#screenshots)
-
-## What Is Here
-
-- **Every template previewable**: the whole collection is served by GitHub Pages, so the table below links to a running page rather than a screenshot.
-- **Complete sites, not fragments**: each directory holds its own markup, stylesheets, scripts and images, and works when opened on its own.
-- **Responsive throughout**: the collection is built around Bootstrap and hand-written responsive CSS.
-- **Old and new side by side**: where a new version exists, both links stand in one row. The new ones load nothing from other servers and name every picture and font in a `CREDITS.txt`.
-- **Free to edit**: take a directory, change the content and the palette, and publish it. No template needs a licence key, and the old ones have no build step.
-- **Categorised by purpose**: portfolios, agencies, shops, restaurants, education, health, real estate, photography and one-page landings.
-
-## Using a Template
-
-```bash
-git clone https://github.com/dawidolko/Website-Templates.git
-cd Website-Templates/<template-name>
-open index.html          # or serve the directory
-```
-
-Copy the single directory you want into your own project — nothing in a template depends on the rest of the repository.
-
-The new versions are ready to use as well: copy one directory from `modern/` to any static host. To change the texts, colours or pages, work in its source:
-
-```bash
-cd Website-Templates/modern-src
-npm install
-npm run dev --workspace templates/<template-name>    # texts and palettes: src/site.config.ts
-npm run build -- <template-name>                     # writes modern/<template-name>
-```
-
-Templates with a working calendar, form or dashboard (marked with React, Vue or Svelte) load script modules, which a browser allows only from a server. Open those through a host or `npx serve`, not by a double click.
-
-## The Templates
-
-<!-- templates:start -->
-
-The old templates stay as they were made. Next to them grows a second set: the same kinds of site, designed again and written with Astro, Tailwind CSS 4 and TypeScript. There are 12 new versions so far, and because near-duplicates share one, they stand for 35 of the 170 old templates. Both are live, so open the two and take the one you like.
-
-### New versions
+**12 of 68 new versions are ready.** They stand for 35 of the 170 old templates, because templates of the same kind share one.
 
 <table>
 <tr>
@@ -146,6 +102,58 @@ A walking blog where every walk is a piece of one green line, with photos under 
 </td>
 </tr>
 </table>
+
+<!-- new:end -->
+
+Every old template and its new version stand in one row in [the full list](#the-templates).
+
+There is nothing to install and nothing to build. Each directory is a complete static site: open its `index.html`, or click its live example in the list below.
+
+![HTML5](https://img.shields.io/badge/HTML5-170%20templates-E34F26?logo=html5&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-responsive-7952B3?logo=bootstrap&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-editable-1572B6?logo=css3&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-every%20template%20live-222222?logo=githubpages&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+**Browse them all:** [templateswebsite.dawidolko.pl](https://templateswebsite.dawidolko.pl/)
+
+**[Live site](https://templateswebsite.dawidolko.pl/)** · [Screenshots](#screenshots)
+
+## What Is Here
+
+- **Every template previewable**: the whole collection is served by GitHub Pages, so the list below links to a running page rather than a screenshot.
+- **Complete sites, not fragments**: each directory holds its own markup, stylesheets, scripts and images, and works when opened on its own.
+- **Responsive throughout**: the collection is built around Bootstrap and hand-written responsive CSS.
+- **Old and new side by side**: where a new version exists, both links stand in one row. The new ones load nothing from other servers and name every picture and font in a `CREDITS.txt`.
+- **Free to edit**: take a directory, change the content and the palette, and publish it. No template needs a licence key, and the old ones have no build step.
+- **Categorised by purpose**: portfolios, agencies, shops, restaurants, education, health, real estate, photography and one-page landings.
+
+## Using a Template
+
+```bash
+git clone https://github.com/dawidolko/Website-Templates.git
+cd Website-Templates/<template-name>
+open index.html          # or serve the directory
+```
+
+Copy the single directory you want into your own project — nothing in a template depends on the rest of the repository.
+
+The new versions are ready to use as well: copy one directory from `modern/` to any static host. To change the texts, colours or pages, work in its source:
+
+```bash
+cd Website-Templates/modern-src
+npm install
+npm run dev --workspace templates/<template-name>    # texts and palettes: src/site.config.ts
+npm run build -- <template-name>                     # writes modern/<template-name>
+```
+
+Templates with a working calendar, form or dashboard (marked with React, Vue or Svelte) load script modules, which a browser allows only from a server. Open those through a host or `npx serve`, not by a double click.
+
+## The Templates
+
+<!-- templates:start -->
+
+The old templates stay as they were made. Where the new version is ready, both are live, so open the two and take the one you like.
 
 ### Restaurants and cafés
 
@@ -263,16 +271,16 @@ A walking blog where every walk is a piece of one green line, with photos under 
 
 | No. | Template | Old version | New version | Built with | Preview |
 | --- | --- | --- | --- | --- | --- |
+| 105 | **Dreamy**<br>dreamy | [open the old one](https://templateswebsite.dawidolko.pl/dreamy/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/)<br>shared with Thin Green Line | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
+| 106 | **Drifting**<br>drifting | [open the old one](https://templateswebsite.dawidolko.pl/drifting/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/)<br>shared with Thin Green Line | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
+| 116 | **Grass Stains**<br>grass-stains | [open the old one](https://templateswebsite.dawidolko.pl/grass-stains/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/)<br>shared with Thin Green Line | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
+| 118 | **Greenery**<br>greenery | [open the old one](https://templateswebsite.dawidolko.pl/greenery/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/)<br>shared with Thin Green Line | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
+| 127 | **Lazydays**<br>lazydays | [open the old one](https://templateswebsite.dawidolko.pl/lazydays/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/)<br>shared with Thin Green Line | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
+| 131 | **Metropolis**<br>metropolis | [open the old one](https://templateswebsite.dawidolko.pl/metropolis/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/)<br>shared with Thin Green Line | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
+| 132 | **Missunderstood**<br>missunderstood | [open the old one](https://templateswebsite.dawidolko.pl/missunderstood/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/)<br>shared with Thin Green Line | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
 | 153 | **Clean Blog**<br>startbootstrap-clean-blog-1.0.2 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-clean-blog-1.0.2/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/"><img src="assets/modern/startbootstrap-clean-blog-1.0.2.webp" alt="" width="160"></a> |
 | 162 | **Thin Green Line**<br>thin-green-line | [open the old one](https://templateswebsite.dawidolko.pl/thin-green-line/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
-| 105 | **Dreamy**<br>dreamy | [open the old one](https://templateswebsite.dawidolko.pl/dreamy/) | [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/), shared with Thin Green Line | Astro | |
-| 106 | **Drifting**<br>drifting | [open the old one](https://templateswebsite.dawidolko.pl/drifting/) | [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/), shared with Thin Green Line | Astro | |
-| 116 | **Grass Stains**<br>grass-stains | [open the old one](https://templateswebsite.dawidolko.pl/grass-stains/) | [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/), shared with Thin Green Line | Astro | |
-| 118 | **Greenery**<br>greenery | [open the old one](https://templateswebsite.dawidolko.pl/greenery/) | [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/), shared with Thin Green Line | Astro | |
-| 127 | **Lazydays**<br>lazydays | [open the old one](https://templateswebsite.dawidolko.pl/lazydays/) | [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/), shared with Thin Green Line | Astro | |
-| 131 | **Metropolis**<br>metropolis | [open the old one](https://templateswebsite.dawidolko.pl/metropolis/) | [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/), shared with Thin Green Line | Astro | |
-| 132 | **Missunderstood**<br>missunderstood | [open the old one](https://templateswebsite.dawidolko.pl/missunderstood/) | [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/), shared with Thin Green Line | Astro | |
-| 169 | **Zenlike**<br>zenlike | [open the old one](https://templateswebsite.dawidolko.pl/zenlike/) | [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/), shared with Thin Green Line | Astro | |
+| 169 | **Zenlike**<br>zenlike | [open the old one](https://templateswebsite.dawidolko.pl/zenlike/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/thin-green-line/)<br>shared with Thin Green Line | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="" width="160"></a> |
 | 109 | **Extent**<br>extent | [open the old one](https://templateswebsite.dawidolko.pl/extent/) | planned | | |
 | 119 | **Gunmetal**<br>gunmetal-portal | [open the old one](https://templateswebsite.dawidolko.pl/gunmetal-portal/) | planned | | |
 | 125 | **Internet Portal**<br>internet-portal | [open the old one](https://templateswebsite.dawidolko.pl/internet-portal/) | planned | | |
@@ -359,27 +367,27 @@ A walking blog where every walk is a piece of one green line, with photos under 
 | 50 | **Mentor**<br>mentor-free-html5-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/mentor-free-html5-bootstrap-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/"><img src="assets/modern/mentor-free-html5-bootstrap-coming-soon-template.webp" alt="" width="160"></a> |
 | 54 | **Moon**<br>moon-free-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/moon-free-bootstrap-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/"><img src="assets/modern/moon-free-bootstrap-coming-soon-template.webp" alt="" width="160"></a> |
 | 56 | **Next**<br>next-responsive-coming-soon-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/next-responsive-coming-soon-bootstrap-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/next-responsive-coming-soon-bootstrap-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/next-responsive-coming-soon-bootstrap-template/"><img src="assets/modern/next-responsive-coming-soon-bootstrap-template.webp" alt="" width="160"></a> |
-| 57 | **Orange**<br>orange-coming-soon-html-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/orange-coming-soon-html-responsive-template/) | [Tile Street Baths](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/), shared with Matrix Soon | Astro | |
-| 64 | **Simply**<br>simply-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/simply-bootstrap-coming-soon-template/) | [Halden Lamps](https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/), shared with Light | Astro | |
-| 70 | **Tech City**<br>tech-city-free-coming-soon-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/tech-city-free-coming-soon-bootstrap-responsive-template/) | [Halden Lamps](https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/), shared with Light | Astro | |
-| 78 | **Trendset**<br>trendset-coming-soon-responsive-theme | [open the old one](https://templateswebsite.dawidolko.pl/trendset-coming-soon-responsive-theme/) | [Tile Street Baths](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/), shared with Matrix Soon | Astro | |
-| 80 | **Vento**<br>vento-coming-soon-responsive-theme | [open the old one](https://templateswebsite.dawidolko.pl/vento-coming-soon-responsive-theme/) | [Tile Street Baths](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/), shared with Matrix Soon | Astro | |
-| 86 | **Ace**<br>ace-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/ace-responsive-coming-soon-template/) | [Tile Street Baths](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/), shared with Matrix Soon | Astro | |
-| 87 | **Alive**<br>alive-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/alive-responsive-coming-soon-template/) | [The Second Chair](https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/), shared with Mentor | Astro | |
-| 89 | **Blazer**<br>blazer-responsive-html5-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/blazer-responsive-html5-coming-soon-template/) | [Indus Street Bridge](https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/), shared with Indus | Astro | |
-| 97 | **Jack**<br>coming-soon-responsive-theme-jack | [open the old one](https://templateswebsite.dawidolko.pl/coming-soon-responsive-theme-jack/) | [Tile Street Baths](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/), shared with Matrix Soon | Astro | |
-| 108 | **Endure**<br>endure-html5-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/endure-html5-responsive-coming-soon-template/) | [Tile Street Baths](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/), shared with Matrix Soon | Astro | |
-| 114 | **Glips**<br>glips-responsive-free-coming-soon-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/glips-responsive-free-coming-soon-bootstrap-template/) | [Next Post](https://templateswebsite.dawidolko.pl/modern/next-responsive-coming-soon-bootstrap-template/), shared with Next | Astro | |
-| 115 | **Grandure**<br>grandure-bootstrap-free-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/grandure-bootstrap-free-coming-soon-template/) | [Indus Street Bridge](https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/), shared with Indus | Astro | |
-| 160 | **Stylish Soon**<br>stylish-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/stylish-bootstrap-coming-soon-template/) | [Halden Lamps](https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/), shared with Light | Astro | |
-| 167 | **Viver**<br>viver-free-html5-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/viver-free-html5-bootstrap-coming-soon-template/) | [The Second Chair](https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/), shared with Mentor | Astro | |
+| 57 | **Orange**<br>orange-coming-soon-html-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/orange-coming-soon-html-responsive-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/)<br>shared with Matrix Soon | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/"><img src="assets/modern/html5-responsive-coming-soon-page.webp" alt="" width="160"></a> |
+| 64 | **Simply**<br>simply-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/simply-bootstrap-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/)<br>shared with Light | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/"><img src="assets/modern/light-coming-soon-html-responsive-template.webp" alt="" width="160"></a> |
+| 70 | **Tech City**<br>tech-city-free-coming-soon-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/tech-city-free-coming-soon-bootstrap-responsive-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/)<br>shared with Light | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/"><img src="assets/modern/light-coming-soon-html-responsive-template.webp" alt="" width="160"></a> |
+| 78 | **Trendset**<br>trendset-coming-soon-responsive-theme | [open the old one](https://templateswebsite.dawidolko.pl/trendset-coming-soon-responsive-theme/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/)<br>shared with Matrix Soon | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/"><img src="assets/modern/html5-responsive-coming-soon-page.webp" alt="" width="160"></a> |
+| 80 | **Vento**<br>vento-coming-soon-responsive-theme | [open the old one](https://templateswebsite.dawidolko.pl/vento-coming-soon-responsive-theme/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/)<br>shared with Matrix Soon | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/"><img src="assets/modern/html5-responsive-coming-soon-page.webp" alt="" width="160"></a> |
+| 86 | **Ace**<br>ace-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/ace-responsive-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/)<br>shared with Matrix Soon | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/"><img src="assets/modern/html5-responsive-coming-soon-page.webp" alt="" width="160"></a> |
+| 87 | **Alive**<br>alive-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/alive-responsive-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/)<br>shared with Mentor | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/"><img src="assets/modern/mentor-free-html5-bootstrap-coming-soon-template.webp" alt="" width="160"></a> |
+| 89 | **Blazer**<br>blazer-responsive-html5-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/blazer-responsive-html5-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/)<br>shared with Indus | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/"><img src="assets/modern/indus-free-coming-soon-bootstrap-responsive-template.webp" alt="" width="160"></a> |
+| 97 | **Jack**<br>coming-soon-responsive-theme-jack | [open the old one](https://templateswebsite.dawidolko.pl/coming-soon-responsive-theme-jack/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/)<br>shared with Matrix Soon | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/"><img src="assets/modern/html5-responsive-coming-soon-page.webp" alt="" width="160"></a> |
+| 108 | **Endure**<br>endure-html5-responsive-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/endure-html5-responsive-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/)<br>shared with Matrix Soon | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/"><img src="assets/modern/html5-responsive-coming-soon-page.webp" alt="" width="160"></a> |
+| 114 | **Glips**<br>glips-responsive-free-coming-soon-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/glips-responsive-free-coming-soon-bootstrap-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/next-responsive-coming-soon-bootstrap-template/)<br>shared with Next | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/next-responsive-coming-soon-bootstrap-template/"><img src="assets/modern/next-responsive-coming-soon-bootstrap-template.webp" alt="" width="160"></a> |
+| 115 | **Grandure**<br>grandure-bootstrap-free-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/grandure-bootstrap-free-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/)<br>shared with Indus | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/"><img src="assets/modern/indus-free-coming-soon-bootstrap-responsive-template.webp" alt="" width="160"></a> |
+| 160 | **Stylish Soon**<br>stylish-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/stylish-bootstrap-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/)<br>shared with Light | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/"><img src="assets/modern/light-coming-soon-html-responsive-template.webp" alt="" width="160"></a> |
+| 167 | **Viver**<br>viver-free-html5-bootstrap-coming-soon-template | [open the old one](https://templateswebsite.dawidolko.pl/viver-free-html5-bootstrap-coming-soon-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/)<br>shared with Mentor | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/"><img src="assets/modern/mentor-free-html5-bootstrap-coming-soon-template.webp" alt="" width="160"></a> |
 
 ### Admin panels
 
 | No. | Template | Old version | New version | Built with | Preview |
 | --- | --- | --- | --- | --- | --- |
 | 143 | **SB Admin 2**<br>sb-admin-2 | [open the old one](https://templateswebsite.dawidolko.pl/sb-admin-2/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/sb-admin-2/) | Astro + Svelte | <a href="https://templateswebsite.dawidolko.pl/modern/sb-admin-2/"><img src="assets/modern/sb-admin-2.webp" alt="" width="160"></a> |
-| 157 | **SB Admin 2 1.0.5**<br>startbootstrap-sb-admin-2-1.0.5 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-sb-admin-2-1.0.5/) | [Stockroom](https://templateswebsite.dawidolko.pl/modern/sb-admin-2/), shared with SB Admin 2 | Astro + Svelte | |
+| 157 | **SB Admin 2 1.0.5**<br>startbootstrap-sb-admin-2-1.0.5 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-sb-admin-2-1.0.5/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/sb-admin-2/)<br>shared with SB Admin 2 | Astro + Svelte | <a href="https://templateswebsite.dawidolko.pl/modern/sb-admin-2/"><img src="assets/modern/sb-admin-2.webp" alt="" width="160"></a> |
 | 28 | **Dream**<br>free-bootstrap-admin-template-dream | [open the old one](https://templateswebsite.dawidolko.pl/free-bootstrap-admin-template-dream/) | planned | | |
 | 38 | **Hybrid**<br>hybrid-bootstrap-admin-template | [open the old one](https://templateswebsite.dawidolko.pl/hybrid-bootstrap-admin-template/) | planned | | |
 | 43 | **Insight**<br>insight-free-bootstrap-html5-admin-template | [open the old one](https://templateswebsite.dawidolko.pl/insight-free-bootstrap-html5-admin-template/) | planned | | |

@@ -1,23 +1,8 @@
-{%- comment -%} The library on the home page: the old and the new version of every template, with search and a filter. The rows come from _data/templates.json. {%- endcomment -%}
+{%- comment -%} The full list on the home page: the old and the new version of every template, with search and a filter. The rows come from _data/templates.json; a template without its own new version shows the one of its family. {%- endcomment -%}
 {%- assign total = site.data.templates.templates | size -%}
 {%- assign renewed = site.data.templates.templates | where_exp: "item", "item.modern" -%}
 <div class="library" data-library>
-  <p class="library__intro">Both versions of a template are live, so open the two and take the one you like. The new ones are written with Astro, Tailwind CSS 4 and TypeScript.</p>
-
-  <h3 class="library__title" id="new-versions">New versions</h3>
-  <ul class="library__new">
-    {%- for item in renewed %}
-    <li data-item data-category="{{ item.category }}" data-new data-words="{{ item.name | append: ' ' | append: item.slug | append: ' ' | append: item.modern.name | append: ' ' | append: item.modern.stack | downcase | escape }}">
-      <a class="library__shot" href="/modern/{{ item.slug }}/" tabindex="-1" aria-hidden="true"><img src="/assets/modern/{{ item.slug }}.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
-      <h4>{{ item.modern.name }}</h4>
-      <p class="library__stack">{{ item.modern.stack }}, instead of {{ item.name }}</p>
-      <p>{{ item.modern.text }}</p>
-      <p class="library__pair"><a class="library__go" href="/modern/{{ item.slug }}/">New version<span class="library__sr">: {{ item.modern.name }}</span></a> <a href="/{{ item.slug }}/">Old version<span class="library__sr">: {{ item.name }}</span></a> <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/{{ item.slug }}">Source<span class="library__sr"> of {{ item.modern.name }}</span></a></p>
-    </li>
-    {%- endfor %}
-  </ul>
-
-  <h3 class="library__title" id="all-templates">All templates</h3>
+  <p class="library__intro">The old templates stay as they were made. Where the new version is ready, both are live, so open the two and take the one you like.</p>
   <form class="library__filter" data-filter hidden>
     <label>Search <input type="search" name="words" placeholder="Hotel, blog, admin" autocomplete="off"></label>
     <label>Kind
@@ -30,17 +15,22 @@
     </label>
     <label class="library__tick"><input type="checkbox" name="new"> Only with a new version</label>
   </form>
-  <p class="library__count" role="status" data-count>{{ total }} templates, {{ renewed | size }} with a new version</p>
+  <p class="library__count" role="status" data-count>{{ total }} templates</p>
   {%- for category in site.data.templates.categories %}
   {%- assign rows = site.data.templates.templates | where: "category", category.id %}
   <section class="library__group" aria-labelledby="kind-{{ category.id }}" data-group>
     <h4 id="kind-{{ category.id }}">{{ category.name }}</h4>
     <ul>
       {%- for item in rows %}
-      <li data-item data-row data-category="{{ item.category }}"{% if item.modern %} data-new{% endif %} data-words="{{ item.name | append: ' ' | append: item.slug | append: ' ' | append: item.modern.name | append: ' ' | append: item.modern.stack | append: ' ' | append: category.name | downcase | escape }}">
+      {%- assign fresh = item -%}
+      {%- unless item.modern -%}
+        {%- assign fresh = nil -%}
+        {%- if item.family -%}{%- assign fresh = renewed | where: "family", item.family | first -%}{%- endif -%}
+      {%- endunless %}
+      <li data-item data-row data-category="{{ item.category }}"{% if fresh %} data-new{% endif %} data-words="{{ item.name | append: ' ' | append: item.slug | append: ' ' | append: fresh.modern.name | append: ' ' | append: fresh.modern.stack | append: ' ' | append: category.name | downcase | escape }}">
         <span class="library__name">{{ item.name }}<small>{{ item.slug }}</small></span>
         <a href="/{{ item.slug }}/">Old<span class="library__sr"> version of {{ item.name }}</span></a>
-        {% if item.modern %}<a class="library__go" href="/modern/{{ item.slug }}/">New<span class="library__sr"> version of {{ item.name }}: {{ item.modern.name }}</span></a>{% else %}<span class="library__planned">New: planned</span>{% endif %}
+        {% if fresh %}<a class="library__go" href="/modern/{{ fresh.slug }}/">New<span class="library__sr"> version of {{ item.name }}: {{ fresh.modern.name }}</span></a>{% else %}<span class="library__planned">New: planned</span>{% endif %}
       </li>
       {%- endfor %}
     </ul>
