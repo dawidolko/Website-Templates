@@ -1,0 +1,22 @@
+---
+/* About Stina and her CV. Prints on one sheet, with the shelf under the text. */
+import Pot from '../components/Pot.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Hands: ${site.name}`} description="Who Stina Lish is, where she learned to throw, and her CV on one sheet." current="/hands.html">
+  <div class="wrap part" style="padding-top:1rem">
+    <h1>{site.name}, potter</h1>
+    <p class="lead" style="margin-block:1.5rem 2.5rem">{site.cv.lead}</p>
+    <div class="paper">
+      <section><h2>Work</h2><ul class="grid gap-4">{site.cv.work.map((job) => <li><strong>{job.title}</strong>, {job.years}<br />{job.text}</li>)}</ul></section>
+      <section><h2>Seen and taught</h2><ul class="grid gap-2">{site.cv.shown.map((text) => <li>{text}</li>)}</ul><p>{site.address.slice(1).join(', ')}<br />{site.email}</p><p class="noprint"><button type="button" class="btn" data-print>Print the CV</button></p></section>
+    </div>
+  </div>
+  <div class="rack"><div class="wrap"><ul class="board">{site.pots.map((pot) => <li><Pot pot={pot} id={`cv-${pot.id}`} /><span>{pot.name}</span></li>)}</ul></div></div>
+</Layout>
+
+<script>
+  document.querySelector('[data-print]')!.addEventListener('click', () => print());
+</script>

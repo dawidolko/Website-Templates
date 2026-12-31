@@ -1,0 +1,27 @@
+---
+/* The order: the pot from the wheel is drawn again and its numbers go into the letter. */
+import Clay from '../components/Clay.astro';
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { glazes, site } from '../site.config';
+---
+
+<Layout title={`Order: ${site.name}`} description="Ask Stina to throw the pot you shaped, or one from the shelf." current="/order.html">
+  <div class="wrap paper part" style="padding-top:1rem">
+    <div class="yours">
+      <h1>Your pot</h1>
+      <svg data-yours={JSON.stringify({ glazes, first: site.pots[0] })} role="img" aria-label="The pot from the wheel"></svg>
+      <p class="lead" data-numbers></p>
+      <a class="link" href="/index.html" data-back>Back to the wheel</a>
+    </div>
+    <DemoForm button="Ask Stina" label="Order a pot" done="Stina would put clay aside for you now. This is a template, so nothing was ordered.">
+      <Field id="count" label="How many" type="number" min="1" max="40" value="1" required hint="From six on she makes a test piece first." />
+      <Field id="day" label="Needed by" type="date" hint="Ten days is the shortest, clay does not hurry." />
+      <Field id="words" label="What will it stand next to?" type="textarea" />
+      <Field id="email" label="Your email" type="email" required autocomplete="email" data-missing="Stina answers by email, on Fridays." />
+    </DemoForm>
+  </div>
+</Layout>
+
+<Clay />

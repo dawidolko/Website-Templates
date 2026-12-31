@@ -1,0 +1,11 @@
+---
+/* One pot, drawn to scale: `scale` is how many pixels a centimetre takes. */
+import { draw, widest } from '../lib/pot';
+import { glazes, type Pot } from '../site.config';
+interface Props { pot: Pot; id: string; label?: string; class?: string }
+const { pot, id, label, class: className } = Astro.props;
+const wide = widest(pot.shape) + 0.6;
+const high = pot.shape.height + 2.4;
+---
+
+<svg class={className} viewBox={`${-wide} ${-high + 0.6} ${wide * 2} ${high + 0.6}`} style={`--w:${(wide * 2).toFixed(1)};--h:${(high + 0.6).toFixed(1)}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} set:html={draw(pot.shape, glazes.find((glaze) => glaze.id === pot.glaze)!, id)}></svg>
