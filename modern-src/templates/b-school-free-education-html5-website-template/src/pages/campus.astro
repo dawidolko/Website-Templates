@@ -1,0 +1,67 @@
+---
+/* The campus: three pictures that open large, what is on in a week, and the hours of the library. */
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import seats from '../assets/seats.jpg';
+import stacks from '../assets/stacks.jpg';
+import terrace from '../assets/terrace.jpg';
+import { events } from '../site.config';
+
+const photos = [
+  { src: terrace, alt: 'A covered terrace with a wide view over a city and the sea', name: 'The terrace, where nobody studies' },
+  { src: stacks, alt: 'A long dark corridor between library shelves with light at the end', name: 'The stacks, open until midnight' },
+  { src: seats, alt: 'Rows of brown seats in a lecture hall', name: 'The hall on Sunday' },
+];
+const hours = [
+  ['Library', '8:00 to 24:00, every day'],
+  ['Workshop', '10:00 to 20:00, with somebody who knows the saw'],
+  ['Kitchen lab', 'When it smells good'],
+  ['Office', 'Monday to Friday, 9:00 to 15:00'],
+];
+---
+
+<Layout title="Campus and what is on | B-School" description="Pictures of the house, five things that happen every week and the hours of the library." current="/campus.html">
+  <div class="wrap page"><h1>The house</h1></div>
+  <ul class="views" data-views>
+    {photos.map((photo, index) => <li><button type="button" data-view={index} aria-label={`Open the picture: ${photo.name}`}><Shot src={photo.src} alt={photo.alt} sizes="(min-width: 64rem) 50vw, 94vw" /></button><p>{photo.name}</p></li>)}
+  </ul>
+  <dialog class="viewer" aria-label="Picture" data-viewer>
+    <div data-place></div>
+    <p data-caption aria-live="polite"></p>
+    <div class="viewer__do"><button type="button" class="btn" data-go="-1">Back</button><button type="button" class="btn" data-go="1">Next</button><button type="button" class="btn" data-close>Close</button></div>
+  </dialog>
+  <div class="wrap life">
+    <section><h2>Every week</h2><ol class="events">{events.map((event) => <li><p class="events__when"><b>{event.day}</b> {event.time}</p><div><h3>{event.name}</h3><p>{event.text}</p></div></li>)}</ol></section>
+    <section><h2>Open</h2><dl class="opens">{hours.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
+  </div>
+</Layout>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]')!;
+  const buttons = [...document.querySelectorAll<HTMLElement>('[data-view]')];
+  let at = 0;
+  const show = (index: number) => {
+    at = (index + buttons.length) % buttons.length;
+    const picture = buttons[at].querySelector('picture')!.cloneNode(true) as HTMLElement;
+    for (const part of picture.querySelectorAll('source, img')) part.setAttribute('sizes', '92vw');
+    viewer.querySelector('[data-place]')!.replaceChildren(picture);
+    viewer.querySelector('[data-caption]')!.textContent = `${buttons[at].parentElement!.querySelector('p')!.textContent} (${at + 1} of ${buttons.length})`;
+  };
+  buttons.forEach((button, index) =>
+    button.addEventListener('click', () => {
+      show(index);
+      viewer.showModal();
+    }),
+  );
+  viewer.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const step = target.closest<HTMLElement>('[data-go]')?.dataset.go;
+    if (step) show(at + Number(step));
+    if (target === viewer || target.closest('[data-close]')) viewer.close();
+  });
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') show(at + 1);
+    if (event.key === 'ArrowLeft') show(at - 1);
+  });
+  viewer.addEventListener('close', () => buttons[at].focus());
+</script>

@@ -1,0 +1,1 @@
+import{i as e,r,t}from"./pile.CKses2v0.js";var n=e();n.length&&(document.querySelector(`[data-pile]`).textContent=`On your pile, ${r(n)} credits: ${n.map(e=>t(e).title).join(`, `)}.`);

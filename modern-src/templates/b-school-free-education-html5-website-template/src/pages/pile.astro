@@ -1,0 +1,9 @@
+---
+/* The planner of a term. */
+import Pile from '../components/Pile.vue';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Your pile for the term | B-School" description="Stack your courses, count the credits and see your week with every collision." current="/pile.html">
+  <div class="wrap page"><h1>Your pile</h1><Pile client:load /></div>
+</Layout>

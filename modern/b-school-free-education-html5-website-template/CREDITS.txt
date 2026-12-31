@@ -1,0 +1,30 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+seats.jpg
+  Author: https://profiles.wordpress.org/13994457/
+  Source: https://wordpress.org/photos/photo/4206796198/
+  Licence: CC0 1.0
+
+stacks.jpg
+  Author: https://profiles.wordpress.org/shifatjaman/
+  Source: https://wordpress.org/photos/photo/76768f70bd/
+  Licence: CC0 1.0
+
+terrace.jpg
+  Author: https://profiles.wordpress.org/marinakoleva/
+  Source: https://wordpress.org/photos/photo/398642d561/
+  Licence: CC0 1.0
+
+DRAWINGS
+The shelf, the books and the week were drawn for this template.
+Licence: MIT.
+
+FONTS
+Besley, copyright 2020 The Besley Project Authors.
+Schibsted Grotesk, copyright 2023 The Schibsted-Grotesk Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

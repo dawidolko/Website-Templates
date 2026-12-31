@@ -1,0 +1,45 @@
+---
+/* The same courses as a plain catalogue: search, faculty, credits and free days. */
+import Layout from '../layouts/Layout.astro';
+import { books, days, faculties, facultyOf, when } from '../site.config';
+
+const list = [...books].sort((one, two) => one.title.localeCompare(two.title));
+---
+
+<Layout title="All courses from A to W | B-School" description="Fifteen courses with faculty, credits, days and rooms, with a search and filters." current="/courses.html">
+  <div class="wrap page">
+    <h1>The catalogue</h1>
+    <form class="seek" data-seek>
+      <div class="field"><label for="word">Search</label><input id="word" name="word" type="search" autocomplete="off" placeholder="wood, trust, clouds" /></div>
+      <div class="field"><label for="faculty">Faculty</label><span class="field__select"><select id="faculty" name="faculty"><option value="">All five</option>{faculties.map((faculty) => <option value={faculty.id}>{faculty.name}</option>)}</select></span></div>
+      <div class="field"><label for="free">Keep a day free</label><span class="field__select"><select id="free" name="free"><option value="">No matter</option>{days.map((day, index) => <option value={index}>{day}</option>)}</select></span></div>
+    </form>
+    <p class="count" role="status" data-count>{list.length} courses</p>
+    <ul class="cards">
+      {list.map((book) => (
+        <li id={book.id} style={`--c:${facultyOf(book).color};--on:${facultyOf(book).on}`} data-book data-faculty={book.faculty} data-days={book.times.map(([day]) => day).join(' ')} data-words={`${book.title} ${book.text} ${book.chapters.join(' ')} ${book.room}`.toLowerCase()}>
+          <p class="cards__credits"><b>{book.credits}</b> credits</p>
+          <div><h2><a href={`/index.html?book=${book.id}`}>{book.title}</a></h2><p>{book.text}</p></div>
+          <dl><div><dt>Faculty</dt><dd>{facultyOf(book).name}</dd></div><div><dt>When</dt><dd>{when(book)}</dd></div><div><dt>Exam</dt><dd>{book.exam}</dd></div></dl>
+        </li>
+      ))}
+    </ul>
+    <p class="cards__none" data-none hidden>Nobody teaches that yet. Write to us, half of these courses began with a letter.</p>
+  </div>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-seek]')!;
+  form.addEventListener('input', () => {
+    const data = new FormData(form);
+    const word = String(data.get('word')).trim().toLowerCase();
+    let count = 0;
+    for (const item of document.querySelectorAll<HTMLElement>('[data-book]')) {
+      item.hidden = !((!word || item.dataset.words!.includes(word)) && (!data.get('faculty') || data.get('faculty') === item.dataset.faculty) && (!data.get('free') || !item.dataset.days!.split(' ').includes(String(data.get('free')))));
+      if (!item.hidden) count += 1;
+    }
+    document.querySelector('[data-count]')!.textContent = count === 1 ? '1 course' : `${count} courses`;
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = count > 0;
+  });
+  form.addEventListener('submit', (event) => event.preventDefault());
+</script>

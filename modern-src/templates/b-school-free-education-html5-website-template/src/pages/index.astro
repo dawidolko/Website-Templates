@@ -1,0 +1,30 @@
+---
+/* The start page: the shelf, the lecture hall and the way in. */
+import Shelf from '../components/Shelf.vue';
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import seats from '../assets/seats.jpg';
+import { events, site, steps } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="wrap hero">
+    <h1>Pull out a book</h1>
+    <p>Fifteen courses, five faculties, one shelf. The thicker the spine, the more work is inside.</p>
+  </div>
+  <Shelf client:load />
+  <section class="wrap hall">
+    <Shot src={seats} alt="An empty lecture hall with rows of brown seats" class="hall__pic" sizes="(min-width: 64rem) 58vw, 94vw" />
+    <div class="hall__text">
+      <h2>Sit in the front</h2>
+      <p>The largest class has as many people as this hall has seats. The smallest one meets on the roof when it does not rain.</p>
+      <p><strong>{events[0].day} at {events[0].time}:</strong> {events[0].text}</p>
+      <a class="link" href="/campus.html">Everything that is on</a>
+    </div>
+  </section>
+  <section class="wrap way">
+    <h2>From the shelf to a seat</h2>
+    <ol>{steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
+    <a class="btn" href="/apply.html">Apply</a>
+  </section>
+</Layout>
