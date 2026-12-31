@@ -1,0 +1,25 @@
+---
+/* The app itself, small but working: the town, its shadows and two ways from the station to the library. */
+import { houses, library, path, station, trees } from '../lib/town';
+---
+
+<div class="phone">
+  <div class="phone__screen">
+    <p class="phone__head"><strong>Station to library</strong><span data-clock>15:00</span></p>
+    <svg viewBox="-14 36 372 500" role="img" aria-label="Map of a small town with the shadows of its houses and the chosen way through it">
+      <rect x="-300" y="-300" width="1000" height="1200" fill="var(--street)"></rect>
+      <path data-dark fill="var(--shade)"></path>
+      {trees.map(({ at, wide }) => <circle cx={at[0]} cy={at[1]} r={wide} fill="var(--leaf)"></circle>)}
+      <path class="map__other" data-other></path>
+      <path class="map__edge" data-way></path>
+      <path d={houses.map((house) => path(house.shape, true)).join('')} fill="var(--roof)" stroke="var(--ink)" stroke-width="1.2"></path>
+      <g class="map__end" transform={`translate(${station.join(' ')})`}><circle r="9"></circle></g>
+      <g class="map__end map__end--goal" transform={`translate(${library.join(' ')})`}><path d="M0 0L-10-15a12 12 0 1 1 20 0Z"></path></g>
+    </svg>
+    <fieldset class="phone__ways">
+      <legend class="sr-only">Way</legend>
+      <label><input type="radio" name="way" value="short" /><span><b>Short</b><small data-short></small></span></label>
+      <label><input type="radio" name="way" value="shady" checked /><span><b>Shady</b><small data-shady></small></span></label>
+    </fieldset>
+  </div>
+</div>

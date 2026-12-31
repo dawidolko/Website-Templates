@@ -1,0 +1,76 @@
+---
+/* The landing page of the app: a headline in the sun, the working app, benches, how it knows, price and the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Phone from '../components/Phone.astro';
+import Layout from '../layouts/Layout.astro';
+import { spots } from '../lib/town';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description}>
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="hero__words">
+      <div class="title"><span class="title__cast" data-cast aria-hidden="true">Walk on the shady side</span><h1 id="title">Walk on the shady side</h1></div>
+      <p class="hero__text">A map app that knows where the houses throw their shadows, and leads you through them. Move the sun and watch the way change.</p>
+      <p><a class="btn" href="/index.html#get">Get it for your town</a></p>
+    </div>
+    <Phone />
+    <div class="sky">
+      <label for="time">The sun at <strong data-clock>15:00</strong>, <span data-high>45°</span> high</label>
+      <input type="range" id="time" min="4.5" max="19.5" step="0.1" value="15" />
+      <p data-advice role="status"></p>
+      <div class="sky__more">
+        <fieldset class="chips"><legend>Day</legend>{site.days.map(({ day, name }, index) => <label><input type="radio" name="day" value={day} checked={index === 1} /><span>{name}</span></label>)}</fieldset>
+        <fieldset class="chips"><legend>Place</legend>{site.places.map(({ north, name }, index) => <label><input type="radio" name="place" value={north} checked={index === 1} /><span>{name}</span></label>)}</fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="benches" aria-labelledby="benches-title">
+    <div class="part__head"><h2 id="benches-title">Where to sit, and until when</h2><p>The app counts the hours for every bench, terrace and bus stop. These five are in the town on the phone above, on the day and in the place you chose.</p></div>
+    <ul class="seats">
+      {spots.map((spot) => <li data-spot data-now="sun"><h3>{spot.name}</h3><p data-state></p><div class="seats__bar" data-bar aria-hidden="true"></div></li>)}
+    </ul>
+    <p class="seats__scale" aria-hidden="true"><span data-first>4:30</span><span class="seats__key"><i class="dark"></i>shade</span><span class="seats__key"><i></i>sun</span><span data-last>19:30</span></p>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap part">
+      <div class="part__head"><h2 id="how-title">A house, an angle, a little sum</h2><p>A house of twelve metres throws a shadow of <strong data-long>12 m</strong> right now. Do that for every house in town and you know every pavement.</p></div>
+      <svg class="side" viewBox="0 0 980 190" role="img" aria-label="A house from the side with the sun behind it and its shadow on the ground">
+        <path class="side__ground" d="M0 170H980"></path><path class="side__shadow" data-ground></path><path class="side__ray" data-ray></path>
+        <path class="side__house" d="M150 170V78l50-16h50V170z"></path><path class="side__window" d="M168 96h18v22h-18zM214 96h18v22h-18zM168 134h18v36h-18zM214 134h18v22h-18z"></path>
+        <g data-sun><circle class="side__sun" r="16"></circle></g>
+        <g class="side__walker" transform="translate(330 170)"><circle cx="0" cy="-15" r="3"></circle><path d="M0-12v7M0-5l-3 5M0-5l3 5"></path></g>
+      </svg>
+      <div class="facts">
+        <div><h3>What it knows</h3><ul><li>How high every house is, from open maps of the city.</li><li>Where the sun stands, to the minute and for any day.</li><li>Which trees have leaves in that month.</li></ul></div>
+        <div><h3>What it cannot know</h3><ul><li>Clouds. If there are any, take the short way.</li><li>Scaffolding, awnings and parked lorries.</li><li>Where you are, unless you press the button. It then stays on your phone.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="price" aria-labelledby="price-title">
+    <div class="part__head"><h2 id="price-title">Shade is free. Maps cost a little.</h2></div>
+    <table class="plans">
+      <thead class="sr-only"><tr><th scope="col">Plan</th><th scope="col">What you get</th><th scope="col">Price</th></tr></thead>
+      <tbody>{site.plans.map((plan) => <tr><th scope="row">{plan.name}</th><td>{plan.text}</td><td><strong>{plan.price}</strong> {plan.per}</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="get-title">
+    <div class="wrap part get__row">
+      <div><h2 id="get-title">Which town should be next?</h2><p>Tell us where you walk. You get one letter when the map is ready, with the link to the app.</p></div>
+      <DemoForm button="Put my town on the list" label="Ask for a town" done="Your town is on the list. This is a template, so nothing was sent.">
+        <Field id="town" label="Town" required autocomplete="address-level2" data-missing="Write the name of your town." />
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our letter." />
+        <Field id="phone-kind" label="Phone" options={['Android', 'iPhone', 'Something older']} />
+      </DemoForm>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/page';
+</script>
