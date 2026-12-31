@@ -1,0 +1,12 @@
+---
+/* One floor of the tower: a row of windows, and below it the wall with the text. */
+import { rooms, strips } from '../lib/rooms';
+
+interface Props { id: string; floor: number; strip: number }
+const { id, floor, strip } = Astro.props;
+---
+
+<section class="floor" id={id} data-floor={floor}>
+  <div class="strip" aria-hidden="true">{strips[strip]!.map((name) => <div class="pane" data-pane><svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMax meet" set:html={rooms[name]} /></div>)}</div>
+  <div class="wall"><p class="wall__number">{floor ? `Floor ${floor}` : 'Street'}</p><div class="wall__text"><slot /></div></div>
+</section>
