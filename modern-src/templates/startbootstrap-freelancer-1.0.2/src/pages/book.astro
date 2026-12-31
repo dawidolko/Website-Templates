@@ -1,0 +1,36 @@
+---
+/* The booking: kind and days come from the planner. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const kinds = site.kinds.filter((kind) => kind.bookable);
+---
+
+<Layout title={`Book: ${site.name}`} description="Pencil in the days you found on the planner." current="/book.html">
+  <div class="wrap two" style="padding-block:.5rem clamp(3rem,7vw,6rem)">
+    <div class="text"><h1>In pencil</h1><p data-chosen>Choose the days on the <a class="link" href="/index.html">planner</a> first, or write them here.</p><ul style="display:grid;gap:.6rem">{site.cv.rules.map((rule) => <li>{rule}</li>)}</ul></div>
+    <DemoForm button="Pencil it in" label="Book Lou" done="The days would be yours in pencil now. This is a template, so nothing was booked.">
+      <Field id="kind" label="It is for" required options={kinds.map((kind) => kind.name)} />
+      <div class="days"><Field id="from" label="First day" type="date" required data-missing="Choose the first day." /><Field id="to" label="Last day" type="date" required data-missing="Choose the last day." /></div>
+      <Field id="words" label="What should it say?" type="textarea" required hint="Few words are easier to read from a bus." data-missing="Write the words for the sign." />
+      <Field id="email" label="Your email" type="email" required autocomplete="email" data-missing="Lou answers in the evening." />
+    </DemoForm>
+  </div>
+  <div hidden data-kinds={JSON.stringify(kinds.map(({ id, name }) => ({ id, name })))}></div>
+</Layout>
+
+<script>
+  const kinds: { id: string; name: string }[] = JSON.parse(document.querySelector<HTMLElement>('[data-kinds]')!.dataset.kinds!);
+  const asked = new URLSearchParams(location.search);
+  const day = (name: string) => (/^\d{4}-\d\d-\d\d$/.test(asked.get(name) ?? '') ? asked.get(name)! : '');
+  const field = (id: string) => document.querySelector<HTMLInputElement>(id)!;
+  const kind = kinds.find((each) => each.id === asked.get('kind'));
+  if (kind) field('#kind').value = kind.name;
+  field('#from').value = day('from');
+  field('#to').value = day('to');
+  field('#from').addEventListener('change', () => {
+    field('#to').min = field('#from').value;
+    if (field('#to').value < field('#from').value) field('#to').value = field('#from').value;
+  });
+</script>

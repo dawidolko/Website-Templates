@@ -1,0 +1,25 @@
+{
+  "name": "startbootstrap-freelancer-1-0-2-modern",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/asap": "^6.0.0",
+    "@fontsource/bungee-shade": "^6.0.0",
+    "@fontsource/chango": "^6.0.0",
+    "@fontsource/ewert": "^6.0.0",
+    "@fontsource/limelight": "^6.0.0",
+    "@fontsource/paytone-one": "^6.0.0",
+    "@fontsource/rammetto-one": "^6.0.0",
+    "@fontsource/yellowtail": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.0"
+  }
+}

@@ -1,0 +1,24 @@
+---
+/* The wall planner. On a wide screen the months are rows, on a phone they are columns; both use the same two numbers. */
+import { daysIn, months, pieces, say, working } from '../lib/year';
+import { site } from '../site.config';
+const pad = (value: number) => String(value).padStart(2, '0');
+const { print = false } = Astro.props;
+---
+
+<div class:list={['planner', print && 'planner--print']} data-planner>
+  <div class="planner__days" aria-hidden="true">
+    {Array.from({ length: 31 }, (_, index) => <b class="planner__day" style={`--d:${index + 1};--m:0`}>{index + 1}</b>)}
+    {months.map((month, index) => <b class="planner__month" style={`--m:${index + 1};--d:0`}><span>{month.slice(0, 1)}</span><span>{month.slice(1, 3)}</span></b>)}
+    {months.map((_, month) => Array.from({ length: daysIn(site.year, month) }, (_, index) => <i class={working(`${site.year}-${pad(month + 1)}-${pad(index + 1)}`) ? undefined : 'weekend'} style={`--m:${month + 1};--d:${index + 1}`} />))}
+  </div>
+  <ul class="planner__tapes" aria-label={`Booked in ${site.year}`}>
+    {site.bookings.flatMap((booking, number) => pieces(booking).map((piece, part) => (
+      <li class={`tape tape--${booking.kind}`} aria-hidden={part ? 'true' : undefined} style={`--m:${piece.month};--d:${piece.first};--n:${piece.last - piece.first + 1};--tilt:${[-0.5, 0.35, -0.2, 0.55][number % 4]}deg`} title={booking.label}>
+        <span class={piece.last - piece.first < 2 ? 'tape__label tape__label--none' : 'tape__label'} aria-hidden="true">{booking.label}</span>
+        {!part && <span class="sr-only">{booking.label}: {booking.from === booking.to ? say(booking.from, false) : `${say(booking.from, false)} to ${say(booking.to, false)}`}</span>}
+      </li>
+    )))}
+  </ul>
+  <div class="planner__found" data-found aria-hidden="true"></div>
+</div>

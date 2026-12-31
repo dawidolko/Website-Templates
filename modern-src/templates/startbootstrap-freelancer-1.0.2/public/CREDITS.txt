@@ -1,0 +1,18 @@
+PICTURES
+None. The planner and the signs are drawn in code for this template. The sample signs are set in open typefaces,
+where a real sign writer would show photos of painted ones.
+Licence: MIT.
+
+FONTS
+Paytone One, copyright 2011 The Paytone Project Authors. SIL Open Font License 1.1.
+Asap, copyright 2021 The Asap Project Authors. SIL Open Font License 1.1.
+On the signs: Yellowtail, copyright 2011 Astigmatic, Apache License 2.0. Rammetto One, copyright 2011 Vernon Adams,
+Limelight, copyright 2010 Eben Sorkin, Bungee Shade, copyright 2008 The Bungee Project Authors, Ewert, copyright 2011
+Johan Kallas and Mihkel Virkus, and Chango, copyright 2011 Fontstage, all SIL Open Font License 1.1.
+Full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+Lou Freely, the shops, the bookings and the prices are made up.

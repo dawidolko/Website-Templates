@@ -1,0 +1,20 @@
+---
+/* The six signs, large, with what each one was about. */
+import Sign from '../components/Sign.astro';
+import Layout from '../layouts/Layout.astro';
+import { say } from '../lib/year';
+import { site } from '../site.config';
+---
+
+<Layout title={`Signs: ${site.name}`} description="Six signs on glass, wood and walls, and what each of them had to do." current="/signs.html">
+  <div class="wrap" style="padding-block:.5rem clamp(3rem,7vw,6rem)">
+    <h1>Read from across the street</h1>
+    <div class="sheet">
+      {site.signs.map((sign) => {
+        const booking = site.bookings.find((each) => each.sign === sign.id);
+        const kind = site.kinds.find((each) => each.id === sign.kind)!;
+        return <article class="piece" id={sign.id}><Sign id={sign.id} name={sign.name} /><div><h2>{sign.name}</h2><p>{sign.what}.</p><p class="text">{sign.text}</p>{booking && <p>On the planner: {kind.text}, from {say(booking.from, false)}</p>}<a class="link" href={`/index.html?kind=${sign.kind}`}>{`Find days for a ${kind.text}`}</a></div></article>;
+      })}
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,79 @@
+/*
+ * The look of Freely Signs: a workshop wall in one loud colour, a year planner on it with strips of coloured tape,
+ * and fat round letters. The planner is one grid whose two axes change places on a phone.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Paytone One"; src: url("@fontsource/paytone-one/files/paytone-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Asap"; src: url("@fontsource-variable/asap/files/asap-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Yellowtail"; src: url("@fontsource/yellowtail/files/yellowtail-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rammetto One"; src: url("@fontsource/rammetto-one/files/rammetto-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Limelight"; src: url("@fontsource/limelight/files/limelight-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Bungee Shade"; src: url("@fontsource/bungee-shade/files/bungee-shade-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ewert"; src: url("@fontsource/ewert/files/ewert-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chango"; src: url("@fontsource/chango/files/chango-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+
+@theme inline { --color-*: initial; --color-bg: var(--bg); --color-ink: var(--ink); --font-sans: "Asap", "Segoe UI", sans-serif; --font-head: "Paytone One", "Arial Black", sans-serif; }
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.08rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1; letter-spacing: -.02em; }
+  h1 { font-size: clamp(2.6rem, 1.5rem + 4.4vw, 5.6rem); } h2 { font-size: clamp(2rem, 1.4rem + 2.3vw, 3.5rem); } h3 { font-size: 1.5rem; line-height: 1.1; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: clamp(1rem, 3.5vw, 3.5rem); }
+  .part { padding-block: clamp(3rem, 7vw, 6rem); }
+  .btn { display: inline-flex; align-items: center; min-height: 3.1rem; padding: .4rem 1.4rem; background: var(--brand); color: var(--on-brand); font-weight: 700; } .btn:hover, .link:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .link { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: .7rem; } .top__name { font-family: var(--font-head); font-size: 1.5rem; margin-right: auto; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .top nav { display: flex; gap: clamp(1.1rem, 3vw, 1.9rem); } .top nav a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; } .top nav a:hover { text-decoration: underline; text-underline-offset: .3em; } .top nav a[aria-current] { box-shadow: inset 0 -4px var(--ink); font-weight: 700; }
+  @media (max-width: 43.99rem) { .top nav { order: 3; flex-basis: 100%; } }
+
+  .ask { display: grid; gap: 1rem clamp(1.5rem, 4vw, 4rem); padding-block: .5rem 1.4rem; align-items: end; } @media (min-width: 64rem) { .ask { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+  .ask form { display: grid; gap: .8rem; } .kinds { display: flex; flex-wrap: wrap; gap: .4rem; min-width: 0; } .kinds legend { font-weight: 700; float: left; width: 100%; }
+  .kinds label { position: relative; } .kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; } .kinds span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem 1rem; background: var(--tape); color: #10292b; font-weight: 600; } .kinds :checked + span { box-shadow: 0 0 0 4px var(--ink); font-weight: 700; } .kinds label:hover span { text-decoration: underline; text-underline-offset: .2em; } .kinds :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 7px; }
+  .after { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; } .after label { font-weight: 700; } .after input { min-height: 2.75rem; background: var(--sheet); color: var(--sheet-ink); border: 2px solid var(--ink); padding: .2rem .7rem; font: inherit; }
+
+  .answer { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 2rem; background: var(--free); color: var(--on-free); padding: .9rem clamp(1rem, 2vw, 1.6rem); } .answer :focus-visible { outline-color: var(--on-free); }
+  .answer strong { display: block; font-family: var(--font-head); font-weight: 400; font-size: clamp(1.35rem, 1rem + 1.3vw, 2.2rem); line-height: 1.1; } .answer > div:first-child { flex: 1 1 20rem; } .answer .btn { background: var(--on-free); color: var(--free); } .do { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.4rem; }
+
+  .planner { --row: 2.35rem; --head: 1.8rem; --side: 3.6rem; position: relative; background: var(--sheet); color: var(--sheet-ink); padding: .8rem .8rem 1rem; box-shadow: 0 1.2rem 2.2rem -1.6rem rgb(0 0 0 / .65); }
+  .planner__days, .planner__tapes, .planner__found { display: grid; grid-template-columns: var(--side) repeat(31, minmax(0, 1fr)); grid-template-rows: var(--head) repeat(12, var(--row)); }
+  .planner__tapes, .planner__found { position: absolute; inset: .8rem .8rem 1rem; pointer-events: none; }
+  .planner__days > * { grid-column: calc(var(--d) + 1); grid-row: calc(var(--m) + 1); } .planner__days i { border: solid var(--line); border-width: 0 1px 1px 0; } .planner__days .weekend { background: var(--weekend); }
+  .planner__day { text-align: center; font-size: .8rem; font-weight: 500; align-self: center; } .planner__month { font-weight: 700; align-self: center; }
+  .tape, .found { grid-column: calc(var(--d) + 1) / span var(--n); grid-row: calc(var(--m) + 1); }
+  .tape { background: var(--tape); color: #10292b; margin: .3rem 1px .3rem 2px; padding-inline: .5rem; display: flex; align-items: center; rotate: var(--tilt); font-weight: 600; font-size: .86rem; min-width: 0; overflow: hidden; clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 25%, 100% 50%, calc(100% - 3px) 75%, 100% 100%, 0 100%, 3px 75%, 0 50%, 3px 25%); } .tape__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tape__label--none { display: none; }
+  .tape--window, .kinds .k-window { --tape: var(--window); } .tape--wall, .kinds .k-wall { --tape: var(--wall); } .tape--board, .kinds .k-board { --tape: var(--board); } .tape--teach, .kinds .k-teach { --tape: var(--teach); } .tape--off { --tape: var(--off); }
+  .found { border: 4px solid var(--free); background: color-mix(in srgb, var(--free) 22%, transparent); margin: -1px; }
+  @media (prefers-reduced-motion: no-preference) { .found { animation: stick .35s cubic-bezier(.3, 1.6, .5, 1); } } @keyframes stick { from { transform: scale(1.4) rotate(-3deg); opacity: 0; } }
+  @media (max-width: 47.99rem) {
+    .planner { --row: 1.55rem; padding: .5rem .5rem .7rem; } .planner__days, .planner__tapes, .planner__found { grid-template-columns: 1.4rem repeat(12, minmax(0, 1fr)); grid-template-rows: 1.8rem repeat(31, var(--row)); } .planner__tapes, .planner__found { inset: .5rem .5rem .7rem; }
+    .planner__days > * { grid-column: calc(var(--m) + 1); grid-row: calc(var(--d) + 1); } .planner__month { text-align: center; } .planner__month span + span { display: none; }
+    .tape, .found { grid-column: calc(var(--m) + 1); grid-row: calc(var(--d) + 1) / span var(--n); } .tape { margin: 1px 2px; padding: .2rem 0; justify-content: center; clip-path: none; rotate: none; } .tape__label { writing-mode: vertical-rl; font-size: .72rem; line-height: 1; } .tape__label--none { display: none; }
+  }
+  .key { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .9rem; font-weight: 600; } .key span { display: inline-flex; align-items: center; gap: .5rem; } .key i { width: 2rem; height: 1rem; background: var(--tape); }
+
+  .street { background: var(--surface); --ink: var(--sheet-ink); color: var(--sheet-ink); } [data-theme="dark"] .street { --ink: #fff; color: #fff; } .street :focus-visible { outline-color: var(--sheet-ink); } [data-theme="dark"] .street :focus-visible { outline-color: #fff; }
+  .hang { display: grid; gap: 2.5rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3.5rem); align-items: end; } @media (min-width: 48rem) { .hang { grid-template-columns: repeat(12, 1fr); } .hang li:nth-child(1) { grid-column: 1 / 6; } .hang li:nth-child(2) { grid-column: 6 / 9; } .hang li:nth-child(3) { grid-column: 9 / 13; } .hang li:nth-child(4) { grid-column: 1 / 4; } .hang li:nth-child(5) { grid-column: 4 / 10; } .hang li:nth-child(6) { grid-column: 10 / 13; } }
+  .sign { width: 100%; height: auto; display: block; filter: drop-shadow(0 .5rem .5rem rgb(0 0 0 / .3)); } .hang figcaption { margin-top: .9rem; } .hang strong { font-family: var(--font-head); font-weight: 400; font-size: 1.3rem; display: block; line-height: 1.15; }
+  .sheet { display: grid; gap: clamp(3rem, 7vw, 6rem); margin-top: clamp(2rem, 5vw, 4rem); } .piece { display: grid; gap: 1.5rem clamp(1.5rem, 5vw, 5rem); align-items: center; } @media (min-width: 52rem) { .piece { grid-template-columns: 1.15fr 1fr; } .piece:nth-child(even) { grid-template-columns: 1fr 1.15fr; } .piece:nth-child(even) .sign { order: 2; } } .piece .sign { max-height: 34rem; justify-self: center; } .piece > div { display: grid; gap: .7rem; justify-items: start; } .piece h2 { margin-bottom: .3rem; } .piece .text { font-size: clamp(1.25rem, 1rem + .9vw, 1.7rem); line-height: 1.35; }
+
+  .cv { background: var(--sheet); color: var(--sheet-ink); padding: clamp(1.25rem, 5vw, 4.5rem); display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); } @media (min-width: 58rem) { .cv { grid-template-columns: 1.25fr 1fr; } .cv > :first-child, .cv > :last-child { grid-column: 1 / -1; } } .cv h2 { font-size: 1.7rem; margin-bottom: .9rem; } .cv li + li { margin-top: .7rem; } .cv__name { font-family: var(--font-head); font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); line-height: 1; }
+  .cv .planner { box-shadow: none; padding: 0; --row: 1.35rem; } .cv .planner__tapes { inset: 0; } .cv .tape__label { display: none; } .cv .tape { margin-block: .16rem; } .cv__name { margin-bottom: .2em; } .headline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; padding-block: .5rem 2rem; }
+  .two { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); } @media (min-width: 60rem) { .two { grid-template-columns: 1fr 1.1fr; } } .text { display: grid; gap: 1rem; align-content: start; font-size: 1.2rem; }
+  .form { --field: var(--sheet); --field-line: var(--ink); } .field input, .field select, .field textarea { color: var(--sheet-ink); } .days { display: grid; gap: 1.25rem; } @media (min-width: 30rem) { .days { grid-template-columns: 1fr 1fr; } }
+  [data-palette="cherry"][data-theme="light"] .field__error { color: #fff; text-decoration: underline; } [data-palette="cherry"][data-theme="light"] [aria-invalid="true"] { border-color: #ffd75a; box-shadow: 0 0 0 3px #ffd75a; }
+  [data-palette="cherry"][data-theme="light"] .look__panel { color: #321018; --ink: #321018; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; padding-block: 2.5rem 3rem; } .foot address { font-style: normal; display: grid; } .foot a { text-decoration: underline; text-underline-offset: .2em; } .foot > p { max-width: 24rem; } .foot__links { display: flex; gap: 1.5rem; }
+}
+
+@media print {
+  @page { size: A4; margin: 13mm; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :root { --bg: #fff !important; --surface: #fff !important; --ink: #000 !important; --sheet: #fff !important; --sheet-ink: #000 !important; --weekend: #eee !important; --line: #bbb !important; }
+  .top, .foot, .headline, .skip { display: none !important; } .wrap, .cv { padding: 0; max-width: none; } .cv { grid-template-columns: 1.25fr 1fr; gap: 7mm 10mm; font-size: 10pt; } .cv > :first-child, .cv > :last-child { grid-column: 1 / -1; } .cv h2 { font-size: 14pt; }
+  .planner__days, .planner__tapes { grid-template-columns: var(--side) repeat(31, minmax(0, 1fr)) !important; grid-template-rows: var(--head) repeat(12, var(--row)) !important; } .planner__days > * { grid-column: calc(var(--d) + 1) !important; grid-row: calc(var(--m) + 1) !important; } .tape { grid-column: calc(var(--d) + 1) / span var(--n) !important; grid-row: calc(var(--m) + 1) !important; margin: .2rem 1px !important; } .planner__month span + span { display: inline !important; }
+}
