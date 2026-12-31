@@ -1,0 +1,46 @@
+---
+/* All homes with drawings, a filter and floor plans. */
+import Drawing from '../components/Drawing.astro';
+import Plan from '../components/Plan.astro';
+import Layout from '../layouts/Layout.astro';
+import { area, months, stageAt, stages } from '../lib/house';
+import { homes, site } from '../site.config';
+
+const state = (home: (typeof homes)[number]) => (home.month > 90 ? 'Finished' : `${stages[stageAt(home.house, home.month)].name}, month ${Math.ceil(home.month)} of ${months(home.house)}`);
+---
+
+<Layout title="Homes | Aerosky" description="Finished homes and homes that are still a hole: to buy or to rent, with floor plans." current="/homes.html">
+  <div class="wrap page">
+    <h1>Ready, nearly ready, a hole</h1>
+    <form class="sift" id="sift">
+      <fieldset><legend>I want to</legend>{[['', 'Buy or rent'], ['buy', 'Buy'], ['rent', 'Rent']].map(([value, label], index) => <label class="pick"><input type="radio" name="deal" value={value} checked={index === 0} /><span>{label}</span></label>)}</fieldset>
+      <fieldset><legend>Move in</legend>{[['', 'Any time'], ['now', 'Now'], ['later', 'Later, and choose the tiles']].map(([value, label], index) => <label class="pick"><input type="radio" name="when" value={value} checked={index === 0} /><span>{label}</span></label>)}</fieldset>
+    </form>
+    <p role="status" id="count">{homes.length} homes</p>
+    <div id="homes">
+      {homes.map((home) => (
+        <article class="row" data-deal={home.deal} data-when={home.month > 90 ? 'now' : 'later'}>
+          <div class="row__draw"><Drawing house={home.house} month={home.month} label={`Drawing of ${home.name}: ${state(home)}`} /></div>
+          <div>
+            <h2>{home.name}</h2>
+            <p class="row__facts"><span>{home.street}</span><span>{area(home.house)} m²</span><span>{home.rooms} rooms</span><span>{state(home)}</span></p>
+            <p class="row__text">{home.text}</p>
+            <div class="row__end"><span class="row__money">{site.currency}{home.money.toLocaleString('en').replaceAll(',', ' ')}{home.deal === 'rent' && ' a month'}</span><a class="btn" href={`/contact.html?home=${home.id}`}>Visit {home.name}</a></div>
+            <details><summary>Floor plan</summary><Plan kind={home.plan} name={home.name} /></details>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#sift')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('#homes .row')];
+  form.addEventListener('change', () => {
+    const { deal, when } = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    for (const row of rows) row.hidden = Boolean((deal && row.dataset.deal !== deal) || (when && row.dataset.when !== when));
+    const left = rows.filter((row) => !row.hidden).length;
+    document.querySelector('#count')!.textContent = left === 1 ? '1 home' : `${left} homes`;
+  });
+</script>

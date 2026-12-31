@@ -1,0 +1,32 @@
+---
+/* The start page: the year of a house, three homes from the street and four questions. */
+import Drawing from '../components/Drawing.astro';
+import Year from '../components/Year.svelte';
+import Layout from '../layouts/Layout.astro';
+import { asked, homes, site } from '../site.config';
+
+const shown = homes.filter((home) => ['swift', 'finch'].includes(home.id));
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <Year client:load />
+  <section class="wrap part">
+    <h2>Two from our street</h2>
+    <p class="mb-8 mt-3"><a class="link" href="/homes.html">All {homes.length}, with floor plans</a></p>
+    {shown.map((home) => (
+      <article class="row">
+        <div class="row__draw"><Drawing house={home.house} month={home.month} label={`Drawing of ${home.name}, ${home.month > 90 ? 'finished' : 'being built'}`} /></div>
+        <div>
+          <h3>{home.name}</h3>
+          <p class="row__facts"><span>{home.street}</span><span>{home.rooms} rooms</span><span>{home.month > 90 ? 'Finished' : 'Being built'}</span></p>
+          <p class="row__text">{home.text}</p>
+          <div class="row__end"><span class="row__money">{site.currency}{home.money.toLocaleString('en').replaceAll(',', ' ')}{home.deal === 'rent' && ' a month'}</span><a class="btn" href={`/contact.html?home=${home.id}`}>Have a look</a></div>
+        </div>
+      </article>
+    ))}
+  </section>
+  <section class="wrap part asked">
+    <h2>Before you sign</h2>
+    <dl>{asked.map(([question, answer]) => <div><dt>{question}</dt><dd>{answer}</dd></div>)}</dl>
+  </section>
+</Layout>

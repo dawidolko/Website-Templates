@@ -1,0 +1,15 @@
+---
+/* One house at one moment, drawn when the page is built. Year.svelte draws the same shapes live. */
+import { at, draw, trees, view, type House } from '../lib/house';
+import { walls } from '../site.config';
+
+interface Props { house: House; month: number; label: string }
+const { house, month, label } = Astro.props;
+const paint = walls.find((wall) => wall.id === house.wall)!;
+const done = month >= 90;
+---
+
+<svg class="draw" viewBox={view(house)} role="img" aria-label={label} style={`--front:${paint.front};--side:${paint.side}`}>
+  {draw(house, month).map((shape) => <polygon class={shape.kind} points={shape.points} />)}
+  {done && trees(house).map(([x, y, scale]) => { const [cx, cy] = at(x, y, 0); return <g class="tree" transform={`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${scale})`}><path d="M-3 0h6v-30h-6z" /><circle cy="-52" r="30" /><circle class="tree__lit" cx="-8" cy="-60" r="18" /></g>; })}
+</svg>
