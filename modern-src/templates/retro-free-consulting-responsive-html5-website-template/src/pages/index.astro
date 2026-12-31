@@ -1,0 +1,41 @@
+---
+/* The first page is a radio. Its stations are what the shop does. */
+import Layout from '../layouts/Layout.astro';
+import Radio from '../components/Radio.astro';
+import { site } from '../site.config';
+
+const first = site.stations[2]!;
+const marks = Array.from({ length: 81 }, (_, index) => `M${index * 12.5} 0v${index % 5 ? 9 : 17}`).join('');
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="room" aria-labelledby="title">
+    <div class="wrap"><h1 id="title">Turn the dial to what is broken</h1></div>
+    <div class="radio" data-stations={JSON.stringify(site.stations)} style={`--at:${first.at / 1000};--signal:1`}>
+      <div class="radio__glass">
+        <div class="dial">
+          <svg viewBox="0 0 1000 18" preserveAspectRatio="none" aria-hidden="true"><path d={marks} /></svg>
+          <input type="range" id="dial" min="0" max="1000" step="5" value={first.at} aria-label="Tuning" />
+          {site.stations.map((station) => <button type="button" data-go style={`--x:${station.at / 1000};--row:${station.row}`}>{station.name}</button>)}
+          <i class="dial__needle" aria-hidden="true"></i>
+        </div>
+        <div class="say" role="status" data-say><h2>{first.name}</h2><p data-text>{first.text}</p><p class="say__price" data-price>{first.price}, ready in {first.time}</p></div>
+        <svg class="wave" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path data-wave /></svg>
+      </div>
+      <div class="radio__cloth"><b aria-hidden="true">Retro</b></div>
+      <div class="radio__hand">
+        <svg class="eye" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="eye__ring" r="48" /><circle class="eye__light" r="38" /><path class="eye__gap" d="M0 0L-60 46V70H60V46Z" /><circle class="eye__ring" r="13" /></svg>
+        <div class="knob" data-knob aria-hidden="true"><i></i></div>
+      </div>
+      <div class="keys"><button type="button" data-back>Back</button><button type="button" data-next>Next</button><button type="button" data-sound aria-pressed="false">Sound</button><a href="/shop.html#bring">Bring it in</a></div>
+    </div>
+  </section>
+
+  <section class="plain"><div class="wrap part two"><h2>It played for your grandparents. It can play for you.</h2><div class="text"><p>We repair valve radios, portables and record players from about 1930 to 1975. First we measure, then we ring you with a price. If you say no, you pay €25 for the looking and carry it home again.</p><p>Every radio plays on our bench for eight hours before it may go. That is why the shop is never quiet.</p><p><a class="btn" href="/faults.html">What is wrong with yours?</a></p></div></div></section>
+
+  <section class="wrap part sale"><h2>Three that are ready to go</h2><ul class="radios">{site.radios.slice(0, 3).map((radio) => <li><Radio {...radio} /><h3>{radio.name}, {radio.year}</h3><p>{radio.text}</p><p class="price">€{radio.price}</p></li>)}</ul><p><a class="link" href="/radios.html">See all of them</a></p></section>
+</Layout>
+
+<script>
+  import '../lib/tune';
+</script>

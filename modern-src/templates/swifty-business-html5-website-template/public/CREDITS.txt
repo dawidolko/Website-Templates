@@ -1,0 +1,12 @@
+PICTURES
+None. The van and everything in it are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Barlow and Barlow Condensed, copyright 2017 The Barlow Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The company, its people, its vans and its prices are made up.

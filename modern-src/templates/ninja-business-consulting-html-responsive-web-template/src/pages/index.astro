@@ -1,0 +1,26 @@
+---
+/* The first page: one sentence, four distances, and the room that decides how much of it arrives. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="wrap said" aria-labelledby="title" data-fixes={JSON.stringify(site.fixes)}>
+    <div class="said__head"><h1 id="title">Who else just heard that?</h1>
+      <div class="ask"><label for="sentence">Say something at your desk</label><input id="sentence" maxlength="60" value={site.sentence} autocomplete="off" /></div></div>
+    <fieldset class="fixes"><legend>Now make the room softer</legend>{site.fixes.map((fix) => <label><input type="checkbox" data-fix={fix.id} /><span>{fix.name}</span></label>)}</fieldset>
+    <ol class="lines">{site.distances.map((metres) => <li data-metres={metres}><p class="lines__at"><b>{metres} m</b> <span data-words></span></p><p class="lines__text" data-line aria-hidden="true">{site.sentence}</p></li>)}</ol>
+    <p class="said__key"><span class="whole">Marked words</span> arrive whole. A dot is a letter that got lost on the way.</p>
+  </section>
+
+  <section class="plan"><div class="wrap part plan__grid">
+    <div><h2><span data-count></span> colleagues can follow your call</h2><p class="lead" data-reach></p>
+      <div class="slide"><label for="long">Length of the room</label><output for="long" data-long></output><input type="range" id="long" min="8" max="24" value="16" /></div>
+      <div class="slide"><label for="wide">Width</label><output for="wide" data-wide></output><input type="range" id="wide" min="6" max="14" value="10" /></div>
+      <dl><div><dt>A clap rings for</dt><dd data-time></dd></div><div><dt>What you chose costs</dt><dd data-cost></dd></div></dl>
+      <p class="plan__do"><button type="button" class="btn" data-clap>Clap in this room</button><a class="link" href="/visit.html">Let us measure it</a></p></div>
+    <svg data-plan viewBox="0 0 16 10" role="img" aria-label="The office from above: you sit in the corner, coloured colleagues can follow you. The number stands beside it."></svg>
+  </div></section>
+
+  <section class="wrap part three"><h2>Quiet is not silence</h2><div class="three__text"><p>In a room without any sound you hear every pen. What tires people is not noise, it is speech that they understand and did not ask for. One half of a phone call is the worst of all, because the head wants to add the other half.</p><p>So we do not make rooms dead. We make voices stop earlier: soft above, soft behind, something in between, and a steady murmur that covers the rest.</p><p><a class="link" href="/rooms.html">What to do first in which room</a></p></div></section>
+</Layout>

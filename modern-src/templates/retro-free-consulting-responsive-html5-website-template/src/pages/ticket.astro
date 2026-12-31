@@ -1,0 +1,18 @@
+---
+/* Where is my radio? A number goes in, the way through the shop comes out. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="Your repair: Retro radio repair" description="Write the number of your ticket and see where your radio is: on the shelf, on the bench or ready." current="/ticket.html">
+  <section class="wrap part ticket" data-tickets={JSON.stringify(site.tickets)}>
+    <h1>Where is my radio?</h1>
+    <form class="ask" data-ask novalidate><label for="number">Number on your ticket</label><div><input id="number" name="number" autocomplete="off" spellcheck="false" placeholder="RT-0412" aria-describedby="number-help" /><button type="submit" class="btn">Look</button></div><p id="number-help">For this preview there are {Object.keys(site.tickets).map((number, index, all) => <Fragment>{index ? (index === all.length - 1 ? ' and ' : ', ') : ''}<button type="button" class="link" data-try={number}>{number}</button></Fragment>)}.</p></form>
+    <p class="ask__none" role="status" data-none></p>
+    <div class="way" data-way hidden tabindex="-1" aria-labelledby="what"><div class="way__head"><h2 id="what" data-what></h2><p>Price: <b data-price></b></p></div><ol class="steps">{site.steps.map((step) => <li><span>{step}</span></li>)}</ol><ul class="log" data-log></ul></div>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/ticket';
+</script>

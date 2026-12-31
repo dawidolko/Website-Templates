@@ -1,0 +1,25 @@
+---
+/* The first page: the car on the ramp and the job sheet. */
+import Ramp from '../components/Ramp.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const first = ['brakes'];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="bay" aria-labelledby="title" data-jobs={JSON.stringify(site.jobs)}>
+    <div class="bay__head"><h1 id="title">Up it goes</h1><p>Click what rattles, squeaks or leaks. The sheet adds up.</p></div>
+    <div class="bay__stage" data-stage style="--up:60"><Ramp /><div class="bay__floor"><div class="slide"><label for="height">Ramp</label><input type="range" id="height" min="0" max="175" step="5" value="60" /><output for="height" data-height></output></div></div></div>
+    <form class="sheet" aria-labelledby="sheet"><h2 id="sheet">Job sheet</h2>
+      <ul>{site.jobs.map((job) => <li><label><input type="checkbox" data-job={job.id} checked={first.includes(job.id)} /><span>{job.name}</span><b>€{job.price}</b></label></li>)}</ul>
+      <div class="sheet__sum" role="status"><p class="big" data-price></p><p data-time></p></div><a class="btn" href="/book.html" data-book>Book the ramp</a><p class="sheet__note">Prices for a small car, parts and tax included.</p></form>
+  </section>
+
+  <section class="paper"><div class="wrap part rules"><h2>How we work</h2><dl>{site.rules.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl></div></section>
+  <section class="wrap part lamp"><div><h2>Something lit up?</h2><p class="lead">Ten lights, what they mean, and whether you may drive home first.</p></div><a class="btn" href="/lights.html">Find your light</a></section>
+</Layout>
+
+<script>
+  import '../lib/ramp';
+</script>

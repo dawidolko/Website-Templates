@@ -1,0 +1,18 @@
+---
+/* Prices, the two people, and the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="Let us listen: Ninja acoustics" description="What a measurement costs, who comes, and a form to ask for a day." current="/visit.html">
+  <section class="wrap head"><h1>We bring a loudspeaker and shut up</h1></section>
+  <section class="wrap offers"><dl>{site.offers.map((offer) => <div><dt>{offer.name}</dt><dd class="offers__sum">{offer.price}</dd><dd>{offer.text}</dd></div>)}</dl></section>
+  <section class="plan"><div class="wrap part plan__grid"><div><h2>Who comes</h2>{site.people.map((person) => <div class="person"><h3>{person.name}</h3><p>{person.text}</p></div>)}</div>
+    <DemoForm button="Ask for a day" label="Ask for a visit" done="Noor would answer today. This is a template, so nothing was sent.">
+      <Field id="room" label="Which room is it?" type="select" options={site.rooms.map((room) => room.name)} />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We answer by email. It is quieter." />
+      <Field id="note" label="What do you hear in it?" type="textarea" required data-missing="One sentence is enough." />
+    </DemoForm></div></section>
+</Layout>

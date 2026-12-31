@@ -1,0 +1,13 @@
+PICTURES
+None from outside. The car, the ramp and the warning lights are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Saira, copyright 2020 The Saira Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The garage, its people and its prices are made up. The advice about warning lights is general and does
+not replace the handbook of a car.

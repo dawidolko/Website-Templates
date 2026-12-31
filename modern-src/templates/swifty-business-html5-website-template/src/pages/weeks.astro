@@ -1,0 +1,20 @@
+---
+/* The weeks before: a day goes in, a list with real dates comes out. Ticks stay on this device. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="The weeks before: Swifty" description="Write the day of your move and get a list of everything that has to happen before, with dates, to tick and to print." current="/weeks.html">
+  <section class="wrap head">
+    <h1>Which day do you move?</h1>
+    <div class="day"><label for="day">Moving day</label><input type="date" id="day" /><p role="status" data-next></p></div>
+  </section>
+  <section class="paper"><div class="wrap part">
+    <ol class="weeks" data-weeks>
+      {site.weeks.map((week, index) => (
+        <li data-before={week.before}><time data-date></time><div><label><input type="checkbox" id={`week-${index}`} /><strong>{week.title}</strong></label><p>{week.text}</p></div></li>
+      ))}
+    </ol>
+    <p class="weeks__end"><button type="button" class="btn" data-print>Print the list</button><span>Ticks are kept in this browser and nowhere else.</span></p>
+  </div></section>
+</Layout>

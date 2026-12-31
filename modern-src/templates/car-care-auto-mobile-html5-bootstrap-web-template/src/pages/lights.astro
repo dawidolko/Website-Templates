@@ -1,0 +1,18 @@
+---
+/* The dashboard with ten warning lights and the advice for each. */
+import Layout from '../layouts/Layout.astro';
+import { icons } from '../lib/icons';
+import { site } from '../site.config';
+---
+
+<Layout title="Warning lights: Car Care garage" description="Ten warning lights in the car, what they mean and whether you may drive on." current="/lights.html">
+  <section class="wrap head"><h1>May I still drive?</h1></section>
+  <section class="wrap dash" data-lights={JSON.stringify(site.lights)} data-when={JSON.stringify(site.when)}>
+    <div class="dash__board" role="group" aria-label="Warning lights">{site.lights.map((light, index) => <button type="button" data-light aria-pressed={String(!index)} class={light.red ? 'red' : 'yellow'}><svg viewBox="0 0 64 48" aria-hidden="true" set:html={icons[light.id]} /><span>{light.name}</span></button>)}</div>
+    <div class="advice" role="status" data-advice data-when="0"><p class="advice__when" data-when-text></p><h2 data-name></h2><p data-colour></p><p data-text></p><p class="advice__do"><a class="btn" href="/book.html" data-book>Book the ramp</a><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>Ring us</a></p></div>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/lights';
+</script>

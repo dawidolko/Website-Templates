@@ -2,7 +2,7 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 30 are done, 38 are left.
+170 old templates come down to 68 new ones. 36 are done, 32 are left.
 
 ## Batch 1: done
 
@@ -86,16 +86,16 @@ Two dashboards with other jobs than the stockroom. Covers 17 old templates.
 - [x] Cloud Hosting (14), Speed Hosting (65), iData Hosting (123)
 - [x] Fiber Hosting (110)
 
-## Batch 9: companies, first part
+## Batch 9: companies, first part, done
 
 The largest families: 29 old templates become six. Covers 29 old templates.
 
-- [ ] Basic (10), Creative Bee (16), Delight (18), Everest (23), Ladder (32), Swifty (67), Target (68), Kavin (126)
-- [ ] Businessline (13), Elegant (21), Enlive (22), Rockline (31), Themer (74), Times (75), Vibrant (82)
-- [ ] Retro (61), Rider (62), Techro (72), Atlanta (88), vOne (165), vTeam (166)
-- [ ] Moto (55), Ninja (134)
-- [ ] Frames (27), Team (69), TechKing (71), Vibe (81)
-- [ ] Car Care (92), Car Repair (93)
+- [x] Basic (10), Creative Bee (16), Delight (18), Everest (23), Ladder (32), Swifty (67), Target (68), Kavin (126)
+- [x] Businessline (13), Elegant (21), Enlive (22), Rockline (31), Themer (74), Times (75), Vibrant (82)
+- [x] Retro (61), Rider (62), Techro (72), Atlanta (88), vOne (165), vTeam (166)
+- [x] Moto (55), Ninja (134)
+- [x] Frames (27), Team (69), TechKing (71), Vibe (81)
+- [x] Car Care (92), Car Repair (93)
 
 ## Batch 10: companies, second part
 

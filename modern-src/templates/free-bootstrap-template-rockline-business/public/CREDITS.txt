@@ -1,0 +1,13 @@
+PICTURES
+None. The walls, the hills, the sheep and the waller are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Vollkorn, copyright 2017 The Vollkorn Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The company, its people, its walls, the course days and the prices are made up.
+The figures of the calculator are plain averages, not an offer.

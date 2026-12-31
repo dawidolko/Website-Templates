@@ -1,0 +1,12 @@
+---
+/* The garage: people, hours, and all prices in one table. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="The garage: Car Care" description="Four people, two ramps, the opening hours and the prices of the usual jobs." current="/garage.html">
+  <section class="wrap head"><h1>Two ramps, four people, no waiting room music</h1></section>
+  <section class="paper"><div class="wrap part crew"><h2>Who works on it</h2><ul>{site.people.map((person) => <li><h3>{person.name}</h3><p>{person.text}</p></li>)}</ul></div></section>
+  <section class="wrap part prices"><div><h2>Open</h2><table class="table"><tbody>{site.hours.map(([day, hours]) => <tr><th scope="row">{day}</th><td>{hours}</td></tr>)}</tbody></table></div>
+    <div><h2>Usual jobs</h2><table class="table"><thead><tr><th scope="col">Job</th><th scope="col">Time</th><th scope="col">Price</th></tr></thead><tbody>{site.jobs.map((job) => <tr><th scope="row">{job.name}</th><td>{job.minutes < 60 ? `${job.minutes} min` : `${job.minutes / 60} h`}</td><td>€{job.price}</td></tr>)}</tbody></table></div></section>
+</Layout>

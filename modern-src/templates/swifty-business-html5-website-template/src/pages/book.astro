@@ -1,0 +1,23 @@
+---
+/* Booking: what was loaded on the first page comes along in the address. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const vans = site.vans.map(({ id, name, long, wide, high, crew, hour }) => ({ id, name, long, wide, high, crew, hour }));
+---
+
+<Layout title="Book a van: Swifty" description="Send us your day and your list. We answer with a fixed offer within one working day." current="/book.html">
+  <section class="wrap head"><h1>Tell us the day</h1><p>Lale answers within one working day, with a price that stays.</p></section>
+  <section class="paper"><div class="wrap part split" data-vans={JSON.stringify(vans)}>
+    <aside class="list" aria-labelledby="list"><h2 id="list">Your list</h2><p data-sum>Nothing is loaded yet. You can also write to us without a list.</p><ul data-list></ul><p><a class="link" href="/index.html" data-back>Load the van</a></p></aside>
+    <DemoForm button="Ask for this day" label="Book a van" done="Lale would look into the calendar now. This is a template, so nothing was sent.">
+      <Field id="date" label="Moving day" type="date" required data-missing="Choose a day, even if it may still change." />
+      <Field id="from" label="From" required autocomplete="street-address" placeholder="Street and floor" data-missing="Write the address you leave." />
+      <Field id="to" label="To" autocomplete="off" placeholder="If you know it already" />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our offer." />
+      <Field id="note" label="What should we know?" type="textarea" hint="A narrow stair, a piano, a cat that hides." />
+    </DemoForm>
+  </div></section>
+</Layout>

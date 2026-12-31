@@ -1,0 +1,13 @@
+PICTURES
+None from outside. The six pictures, the frames and the room are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Libre Caslon Display, copyright 2012 The Libre Caslon Display Project Authors.
+Libre Franklin, copyright 2020 The Libre Franklin Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The workshop, its people and its prices are made up.

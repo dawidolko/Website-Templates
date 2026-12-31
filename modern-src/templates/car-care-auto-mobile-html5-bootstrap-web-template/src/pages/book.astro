@@ -1,0 +1,23 @@
+---
+/* Booking: a free slot in the next five working days, then the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="Book a ramp: Car Care garage" description="Choose a free slot in the next five working days and tell us what the car does." current="/book.html">
+  <section class="wrap head"><h1>When can it come?</h1><p class="lead" data-chosen>Five days, two ramps. Choose a time that is free.</p></section>
+  <section class="wrap week" data-slots data-times={JSON.stringify(site.times)} data-jobs={JSON.stringify(site.jobs)} role="group" aria-label="Free slots"></section>
+  <section class="paper"><div class="wrap part two"><div><h2>And who brings it?</h2><p class="lead">If you come before we open: the key box is beside the gate, envelopes lie on top.</p></div>
+    <DemoForm button="Book it" label="Book a ramp" done="Rosa would write it on the board now. This is a template, so nothing was sent.">
+      <Field id="slot" label="Your slot" required autocomplete="off" inputmode="none" hint="Comes from the times above." data-missing="Choose a free time above." />
+      <Field id="plate" label="Number plate" required autocomplete="off" data-missing="So that we know which one it is." />
+      <Field id="phone" label="Phone" type="tel" required autocomplete="tel" data-missing="We ring when it is ready." />
+      <Field id="note" label="What does it do?" type="textarea" hint="Since when, how fast, warm or cold." />
+    </DemoForm></div></section>
+</Layout>
+
+<script>
+  import '../lib/book';
+</script>

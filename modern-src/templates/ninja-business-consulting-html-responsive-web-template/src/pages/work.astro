@@ -1,0 +1,15 @@
+---
+/* Projects as sound: two bars and two claps, before and after. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const longest = Math.max(...site.projects.map((project) => project.before));
+---
+
+<Layout title="Before and after: Ninja acoustics" description="Three rooms to listen to: play a clap in each of them, before we came and after." current="/work.html">
+  <section class="wrap head"><h1>Three rooms to listen to</h1><p class="lead">Press a bar and hear a clap in that room. The bar is as long as the clap rings.</p></section>
+  {site.projects.map((project, index) => (
+    <section class={index % 2 ? 'job job--felt' : 'job'} aria-labelledby={`job-${index}`}><div class="wrap job__grid"><div><h2 id={`job-${index}`}>{project.name}</h2><p class="job__size">{project.size}</p></div><p class="job__text">{project.text}</p>
+      <div class="claps">{(['before', 'after'] as const).map((when) => <button type="button" data-seconds={project[when]} data-when={when} style={`--part:${project[when] / longest}`}><span class="claps__bar" aria-hidden="true"></span><span>Clap {when}: <b>{project[when].toFixed(1)} s</b></span></button>)}</div></div></section>
+  ))}
+</Layout>

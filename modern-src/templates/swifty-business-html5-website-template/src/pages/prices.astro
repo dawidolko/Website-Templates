@@ -1,0 +1,22 @@
+---
+/* Prices: the vans, what is counted, the extras and one bill as an example. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const bill = [
+  { what: 'Heron with two people, 5 hours', sum: 360 },
+  { what: 'Way there and back, 16 km', sum: 19 },
+  { what: 'No-parking signs at both houses', sum: 130 },
+  { what: '26 used boxes, 24 brought back', sum: 2 },
+];
+---
+
+<Layout title="Prices: Swifty" description="Three vans by the hour, the extras and one bill as an example. What we count and what we do not." current="/prices.html">
+  <section class="wrap head"><h1>We count hours, not surprises</h1><p>The clock starts at your door and stops at your new one. The quote is the most you pay, as long as the list was right.</p></section>
+  <section class="paper"><div class="wrap part split">
+    <div><h2>The vans</h2><table class="table"><thead><tr><th scope="col">Van</th><th scope="col">Room</th><th scope="col">People</th><th scope="col">An hour</th></tr></thead><tbody>{site.vans.map((van) => <tr><th scope="row">{van.name}</th><td>{(van.long * van.wide * van.high).toFixed(0)} m³</td><td>{van.crew}</td><td>€{van.hour}</td></tr>)}</tbody></table>
+    <p class="note">Two hours at least. Every kilometre with the van €1.20. Evenings and Sundays cost a quarter more.</p></div>
+    <div class="bill"><h2>One bill, as an example</h2><table class="table"><tbody>{bill.map((line) => <tr><td>{line.what}</td><td>€{line.sum}</td></tr>)}</tbody><tfoot><tr><th scope="row">Two rooms, second floor, 8 km</th><td>€{bill.reduce((all, line) => all + line.sum, 0)}</td></tr></tfoot></table></div>
+  </div></section>
+  <section class="wrap part"><h2>What people add</h2><dl class="extras">{site.extras.map((extra) => <div><dt>{extra.name}</dt><dd class="extras__sum">{extra.price}</dd><dd>{extra.text}</dd></div>)}</dl><p><a class="btn" href="/index.html">Load your own van</a></p></section>
+</Layout>

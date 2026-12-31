@@ -1,0 +1,12 @@
+---
+/* Six kinds of rooms: how long a clap may ring, what usually goes wrong, what to do first. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const longest = 1.2;
+---
+
+<Layout title="Rooms: Ninja acoustics" description="How long a clap may ring in an office, a meeting room, a canteen or a classroom, and what to do first." current="/rooms.html">
+  <section class="wrap head"><h1>Clap once and count</h1><p class="lead">If you can still hear it when you have said “one”, the room is too hard for talking. The bar shows how long a clap may ring.</p></section>
+  <section class="wrap rooms"><ul>{site.rooms.map((room) => <li><div class="rooms__name"><h2>{room.name}</h2><p class="bar" style={`--part:${parseFloat(room.aim) / longest}`}><span>{room.aim}</span></p></div><p>{room.wrong}</p><p><b>First:</b> {room.first}</p></li>)}</ul></section>
+</Layout>

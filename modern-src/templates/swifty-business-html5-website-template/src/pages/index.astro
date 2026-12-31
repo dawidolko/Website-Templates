@@ -1,0 +1,59 @@
+---
+/* The first page is the tool: things on the left, the van on the right, the price below it. */
+import Layout from '../layouts/Layout.astro';
+import { homes, things } from '../lib/things';
+import { site } from '../site.config';
+
+const vans = site.vans.map(({ id, name, long, wide, high, crew, hour }) => ({ id, name, long, wide, high, crew, hour }));
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="yard" aria-labelledby="title" data-vans={JSON.stringify(vans)}>
+    <div class="yard__head"><h1 id="title">Will it all fit?</h1><p>Load the van yourself. You see at once which one you need and what the day costs.</p></div>
+    <div class="yard__van">
+      <svg data-van viewBox="-340 -280 780 640" role="img" aria-label="The van from behind and above with your things loaded in it. The numbers stand beside it as text."><g data-back></g><g data-load></g><g data-front></g></svg>
+    </div>
+    <div class="yard__things">
+      <div class="homes" role="group" aria-label="Start with">{homes.map((home, index) => <button type="button" data-home aria-pressed={String(index === 1)}>{home.name}</button>)}<button type="button" class="link" data-none>Empty it</button></div>
+      <ul class="things">
+        {things.map((thing) => (
+          <li data-thing={thing.id}><i class={`dot dot--${thing.kind}`} aria-hidden="true"></i><span>{thing.name}</span>
+            <button type="button" data-less aria-label={`Fewer: ${thing.name}`}>−</button><output aria-label={thing.name}>0</output><button type="button" data-more aria-label={`More: ${thing.name}`}>+</button></li>
+        ))}
+      </ul>
+    </div>
+    <div class="yard__sum">
+      <div role="status"><p class="big" data-name>Heron</p><p data-full></p></div>
+      <div><p class="big" data-price></p><p data-time></p></div>
+      <div class="yard__way">
+        <div class="pickone"><label for="floor">Stairs without a lift</label><span class="field__select"><select id="floor">{['Ground floor', 'First floor', 'Second floor', 'Third floor', 'Fourth floor', 'Fifth floor'].map((name, index) => <option value={index} selected={index === 2}>{name}</option>)}</select></span></div>
+        <div class="slide"><label for="km">Way to the new place</label><output for="km" data-km></output><input type="range" id="km" min="1" max="120" value="8" /></div>
+      </div>
+      <a class="btn" href="/book.html" data-book>Book this van</a>
+    </div>
+  </section>
+
+  <section class="paper">
+    <div class="wrap part why">
+      <h2>What we do all day</h2>
+      <dl>
+        <div><dt>We carry</dt><dd>Out of the old place, down the stairs, into the van, up again. You carry the cat.</dd></div>
+        <div><dt>We wrap</dt><dd>Every piece of furniture gets a blanket, every mirror a box of its own.</dd></div>
+        <div><dt>We take apart and put together</dt><dd>Beds and wardrobes stand in the evening, with all their screws.</dd></div>
+        <div><dt>We pay if it breaks</dt><dd>Up to €600 for a cubic metre. More, if you tell us about the vase before.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap part">
+    <h2>Three vans, all with names</h2>
+    <ul class="vans">
+      {site.vans.map((van) => (
+        <li>
+          <svg viewBox="-1.900 0 9.400 3.300" aria-hidden="true"><path class="vans__cab" d={`M-.05 .${van.high > 2.3 ? '4' : '8'}V2.800H-1.700V${2.800 - van.high * .4}L-1.200 ${2.800 - van.high * .52}L-.75 ${2.800 - van.high * .82}H-.05Z`}></path><rect class="vans__box" x="0" y={2.700 - van.high} width={van.long} height={van.high}></rect><rect class="vans__sill" x="0" y="2.700" width={van.long} height=".180"></rect><circle class="vans__wheel" cx="-.95" cy="2.850" r=".360"></circle><circle class="vans__wheel" cx={van.long - .8} cy="2.850" r=".360"></circle><circle class="vans__face" cx={van.long / 2} cy="1.090" r=".140"></circle><path class="vans__man" d={`M${van.long / 2} 1.340v.560l-.14 .75m.14-.75l.14 .75m-.36-.85l.1-.42h.24l.1 .42`}></path></svg>
+          <h3>{van.name}</h3><p>{van.text}</p><p><strong>{(van.long * van.wide * van.high).toFixed(0)} m³</strong>, {van.crew} people, €{van.hour} an hour</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

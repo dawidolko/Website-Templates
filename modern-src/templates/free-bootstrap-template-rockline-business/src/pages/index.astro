@@ -1,0 +1,92 @@
+---
+/* The whole page: a wall with a gap, your own wall, the cut, the stones, the course days, people, the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { sheep, waller } from '../lib/figures';
+import { section } from '../lib/section';
+import { build, paint, path, type Plan } from '../lib/wall';
+import { site } from '../site.config';
+
+/* The big wall runs over a hill. Five stones near the middle lie in the grass and wait. */
+const hill = (x: number) => 350 - 52 * Math.sin((x - 500) / 760) - 16 * Math.sin(x / 260);
+const plan: Plan = { width: 2600, height: 210, courses: 7, wide: [40, 78], round: 7, seed: 5, ground: hill };
+const wall = build(plan);
+const middle = (points: [number, number][]) => [points.reduce((sum, [x]) => sum + x, 0) / points.length, points.reduce((sum, [, y]) => sum + y, 0) / points.length] as const;
+const loose = [[2, 1192], [3, 1262], [3, 1345], [4, 1300], [5, 1235]].map(([course, x]) => wall.stones.filter((stone) => stone.course === course).sort((a, b) => Math.abs(middle(a.points)[0] - x!) - Math.abs(middle(b.points)[0] - x!))[0]!);
+const spots = [[1172, 452, -14], [1262, 474, 10], [1352, 446, -8], [1426, 478, 16], [1218, 516, 6]];
+const line = (top: (x: number) => number) => `M0 620V${top(0)}${Array.from({ length: 53 }, (_, index) => `L${index * 50} ${top(index * 50).toFixed(0)}`).join('')}V620Z`;
+const samples = site.stones.map((stone, index) => ({ ...stone, ...build({ width: 640, height: 260, courses: stone.courses, wide: stone.wide as [number, number], round: stone.round, seed: 40 + index }) }));
+const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+
+<Layout>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap hero__text"><h1 id="title">No mortar. Only weight and patience.</h1><p>We build and mend dry stone walls that will still stand when nobody remembers who built them.</p></div>
+    <svg class="hero__wall" viewBox="0 0 2600 620" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A dry stone wall over a hill. Five stones are missing.">
+      <path class="far" d={line((x) => 215 - 60 * Math.sin((x + 300) / 520) - 26 * Math.sin(x / 190))} />
+      <path class="hill" d={line((x) => hill(x) - 14)} />
+      <g transform={`translate(1520 ${hill(1520) - 176}) scale(.82)`} set:html={sheep} />
+      <path class="gap" d={wall.back} />
+      <g set:html={paint(wall.stones.filter((stone) => !loose.includes(stone)))} />
+      <g set:html={paint(wall.slabs)} />
+      <path class="field" d={line((x) => hill(x) - 1 + 3 * Math.sin(x / 9))} />
+      <g transform="translate(860 470) scale(1.050)" set:html={sheep} />
+      <g transform={`translate(1010 520) scale(1.150)`} set:html={waller} />
+      <g transform="translate(1780 500) scale(-1.100 1.100)" set:html={sheep} />
+      <g transform="translate(1980 440) scale(.900)" set:html={sheep} />
+      {loose.map((stone, index) => {
+        const [x, y] = middle(stone.points);
+        const [a, b, turn] = spots[index]!;
+        return <g class="loose" role="button" tabindex="0" data-stone aria-label={`Put stone ${index + 1} into the wall`} style={`--x:${(a! - x).toFixed(0)}px;--y:${(b! - y).toFixed(0)}px;--r:${turn}deg;transform-origin:${x.toFixed(0)}px ${y.toFixed(0)}px`}><path class={`stone stone--${stone.tone}`} d={path(stone.points, stone.round)} /></g>;
+      })}
+    </svg>
+    <p class="hero__say" role="status" data-say>Five stones are missing. Put them back.</p>
+  </section>
+
+  <section class="yours" id="yours" data-sums={JSON.stringify({ ...site.sums, kinds: site.kinds })}>
+    <div class="wrap yours__grid">
+      <h2>What would yours take?</h2>
+      <div class="yours__ask">
+        <fieldset><legend>What is it?</legend>{site.kinds.map((kind, index) => <label class="kind"><input type="radio" name="kind" value={index} checked={!index} /><span><b>{kind.name}</b><small>{kind.text}</small></span></label>)}</fieldset>
+        <div class="slide"><label for="long">Length</label><output for="long" data-long></output><input type="range" id="long" min="1" max="120" value="24" /></div>
+        <div class="slide"><label for="high">Height</label><output for="high" data-high></output><input type="range" id="high" min="60" max="180" step="5" value="130" /></div>
+      </div>
+      <div class="yours__see">
+        <svg viewBox="0 0 900 330" role="img" aria-label="Your wall in its real height, beside a person of 1.80 m and a sheep"><path class="grass" d="M0 292q220-9 450 0t450-2v40H0z" /><g data-wall></g><g transform="translate(700 300) scale(1)" set:html={waller} /><g transform="translate(835 306)" set:html={sheep} /></svg>
+        <div class="blocks" aria-hidden="true" data-days></div>
+        <p class="blocks__say"><span data-blocks></span></p>
+      </div>
+      <div class="sum" role="status"><dl><div><dt>Stone</dt><dd data-tonnes></dd></div><div><dt>Time, two wallers</dt><dd data-time></dd></div><div><dt>Price, about</dt><dd data-price></dd></div></dl></div>
+    </div>
+  </section>
+
+  <section class="wrap part inside" id="inside">
+    <div><h2>Cut one open</h2><p class="lead">A wall is two walls that lean on each other. Choose a part and see where it sits.</p>
+      <div class="parts">{site.parts.map((part, index) => <button type="button" data-show={part.id} aria-pressed={String(!index)}><b>{part.name}</b><span>{part.text}</span></button>)}</div></div>
+    <svg viewBox="-240 -10 480 610" role="img" aria-label="A cut through a dry stone wall with footings, two faces, hearting, throughs and cope" data-cut="foot"><path class="earth" d="M-240 526q60-6 72 0v40h336v-40q20-6 72 2v72h-480z" /><path class="gap" d="M-172 564V522H-150L-86 62H86L150 522H174V564Z" /><g set:html={section()} /></svg>
+  </section>
+
+  <section class="stones" id="stone"><div class="wrap part"><h2>We use what the field gives</h2><p class="lead">Stone from more than ten kilometres away looks like a visitor. These four lie around here.</p>
+    <ul>{samples.map((stone) => <li style={`--stone:${stone.tone}`}><svg viewBox="-4 -266 648 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="gap" d={stone.back} /><g set:html={paint(stone.stones) + paint(stone.slabs)} /></svg><h3>{stone.name}</h3><p>{stone.text}</p><p class="where">{stone.wall}</p></li>)}</ul>
+  </div></section>
+
+  <section class="wrap part learn" id="learn"><h2>Learn it on a Saturday</h2>
+    <table><thead><tr><th scope="col">Day</th><th scope="col">What you do</th><th scope="col">Places</th><th scope="col">Price</th></tr></thead><tbody>
+      {site.days.map((date) => <tr><td><time datetime={date.date}>{day(date.date)}</time><small>{date.place}</small></td><th scope="row">{date.name}<small>{date.text}</small></th><td>{date.left} left</td><td>€{date.price}</td></tr>)}
+    </tbody></table><p>Boots you bring, gloves and soup we bring. Nobody has to lift alone.</p>
+  </section>
+
+  <section class="wrap part people" id="people"><h2>Three people, one hammer each</h2><ul>{site.people.map((person) => <li><h3>{person.name}</h3><p class="where">{person.role}</p><p>{person.text}</p></li>)}</ul></section>
+
+  <section class="write" id="write"><div class="wrap part write__grid"><div><h2>Tell us where it fell down</h2><p class="lead">We come and look, usually within two weeks. That costs nothing if it is within 40 km.</p><p><a href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+    <DemoForm button="Ask us to come" label="Ask for a visit" done="Morwenna would ring you this evening. This is a template, so nothing was sent.">
+      <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+      <Field id="phone" label="Phone" type="tel" required autocomplete="tel" data-missing="Write a number, we ring back in the evening." />
+      <Field id="note" label="The wall" type="textarea" required data-note data-missing="Where is it, and what happened to it?" />
+    </DemoForm></div></section>
+</Layout>
+
+<script>
+  import '../lib/page';
+</script>
