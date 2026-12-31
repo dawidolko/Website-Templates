@@ -1,0 +1,106 @@
+/*
+ * The look of Last Egg: the page is an old enamelled fridge in a painted kitchen. The palette is the
+ * colour of its door. Lettering as on a note that somebody stuck to it.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Grandstander"; src: url("@fontsource-variable/grandstander/files/grandstander-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("@fontsource-variable/rubik/files/rubik-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Rubik"; src: url("@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --font-sans: "Rubik", "Trebuchet MS", sans-serif;
+  --font-head: "Grandstander", "Comic Sans MS", sans-serif;
+}
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.1rem; line-height: 1.5; }
+  h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; }
+  h1 { font-size: clamp(2.9rem, 1.2rem + 6.2vw, 7.2rem); font-weight: 850; line-height: .95; }
+  h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 3.1rem); }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.6rem; border-radius: 2rem; background: var(--brand); color: var(--on-brand); font-weight: 600; text-align: center; }
+  .btn--quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); min-height: 2.75rem; padding: .3rem 1.2rem; }
+  .btn:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+
+  .fridge { --round: clamp(1.75rem, 5vw, 4.5rem); max-width: 90rem; margin: clamp(.6rem, 2.5vw, 2.5rem) auto 0; width: calc(100% - clamp(1.2rem, 5vw, 5rem)); border-radius: var(--round) var(--round) 1.5rem 1.5rem; background: var(--door); box-shadow: 0 0 0 4px var(--ink); position: relative; }
+  .fridge::after { content: ""; position: absolute; inset: 100% 6% auto; height: 1.6rem; border-inline: 4rem solid var(--ink); margin-top: 4px; }
+  .door { position: relative; padding: clamp(1rem, 2.4vw, 2.25rem) clamp(1.25rem, 5vw, 5rem) clamp(2.25rem, 5vw, 4.5rem); border-bottom: 4px solid var(--ink); box-shadow: inset 0 -1rem 0 var(--edge); }
+  .door__top { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2.25rem; }
+  .badge { font-family: var(--font-head); font-weight: 850; font-size: 1.5rem; line-height: 1; padding: .7rem 1.1rem .5rem; border-radius: .5rem; background: var(--note); box-shadow: 0 0 0 3px var(--ink); margin-right: auto; }
+  .door nav { display: flex; gap: 1.5rem; } .door nav a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; } .door nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .door__words { display: grid; gap: 1.75rem 4rem; margin-top: clamp(2rem, 5vw, 4.5rem); }
+  .door__words p { font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); max-width: 30rem; margin-bottom: 1.5rem; }
+  .door__grip { position: absolute; right: clamp(-1.4rem, -1.5vw, -.6rem); bottom: 2.5rem; width: clamp(1.1rem, 2.4vw, 2.2rem); height: clamp(5rem, 13vw, 11rem); border-radius: 2rem; background: #dfe7ea; box-shadow: 0 0 0 4px var(--ink), inset -.4rem 0 0 #a9b8be; }
+  @media (max-width: 47.99rem) { .door nav { order: 3; flex-basis: 100%; } .door__grip { display: none; } }
+  @media (min-width: 64rem) { .door__words { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: end; } }
+
+  .inside { background: var(--inside); margin-inline: clamp(.5rem, 1.6vw, 1.5rem); padding: clamp(1.25rem, 3vw, 2.75rem) clamp(.9rem, 3.4vw, 3.25rem) clamp(2rem, 4vw, 3.5rem); display: grid; gap: 2.5rem clamp(2rem, 4vw, 4rem); border-inline: 4px solid var(--ink); }
+  .inside__left { min-width: 0; }
+  .inside__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+  .inside__do { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .shelves { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1rem; }
+  .shelves li { display: grid; }
+  .shelves button { display: grid; grid-template-rows: 1fr auto; padding-top: 1.75rem; }
+  .shelves svg { width: min(74%, 8.25rem); aspect-ratio: 1; margin-inline: auto; display: block; transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), opacity .15s; }
+  .tag { display: grid; align-content: start; min-height: 3.6rem; padding: .45rem .25rem .4rem; text-align: center; background: var(--shelf); border-block: 3px solid var(--ink); font-size: .95rem; line-height: 1.2; }
+  .tag b { font-weight: 600; } .tag small { font-size: .9rem; } .tag .soon { font-weight: 700; } .tag .soon::before { content: "! "; }
+  .shelves button:hover svg { transform: translateY(-.5rem) rotate(-3deg); }
+  .shelves button:focus-visible { outline-offset: -4px; }
+  .shelves button[aria-pressed="true"] svg { opacity: .16; filter: grayscale(1); transform: none; }
+  .shelves button[aria-pressed="true"] .tag { background: var(--ink); color: var(--inside); }
+  .shelves button[aria-pressed="true"] .tag small { font-size: 0; } .shelves button[aria-pressed="true"] .tag small::after { content: "on the table"; font-size: .9rem; font-weight: 400; }
+  @media (max-width: 39.99rem) { .tag { min-height: 5rem; } }
+  @media (min-width: 40rem) and (max-width: 80rem) { .tag { min-height: 4.6rem; } }
+  @media (min-width: 40rem) { .shelves { grid-template-columns: repeat(5, 1fr); } }
+
+  .note { position: relative; align-self: start; background: var(--note); padding: 2.5rem clamp(1.25rem, 2.4vw, 2rem) 1.75rem; box-shadow: 0 0 0 3px var(--ink); }
+  .note__pin { position: absolute; top: -.9rem; left: 50%; width: 2.2rem; height: 2.2rem; margin-left: -1.1rem; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px var(--ink); }
+  .note h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); margin-block: .75rem .35rem; }
+  .note__table { color: var(--muted); }
+  .note__time { font-weight: 600; }
+  .note ol { list-style: decimal; padding-left: 1.4rem; margin-block: 1rem 1.25rem; display: grid; gap: .5rem; } .note ol ::marker { font-weight: 700; }
+  .note h4 { font-size: 1.2rem; margin-top: 1.4rem; }
+  .note__others button { min-height: 2.5rem; text-align: left; text-decoration: underline; text-underline-offset: .2em; font-weight: 500; }
+  .note[data-empty] .note__rest { display: none; }
+  @media (min-width: 64rem) { .inside { grid-template-columns: minmax(0, 1fr) 23.5rem; } .note { min-height: 36rem; } }
+
+  .drawers { margin-inline: clamp(.5rem, 1.6vw, 1.5rem); padding-bottom: clamp(.5rem, 1.6vw, 1.5rem); }
+  .drawers details { background: var(--shelf); border: 4px solid var(--ink); }
+  .drawers details + details { border-top: 0; }
+  .drawers summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem clamp(1rem, 3.4vw, 3.25rem); min-height: 4.5rem; }
+  .drawers summary::-webkit-details-marker { display: none; }
+  .drawers h3 { font-size: clamp(1.25rem, 1.1rem + .8vw, 1.8rem); padding-top: .2em; }
+  .drawers summary i { flex: none; width: clamp(3.5rem, 12vw, 9rem); height: .9rem; border-radius: 1rem; background: var(--inside); box-shadow: 0 0 0 3px var(--ink); transition: transform .2s; }
+  .drawers details[open] summary i { transform: translateY(.35rem); }
+  .drawers details > div { background: var(--inside); border-top: 4px solid var(--ink); padding: 1.5rem clamp(1rem, 3.4vw, 3.25rem) 1.9rem; display: grid; gap: 1rem 4rem; }
+  .drawers details > div p { max-width: 36rem; }
+  @media (min-width: 48rem) { .drawers details > div { grid-template-columns: 1fr 1fr; } }
+
+  .kitchen { max-width: 82rem; margin-inline: auto; padding: clamp(5rem, 10vw, 8rem) clamp(1.1rem, 4vw, 3.5rem) 2rem; display: grid; gap: clamp(4rem, 9vw, 7.5rem); }
+  .kitchen h2 { max-width: 44rem; margin-bottom: 1.75rem; }
+  .kitchen { --muted: var(--ink); }
+  .week ol { display: grid; }
+  .week li { display: grid; gap: .1rem 2rem; padding-block: 1rem; border-top: 3px solid var(--ink); }
+  .week h3 { font-size: 1.5rem; padding-top: .15em; }
+  .week strong { font-weight: 600; font-size: 1.2rem; }
+  @media (min-width: 56rem) { .week li { grid-template-columns: 11rem 1fr 1fr; align-items: baseline; } }
+  .price dl { display: grid; gap: 2rem 3.5rem; }
+  .price dt { font-weight: 600; font-size: 1.15rem; } .price__sum { font-family: var(--font-head); font-weight: 850; font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem); line-height: 1.15; }
+  @media (min-width: 48rem) and (max-width: 63.99rem) { .price dl { column-gap: 2rem; } .price__sum { font-size: 1.75rem; } }
+  @media (min-width: 48rem) { .price dl { grid-template-columns: 1fr 1.15fr 1.25fr; } }
+  .get { background: var(--surface); box-shadow: 0 0 0 4px var(--ink); border-radius: 1.5rem; padding: clamp(1.4rem, 4vw, 3.5rem); display: grid; gap: 2rem clamp(2rem, 6vw, 5.5rem); --field: var(--inside); --field-line: var(--ink); --field-radius: .6rem; }
+  .get p + p { margin-top: .8rem; }
+  @media (min-width: 60rem) { .get { grid-template-columns: 1fr 1.1fr; } }
+
+  .foot { max-width: 82rem; margin-inline: auto; padding: 2rem clamp(1.1rem, 4vw, 3.5rem) 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; font-size: 1rem; }
+  .foot address { font-style: normal; display: grid; } .foot a { text-decoration: underline; text-underline-offset: .2em; } .foot > p { max-width: 24rem; } .foot__links { display: flex; gap: 1.5rem; }
+}
