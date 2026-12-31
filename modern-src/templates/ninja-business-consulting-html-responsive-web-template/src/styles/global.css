@@ -1,0 +1,48 @@
+/*
+ * The look of Ninja: grey felt, plum letters and a marker pen. The biggest thing on the page is what
+ * people say. Slats and felt come from acoustic walls; there are no rounded cards.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Host Grotesk"; src: url("@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --font-sans: "Host Grotesk", "Helvetica Neue", sans-serif;
+}
+
+@layer base {
+  :root { --side: max(clamp(1.1rem, 4vw, 3.5rem), calc(50vw - 44rem)); --focus: var(--ink); }
+  body { font-family: var(--font-sans); font-size: 1.15rem; line-height: 1.5; }
+  h1, h2 { font-weight: 700; letter-spacing: -.038em; line-height: 1; text-wrap: balance; } h1 { font-size: clamp(2.8rem, 1.7rem + 4.4vw, 5.8rem); } h2 { font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.7rem); } h3 { font-weight: 700; font-size: 1.4rem; letter-spacing: -.02em; }
+}
+
+@layer components {
+  .wrap { padding-inline: var(--side); } .part { padding-block: clamp(3.5rem, 7vw, 6.5rem); } .lead { font-size: 1.4rem; line-height: 1.4; max-width: 34rem; margin-top: 1.25rem; } .head { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem); } .head h1 { max-width: 10em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: .4rem 1.6rem; background: var(--brand); color: var(--on-brand); font-weight: 700; } .btn:hover { text-decoration: underline; text-underline-offset: .25em; } .link { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: .9rem; } .top__name { font-weight: 800; font-size: 1.6rem; letter-spacing: -.05em; margin-right: auto; display: inline-flex; align-items: center; min-height: 2.75rem; } .top nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; } .top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; } .top nav a:hover { text-decoration: underline; text-underline-offset: .3em; } .top nav [aria-current] { background: linear-gradient(var(--mark) 0 0) 0 62% / 100% 1.5rem no-repeat; color: var(--on-mark); box-shadow: 0 0 0 0 transparent; padding-inline: .4rem; margin-inline: -.4rem; } @media (max-width: 55.99rem) { .top nav { order: 3; flex-basis: 100%; gap: 0 1.4rem; } }
+
+  .whole { background: linear-gradient(var(--mark) 0 0) 0 55% / 100% 86% no-repeat; color: var(--on-mark); padding-inline: .12em; margin-inline: -.12em; }
+  .said { padding-block: clamp(1rem, 2.5vw, 2.25rem) clamp(2.5rem, 5vw, 4rem); } .said__head { display: grid; gap: 1.5rem 3rem; align-items: end; } @media (min-width: 66rem) { .said__head { grid-template-columns: auto minmax(20rem, 34rem); justify-content: space-between; } }
+  .ask { display: grid; gap: .3rem; } .ask label, .fixes legend { font-weight: 600; } .ask input { width: 100%; min-height: 3.4rem; padding: 0; background: none; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; font: 500 clamp(1.15rem, .9rem + 1vw, 1.45rem)/1 var(--font-sans); color: var(--ink); }
+  .fixes { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.75rem; margin-top: 1.5rem; } .fixes legend { float: left; margin-right: 1.75rem; min-height: 2.75rem; display: flex; align-items: center; } .fixes label { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; cursor: pointer; font-weight: 600; } .fixes input { width: 1.5rem; height: 1.5rem; accent-color: var(--ink); }
+  .lines { margin-top: 1rem; border-top: 3px solid var(--ink); } .lines li { border-bottom: 1px solid var(--line); padding-block: clamp(.6rem, 1.2vw, 1rem) clamp(.7rem, 1.5vw, 1.2rem); } .lines__at { font-size: 1.05rem; } .lines__at b { font-weight: 700; margin-right: .6rem; }
+  .lines__text { font-weight: 700; font-size: clamp(1.75rem, 4.85vw, 4.7rem); line-height: 1.08; letter-spacing: -.035em; overflow-wrap: anywhere; } .lines__text i { font-style: normal; color: transparent; background: radial-gradient(circle, var(--ink) 0 .055em, transparent .07em) 50% 50% / 100% 100%; }
+  .said__key { margin-top: 1rem; }
+
+  .plan { background: var(--surface); } .plan__grid { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: center; } @media (min-width: 62rem) { .plan__grid { grid-template-columns: 1fr 1.35fr; } } .plan__grid > * { min-width: 0; } .plan svg { width: 100%; max-height: 42rem; }
+  .slide { display: grid; grid-template-columns: 1fr auto; margin-top: 1.25rem; font-weight: 600; } .slide input { grid-column: 1 / -1; width: 100%; height: 2.2rem; margin: 0; accent-color: var(--ink); } .plan dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-block: 1.25rem 1.75rem; } .plan dd { font-weight: 700; font-size: 1.9rem; letter-spacing: -.03em; } .plan__do { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; }
+  .floor { fill: var(--bg); } .floor--carpet { fill: var(--felt); } .reach { fill: var(--mark); opacity: .45; } .desk { fill: var(--surface); stroke: var(--ink); stroke-width: .05; } .screen { stroke: var(--ink); stroke-width: .17; } .person { fill: var(--bg); stroke: var(--ink); stroke-width: .06; } .person--hears { fill: var(--mark); } .person--you { fill: var(--ink); } .walls { fill: none; stroke: var(--ink); stroke-width: .22; } .curtain { fill: none; stroke: var(--ink); stroke-width: .11; }
+
+  .three { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); } @media (min-width: 62rem) { .three { grid-template-columns: 1fr 1.35fr; } } .three__text { font-size: 1.35rem; line-height: 1.45; } .three__text p + p { margin-top: 1.2rem; }
+  .rooms { padding-bottom: clamp(3rem, 7vw, 6rem); } .rooms li { display: grid; gap: .75rem 3rem; padding-block: 1.75rem; border-top: 3px solid var(--ink); } @media (min-width: 62rem) { .rooms li { grid-template-columns: 1.15fr 1fr 1.2fr; } } .rooms h2 { font-size: 2.2rem; } .bar { margin-top: .8rem; background: linear-gradient(var(--mark) 0 0) 0 0 / calc(var(--part) * 100%) 100% no-repeat, var(--felt); color: var(--on-mark); font-weight: 700; padding: .3rem .7rem; max-width: 24rem; }
+  .job { padding-block: clamp(2.5rem, 5vw, 4.5rem); } .job--felt { background: var(--surface); } .job__grid { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); } @media (min-width: 62rem) { .job__grid { grid-template-columns: 1.1fr 1fr; } .claps { grid-column: 1 / -1; } } .job__size { margin-top: .8rem; font-weight: 600; } .job__text { font-size: 1.25rem; }
+  .claps button { display: grid; width: 100%; text-align: left; padding-block: .5rem .7rem; font-size: 1.2rem; } .claps button:hover span:last-child { text-decoration: underline; text-underline-offset: .25em; } .claps__bar { height: clamp(3rem, 6vw, 5rem); width: calc(var(--part) * 100%); transform-origin: 0 0; margin-bottom: .4rem; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px); clip-path: polygon(0 0, 3% 0, 18% 34%, 55% 47%, 100% 50%, 55% 53%, 18% 66%, 3% 100%, 0 100%); } [data-when="after"] .claps__bar { background: var(--ink); }
+  .offers { padding-bottom: clamp(3rem, 6vw, 5rem); } .offers div { display: grid; gap: .3rem 3rem; padding-block: 1.4rem; border-top: 3px solid var(--ink); } @media (min-width: 62rem) { .offers div { grid-template-columns: 1.1fr .8fr 1.6fr; align-items: baseline; } } .offers dt, .offers__sum { font-weight: 700; font-size: 1.8rem; letter-spacing: -.03em; } .offers__sum { font-weight: 500; }
+  .person { margin-top: 1.5rem; } .plan__grid:has(.form) { align-items: start; } .form { --field: var(--bg); --field-line: var(--ink); }
+  .slats { height: 5.5rem; background: repeating-linear-gradient(90deg, var(--ink) 0 14px, var(--felt) 14px 20px); } .foot { display: grid; gap: 1.25rem 3rem; padding-block: 2rem 2.5rem; } .foot address { font-style: normal; display: grid; } .foot a { text-decoration: underline; text-underline-offset: .2em; } @media (min-width: 62rem) { .foot { grid-template-columns: auto auto 1fr auto; } }
+}

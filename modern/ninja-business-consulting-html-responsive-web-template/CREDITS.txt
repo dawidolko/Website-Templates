@@ -1,0 +1,13 @@
+PICTURES AND SOUND
+None from outside. The plan of the office is drawn in code, the claps are made in the browser.
+Licence: MIT.
+
+FONTS
+Host Grotesk, copyright 2023 The Host Grotesk Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The firm, its people, its projects and its prices are made up. The sums about sound are a simple model:
+reverberation after Sabine, speech with 57.4 dB(A) at one metre.
