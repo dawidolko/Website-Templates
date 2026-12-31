@@ -1,0 +1,31 @@
+---
+/* A broken lamp: choose what is wrong and the part lights up in the drawing with what to do. */
+import { site } from '../site.config';
+---
+
+<div class="mend" data-mend>
+  <fieldset class="mend__list">
+    <legend class="sr-only">What is wrong with the lamp?</legend>
+    {site.parts.map((part, index) => <label><input type="radio" name="fault" value={part.id} checked={index === 0} /><span>{part.name}</span></label>)}
+  </fieldset>
+  <svg class="mend__lamp" viewBox="0 0 420 520" aria-hidden="true" data-on="bulb">
+    <g data-part="cord"><path class="is-line" d="M236 452c60 0 70 40 110 30s20-90 46-110" ></path></g>
+    <g data-part="plug"><path d="M374 330h34v34a17 17 0 0 1-34 0z"></path><path d="M380 306h6v24h-6zM396 306h6v24h-6z"></path></g>
+    <g data-part="base"><path d="M84 440h152v28H84z"></path><path d="M150 262h20v178h-20z"></path></g>
+    <g data-part="switch"><path d="M138 300h44v44h-44z"></path><path d="M182 314h26v14h-26z"></path></g>
+    <g data-part="bulb"><path d="M146 226h28v36h-28z"></path><path d="M160 122a46 46 0 0 1 24 84v20h-48v-20a46 46 0 0 1 24-84z"></path></g>
+    <g data-part="shade"><path d="M104 40h112l72 170H32z"></path></g>
+  </svg>
+  <div class="mend__answers" aria-live="polite">
+    {site.parts.map((part, index) => <div data-answer={part.id} hidden={index > 0}><h3>{part.part}</h3><p>{part.text}</p><p class="mend__cost">{part.cost}</p></div>)}
+  </div>
+</div>
+
+<script>
+  const mend = document.querySelector<HTMLElement>('[data-mend]')!;
+  mend.addEventListener('change', (event) => {
+    const { value } = event.target as HTMLInputElement;
+    mend.querySelector<SVGElement>('.mend__lamp')!.dataset.on = value;
+    for (const answer of mend.querySelectorAll<HTMLElement>('[data-answer]')) answer.hidden = answer.dataset.answer !== value;
+  });
+</script>

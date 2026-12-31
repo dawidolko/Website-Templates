@@ -1,0 +1,21 @@
+---
+/* One stamp: a small print in flat colours with a perforated edge. */
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+---
+
+<span class:list={['stamp', className]} data-stamp={id} aria-hidden="true">
+  <svg viewBox="0 0 90 110">
+    {id === 'rivers' && (<><path fill="#1f8a5b" d="M0 0h90v110H0z"></path><path fill="none" stroke="#bfe6f5" stroke-width="17" d="M30-6C40 20 86 22 70 46S8 54 18 80s46 14 52 38"></path><path fill="none" stroke="#3aa0d8" stroke-width="5" d="M30-6C40 20 86 22 70 46S8 54 18 80s46 14 52 38"></path><path fill="#0f5a3a" d="M12 22l7-14 7 14zM20 34l6-12 6 12zM60 76l7-14 7 14zM72 84l6-12 6 12z"></path></>)}
+    {id === 'bread' && (<><path fill="#f6c0c8" d="M0 0h90v110H0z"></path><path fill="#8f3f1c" d="M12 66q0-34 33-34t33 34q0 12-10 12H22q-10 0-10-12z"></path><path fill="none" stroke="#ffd9a3" stroke-width="5" stroke-linecap="round" d="M28 46l8 18M43 42l8 20M58 44l7 17"></path><path fill="#b3203a" d="M0 90h90v20H0z"></path></>)}
+    {id === 'trains' && (<><path fill="#14235c" d="M0 0h90v110H0z"></path><circle cx="67" cy="22" r="10" fill="#f4e9b8"></circle><path fill="#c21f31" d="M25 44q0-14 20-14t20 14v40H25z"></path><path fill="#9cc9f5" d="M31 46h12v14H31zM47 46h12v14H47z"></path><circle cx="33" cy="74" r="4" fill="#f4e9b8"></circle><circle cx="57" cy="74" r="4" fill="#f4e9b8"></circle><path stroke="#9cc9f5" stroke-width="3" d="M30 86 14 110M60 86l16 24M24 96h42M18 104h54"></path></>)}
+    {id === 'birds' && (<><path fill="#8fd3c4" d="M0 0h90v110H0z"></path><path fill="#14235c" d="M20 60a26 26 0 0 1 46-16l0 0q12 4 12 20 0 22-26 22H34L10 98l12-24z"></path><circle cx="60" cy="40" r="13" fill="#14235c"></circle><path fill="#f3a21f" d="M72 36l14 5-14 5z"></path><circle cx="63" cy="38" r="2.600" fill="#fff"></circle><path fill="none" stroke="#14235c" stroke-width="3" d="M44 86v16M54 86v16M0 102h90"></path></>)}
+    {id === 'tools' && (<><path fill="#f3cf3f" d="M0 0h90v110H0z"></path><g transform="rotate(38 45 55)"><path fill="#7a3a1c" d="M40 30h10v66H40z"></path><path fill="#1f2a44" d="M24 16h34l8 8-8 8H24z"></path></g><g transform="rotate(-38 45 55)"><path fill="#c21f31" d="M40 52h11v44H40z"></path><path fill="#1f2a44" d="M43.500 12h4v40h-4z"></path></g></>)}
+    {id === 'weather' && (<><path fill="#4d8fdc" d="M0 0h90v110H0z"></path><circle cx="58" cy="34" r="17" fill="#ffd94a"></circle><path fill="#ffffff" d="M20 66a15 15 0 0 1 14-20 18 18 0 0 1 34 4 12 12 0 0 1 2 22H26a8 8 0 0 1-6-6z"></path><path stroke="#cfe6ff" stroke-width="4" stroke-linecap="round" d="M28 80l-5 14M42 80l-5 14M56 80l-5 14M70 80l-5 14"></path></>)}
+    {id === 'maps' && (<><path fill="#fbe3d3" d="M0 0h90v110H0z"></path><g fill="none" stroke="#b5502a" stroke-width="2.600"><path d="M38 40q14-12 24 2t-6 24-26 0 8-26z"></path><path d="M34 30q24-18 38 6t-8 40-44 0 14-46z"></path><path d="M28 18q36-22 54 12t-12 60-60-4 18-68z"></path></g><path fill="none" stroke="#12235a" stroke-width="3.500" stroke-dasharray="7 5" d="M6 100 34 70l18-14 30-46"></path><circle cx="50" cy="56" r="5" fill="#c21f31"></circle></>)}
+    {id === 'songs' && (<><path fill="#e4472f" d="M0 0h90v110H0z"></path><circle cx="45" cy="55" r="36" fill="#1b1b2f"></circle><g fill="none" stroke="#55557a" stroke-width="1.500"><circle cx="45" cy="55" r="30"></circle><circle cx="45" cy="55" r="25"></circle><circle cx="45" cy="55" r="20"></circle></g><circle cx="45" cy="55" r="12" fill="#f4e9b8"></circle><circle cx="45" cy="55" r="2.500" fill="#1b1b2f"></circle><path fill="none" stroke="#f4e9b8" stroke-width="4" stroke-linecap="round" d="M82 10 74 44 60 62"></path></>)}
+  </svg>
+</span>

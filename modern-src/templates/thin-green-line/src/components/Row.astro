@@ -1,0 +1,21 @@
+---
+/* One walk in a list, with its line drawn in the same scale as all the others. */
+import { address, climb, highest, length, path, type Walk } from '../lib/walks';
+
+interface Props {
+  walk: Walk;
+  longest: number;
+  as?: 'h2' | 'h3';
+}
+const { walk, longest, as: Title = 'h3' } = Astro.props;
+const { data } = walk;
+---
+
+<li class="row" data-walk data-km={length(walk)} data-climb={climb(walk)} data-date={data.date.getTime()} data-season={data.season} data-train={String(data.train)} data-words={`${data.title} ${data.summary} ${data.ground} ${data.season} ${walk.body}`.toLowerCase()}>
+  <a href={address(walk)}>
+    <Title class="row__title">{data.title}</Title>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style={`width:${(length(walk) / longest) * 100}%;height:${(0.8 + Math.sqrt(highest(walk) / 420) * 4.2).toFixed(2)}rem`}><path d={path(data.line, highest(walk), 0.86)}></path></svg>
+    <p class="row__text">{data.summary}</p>
+    <p class="row__facts">{length(walk)} km, {climb(walk)} m up, {data.season.toLowerCase()}{data.train && ', by train'}</p>
+  </a>
+</li>

@@ -1,0 +1,67 @@
+---
+/* The coming soon page of a newsletter: envelope, sheet of stamps, the next letter and the posting days. */
+import Envelope from '../components/Envelope.astro';
+import Stamp from '../components/Stamp.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description}>
+  <div class="wrap hero">
+    <div class="hero__text">
+      <h1>{site.hero.title}</h1>
+      <p class="mt-6 max-w-md text-xl">{site.hero.text}</p>
+      <p class="mt-4 max-w-md text-xl font-bold" data-next>The next one leaves on the first Monday of the month.</p>
+    </div>
+    <Envelope />
+  </div>
+
+  <section class="desk" id="stamps">
+    <form class="wrap desk__in" data-sheet>
+      <fieldset>
+        <legend><h2>The stamp is the subject</h2></legend>
+        <p class="desk__text">Take one from the sheet. It goes on your envelope, and that is what we write about.</p>
+        <div class="sheet">
+          {site.subjects.map((subject, index) => (
+            <label class="sheet__place">
+              <input type="radio" name="subject" value={subject.id} data-name={subject.name} checked={index === 2} />
+              <Stamp id={subject.id} />
+              <span class="sheet__name">{subject.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <section class="wrap section letters" id="letter">
+    <div>
+      <h2>What the next one says</h2>
+      <p class="mt-5 max-w-sm">The first lines, as they are on the desk now. The rest comes by post.</p>
+    </div>
+    <div aria-live="polite">
+      {site.subjects.map((subject, index) => (
+        <article data-letter={subject.id} hidden={index !== 2}>
+          <div class="paper">
+            <h3>{subject.next}</h3>
+            <p>{subject.text}</p>
+            <p aria-hidden="true">...</p>
+          </div>
+          <p class="mt-6">Sent before: {subject.before.map((title, at) => <>{at > 0 && ', '}<i>{title}</i></>)}.</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section pt-0!" id="days">
+    <h2>Six Mondays from now</h2>
+    <ol class="days" data-days={site.weekday}><li>The first Monday of every month.</li></ol>
+    <dl class="promises">
+      {site.promises.map((item) => <div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
+    </dl>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/post';
+</script>

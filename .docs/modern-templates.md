@@ -6,7 +6,7 @@ How a new version of an old template is made, checked and listed. The old folder
 
 | Path | What |
 | --- | --- |
-| `_data/templates.json` | The list: number, slug, name, category, `family` (near-duplicates that can share one new version) and `modern` where a new version exists. README and the home page are made from it. |
+| `_data/templates.json` | The list: number, slug, name, category, `family` (near-duplicates that can share one new version) and `modern` where a new version exists. README and the home page are made from it. In the README an old template without `modern` links to the new version of its family. |
 | `modern-src/starter/` | What every new template starts from: palettes, colour menu, form with validation, field, base styles. |
 | `modern-src/templates/<slug>/` | The source of one template. The slug is the folder name of the old one. |
 | `modern-src/tools/` | Build, checks, pictures and the list in the README. |

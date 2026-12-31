@@ -8,9 +8,15 @@
 - [Second Crack](https://templateswebsite.dawidolko.pl/modern/coffee-shop-free-html5-template/): A coffee bar with a drink explorer, a menu with filters and a grind guide. Built with Astro.
 - [GetDoctor](https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/): A clinic found by the line on the floor: six departments, doctors, a floor plan and an appointment form. Built with Astro + React.
 - [Golden Hotel](https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/): A seaside hotel that moves through the day, four rooms and a booking calendar. Built with Astro + Vue.
+- [Tile Street Baths](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/): A coming soon page for a public pool: the countdown is laid in tiles, with a lane plan for the week and a check how far you can stand. Built with Astro.
+- [Indus Street Bridge](https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/): A launch page where every day hangs one piece of a bridge, with a ferry timetable that knows the time and a name plate to order. Built with Astro.
+- [Halden Lamps](https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/): A back soon page with a lamp on a pull cord that switches light and dark, what is open in the meantime and help for a broken lamp. Built with Astro.
+- [The Second Chair](https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/): A coming soon page for a service that already works: the headline is a sentence with gaps that finds the right mentor. Built with Astro.
 - [Moon Hill](https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/): A coming soon page that counts down to a real full moon, with an almanac of every night until then. Built with Astro.
+- [Next Post](https://templateswebsite.dawidolko.pl/modern/next-responsive-coming-soon-bootstrap-template/): A newsletter page where the form is an envelope, the subject is a stamp from the sheet and the postmark knows the next posting day. Built with Astro.
 - [Stockroom](https://templateswebsite.dawidolko.pl/modern/sb-admin-2/): A working panel for a small shop: orders, a packing bench, shelves, customers and reports. Built with Astro + Svelte.
 - [Margin Notes](https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/): A blog about mending things, with an archive that searches, reading progress in the margin and drawings. Built with Astro.
+- [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/): A walking blog where every walk is a piece of one green line, with photos under it, a line that follows the reading and an archive with filters. Built with Astro.
 
 ## Source
 

@@ -1,0 +1,16 @@
+---
+/* The days of work as a string of bulbs: the ones that are done give light. */
+import { site } from '../site.config';
+---
+
+<ol class="string" data-works>
+  {
+    site.works.map((step) => (
+      <li data-before={step.before}>
+        <svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q100 58 200 8"></path></svg>
+        <span class="string__bulb" aria-hidden="true"></span>
+        <div><p class="string__date" data-date>{step.before ? `${step.before} days before` : 'The day itself'}</p><h3>{step.name}</h3><p>{step.text}</p><p class="string__state" data-state></p></div>
+      </li>
+    ))
+  }
+</ol>

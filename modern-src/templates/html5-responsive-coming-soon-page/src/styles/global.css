@@ -1,0 +1,123 @@
+/*
+ * The look of Tile Street Baths: a painted pool deck, very wide letters as on a pool wall, square
+ * corners and rows of tiles as borders.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Anybody"; src: url("@fontsource-variable/anybody/files/anybody-latin-ext-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Anybody"; src: url("@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --font-sans: "Anybody", "Verdana", sans-serif;
+}
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.55; font-stretch: 100%; }
+  h1, h2 { font-stretch: 150%; font-weight: 800; line-height: 1.02; letter-spacing: -.02em; }
+  h1 { font-size: clamp(2.1rem, .9rem + 4.4vw, 4.9rem); }
+  h2 { font-size: clamp(1.7rem, 1rem + 2.4vw, 3.2rem); }
+  legend, label { font-weight: 650; }
+  ::selection { background: var(--ink); color: var(--bg); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 82rem); margin-inline: auto; }
+  .section { padding-block: clamp(4rem, 8vw, 7rem); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .25rem 1.6rem; background: var(--brand); color: var(--on-brand); font-weight: 750; font-stretch: 115%; }
+  .btn:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--brand); }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; padding-block: 1rem; }
+  .top__name { margin-right: auto; font-stretch: 125%; font-weight: 800; font-size: 1.1rem; }
+  .top nav { display: flex; gap: 0 1.5rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 3px; }
+  .look__word { font-weight: 650; }
+  @media (max-width: 47.99rem) { .top nav { order: 3; width: 100%; } }
+
+  .hero { display: grid; gap: 1.5rem 4rem; padding-block: clamp(1.25rem, 3vw, 2.75rem) clamp(2rem, 3.5vw, 3rem); }
+  .split { display: grid; gap: 1.25rem 4rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  @media (min-width: 62rem) { .hero { grid-template-columns: 1fr 23rem; align-items: end; } .split { grid-template-columns: 1fr 26rem; align-items: end; } }
+
+  .pool { --side: max(5.75rem, calc((100vw - 82rem) / 2 + 10rem)); display: grid; grid-template-columns: var(--side) minmax(0, 1fr); height: clamp(23rem, 58vh, 40rem); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  .pool__water { display: block; width: 100%; height: 100%; min-height: 0; border-left: 3px solid var(--ink); background: var(--water); }
+  .pool__blocks { display: grid; grid-template-rows: repeat(4, 1fr); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 1.25rem), repeating-linear-gradient(var(--line) 0 1px, transparent 1px 1.25rem), var(--surface); }
+  .pool__blocks li { display: grid; align-content: center; justify-items: end; gap: .35rem; padding-right: .75rem; line-height: 1; }
+  .pool__blocks b { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; background: var(--ink); color: var(--bg); font-stretch: 130%; font-weight: 800; font-size: 1.15rem; }
+  .pool__blocks span { font-size: .95rem; font-weight: 650; background: var(--surface); padding: .1rem 0 .1rem .3rem; }
+  @media (min-width: 62rem) { .pool__blocks li { grid-template-columns: auto auto; justify-content: end; align-items: center; gap: .9rem; padding-right: 1.25rem; } .pool__blocks b { order: 2; width: 3.4rem; height: 3.4rem; font-size: 1.6rem; } }
+
+  .plan__form { display: grid; gap: 1.5rem 3rem; }
+  .plan__form legend { margin-bottom: .5rem; }
+  .plan__form label { position: relative; }
+  .plan__form input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .days, .uses { min-width: 0; }
+  .days label, .uses label { display: inline-flex; margin: 0 .3rem .3rem 0; }
+  .days label > span, .uses label > span { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.55rem; padding: 0 .7rem; border: 2px solid var(--ink); }
+  .days input:checked + span { background: var(--ink); color: var(--bg); }
+  .uses input:checked + span { background: var(--use); color: var(--on-use); }
+  .plan__form input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .plan__form label:hover > span { text-decoration: underline; text-underline-offset: .3em; }
+  @media (max-width: 39.99rem) { .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; } .days legend { grid-column: 1 / -1; } .days label { margin: 0; } .days label > span { width: 100%; min-width: 0; padding: 0; } }
+  .plan__answer { margin: 1.25rem 0 1.5rem; font-size: 1.25rem; font-weight: 650; min-height: 3.2em; max-width: 60rem; }
+  @media (min-width: 62rem) { .plan__answer { min-height: 1.6em; } }
+
+  .grid-lanes { display: grid; gap: 3px; background: var(--surface); border: 3px solid var(--ink); padding: 3px; grid-template-columns: 2.2rem repeat(6, minmax(0, 1fr)); grid-template-rows: 2rem repeat(15, 2.1rem); }
+  .lane-name { grid-row: 1; grid-column: calc(var(--l) + 1); }
+  .hour { grid-column: 1; grid-row: calc(var(--h) + 1); align-self: start !important; }
+  .lane-name, .hour { display: grid; place-items: center; font-weight: 700; font-size: .95rem; line-height: 1.4; }
+  .slot { grid-row: calc(var(--a) + 1) / calc(var(--b) + 1); grid-column: calc(var(--c) + 1) / calc(var(--d) + 1); display: flex; align-items: flex-end; padding: .35rem .45rem; border: 2px dashed color-mix(in srgb, var(--ink) 45%, transparent); font-size: .9rem; font-weight: 600; line-height: 1.15; color: var(--ink); }
+  .slot--on { background: var(--use); color: var(--on-use); border: 2px solid var(--ink); font-size: 1rem; font-weight: 750; }
+  @media (min-width: 62rem) {
+    .grid-lanes { grid-template-columns: 2.6rem repeat(15, minmax(0, 1fr)); grid-template-rows: 2rem repeat(6, 3rem); }
+    .lane-name { grid-column: 1; grid-row: calc(var(--l) + 1); }
+    .hour { grid-row: 1; grid-column: calc(var(--h) + 1); justify-self: start; padding-left: .2rem; }
+    .slot { grid-column: calc(var(--a) + 1) / calc(var(--b) + 1); grid-row: calc(var(--c) + 1) / calc(var(--d) + 1); padding: .5rem .7rem; }
+    .slot--on { font-size: 1.2rem; font-stretch: 115%; }
+  }
+
+  .band { background: var(--surface); border-block: 3px solid var(--ink); }
+  .depth__ask { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-bottom: 1.5rem; }
+  .depth__ask input { flex: 1 1 14rem; max-width: 30rem; min-width: 0; height: 2.75rem; accent-color: var(--ink); }
+  .depth__ask output { font-size: 1.9rem; font-weight: 800; font-stretch: 140%; font-variant-numeric: tabular-nums; min-width: 5.5em; }
+  .depth__cut { overflow: hidden; }
+  .depth__cut svg { display: block; width: 100%; min-width: 30rem; max-width: none; height: auto; }
+  .depth__metre path { stroke: var(--ink); stroke-width: 2; }
+  .depth__metre text { fill: var(--ink); font-size: 15px; font-weight: 650; text-anchor: middle; }
+  @media (max-width: 40rem) { .depth__metre text { font-size: 26px; } }
+  .depth__surface { stroke: var(--rope); stroke-width: 6; stroke-dasharray: 22 3; }
+  .depth__body path { fill: none; stroke: #e3a07c; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+  .depth__body circle { fill: #e3a07c; }
+  .depth__body .depth__cap, .depth__body .depth__suit { fill: var(--rope); stroke: none; }
+  .depth__text { margin-top: 1rem; font-size: 1.25rem; font-weight: 650; max-width: 48rem; min-height: 4.8em; }
+  @media (min-width: 62rem) { .depth__text { min-height: 3.2em; } }
+
+  .waters > div { display: grid; grid-template-columns: 1fr auto; gap: .25rem 3rem; align-items: center; padding-block: 1.5rem; border-top: 3px solid var(--ink); }
+  .waters > div:last-child { border-bottom: 3px solid var(--ink); }
+  .waters dt { font-stretch: 130%; font-weight: 800; font-size: clamp(1.25rem, 1rem + 1vw, 1.8rem); }
+  .waters__warm { font-stretch: 150%; font-weight: 800; font-size: clamp(2.2rem, 1.4rem + 3vw, 4.2rem); line-height: 1; }
+  .waters dd:last-child { grid-column: 1 / -1; color: var(--muted); }
+  @media (min-width: 62rem) { .waters > div { grid-template-columns: 1.1fr 1.2fr 12rem; } .waters dd:last-child { grid-column: 2; grid-row: 1; } .waters__warm { text-align: right; grid-column: 3; } }
+
+  .letter { background: var(--ink); color: var(--bg); --focus: var(--bg); }
+  .letter__row { display: grid; gap: 2.5rem 5rem; }
+  @media (min-width: 62rem) { .letter__row { grid-template-columns: 1fr 1fr; } }
+  .letter .form { background: var(--bg); color: var(--ink); padding: clamp(1.25rem, 3vw, 2.25rem); --focus: var(--ink); --field-line: var(--ink); }
+
+  .foot { padding-block: 3rem; }
+  .foot__row { display: grid; gap: 1.5rem 4rem; }
+  .foot__name { font-stretch: 130%; font-weight: 800; font-size: 1.3rem; }
+  .foot address { font-style: normal; }
+  .foot address span { display: block; }
+  .foot a { text-decoration: underline; text-underline-offset: .22em; font-weight: 650; }
+  .foot a:hover { text-decoration-thickness: 3px; }
+  @media (min-width: 62rem) { .foot__row { grid-template-columns: 1fr 1fr 1.4fr; } }
+}

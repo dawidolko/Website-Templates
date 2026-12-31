@@ -1,0 +1,148 @@
+/*
+ * The look of Halden Lamps: a painted shop wall with one lamp. Light is a flat shape with hard
+ * edges, letters are heavy and a little old, and dark means that somebody pulled the cord.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Young Serif"; src: url("@fontsource/young-serif/files/young-serif-latin-ext-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Young Serif"; src: url("@fontsource/young-serif/files/young-serif-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Hanken Grotesk"; src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Hanken Grotesk"; src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", sans-serif;
+  --font-sign: "Young Serif", "Georgia", serif;
+}
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.15rem; line-height: 1.5; transition: background .25s, color .25s; }
+  h1, h2, h3 { font-family: var(--font-sign); font-weight: 400; line-height: 1.02; letter-spacing: -.015em; }
+  h1 { font-size: clamp(2.7rem, 1.4rem + 5vw, 5.8rem); }
+  h2 { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 4rem); max-width: 16ch; }
+  h3 { font-size: 1.5rem; line-height: 1.15; }
+  ::selection { background: var(--shade); color: #fff; }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+  .section { padding-block: clamp(4.5rem, 9vw, 8rem); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .25rem 1.6rem; border-radius: 99rem; background: var(--brand); color: var(--on-brand); font-weight: 700; }
+  .btn:hover { box-shadow: 0 0 0 3px var(--glow, var(--bg)), 0 0 0 6px var(--brand); }
+
+  .top { position: absolute; inset: 0 0 auto; z-index: 3; color: var(--on-wall); --focus: var(--on-wall); }
+  .top__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: 1.1rem; }
+  .top__name { font-family: var(--font-sign); font-size: 1.45rem; margin-right: auto; }
+  .top nav { display: flex; gap: 0 1.5rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
+  .look__word { font-weight: 600; }
+  .look__panel { border-radius: 1rem; }
+  .look__chips i { border-radius: 50%; margin-left: -.4rem; }
+  @media (max-width: 47.99rem) { .top { background: var(--wall); border-bottom: 3px solid var(--metal); } .top__row { padding-bottom: .3rem; } .hang { margin-top: 1.5rem !important; } .room { --lamp-end: 18.5rem !important; } .top nav { order: 3; width: 100%; justify-content: space-between; gap: 0 .75rem; } .look__word { display: none; } }
+
+  .room { --lamp-end: 15.9rem; --mouth: 5.5rem; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; min-height: min(62rem, 100svh); background: var(--wall); color: var(--on-wall); --focus: var(--on-wall); transition: background .25s; text-align: center; }
+  .room__cone { position: absolute; z-index: -1; left: 50%; top: var(--lamp-end); bottom: 0; width: 260rem; transform: translateX(-50%); background: var(--glow); clip-path: polygon(calc(50% - var(--mouth)) 0, calc(50% + var(--mouth)) 0, 100% 100%, 0 100%); transition: opacity .12s; }
+  [data-theme="dark"] .room__cone { opacity: 0; }
+  .hang { position: relative; justify-self: center; width: 14.4rem; height: 18.2rem; margin-top: -1.1rem; }
+  .hang__lamp { display: block; width: 100%; }
+  .hang__bulb { fill: var(--bulb); }
+  [data-theme="dark"] .hang__bulb { fill: var(--metal); }
+  .cord { position: absolute; left: 50%; top: 16.8rem; width: 6rem; height: 5.6rem; margin-left: 1.6rem; touch-action: none; cursor: grab; border-radius: 1rem; }
+  .cord:active { cursor: grabbing; }
+  .cord__line { position: absolute; left: 1.2rem; top: 0; width: 3px; height: calc(3rem + var(--pull, 0px)); background: var(--on-wall); }
+  .cord__knob { position: absolute; left: calc(1.2rem - .72rem + 1.5px); top: 2.7rem; width: 1.45rem; height: 1.9rem; border-radius: 45% 45% 50% 50%; background: var(--shade); box-shadow: 0 0 0 2px var(--on-wall); transform: translateY(var(--pull, 0px)); }
+  .cord__word { position: absolute; left: 2.6rem; top: 2.95rem; font-weight: 700; font-size: 1rem; white-space: nowrap; transform: translateY(var(--pull, 0px)); }
+  .cord--back .cord__line { transition: height .5s cubic-bezier(.3, 2.6, .5, .8); }
+  .cord--back .cord__knob, .cord--back .cord__word { transition: transform .5s cubic-bezier(.3, 2.6, .5, .8); }
+  .room__text { display: grid; justify-items: center; align-content: center; padding: 4.5rem 1.25rem 2.5rem; }
+  .room__text h1 { max-width: 13ch; }
+  .room__date { margin-top: 1.5rem; font-size: 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .8rem; }
+  .room__more { max-width: 31rem; margin: .25rem 0 1.75rem; }
+  .shelf { position: relative; }
+  .shelf__lamps { display: flex; justify-content: center; align-items: flex-end; gap: clamp(.5rem, 5vw, 5.5rem); padding-inline: 1rem; }
+  .lamp { position: relative; display: block; width: clamp(3.4rem, 7vw, 6.4rem); aspect-ratio: var(--w) / var(--h); }
+  .lamp svg { position: relative; display: block; width: 100%; }
+  .lamp path { fill: var(--metal); }
+  .lamp .lamp__head { fill: var(--paint); transition: fill .12s; }
+  .lamp::before { content: ""; position: absolute; left: var(--gx); top: var(--gy); width: 330%; aspect-ratio: 1; border-radius: 50%; z-index: -1; transform: translate(-50%, -50%) scale(.6); background: var(--bulb); opacity: 0; transition: opacity .12s, transform .2s; pointer-events: none; }
+  .lamp[aria-pressed="true"] .lamp__head { fill: var(--bulb); }
+  .lamp[aria-pressed="true"]::before { opacity: .22; transform: translate(-50%, -50%); }
+  [data-theme="dark"] .lamp[aria-pressed="true"]::before { opacity: .16; }
+  .shelf__board { position: relative; background: var(--shelf); color: var(--on-shelf); padding: .8rem 1.25rem; font-size: 1rem; }
+
+  .open { display: grid; gap: 2.5rem 5rem; }
+  .open li { display: grid; gap: .1rem 2rem; padding-block: 1.25rem; border-top: 2px solid var(--line); }
+  .open li:last-child { border-bottom: 2px solid var(--line); }
+  .open__text { color: var(--muted); }
+  .open__state { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+  .open__state::before { content: ""; flex: none; width: .95rem; height: .95rem; border-radius: 50%; border: 2px solid var(--ink); }
+  [data-open="true"] .open__state::before { background: var(--bulb); box-shadow: 0 0 0 5px color-mix(in srgb, var(--bulb) 45%, transparent); }
+  @media (min-width: 40rem) { .open li { grid-template-columns: 1fr 15rem; } }
+  @media (min-width: 64rem) { .open { grid-template-columns: 1fr 1.5fr; } }
+
+  .works { background: var(--wall); color: var(--on-wall); --focus: var(--on-wall); overflow: hidden; }
+  .string { margin-top: 3rem; display: grid; }
+  .string li { position: relative; display: grid; grid-template-columns: 3.5rem 1fr; gap: 1.25rem; padding-bottom: 2rem; }
+  .string svg { display: none; }
+  .string li::before { content: ""; position: absolute; left: 1.7rem; top: 0; bottom: 0; width: 3px; background: var(--metal); }
+  .string li:last-child::before { bottom: auto; height: 1rem; }
+  .string__bulb { position: relative; width: 2.6rem; height: 3.4rem; margin-left: .45rem; border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%; background: var(--wall); border: 3px solid var(--metal); }
+  .string__bulb::before { content: ""; position: absolute; left: 50%; top: -.7rem; width: 1.2rem; height: .8rem; margin-left: -.6rem; background: var(--metal); }
+  [data-step="Done"] .string__bulb, [data-step="Now"] .string__bulb { background: var(--bulb); }
+  [data-step="Done"] .string__bulb { box-shadow: 0 0 0 .6rem color-mix(in srgb, var(--bulb) 40%, transparent); }
+  [data-step="Now"] .string__bulb { box-shadow: 0 0 0 .6rem color-mix(in srgb, var(--bulb) 60%, transparent), 0 0 0 1.3rem color-mix(in srgb, var(--bulb) 25%, transparent); animation: buzz 3.2s steps(1) infinite; }
+  @keyframes buzz { 0%, 8%, 12%, 100% { background: var(--bulb); } 6%, 10% { background: color-mix(in srgb, var(--bulb) 45%, var(--wall)); } }
+  .string__date { font-size: 1rem; }
+  .string h3 { margin-block: .1rem .3rem; }
+  .string__state { font-weight: 700; margin-top: .35rem; }
+  @media (min-width: 64rem) {
+    .string { grid-template-columns: repeat(6, 1fr); margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
+    .string li { grid-template-columns: 1fr; padding: 0; justify-items: center; text-align: center; gap: 1.75rem; }
+    .string li::before { display: none; }
+    .string svg { display: block; position: absolute; inset: 0 0 auto; width: 100%; height: 5rem; }
+    .string svg path { fill: none; stroke: var(--metal); stroke-width: 3; vector-effect: non-scaling-stroke; }
+    .string__bulb { margin: 1.95rem 0 0; }
+    .string li > div { padding-inline: .75rem; }
+  }
+
+  .intro { display: grid; gap: 1.25rem 5rem; margin-bottom: 3rem; }
+  @media (min-width: 64rem) { .intro { grid-template-columns: 1fr 1.5fr; align-items: end; } .intro p { max-width: 34rem; } }
+  .mend { display: grid; gap: 2rem 4rem; align-items: center; }
+  .mend__list { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mend__list label { position: relative; }
+  .mend__list input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .mend__list span { display: flex; align-items: center; min-height: 2.75rem; padding: .25rem 1.1rem; border: 2px solid var(--ink); border-radius: 99rem; font-weight: 600; }
+  .mend__list input:checked + span { background: var(--ink); color: var(--bg); }
+  .mend__list input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .mend__lamp { width: 100%; max-width: 22rem; margin-inline: auto; }
+  .mend__lamp path { fill: var(--bg); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; transition: fill .2s; }
+  .mend__lamp .is-line { fill: none; stroke-width: 9; stroke-linecap: round; }
+  .mend__lamp [data-part="shade"] path { fill: color-mix(in srgb, var(--wall) 40%, transparent); }
+  .mend__lamp[data-on="shade"] [data-part="shade"] path, .mend__lamp[data-on="switch"] [data-part="switch"] path, .mend__lamp[data-on="base"] [data-part="base"] path, .mend__lamp[data-on="plug"] [data-part="plug"] path { fill: var(--shade); }
+  .mend__lamp[data-on="bulb"] [data-part="bulb"] path { fill: var(--bulb); }
+  .mend__lamp[data-on="cord"] .is-line { stroke: var(--shade); }
+  .mend__answers { min-height: 15rem; }
+  .mend__answers h3 { font-size: 2.6rem; margin-bottom: .75rem; }
+  .mend__cost { margin-top: 1rem; font-weight: 700; font-size: 1.3rem; }
+  @media (min-width: 64rem) { .mend { grid-template-columns: 16rem 1fr 24rem; } .mend__list { flex-direction: column; align-items: flex-start; } }
+
+  .letter { background: var(--shelf); color: var(--on-shelf); --focus: var(--on-shelf); }
+  .letter__row { display: grid; gap: 2.5rem 5rem; }
+  .letter__row > div > p { margin-top: 1.25rem; max-width: 27rem; }
+  .letter .form { background: var(--bg); color: var(--ink); --focus: var(--brand); --field-radius: .7rem; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 1.5rem; align-self: start; }
+  .letter .form__done { border-radius: .7rem; }
+  @media (min-width: 64rem) { .letter__row { grid-template-columns: 1fr 1fr; } }
+
+  .foot { padding-block: 3rem; }
+  .foot__row { display: grid; gap: 1.5rem 4rem; }
+  .foot address { font-style: normal; display: grid; justify-items: start; }
+  .foot b { font-family: var(--font-sign); font-weight: 400; font-size: 1.4rem; }
+  .foot a { text-decoration: underline; text-underline-offset: .22em; font-weight: 600; }
+  .foot p:last-child { display: grid; gap: .5rem; justify-items: start; align-content: start; }
+  .foot a:hover { text-decoration-thickness: 3px; }
+  @media (min-width: 64rem) { .foot__row { grid-template-columns: 1fr 1.4fr auto; } }
+}

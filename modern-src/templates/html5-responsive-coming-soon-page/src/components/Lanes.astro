@@ -1,0 +1,65 @@
+---
+/* The lane plan: six lanes against the hours of one day, with a choice of what you want to do. */
+import { site } from '../site.config';
+
+const [first, last] = site.hours;
+const hours = Array.from({ length: last - first }, (_, index) => first + index);
+const name = (id: string) => site.uses.find((use) => use.id === id)!.short;
+---
+
+<div class="plan" data-plan data-week={JSON.stringify(site.week)}>
+  <form class="plan__form">
+    <fieldset class="days">
+      <legend>Day</legend>
+      {site.week.map(({ day }, index) => <label><input type="radio" name="day" value={index} checked={index === 0} /><span><span class="sm:hidden">{day.slice(0, 2)}</span><span class="max-sm:sr-only">{day}</span></span></label>)}
+    </fieldset>
+    <fieldset class="uses">
+      <legend>I want to</legend>
+      {site.uses.map((use) => <label style={`--use:var(--${use.id});--on-use:var(--on-${use.id})`}><input type="radio" name="use" value={use.id} checked={use.id === 'lengths'} /><span>{use.name}</span></label>)}
+    </fieldset>
+  </form>
+  <p class="plan__answer" role="status" data-answer></p>
+  {
+    site.week.map(({ day, slots }, index) => (
+      <div class="grid-lanes" data-day={index} role="group" aria-label={`Lane plan for ${day}`}>
+        {[1, 2, 3, 4, 5, 6].map((lane) => <span class="lane-name" style={`--l:${lane}`} aria-hidden="true">{lane}</span>)}
+        {hours.map((hour) => <span class="hour" style={`--h:${hour - first + 1}`} aria-hidden="true">{hour}</span>)}
+        <ul class="contents">
+          {slots.map(([from, to, a, b, use]) => (
+            <li class="slot" data-use={use} style={`--a:${from - first + 1};--b:${to - first + 1};--c:${a};--d:${b + 1};--use:var(--${use});--on-use:var(--on-${use})`}>
+              {name(use)}<span class="sr-only">, {from}:00 to {to}:00, {a === b ? `lane ${a}` : `lanes ${a} to ${b}`}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const plan = document.querySelector<HTMLElement>('[data-plan]')!;
+  const form = plan.querySelector('form')!;
+  const answer = plan.querySelector<HTMLElement>('[data-answer]')!;
+  type Slot = [number, number, number, number, string];
+  const week: { day: string; slots: Slot[] }[] = JSON.parse(plan.dataset.week!);
+  const words = ['no lanes', 'one lane', 'two lanes', 'three lanes', 'four lanes', 'five lanes', 'all six lanes'];
+
+  const show = () => {
+    const data = new FormData(form);
+    const index = Number(data.get('day'));
+    const use = String(data.get('use'));
+    for (const grid of plan.querySelectorAll<HTMLElement>('[data-day]')) grid.hidden = Number(grid.dataset.day) !== index;
+    for (const slot of plan.querySelectorAll<HTMLElement>('.slot')) slot.classList.toggle('slot--on', slot.dataset.use === use);
+    const fits = (at: number) => week[at].slots.filter((slot) => slot[4] === use).sort((a, b) => a[0] - b[0]);
+    const today = fits(index);
+    if (today.length) {
+      answer.textContent = `${week[index].day}: ${today.map(([from, to, a, b]) => `${from}:00 to ${to}:00 in ${words[b - a + 1]}`).join(', ')}.`;
+      return;
+    }
+    const next = [1, 2, 3, 4, 5, 6].map((step) => (index + step) % 7).find((at) => fits(at).length)!;
+    answer.textContent = `Not on ${week[index].day}. The next chance is ${week[next].day} from ${fits(next)[0][0]}:00.`;
+  };
+  form.querySelectorAll<HTMLInputElement>('[name=day]')[(new Date().getDay() + 6) % 7].checked = true;
+  form.addEventListener('change', show);
+  show();
+</script>

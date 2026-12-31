@@ -1,0 +1,10 @@
+PICTURES
+None. The lamps and the shop are drawn in code for this template. Licence: MIT.
+
+FONTS
+Young Serif, copyright 2023 The Young Serif Project Authors.
+Hanken Grotesk, copyright 2021 The Hanken Grotesk Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

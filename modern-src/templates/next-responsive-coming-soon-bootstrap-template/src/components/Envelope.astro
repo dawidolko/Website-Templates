@@ -1,0 +1,27 @@
+---
+/* The form as an envelope: the address is the email field, the stamp is the subject from the sheet. */
+import DemoForm from './DemoForm.astro';
+import Field from './Field.astro';
+import Stamp from './Stamp.astro';
+import { site } from '../site.config';
+---
+
+<div class="envelope" data-envelope data-on={site.subjects[2].id}>
+  <DemoForm button="Post it" label="Order the letter" done="Stamped and addressed. This is a template, so the envelope stays here and nobody will write.">
+    <div class="envelope__top">
+      <p class="envelope__from">{site.address.map((line) => <span>{line}</span>)}</p>
+      <div class="envelope__stamp">
+        {site.subjects.map((subject) => <Stamp id={subject.id} />)}
+        <svg class="postmark" viewBox="0 0 220 110" aria-hidden="true">
+          <g fill="none" stroke="var(--mark)" stroke-width="3"><circle cx="55" cy="55" r="50"></circle><circle cx="55" cy="55" r="35" stroke-width="2"></circle><path d="M108 30q14-10 28 0t28 0 28 0 28 0M108 46q14-10 28 0t28 0 28 0 28 0M108 62q14-10 28 0t28 0 28 0 28 0M108 78q14-10 28 0t28 0 28 0 28 0"></path></g>
+          <text x="55" y="50" data-mark-day>Mon</text><text x="55" y="68" data-mark-month>soon</text>
+        </svg>
+      </div>
+    </div>
+    <div class="envelope__to">
+      <Field id="name" label="To" autocomplete="name" />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Without an address it does not arrive." />
+      <p class="envelope__about">About <b data-about>{site.subjects[2].name}</b>. <a href="#stamps">Choose another stamp</a></p>
+    </div>
+  </DemoForm>
+</div>

@@ -1,0 +1,20 @@
+{
+  "name": "next-soon",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/rozha-one": "^6.0.0",
+    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource-variable/work-sans": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.0"
+  }
+}

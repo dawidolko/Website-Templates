@@ -145,8 +145,113 @@ const flows = {
     await phone.keyboard.press('Escape');
     await is('Escape closes the phone menu', async () => phone.locator('.side a').first().isHidden());
   },
+  'html5-responsive-coming-soon-page': async ({ open, is, shot }) => {
+    const page = await open('index.html');
+    await is('the time left is there for a screen reader', async () => /open in \d+ days/.test(await page.locator('[data-spoken]').textContent()));
+    await is('the pool is drawn', async () => page.locator('[data-water]').evaluate((canvas) => canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data[3] === 255));
+    await page.locator('input[name=day][value="6"]').check({ force: true });
+    await page.locator('input[name=use][value=lessons]').check({ force: true });
+    await is('no lessons on Sunday leads to the next day', async () => (await page.locator('[data-answer]').textContent()).includes('next chance is Monday'));
+    await page.locator('input[name=day][value="5"]').check({ force: true });
+    await is('the lanes for lessons are marked', async () => (await page.locator('.slot--on:visible').count()) === 1);
+    await shot(page, 'lanes');
+    await page.locator('#tall').fill('100');
+    await is('a small child is sent to the small pool', async () => (await page.locator('[data-stand]').textContent()).includes('small pool'));
+    await page.locator('#letter .btn').click();
+    await is('an empty address is refused', async () => (await page.locator('#email-error').textContent()).length > 0);
+  },
+  'light-coming-soon-html-responsive-template': async ({ open, is, shot }) => {
+    const page = await open('index.html');
+    const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+    const cord = page.locator('[data-cord]');
+    const box = await cord.boundingBox();
+    await page.mouse.move(box.x + 22, box.y + 50);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 22, box.y + 100, { steps: 4 });
+    await page.mouse.up();
+    await is('pulling the cord turns the lamp off', async () => (await theme()) === 'dark');
+    await shot(page, 'dark');
+    await page.reload();
+    await is('the lamp is still off after a reload', async () => (await theme()) === 'dark');
+    await cord.focus();
+    await page.keyboard.press('Enter');
+    await is('the cord works by keyboard', async () => (await theme()) === 'light');
+    await page.locator('[data-lamp="3"]').click();
+    await is('a lamp on the shelf can be switched on', async () => (await page.locator('[data-lamp="3"]').getAttribute('aria-pressed')) === 'true');
+    await page.locator('input[name=fault][value=plug]').check({ force: true });
+    await is('a warm plug has its own advice', async () => (await page.locator('[data-answer]:visible').textContent()).includes('Pull it out now'));
+  },
+  'indus-free-coming-soon-bootstrap-responsive-template': async ({ open, is, shot }) => {
+    const page = await open('index.html');
+    const left = Number(await page.locator('[data-left]').textContent());
+    await is('as many pieces are missing as days are left', async () => (await page.locator('.piece:not(.piece--on)').count()) === left);
+    await page.locator('#day').focus();
+    await page.keyboard.press('End');
+    await is('on the last day the bridge is whole', async () => (await page.locator('.piece:not(.piece--on)').count()) === 0);
+    await page.getByRole('button', { name: 'Back to today' }).click();
+    await is('the way back to today works', async () => (await page.locator('.piece:not(.piece--on)').count()) === left);
+    await page.locator('#words').fill('For the ferry crew');
+    await is('the words stand on the plate', async () => (await page.locator('[data-plate-words]').textContent()) === 'For the ferry crew');
+    await page.locator('#number').fill('2');
+    await page.locator('#plate .btn').click();
+    await is('a piece that hangs already is refused', async () => (await page.locator('#number-error').textContent()).includes('Choose a value'));
+    await shot(page, 'plate');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.reload();
+    await is('the ferry starts on the water', async () => page.locator('[data-boat]').evaluate((boat) => new DOMMatrix(getComputedStyle(boat).transform).f > 600));
+  },
+  'mentor-free-html5-bootstrap-coming-soon-template': async ({ open, is, shot }) => {
+    const page = await open('index.html');
+    await page.locator('select[name=situation]').selectOption('4');
+    await page.locator('select[name=time]').selectOption('1');
+    await is('the sentence finds another mentor', async () => (await page.locator('[data-name]').textContent()) === 'Petra');
+    await is('the letter follows the sentence', async () => (await page.locator('#letter').inputValue()).includes('about to retire'));
+    await shot(page, 'match');
+    await page.getByRole('button', { name: 'Somebody else' }).click();
+    await is('there is somebody else', async () => (await page.locator('[data-name]').textContent()) !== 'Petra');
+    await page.locator('#letter').fill('My own words.');
+    await page.locator('select[name=how]').selectOption('2');
+    await is('own words are not overwritten', async () => (await page.locator('#letter').inputValue()) === 'My own words.');
+    const phone = await open('index.html', 320);
+    await is('the longest choice fits on a small phone', async () => {
+      await phone.locator('select[name=situation]').selectOption('3');
+      return phone.locator('select[name=situation]').evaluate((select) => select.getBoundingClientRect().right <= innerWidth);
+    });
+  },
+  'next-responsive-coming-soon-bootstrap-template': async ({ open, is, shot }) => {
+    const page = await open('index.html');
+    await page.locator('input[value=bread]').check({ force: true });
+    await is('the stamp is on the envelope', async () => page.locator('[data-envelope] [data-stamp=bread]').isVisible());
+    await is('the letter belongs to the stamp', async () => page.getByRole('heading', { name: 'A loaf that waited two days' }).isVisible());
+    await page.locator('.envelope .btn').click();
+    await is('without an address it is not posted', async () => (await page.locator('.envelope--posted').count()) === 0 && (await page.locator('#email-error').textContent()).length > 0);
+    await page.locator('#email').fill('name@example.com');
+    await page.locator('.envelope .btn').click();
+    await is('the postmark lands on the stamp', async () => (await page.locator('.envelope--posted').count()) === 1);
+    await page.waitForTimeout(300);
+    await shot(page, 'posted');
+  },
+  'thin-green-line': async ({ open, is, shot }) => {
+    const page = await open('walks.html?season=Summer');
+    await is('a link from the start page sets the season', async () => (await page.locator('[data-walk]:visible').count()) === 3);
+    await page.locator('input[name=train]').check();
+    await is('the filters work together', async () => (await page.locator('[data-count]').textContent()) === '1 walk');
+    await page.locator('#words').fill('zeppelin');
+    await page.locator('[data-reset]').click();
+    await is('there is a way back to all walks', async () => (await page.locator('[data-walk]:visible').count()) === 7);
+    await page.locator('#order').selectOption('km');
+    await is('the shortest walk is first', async () => (await page.locator('[data-walk]').first().getAttribute('data-km')) === '7');
+    const walk = await open('walks/cloud-farm.html');
+    await walk.locator('.follow a').nth(2).click();
+    await is('the line follows the text', async () => Number.parseFloat(await walk.locator('[data-km]').textContent()) > 6);
+    await walk.waitForTimeout(300);
+    await shot(walk, 'follow');
+    const about = await open('about.html');
+    await about.getByText('Flask of tea').click();
+    await is('the bag gets heavier', async () => (await about.locator('[data-sum]').textContent()).startsWith('2.6'));
+  },
 };
-const alone = ['coffee-shop-free-html5-template', 'moon-free-bootstrap-coming-soon-template', 'startbootstrap-clean-blog-1.0.2'];
+const alone = ['coffee-shop-free-html5-template', 'moon-free-bootstrap-coming-soon-template', 'startbootstrap-clean-blog-1.0.2', 'html5-responsive-coming-soon-page', 'light-coming-soon-html-responsive-template', 'indus-free-coming-soon-bootstrap-responsive-template', 'mentor-free-html5-bootstrap-coming-soon-template', 'next-responsive-coming-soon-bootstrap-template', 'thin-green-line'];
 
 for (const slug of Object.keys(flows).filter((name) => !wanted.length || wanted.includes(name))) {
   const context = await browser.newContext({ deviceScaleFactor: 2, reducedMotion: 'reduce', colorScheme: 'light' });

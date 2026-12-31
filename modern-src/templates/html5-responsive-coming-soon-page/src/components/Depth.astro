@@ -1,0 +1,62 @@
+---
+/* The long pool cut open: give your height and see how far from the shallow end you can stand. */
+import { site } from '../site.config';
+
+const unit = 40;
+const steep = 88;
+const top = 112;
+const floor = site.floor.map(([x, deep]) => `${x * unit} ${top + deep * steep}`).join('L');
+---
+
+<div class="depth" data-depth={JSON.stringify(site.floor)}>
+  <div class="depth__ask">
+    <label for="tall">Your height</label>
+    <input type="range" id="tall" min="95" max="205" value="168" />
+    <output for="tall" data-tall>168 cm</output>
+  </div>
+  <div class="depth__cut">
+    <svg viewBox="0 0 1000 426" role="img" aria-label="The long pool from the side: 90 centimetres deep at the shallow end, 340 centimetres at the deep end">
+      <path d={`M0 ${top}L${floor}V${top}Z`} fill="var(--water)"></path>
+      <path d={`M0 ${top}L${floor}`} fill="none" stroke="var(--tile)" stroke-width="5" stroke-linejoin="round"></path>
+      {[5, 10, 15, 20].map((metre) => <g class="depth__metre"><path d={`M${metre * unit} 46v12`}></path><text x={metre * unit} y="36">{metre} m</text></g>)}
+      <g data-person>
+        <g class="depth__body">
+          <path d="M-3.5-1-3-44M3.500-1 3-44"></path><path d="M-6-72Q-22-70-30-78M6-72Q22-70 30-78"></path>
+          <path class="depth__suit" d="M-7.500-75Q0-71 7.500-75L6-56 7-42H-7L-6-56Z"></path>
+          <circle cx="0" cy="-90" r="8"></circle><path class="depth__cap" d="M-8.600-91a8.600 8.600 0 0 1 17.200 0Z"></path>
+        </g>
+      </g>
+      <path class="depth__surface" d={`M0 ${top}H1000`}></path>
+    </svg>
+  </div>
+  <p class="depth__text" role="status" data-stand></p>
+</div>
+
+<script>
+  const holder = document.querySelector<HTMLElement>('[data-depth]')!;
+  const floor: [number, number][] = JSON.parse(holder.dataset.depth!);
+  const input = holder.querySelector('input')!;
+  const person = holder.querySelector('[data-person]')!;
+  const out = holder.querySelector('[data-tall]')!;
+  const text = holder.querySelector('[data-stand]')!;
+  const show = () => {
+    const tall = Number(input.value) / 100;
+    const shoulders = tall * 0.82;
+    out.textContent = `${input.value} cm`;
+    const part = floor.findIndex(([, deep]) => deep > shoulders);
+    let metre = 0;
+    let deep = floor[0][1];
+    if (part > 0) {
+      const [[x0, d0], [x1, d1]] = [floor[part - 1], floor[part]];
+      metre = x0 + ((shoulders - d0) / (d1 - d0)) * (x1 - x0);
+      deep = shoulders;
+    }
+    const at = Math.max(metre, 0.7);
+    person.setAttribute('transform', `translate(${at * 40} ${110 + deep * 88}) scale(${(tall * 88) / 98})`);
+    text.textContent = metre > 0
+      ? `You stand with your shoulders in the air for the first ${metre.toFixed(1)} metres. There the water is ${Math.round(deep * 100)} cm deep.`
+      : 'Even the shallow end is above your shoulders. The small pool is the one for you, and the long one with a grown-up.';
+  };
+  input.addEventListener('input', show);
+  show();
+</script>

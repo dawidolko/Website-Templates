@@ -1,0 +1,60 @@
+---
+/* The back soon page: the room with the lamp, what is open, the works, help for a lamp and the letter. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Mend from '../components/Mend.astro';
+import Room from '../components/Room.astro';
+import Works from '../components/Works.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description}>
+  <div data-back={JSON.stringify(site.back)}><Room /></div>
+
+  <section class="wrap section open" id="open">
+    <h2>What is open while we are not</h2>
+    <ul>
+      {site.open.map((item) => (
+        <li data-hours={JSON.stringify(item.hours)}>
+          <h3>{item.name}</h3>
+          <p class="open__state" data-state>Ask us first</p>
+          <p class="open__text">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="works" id="works">
+    <div class="wrap section">
+      <h2>Six steps to a switch that works</h2>
+      <Works />
+    </div>
+  </section>
+
+  <section class="wrap section" id="mend">
+    <div class="intro">
+      <h2>And your lamp?</h2>
+      <p>Most of them can be saved. Say what it does and we tell you which part it is, before you carry it across town.</p>
+    </div>
+    <Mend />
+  </section>
+
+  <section class="letter" id="letter">
+    <div class="wrap section letter__row">
+      <div>
+        <h2>We leave a light on for you</h2>
+        <p>One message on the day the door opens. If the inspector says no, one more with the new day.</p>
+      </div>
+      <DemoForm button="Tell me on the day" label="Message when the shop is back" done="The address looks right. This is a template, so it was not saved and nobody will write.">
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for the message." />
+        <Field id="lamp" label="Is a lamp of yours with us?" options={['No, I only want to look', 'Yes, it is being mended', 'Not yet, but it is broken']} required />
+      </DemoForm>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/room';
+  import '../lib/time';
+</script>

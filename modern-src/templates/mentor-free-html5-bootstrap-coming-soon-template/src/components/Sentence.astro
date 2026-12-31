@@ -1,0 +1,40 @@
+---
+/* The headline with four gaps, and the mentor who fits what stands in them. */
+import Chair from './Chair.astro';
+import { site } from '../site.config';
+
+const { gaps, mentors, hours } = site;
+const gap = (name: keyof typeof gaps) => ({ name, ...gaps[name] });
+---
+
+<form class="say" data-say={JSON.stringify({ mentors, hours, gaps })} aria-labelledby="say-title">
+  <div class="wrap">
+    <h1 id="say-title" class="sr-only">Find the person for your hour</h1>
+    <p class="say__text">
+      I am {[gap('situation')].map((item) => <select name={item.name} aria-label={item.label}>{item.options.map((option, index) => <option value={index}>{option}</option>)}</select>)}
+      and want an hour with somebody who {[gap('way')].map((item) => <select name={item.name} aria-label={item.label}>{item.options.map((option, index) => <option value={index}>{option}</option>)}</select>)}.
+      I am free on {[gap('time')].map((item) => <select name={item.name} aria-label={item.label}>{item.options.map((option, index) => <option value={index}>{option}</option>)}</select>)}
+      and like to {[gap('how')].map((item) => <select name={item.name} aria-label={item.label}>{item.options.map((option, index) => <option value={index}>{option}</option>)}</select>)}.
+    </p>
+  </div>
+</form>
+
+<section class="match" aria-label="Who fits">
+  <div class="wrap match__row">
+    <div class="match__chairs" data-chairs>
+      <Chair kind="yours" class="chair--yours" />
+      {mentors.map((mentor) => <Chair kind={mentor.chair} class="chair--theirs" />)}
+    </div>
+    <div class="match__person" aria-live="polite">
+      <h2 data-name>{mentors[0].name}</h2>
+      <p class="match__did" data-did>{mentors[0].did}</p>
+      <p data-text>{mentors[0].text}</p>
+      <p class="match__fit" data-fit></p>
+    </div>
+    <div class="match__end">
+      <p>Next free hour<b data-hour>We find one together</b></p>
+      <a class="btn" href="#write" data-ask>Ask for this hour</a>
+      <button type="button" class="link" data-else>Somebody else</button>
+    </div>
+  </div>
+</section>

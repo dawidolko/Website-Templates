@@ -1,0 +1,49 @@
+---
+/*
+ * The shop: a ceiling lamp with a cord to pull and a shelf of lamps that can be switched on one by
+ * one. The cord changes the theme of the whole page: lamp on is light, lamp off is dark.
+ */
+import { site } from '../site.config';
+
+const lamps = [
+  { name: 'Desk lamp', box: '0 0 120 170', glow: [84, 62], paint: 'a', d: 'M20 162h56v8H20zM45 162 32 96l3-3 14 69zM30 92l42-46 6 5-42 47z', head: 'M66 34 94 22l18 34-48 14z' },
+  { name: 'Mushroom lamp', box: '0 0 120 130', glow: [60, 52], paint: 'b', d: 'M44 50h32l8 80H36z', head: 'M4 56a56 50 0 0 1 112 0z' },
+  { name: 'Table lamp', box: '0 0 120 190', glow: [60, 62], paint: 'c', d: 'M34 182h52v8H34zM56 74h8v26h-8zM60 98c26 14 24 46 6 84H54c-18-38-20-70 6-84z', head: 'M34 8h52l26 72H8z' },
+  { name: 'Globe lamp', box: '0 0 120 140', glow: [60, 56], paint: 'a', d: 'M34 128h52v12H34zM50 98h20v32H50z', head: 'M60 12a45 45 0 1 1 0 90 45 45 0 0 1 0-90z' },
+  { name: 'Lantern', box: '0 0 120 170', glow: [60, 92], paint: 'b', d: 'M24 142h72v28H24zM30 40h60v12H30zM60 0a26 26 0 0 1 26 40h-8a18 18 0 1 0-36 0h-8A26 26 0 0 1 60 0z', head: 'M34 52h52l6 90H28z' },
+];
+---
+
+<section class="room" data-room={site.key}>
+  <div class="room__cone" aria-hidden="true"></div>
+  <div class="hang">
+    <svg class="hang__lamp" viewBox="0 0 260 330" aria-hidden="true">
+      <path d="M130 0v190" stroke="var(--metal)" stroke-width="4"></path>
+      <path d="M112 186h36v22h-36z" fill="var(--metal)"></path>
+      <circle class="hang__bulb" cx="130" cy="306" r="21"></circle>
+      <path d="M112 206h36c10 42 66 50 88 100H24c22-50 78-58 88-100z" fill="var(--shade)"></path>
+    </svg>
+    <button type="button" class="cord" data-cord>
+      <span class="cord__line" aria-hidden="true"></span><span class="cord__knob" aria-hidden="true"></span>
+      <span class="cord__word"><span data-word>Pull</span><span class="sr-only"> the cord of the lamp</span></span>
+    </button>
+  </div>
+  <div class="room__text">
+    <h1>{site.hero.title}</h1>
+    <p class="room__date"><b data-back-day>One Thursday soon</b><span data-back-left></span></p>
+    <p class="room__more">{site.hero.text}</p>
+    <a class="btn" href="#letter">Tell me on the day</a>
+  </div>
+  <div class="shelf">
+    <ul class="shelf__lamps" aria-label="Lamps on the shelf">
+      {lamps.map((lamp, index) => (
+        <li>
+          <button type="button" class="lamp" aria-pressed="false" data-lamp={index} style={`--paint:var(--lamp-${lamp.paint});--w:${lamp.box.split(' ')[2]};--h:${lamp.box.split(' ')[3]};--gx:${(lamp.glow[0] / 120) * 100}%;--gy:${(lamp.glow[1] / Number(lamp.box.split(' ')[3])) * 100}%`} aria-label={lamp.name}>
+            <svg viewBox={lamp.box} aria-hidden="true"><path d={lamp.d}></path><path class="lamp__head" d={lamp.head}></path></svg>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="shelf__board">Five of the lamps that wait for their owners. Touch one.</p>
+  </div>
+</section>

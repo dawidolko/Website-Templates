@@ -1,0 +1,43 @@
+---
+/* The frame of the page: head, saved colours, header and footer. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap top">
+      <a class="top__name" href="/index.html">{site.name}</a>
+      <nav aria-label="Main">{site.nav.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot__row">
+        <p>Sample content. The letters are made up for this template, and so is the blackbird.</p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href="/CREDITS.txt">Credits</a>
+        <a href={site.credit.href}>{site.credit.text}</a>
+      </div>
+    </footer>
+  </body>
+</html>

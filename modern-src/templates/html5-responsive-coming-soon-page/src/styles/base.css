@@ -1,0 +1,52 @@
+/*
+ * The parts that behave the same in every template: focus, skip link, colour menu, dialogs and
+ * form fields. They take their colours from the palette; the look of a template is in global.css.
+ */
+@layer base {
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); min-height: 100dvh; overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--focus, var(--brand)); outline-offset: 3px; }
+  [tabindex="-1"]:focus-visible { outline: none; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  img, svg { max-width: 100%; }
+  button, summary, label, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+  }
+}
+
+@layer components {
+  .skip { position: absolute; left: 1rem; top: -6rem; z-index: 60; background: var(--ink); color: var(--bg); padding: .75rem 1.25rem; }
+  .skip:focus { top: 1rem; }
+
+  .look__open { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; min-width: 2.75rem; justify-content: center; }
+  .look__panel { position: fixed; inset: 5rem 1rem auto auto; margin: 0; width: min(19rem, calc(100vw - 2rem)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 1.25rem; box-shadow: 0 18px 50px -18px rgb(0 0 0 / .45); }
+  .look__panel fieldset + fieldset { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .look__panel legend { font-weight: 700; margin-bottom: .5rem; float: left; width: 100%; }
+  .look__panel label { display: flex; align-items: center; gap: .75rem; min-height: 2.5rem; clear: both; }
+  .look__panel input { accent-color: var(--brand); width: 1.15rem; height: 1.15rem; }
+  .look__chips { display: inline-flex; }
+  .look__chips i { width: 1.25rem; height: 1.25rem; border: 1px solid rgb(0 0 0 / .2); }
+
+  .form { display: grid; gap: 1.25rem; }
+  .field { display: grid; gap: .375rem; align-content: start; min-width: 0; }
+  .field label { font-weight: 600; }
+  .field__optional { font-weight: 400; color: var(--muted); }
+  .field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 3rem; padding: .625rem .875rem; background: var(--field, var(--surface)); color: var(--ink); border: 1.5px solid var(--field-line, var(--muted)); border-radius: var(--field-radius, 0); font: inherit; }
+  .field textarea { resize: vertical; }
+  .field [aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+  .field__select { position: relative; display: block; }
+  .field__select select { appearance: none; padding-right: 2.75rem; }
+  .field__select::after { content: ""; position: absolute; right: 1rem; top: 50%; width: .6rem; height: .6rem; margin-top: -.45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+  .field__hint { font-size: .9em; color: var(--muted); }
+  .field__error { font-size: .9em; font-weight: 600; color: var(--error); }
+  .field__error:empty { display: none; }
+  .form__end { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+  .form__note { font-size: .9em; color: var(--muted); max-width: 24rem; }
+  .form__done:empty { display: none; }
+  .form__done { padding: 1rem 1.25rem; background: var(--brand); color: var(--on-brand); font-weight: 600; }
+}
