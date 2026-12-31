@@ -1,0 +1,58 @@
+---
+/* The frame of every page: head, saved colours, header as the title strip of a map, footer as its legend. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+const legend = [
+  ['M4 30q22-26 44-8t48-10', 'contour', 'Every line is ten metres up'],
+  ['M4 20h92', 'path', 'A path you can trust'],
+  ['M50 6l14 25H36z', 'course', 'Here you begin'],
+];
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/index.html">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M2 2h36L2 38z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"></path><path d="M38 2v36H2z" fill="var(--course)" stroke="var(--ink)" stroke-width="2.5"></path></svg>
+        {site.name}
+      </a>
+      <nav aria-label="Main">
+        <ul>{site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <ul class="legend" aria-label="How to read our maps">
+          {legend.map(([draw, colour, text]) => <li><svg viewBox="0 0 100 36" width="70" height="26" aria-hidden="true"><path d={draw} fill="none" stroke={`var(--${colour})`} stroke-width={colour === 'course' ? 4 : 3} stroke-dasharray={colour === 'path' ? '14 6' : undefined} /></svg>{text}</li>)}
+        </ul>
+        <address>{site.address.map((line) => <span>{line}</span>)}<a class="link" href={`mailto:${site.email}`}>{site.email}</a><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></address>
+        <div class="grid content-start gap-2">
+          <p>Sample content. The trips, places and prices are made up for this template, and the maps lead nowhere.</p>
+          <p class="flex flex-wrap gap-x-5 gap-y-2"><a class="link" href="/CREDITS.txt">Picture and font credits</a><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

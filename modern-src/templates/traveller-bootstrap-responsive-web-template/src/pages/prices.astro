@@ -1,0 +1,30 @@
+---
+/* Prices: three ways to walk the same course, compared line by line. */
+import Layout from '../layouts/Layout.astro';
+import { parts, site, trips, ways } from '../site.config';
+
+const price = (value: number) => `${site.currency}${Math.round(value).toLocaleString('en-GB')}`;
+---
+
+<Layout title={`Prices: ${site.name}`} description="Three ways to walk each trip, what is in the price and what is not." current="/prices.html">
+  <div class="wrap page">
+    <h1>Same path, three prices</h1>
+    <div class="ways">{ways.map((way) => <section><h2>{way.name}</h2><p>{way.text}</p></section>)}</div>
+    <div class="scroller" role="region" aria-label="Prices for each trip" tabindex="0">
+      <table class="tariff">
+        <caption class="sr-only">Price for one person for the whole trip</caption>
+        <thead><tr><th scope="col">For one person</th>{ways.map((way) => <th scope="col">{way.name}</th>)}</tr></thead>
+        <tbody>
+          {trips.map((trip) => <tr><th scope="row"><a class="link" href={`/trips/${trip.id}.html`}>{trip.name}</a><small>{trip.days.length} days</small></th>{ways.map((way) => <td>{price(trip.days.length * trip.price * way.factor)}</td>)}</tr>)}
+        </tbody>
+        <tbody>
+          {parts.map((part, index) => <tr><th scope="row">{part}</th>{ways.map((way) => <td>{way.has[index] ? <span class="yes">yes</span> : <span class="text-muted">no</span>}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div class="grid gap-x-20 gap-y-10 pt-16 lg:grid-cols-2">
+      <section><h2>Not in the price</h2><p class="mt-3">The way to the first control, lunch, insurance, and the ice cream on the last day. Children under twelve walk for half.</p></section>
+      <section><h2>If you change your mind</h2><p class="mt-3">Until thirty days before the start you pay nothing. Later we keep what the inns keep, and we show you their letters.</p></section>
+    </div>
+  </div>
+</Layout>
