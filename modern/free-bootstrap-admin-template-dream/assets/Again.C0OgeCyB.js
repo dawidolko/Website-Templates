@@ -1,0 +1,1 @@
+import"./night.CF6II_UA.js";import"./legacy.BAUB-WM6.js";import{D as e,R as i,S as n,w as r}from"./client.BPn56A4n.js";import{t}from"./store.svelte.Bo-pApfe.js";var a=r(`<button type="button" class="link">Start the night again</button>`);function o(i){var r=a();e(`click`,r,function(...e){t?.apply(this,e)}),n(i,r)}i([`click`]);export{o as default};

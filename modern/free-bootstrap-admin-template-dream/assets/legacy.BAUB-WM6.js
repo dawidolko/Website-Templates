@@ -1,0 +1,1 @@
+import{G as e}from"./client.BPn56A4n.js";e();
