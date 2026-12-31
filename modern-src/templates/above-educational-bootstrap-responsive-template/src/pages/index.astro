@@ -1,0 +1,33 @@
+---
+/* The start page: the headline that is a lesson, the four courses and how an evening goes. */
+import Lesson from '../components/Lesson.svelte';
+import Layout from '../layouts/Layout.astro';
+import { voice } from '../lib/color';
+import { courses, site } from '../site.config';
+
+const evening = [
+  ['18:00', 'Something small', 'Ten minutes, one exercise, no talking. It is already on the table when you come in.'],
+  ['18:15', 'Somebody shows theirs', 'We say what we see before we say what we think.'],
+  ['19:00', 'Work', 'Twelve people, two teachers, one plate of sandwiches.'],
+  ['20:50', 'The question of the day', 'You write down what you still do not know. The next evening starts with it.'],
+];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <Lesson client:load />
+  <section class="wrap rows">
+    <h2>Four courses</h2>
+    <ul>
+      {courses.map((course) => (
+        <li><a href={`/courses.html#${course.id}`}><span class="rows__name" style={voice(course.voice)}>{course.name}</span><span class="rows__facts">{course.weeks} weeks, {site.currency}{course.price}</span><span class="rows__text">{course.text}</span></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="evening">
+    <div class="wrap evening__in">
+      <h2>An evening on the top floor</h2>
+      <ol>{evening.map(([time, name, text]) => <li><b>{time}</b><div><h3>{name}</h3><p>{text}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="wrap bid"><p>Not sure yet? There are three exercises you can solve right now, without us.</p><a class="btn" href="/try.html">Try three</a></section>
+</Layout>

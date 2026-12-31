@@ -1,0 +1,134 @@
+---
+/* The start page: the bar to load, twelve weeks of small steps, the classes of today and the room. */
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import hall from '../assets/hall.jpg';
+import rack from '../assets/rack.jpg';
+import floor from '../assets/floor.jpg';
+import { classes, kinds, levels, likeness, site } from '../site.config';
+import { clock, kilos, plateClass, side } from '../lib/bar';
+
+const first = 100;
+const weeks = Array.from({ length: 12 }, (_, index) => first + index * 2.5);
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="load" data-load data-likeness={JSON.stringify(likeness)}>
+    <div class="wrap load__head">
+      <h1>Add a little every week</h1>
+      <p class="lead">Load the bar. See where twelve weeks of small steps would take it.</p>
+    </div>
+    <div class="load__bar">
+      <div class="sleeve sleeve--left" data-side aria-hidden="true">{side(first).map((plate) => <i class={plateClass(plate)} />)}</div>
+      <p class="load__kilos"><output data-kilos for="load">{kilos(first)}</output><span>kg</span></p>
+      <div class="sleeve" data-side aria-hidden="true">{side(first).map((plate) => <i class={plateClass(plate)} />)}</div>
+    </div>
+    <div class="wrap load__turn">
+      <button type="button" class="step" data-step="-5" aria-label="Take 5 kilos off">&minus;5</button>
+      <label class="load__range"><span class="sr-only">Load in kilos</span><input id="load" type="range" min="20" max="240" step="2.5" value={first} data-range /></label>
+      <button type="button" class="step" data-step="5" aria-label="Put 5 kilos on">+5</button>
+      <p class="load__like" data-like>{likeness.filter(([from]) => from <= first).at(-1)?.[1]}</p>
+      <p class="load__each" data-each>{`On each side: ${side(first).map(kilos).join(', ')}`}</p>
+    </div>
+  </section>
+
+  <section class="wrap weeks" data-weeks>
+    <div class="weeks__head">
+      <h2>Twelve weeks from now</h2>
+      <fieldset class="picks">
+        <legend>Added every week</legend>
+        {[1.25, 2.5, 5].map((step) => (
+          <label><input type="radio" name="step" value={step} checked={step === 2.5} /><span>{kilos(step)} kg</span></label>
+        ))}
+      </fieldset>
+    </div>
+    <ol class="weeks__list">
+      {weeks.map((load, index) => (
+        <li style={`--part:${load / weeks[11]}`}><span class="weeks__load">{kilos(load)}</span><i aria-hidden="true"></i><span class="weeks__week"><span class="sr-only">Week </span>{index + 1}</span></li>
+      ))}
+    </ol>
+    <p class="weeks__note">This is arithmetic, not a promise. Some weeks the bar stays the same, and that is also training.</p>
+  </section>
+
+  <section class="today">
+    <div class="wrap today__in">
+      <div>
+        <h2 data-today>This Monday</h2>
+        <a class="btn btn--line" href="/timetable.html">The whole week</a>
+      </div>
+      <ul>
+        {classes.map((item) => (
+          <li data-day={item.day} hidden={item.day !== 0}>
+            <span class="today__time">{clock(item.start)}</span>
+            <span class="today__name">{item.name}</span>
+            <span>{item.length} minutes, {levels[item.level]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap room">
+    <Shot src={hall} alt="A long hall with rows of black and yellow machines" class="room__hall" sizes="(min-width: 64rem) 50vw, 94vw" />
+    <div class="room__text">
+      <h2>One hall, no mirrors</h2>
+      <p>You will not see yourself lift. You will hear a coach say where your knees went, which is more useful.</p>
+      <dl>{kinds.map((kind) => <div><dt>{kind.name}</dt><dd>{kind.text}</dd></div>)}</dl>
+    </div>
+    <Shot src={rack} alt="A rack of short bars, the weight printed in red on each plate" class="room__rack" sizes="(min-width: 64rem) 24vw, 46vw" />
+    <Shot src={floor} alt="Two shoes and a ten kilo dumbbell on a rubber floor" class="room__floor" sizes="(min-width: 64rem) 24vw, 46vw" />
+  </section>
+
+  <section class="wrap come">
+    <h2>The first time costs nothing</h2>
+    <p class="lead">A coach, an empty bar and forty minutes. Bring shoes with a flat sole.</p>
+    <a class="btn" href="/visit.html">Choose a day</a>
+  </section>
+</Layout>
+
+<script>
+  import { kilos, plateClass, side } from '../lib/bar';
+
+  const load = document.querySelector<HTMLElement>('[data-load]')!;
+  const range = load.querySelector<HTMLInputElement>('[data-range]')!;
+  const figure = load.querySelector<HTMLElement>('[data-kilos]')!;
+  const sides = [...load.querySelectorAll<HTMLElement>('[data-side]')];
+  const likeness: [number, string][] = JSON.parse(load.dataset.likeness ?? '[]');
+  const weeks = document.querySelector<HTMLElement>('[data-weeks]')!;
+
+  const show = () => {
+    const value = Number(range.value);
+    const plates = side(value);
+    figure.textContent = kilos(value);
+    load.style.setProperty('--full', String((value - 20) / 220));
+    for (const place of sides) {
+      while (place.children.length > plates.length) place.lastElementChild?.remove();
+      plates.forEach((plate, index) => {
+        const item = place.children[index] ?? place.appendChild(document.createElement('i'));
+        if (item.className !== plateClass(plate)) item.className = plateClass(plate);
+      });
+    }
+    load.querySelector('[data-like]')!.textContent = likeness.filter(([from]) => from <= value).at(-1)?.[1] ?? '';
+    load.querySelector('[data-each]')!.textContent = plates.length ? `On each side: ${plates.map(kilos).join(', ')}` : 'Nothing on the sides yet.';
+    const step = Number(weeks.querySelector<HTMLInputElement>('input:checked')!.value);
+    weeks.querySelectorAll<HTMLElement>('li').forEach((week, index) => {
+      const then = value + index * step;
+      week.style.setProperty('--part', String(then / (value + 11 * step)));
+      week.querySelector('.weeks__load')!.textContent = kilos(then);
+    });
+  };
+  range.addEventListener('input', show);
+  weeks.addEventListener('change', show);
+  for (const button of load.querySelectorAll<HTMLElement>('[data-step]')) {
+    button.addEventListener('click', () => {
+      range.value = String(Number(range.value) + Number(button.dataset.step));
+      show();
+    });
+  }
+  show();
+
+  const day = (new Date().getDay() + 6) % 7;
+  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  document.querySelector('[data-today]')!.textContent = `This ${names[day]}`;
+  for (const item of document.querySelectorAll<HTMLElement>('[data-day]')) item.hidden = Number(item.dataset.day) !== day;
+</script>

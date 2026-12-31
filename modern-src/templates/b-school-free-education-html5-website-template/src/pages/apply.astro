@@ -1,0 +1,46 @@
+---
+/* Applying: four steps, the fees and a form that brings the pile along. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { full, perCredit, site, steps } from '../site.config';
+
+const fees = [
+  ['A full term', `${site.currency}${full * perCredit}`, `${full} credits at ${site.currency}${perCredit}`],
+  ['A single course', `from ${site.currency}${4 * perCredit}`, 'Also for guests who want no degree'],
+  ['Library card', site.currency + '0', 'For everybody who lives in town'],
+];
+---
+
+<Layout title="Apply and fees | B-School" description="Four steps from the shelf to a seat, what it costs, and a form that brings your pile along." current="/apply.html">
+  <div class="wrap page">
+    <h1>Take a seat</h1>
+    <ol class="climb">{steps.map(([name, text]) => <li><h2>{name}</h2><p>{text}</p></li>)}</ol>
+    <div class="apply">
+      <section>
+        <h2>Write to us</h2>
+        <DemoForm button="Send the application" done="Everything is filled in. In a real college a person would read it now. Here nothing left your device." label="Application">
+          <p class="apply__pile" data-pile>Your pile is empty. You can also decide later.</p>
+          <div class="apply__two">
+            <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+            <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+          </div>
+          <Field id="start" label="Start" options={['Autumn term', 'Spring term', 'I only want one course']} required />
+          <Field id="wrong" label="Something you once got wrong" type="textarea" required minlength="40" data-missing="This is the part we read first." hint="At least a few sentences." />
+        </DemoForm>
+      </section>
+      <section>
+        <h2>What it costs</h2>
+        <dl class="fees">{fees.map(([name, price, text]) => <div><dt>{name}</dt><dd class="fees__price">{price}</dd><dd>{text}</dd></div>)}</dl>
+        <p class="fees__note">One in five seats is paid for by the others. Tick nothing, prove nothing, just tell us you need one.</p>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { bookOf, credits, load } from '../lib/pile';
+
+  const pile = load();
+  if (pile.length) document.querySelector('[data-pile]')!.textContent = `On your pile, ${credits(pile)} credits: ${pile.map((id) => bookOf(id).title).join(', ')}.`;
+</script>

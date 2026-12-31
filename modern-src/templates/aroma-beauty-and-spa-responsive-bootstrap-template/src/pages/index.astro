@@ -1,0 +1,115 @@
+---
+/* The start page: blend an oil on the water, see how long it stays, the house habits and the list. */
+import Drops from '../components/Drops.astro';
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import orchid from '../assets/orchid.jpg';
+import { notes, oils, site, start, treatments } from '../site.config';
+import { pick, tale, title } from '../lib/blend';
+
+const first = pick(start);
+const short = ['cloth', 'long', 'stones', 'feet', 'bath'].map((id) => treatments.find((item) => item.id === id)!);
+const stays = [
+  { id: 'top', d: 'M0 260 C10 60 24 30 60 34 C130 44 150 236 260 260 Z' },
+  { id: 'heart', d: 'M10 260 C70 230 110 74 230 74 C370 74 420 238 620 260 Z' },
+  { id: 'base', d: 'M60 260 C200 250 280 128 470 128 C700 128 820 206 1200 236 V260 Z' },
+];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <form class="mix" action="book.html" data-mix>
+    <h1>What does your hour smell of?</h1>
+    <Drops />
+    <div class="wrap mix__pick">
+      {notes.map((note) => (
+        <fieldset>
+          <legend>{note.title}</legend>
+          {oils.filter((oil) => oil.note === note.id).map((oil) => (
+            <label style={`--c:${oil.color}`}><input type="radio" name={note.id} value={oil.id} checked={start.includes(oil.id)} /><span>{oil.name}</span></label>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+    <div class="wrap mix__end">
+      <p class="mix__title" data-title>{title(first)}</p>
+      <p class="mix__tale" data-tale aria-live="polite">{tale(first)}</p>
+      <a class="btn" href="/book.html" data-take>Ask for an hour with it</a>
+    </div>
+  </form>
+
+  <section class="wrap stay">
+    <h2>How long it stays</h2>
+    <svg class="stay__graph" viewBox="0 0 1200 262" preserveAspectRatio="none" role="img" aria-label="Three hills. The first oil is strong and gone within minutes, the second carries the hour, the third is low and lasts until the next day.">
+      {stays.map((hill, index) => <path d={hill.d} data-hill={hill.id} style={`--c:${first[index].color}`} />)}
+    </svg>
+    <ol class="stay__marks"><li>You lie down</li><li>Half an hour</li><li>You get up</li><li>Tomorrow</li></ol>
+    <dl class="stay__words">
+      {first.map((oil, index) => (
+        <div data-word={notes[index].id} style={`--c:${oil.color}`}><dt>{oil.name}</dt><dd>{oil.text}</dd></div>
+      ))}
+    </dl>
+    <p class="stay__note">Drawn by nose, not by an instrument.</p>
+  </section>
+
+  <section class="wrap habit">
+    <div class="habit__pic"><Shot src={orchid} alt="A white orchid with dark red patches and three closed buds" sizes="(min-width: 64rem) 40vw, 94vw" /></div>
+    <div class="habit__text">
+      <h2>House habits</h2>
+      <ul>
+        <li>Nobody talks to you unless you start.</li>
+        <li>Your phone gets its own bed, in a drawer with a key.</li>
+        <li>We mix the oil in front of you and you may still change your mind.</li>
+        <li>After the last minute there are ten more, with tea and a blanket.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap list">
+    <h2>Some of the hour</h2>
+    <ul>
+      {short.map((item) => <li><a href={`/treatments.html#${item.id}`}><span class="list__name">{item.name}</span><span>{item.minutes} min</span><span>{site.currency}{item.price}</span></a></li>)}
+    </ul>
+    <a class="btn" href="/treatments.html">All {treatments.length}, and put your own together</a>
+  </section>
+</Layout>
+
+<script>
+  import { notes } from '../site.config';
+  import { pick, save, saved, tale, title } from '../lib/blend';
+
+  const mix = document.querySelector<HTMLFormElement>('[data-mix]')!;
+  const chosen = () => pick(notes.map((note) => (mix.elements.namedItem(note.id) as RadioNodeList).value));
+
+  const show = () => {
+    const blend = chosen();
+    const ids = blend.map((oil) => oil.id);
+    blend.forEach((oil, index) => {
+      const note = notes[index].id;
+      const drop = mix.querySelector<HTMLElement>(`[data-drop="${note}"]`)!;
+      const name = drop.querySelector<HTMLElement>('[data-name]')!;
+      if (name.textContent !== oil.name) {
+        name.textContent = oil.name;
+        drop.classList.remove('drop--falls');
+        void drop.offsetWidth;
+        drop.classList.add('drop--falls');
+      }
+      drop.style.setProperty('--c', oil.color);
+      document.querySelector<HTMLElement>(`[data-hill="${note}"]`)!.style.setProperty('--c', oil.color);
+      const word = document.querySelector<HTMLElement>(`[data-word="${note}"]`)!;
+      word.style.setProperty('--c', oil.color);
+      word.querySelector('dt')!.textContent = oil.name;
+      word.querySelector('dd')!.textContent = oil.text;
+    });
+    mix.querySelector('[data-title]')!.textContent = title(blend);
+    mix.querySelector('[data-tale]')!.textContent = tale(blend);
+    mix.querySelector<HTMLAnchorElement>('[data-take]')!.href = `book.html?oil=${ids.join(',')}`;
+    return ids;
+  };
+
+  for (const id of saved()) {
+    const radio = mix.querySelector<HTMLInputElement>(`input[value="${CSS.escape(id)}"]`);
+    if (radio) radio.checked = true;
+  }
+  mix.addEventListener('change', () => save(show()));
+  show();
+</script>

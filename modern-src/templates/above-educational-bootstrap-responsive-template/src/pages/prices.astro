@@ -1,0 +1,17 @@
+---
+/* Prices: the bill that counts itself and the questions about money. */
+import Bill from '../components/Bill.svelte';
+import Layout from '../layouts/Layout.astro';
+
+const asks = [
+  ['What if I miss an evening?', 'You come to the same evening of another group. If there is none, we sit down with you for half an hour.'],
+  ['And if I want to stop?', 'After two weeks you get everything back except the sandwiches.'],
+  ['Can my employer pay?', 'Yes, we write the invoice to whoever you say. They get no report about you.'],
+  ['Is there a certificate?', 'There is a sheet of paper. Better take the page you built.'],
+];
+---
+
+<Layout title="What it costs | Above" description="Choose courses, a pace and the number of parts, and see the whole price at once." current="/prices.html">
+  <div class="wrap page"><h1>What it costs</h1><Bill client:load /></div>
+  <section class="wrap asks"><h2>About money</h2><dl>{asks.map(([question, reply]) => <div><dt>{question}</dt><dd>{reply}</dd></div>)}</dl></section>
+</Layout>

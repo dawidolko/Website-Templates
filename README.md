@@ -14,9 +14,37 @@ A second set is growing next to them in `modern/`: the same kinds of site, desig
 
 <!-- new:start -->
 
-**24 of 68 new versions are ready.** They stand for 60 of the 170 old templates, because templates of the same kind share one.
+**30 of 68 new versions are ready.** They stand for 72 of the 170 old templates, because templates of the same kind share one.
 
 <table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/above-educational-bootstrap-responsive-template/"><img src="assets/modern/above-educational-bootstrap-responsive-template.webp" alt="Start page of Above" width="100%"></a><br>
+<b>Above</b> (Astro + Svelte)<br>
+Evening courses for web people, with a headline you pull into shape and take home as CSS.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/above-educational-bootstrap-responsive-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/above-educational-bootstrap-responsive-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/above-educational-bootstrap-responsive-template">Source</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/"><img src="assets/modern/add-life-health-fitness-free-bootstrap-html5-template.webp" alt="Start page of Add Life" width="100%"></a><br>
+<b>Add Life</b> (Astro)<br>
+A gym with a barbell you load yourself, the first twelve weeks, a class planner and a price that follows it.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/add-life-health-fitness-free-bootstrap-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/add-life-health-fitness-free-bootstrap-html5-template">Source</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/"><img src="assets/modern/aroma-beauty-and-spa-responsive-bootstrap-template.webp" alt="Start page of Aroma" width="100%"></a><br>
+<b>Aroma</b> (Astro)<br>
+A small spa where you blend three oils on the water and put your own hour together on a dial.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/aroma-beauty-and-spa-responsive-bootstrap-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/aroma-beauty-and-spa-responsive-bootstrap-template">Source</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/b-school-free-education-html5-website-template/"><img src="assets/modern/b-school-free-education-html5-website-template.webp" alt="Start page of B-School" width="100%"></a><br>
+<b>B-School</b> (Astro + Vue)<br>
+A small college whose courses are books on one long shelf, with a pile and a week for your term.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/b-school-free-education-html5-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/b-school-free-education-html5-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/b-school-free-education-html5-website-template">Source</a>
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/bestro-restaurant-bootstrap-html5-template/"><img src="assets/modern/bestro-restaurant-bootstrap-html5-template.webp" alt="Start page of Bestro" width="100%"></a><br>
@@ -145,16 +173,30 @@ A newsletter page where the form is an envelope, the subject is a stamp from the
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/touch-hospital-medical-bootstrap-html5-template/"><img src="assets/modern/touch-hospital-medical-bootstrap-html5-template.webp" alt="Start page of Touch Hospital" width="100%"></a><br>
+<b>Touch Hospital</b> (Astro + React)<br>
+A hospital seen from its lift: every floor has a colour and an animal, and a page says if you may visit now.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/touch-hospital-medical-bootstrap-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/touch-hospital-medical-bootstrap-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/touch-hospital-medical-bootstrap-html5-template">Source</a>
+</td>
+<td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/traveller-bootstrap-responsive-web-template/"><img src="assets/modern/traveller-bootstrap-responsive-web-template.webp" alt="Start page of Traveller" width="100%"></a><br>
 <b>Traveller</b> (Astro + Vue)<br>
 Walking trips drawn as courses on a map: say how many days you have and see how far you get.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/traveller-bootstrap-responsive-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/traveller-bootstrap-responsive-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/traveller-bootstrap-responsive-web-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/fiber-hosting-bootstrap-website-template/"><img src="assets/modern/fiber-hosting-bootstrap-website-template.webp" alt="Start page of Fiber Twelve" width="100%"></a><br>
 <b>Fiber Twelve</b> (Astro)<br>
 A hosting site around a cable with twelve threads to twelve cities and the real time of light, with a plan finder and a help search.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/fiber-hosting-bootstrap-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/fiber-hosting-bootstrap-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/fiber-hosting-bootstrap-website-template">Source</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/medplus-medical/"><img src="assets/modern/medplus-medical.webp" alt="Start page of MedPlus" width="100%"></a><br>
+<b>MedPlus</b> (Astro)<br>
+A family practice with a lit pharmacy cross, a plan that adds up your people and hours in lights.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/medplus-medical/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/medplus-medical/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/medplus-medical">Source</a>
 </td>
 </tr>
 <tr>
@@ -231,7 +273,7 @@ npm run dev --workspace templates/<template-name>    # texts and palettes: src/s
 npm run build -- <template-name>                     # writes modern/<template-name>
 ```
 
-Templates with a working calendar, form or dashboard (marked with React, Vue or Svelte) load script modules, which a browser allows only from a server. Open those through a host or `npx serve`, not by a double click.
+Templates with a working calendar, form or dashboard (marked with React, Vue or Svelte) load script modules, which a browser allows only from a server. A few plain Astro ones that share a script between pages do too. Open them through a host or `npx serve`, not by a double click.
 
 ## The Templates
 
@@ -260,28 +302,28 @@ The old templates stay as they were made. Where the new version is ready, both a
 | No. | Template | Old version | New version | Built with | Preview |
 | --- | --- | --- | --- | --- | --- |
 | 34 | **GetDoctor**<br>getdoctor-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/getdoctor-free-bootstrap-responsive-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/) | Astro + React | <a href="https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/"><img src="assets/modern/getdoctor-free-bootstrap-responsive-website-template.webp" alt="" width="160"></a> |
-| 76 | **Touch Hospital**<br>touch-hospital-medical-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/touch-hospital-medical-bootstrap-html5-template/) | planned | | |
-| 130 | **MedPlus**<br>medplus-medical | [open the old one](https://templateswebsite.dawidolko.pl/medplus-medical/) | planned | | |
-| 164 | **vCare**<br>vcare-free-html5-template-hospital-website | [open the old one](https://templateswebsite.dawidolko.pl/vcare-free-html5-template-hospital-website/) | planned | | |
+| 76 | **Touch Hospital**<br>touch-hospital-medical-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/touch-hospital-medical-bootstrap-html5-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/touch-hospital-medical-bootstrap-html5-template/) | Astro + React | <a href="https://templateswebsite.dawidolko.pl/modern/touch-hospital-medical-bootstrap-html5-template/"><img src="assets/modern/touch-hospital-medical-bootstrap-html5-template.webp" alt="" width="160"></a> |
+| 130 | **MedPlus**<br>medplus-medical | [open the old one](https://templateswebsite.dawidolko.pl/medplus-medical/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/medplus-medical/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/medplus-medical/"><img src="assets/modern/medplus-medical.webp" alt="" width="160"></a> |
+| 164 | **vCare**<br>vcare-free-html5-template-hospital-website | [open the old one](https://templateswebsite.dawidolko.pl/vcare-free-html5-template-hospital-website/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/touch-hospital-medical-bootstrap-html5-template/)<br>shared with Touch Hospital | Astro + React | <a href="https://templateswebsite.dawidolko.pl/modern/touch-hospital-medical-bootstrap-html5-template/"><img src="assets/modern/touch-hospital-medical-bootstrap-html5-template.webp" alt="" width="160"></a> |
 
 ### Fitness and beauty
 
 | No. | Template | Old version | New version | Built with | Preview |
 | --- | --- | --- | --- | --- | --- |
-| 03 | **Add Life**<br>add-life-health-fitness-free-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/add-life-health-fitness-free-bootstrap-html5-template/) | planned | | |
-| 07 | **Aroma**<br>aroma-beauty-and-spa-responsive-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/aroma-beauty-and-spa-responsive-bootstrap-template/) | planned | | |
-| 11 | **Beauty Salon**<br>beauty-salon-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/beauty-salon-bootstrap-html5-template/) | planned | | |
-| 24 | **Fit Healthy**<br>fit-healthy-fitness-and-gym-html5-bootstrap-theme | [open the old one](https://templateswebsite.dawidolko.pl/fit-healthy-fitness-and-gym-html5-bootstrap-theme/) | planned | | |
-| 25 | **Fitness Zone**<br>fitness-zone-html5-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/fitness-zone-html5-bootstrap-responsive-web-template/) | planned | | |
+| 03 | **Add Life**<br>add-life-health-fitness-free-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/add-life-health-fitness-free-bootstrap-html5-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/"><img src="assets/modern/add-life-health-fitness-free-bootstrap-html5-template.webp" alt="" width="160"></a> |
+| 07 | **Aroma**<br>aroma-beauty-and-spa-responsive-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/aroma-beauty-and-spa-responsive-bootstrap-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/"><img src="assets/modern/aroma-beauty-and-spa-responsive-bootstrap-template.webp" alt="" width="160"></a> |
+| 11 | **Beauty Salon**<br>beauty-salon-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/beauty-salon-bootstrap-html5-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/)<br>shared with Aroma | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/"><img src="assets/modern/aroma-beauty-and-spa-responsive-bootstrap-template.webp" alt="" width="160"></a> |
+| 24 | **Fit Healthy**<br>fit-healthy-fitness-and-gym-html5-bootstrap-theme | [open the old one](https://templateswebsite.dawidolko.pl/fit-healthy-fitness-and-gym-html5-bootstrap-theme/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/)<br>shared with Add Life | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/"><img src="assets/modern/add-life-health-fitness-free-bootstrap-html5-template.webp" alt="" width="160"></a> |
+| 25 | **Fitness Zone**<br>fitness-zone-html5-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/fitness-zone-html5-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/)<br>shared with Add Life | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/"><img src="assets/modern/add-life-health-fitness-free-bootstrap-html5-template.webp" alt="" width="160"></a> |
 
 ### Schools and courses
 
 | No. | Template | Old version | New version | Built with | Preview |
 | --- | --- | --- | --- | --- | --- |
-| 02 | **Above**<br>above-educational-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/above-educational-bootstrap-responsive-template/) | planned | | |
-| 09 | **B-School**<br>b-school-free-education-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/b-school-free-education-html5-website-template/) | planned | | |
-| 83 | **Victory**<br>victory-educational-institution-free-html5-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/victory-educational-institution-free-html5-bootstrap-template/) | planned | | |
-| 128 | **Learn**<br>learn-educational-free-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/learn-educational-free-responsive-web-template/) | planned | | |
+| 02 | **Above**<br>above-educational-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/above-educational-bootstrap-responsive-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/above-educational-bootstrap-responsive-template/) | Astro + Svelte | <a href="https://templateswebsite.dawidolko.pl/modern/above-educational-bootstrap-responsive-template/"><img src="assets/modern/above-educational-bootstrap-responsive-template.webp" alt="" width="160"></a> |
+| 09 | **B-School**<br>b-school-free-education-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/b-school-free-education-html5-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/b-school-free-education-html5-website-template/) | Astro + Vue | <a href="https://templateswebsite.dawidolko.pl/modern/b-school-free-education-html5-website-template/"><img src="assets/modern/b-school-free-education-html5-website-template.webp" alt="" width="160"></a> |
+| 83 | **Victory**<br>victory-educational-institution-free-html5-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/victory-educational-institution-free-html5-bootstrap-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/b-school-free-education-html5-website-template/)<br>shared with B-School | Astro + Vue | <a href="https://templateswebsite.dawidolko.pl/modern/b-school-free-education-html5-website-template/"><img src="assets/modern/b-school-free-education-html5-website-template.webp" alt="" width="160"></a> |
+| 128 | **Learn**<br>learn-educational-free-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/learn-educational-free-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/above-educational-bootstrap-responsive-template/)<br>shared with Above | Astro + Svelte | <a href="https://templateswebsite.dawidolko.pl/modern/above-educational-bootstrap-responsive-template/"><img src="assets/modern/above-educational-bootstrap-responsive-template.webp" alt="" width="160"></a> |
 | 146 | **School**<br>school-educational-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/school-educational-html5-template/) | planned | | |
 
 ### Property and interiors

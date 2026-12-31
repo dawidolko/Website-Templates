@@ -1,0 +1,78 @@
+---
+/* The family plan: the sum, what paying each time would cost (one dot is ten euros) and the terms. */
+import People from '../components/People.astro';
+import Layout from '../layouts/Layout.astro';
+import { services, single, site } from '../site.config';
+import { first, total, words } from '../lib/sum';
+
+const covered = services.filter((item) => item.plan);
+const extra = services.filter((item) => !item.plan);
+const asks = [
+  ['Can we leave?', 'At the end of any month, with one line by email.'],
+  ['Who counts as family?', 'Whoever you say. We do not ask for papers, and grandmothers are welcome.'],
+  ['What if nobody is ill?', 'Then you had a good year. The plan also covers check-ups, so use it for those.'],
+  ['Is this insurance?', 'No. It is a subscription for this practice and it does not replace health insurance.'],
+];
+---
+
+<Layout title="The family plan | MedPlus" description="One price a month for all your people. Compare it with paying for each visit." current="/plan.html">
+  <div class="band"><div class="wrap"><h1>Family plan</h1></div></div>
+  <div class="wrap plan">
+    <section class="plan__who"><h2>Add your people</h2><People /></section>
+    <section class="plan__sum">
+      <p data-words>{words(first)}</p>
+      <p class="cross__sum"><output data-total>{site.currency}{total(first)}</output> a month</p>
+      <a class="btn" href="/visit.html?for=plan#ask">Ask for the plan</a>
+    </section>
+  </div>
+  <section class="wrap against">
+    <h2>Or pay each time?</h2>
+    <label for="visits">Visits a year, all of you together <output for="visits" data-visits>12</output></label>
+    <input id="visits" type="range" min="0" max="40" value="12" />
+    <dl>
+      <div><dt>Each time</dt><dd><span class="dots" data-single aria-hidden="true"></span><b data-single-sum></b></dd></div>
+      <div><dt>With the plan</dt><dd><span class="dots dots--plan" data-plan aria-hidden="true"></span><b data-plan-sum></b></dd></div>
+    </dl>
+    <p class="against__say" role="status" data-say></p>
+    <p class="against__note">One light is {site.currency}10. A visit is counted as {site.currency}{single}.</p>
+  </section>
+  <section class="wrap inside">
+    <div><h2>Inside</h2><ul class="plus">{covered.map((item) => <li>{item.name}</li>)}</ul></div>
+    <div><h2>Not inside</h2><ul class="minus">{extra.map((item) => <li>{item.name}, {site.currency}{item.price}</li>)}</ul></div>
+  </section>
+  <section class="wrap asks"><h2>Before you sign</h2><div>{asks.map(([question, reply]) => <details name="asks"><summary>{question}</summary><p>{reply}</p></details>)}</div></section>
+</Layout>
+
+<script>
+  import { single, site } from '../site.config';
+  import { first, total, words, type Count } from '../lib/sum';
+
+  const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const range = find<HTMLInputElement>('#visits');
+  let count: Count = { ...first };
+
+  const lights = (place: HTMLElement, sum: number) => {
+    const want = Math.round(sum / 10);
+    while (place.children.length > want) place.lastElementChild!.remove();
+    while (place.children.length < want) place.append(document.createElement('i'));
+  };
+  const show = () => {
+    const visits = Number(range.value);
+    const plan = total(count) * 12;
+    const each = visits * single;
+    find('[data-total]').textContent = site.currency + total(count);
+    find('[data-words]').textContent = words(count);
+    find('[data-visits]').textContent = String(visits);
+    lights(find('[data-single]'), each);
+    lights(find('[data-plan]'), plan);
+    find('[data-single-sum]').textContent = `${site.currency}${each} a year`;
+    find('[data-plan-sum]').textContent = `${site.currency}${plan} a year`;
+    find('[data-say]').textContent = !plan ? 'Add somebody first.' : plan < each ? `The plan saves ${site.currency}${each - plan}.` : plan === each ? 'It comes to the same.' : `Paying each time is cheaper by ${site.currency}${plan - each}. The plan starts to pay at ${Math.ceil(plan / single)} visits.`;
+  };
+  range.addEventListener('input', show);
+  document.addEventListener('peoplechange', (event) => {
+    count = (event as CustomEvent<Count>).detail;
+    show();
+  });
+  show();
+</script>

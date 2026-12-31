@@ -1,0 +1,55 @@
+---
+/* The first visit: what happens, what to bring, the form and the way here. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import treadmill from '../assets/treadmill.jpg';
+import { site } from '../site.config';
+
+const steps = [
+  ['0 min', 'Coffee', 'You tell a coach what hurts and what you would like to carry one day.'],
+  ['10 min', 'The empty bar', 'You learn to pick it up and to put it down. The second is harder.'],
+  ['30 min', 'The first plates', 'If it looks good, two small ones go on. If not, the bar is enough.'],
+  ['40 min', 'Shower', 'You get a page with three exercises. No contract, no call.'],
+];
+---
+
+<Layout title={`First visit: ${site.name}`} description="What happens in the first forty minutes, what to bring and a form to choose a day." current="/visit.html">
+  <div class="wrap page">
+    <h1>Forty minutes, free</h1>
+    <ol class="steps">
+      {steps.map(([time, name, text]) => <li><span class="steps__time">{time}</span><h2>{name}</h2><p>{text}</p></li>)}
+    </ol>
+    <div class="come2">
+      <div>
+        <h2>Choose a day</h2>
+        <DemoForm class="mt-7" button="Ask for this day" label="First visit" done="All the answers fit. This is a template, so no visit was booked and nothing was sent.">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <Field id="name" label="Name" autocomplete="name" required data-missing="Write what the coach should call you." />
+            <Field id="email" label="Email" type="email" autocomplete="email" required data-missing="Write your email, so we could answer." />
+            <Field id="day" label="Day" type="date" required data-missing="Choose a day." />
+            <Field id="time" label="Time" options={['Early, before work', 'Late morning', 'Afternoon', 'After 18:00']} required />
+          </div>
+          <Field id="before" label="Have you lifted before?" options={['Never', 'Long ago', 'Yes, on my own', 'Yes, with a coach']} />
+          <Field id="body" label="Anything the coach should know" type="textarea" hint="A knee, a back, a baby in March." />
+        </DemoForm>
+      </div>
+      <div>
+        <Shot src={treadmill} alt="Two treadmills by a window on a rainy day" class="come2__pic" sizes="(min-width: 64rem) 36vw, 94vw" />
+        <h2 class="mt-8 text-3xl">Bring</h2>
+        <ul class="bring"><li>Shoes with a flat, hard sole</li><li>Something to drink</li><li>A towel, or borrow ours</li><li>Long hair tied up</li></ul>
+        <h2 class="mt-8 text-3xl">Find us</h2>
+        <p class="mt-2">{site.address.join(', ')}. Through the gate and left, where you hear the plates. No step, wide door, a changing room with rails.</p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const day = document.querySelector<HTMLInputElement>('#day');
+  if (day) {
+    const today = new Date();
+    day.min = new Date(today.getTime() - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  }
+</script>

@@ -1,0 +1,48 @@
+---
+/* The services with a filter by person and by place. A plus marks what the family plan covers. */
+import Layout from '../layouts/Layout.astro';
+import { people, services, site } from '../site.config';
+
+const places: Record<string, string> = { here: 'At the practice', phone: 'By phone', home: 'At your home' };
+---
+
+<Layout title="Services and prices | MedPlus" description="Twelve services with length and price, filtered by who needs them and where." current="/services.html">
+  <div class="band"><div class="wrap"><h1>Services</h1></div></div>
+  <div class="wrap">
+    <form class="sift" data-sift>
+      <fieldset><legend>For</legend>{[['all', 'Everybody'], ['adult', 'Adults'], ['child', 'Children'], ['senior', 'Over 65']].map(([value, name]) => <label><input type="radio" name="who" value={value} checked={value === 'all'} /><span>{name}</span></label>)}</fieldset>
+      <fieldset><legend>Where</legend>{[['all', 'Anywhere'], ...Object.entries(places)].map(([value, name]) => <label><input type="radio" name="how" value={value} checked={value === 'all'} /><span>{name}</span></label>)}</fieldset>
+      <label class="tick"><input type="checkbox" name="plan" /> Only what the family plan covers</label>
+    </form>
+    <p class="count" role="status" data-count>{services.length} services</p>
+    <ul class="cures">
+      {services.map((item) => (
+        <li id={item.id} data-item data-who={item.who.join(' ')} data-how={item.how} data-plan={String(item.plan)}>
+          <span class="cures__plus">{item.plan && <><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 1h8v7h7v8h-7v7H8v-7H1V8h7z"></path></svg><span class="sr-only">In the plan: </span></>}</span>
+          <h2>{item.name}</h2>
+          <p class="cures__text">{item.text}</p>
+          <p class="cures__facts">{places[item.how]}, {item.minutes} min</p>
+          <p class="cures__price">{site.currency}{item.price}</p>
+          <a class="link" href={`/visit.html?for=${item.id}#ask`}>Ask<span class="sr-only"> for: {item.name}</span></a>
+        </li>
+      ))}
+    </ul>
+    <p class="cures__none" data-none hidden>Nothing fits both. Try “Anywhere”, or call and describe it.</p>
+    <p class="cures__key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 1h8v7h7v8h-7v7H8v-7H1V8h7z"></path></svg> costs nothing more with the <a class="link" href="/plan.html">family plan</a>, from {site.currency}{people[1].price} a month for a child.</p>
+  </div>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-sift]')!;
+  form.addEventListener('change', () => {
+    const data = new FormData(form);
+    let count = 0;
+    for (const item of document.querySelectorAll<HTMLElement>('[data-item]')) {
+      const fits = (data.get('who') === 'all' || item.dataset.who!.split(' ').includes(String(data.get('who')))) && (data.get('how') === 'all' || data.get('how') === item.dataset.how) && (!data.has('plan') || item.dataset.plan === 'true');
+      item.hidden = !fits;
+      if (fits) count += 1;
+    }
+    document.querySelector('[data-count]')!.textContent = count === 1 ? '1 service' : `${count} services`;
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = count > 0;
+  });
+</script>

@@ -1,0 +1,8 @@
+---
+/* One animal as a picture without words; the text beside it says the name. */
+import { beasts } from '../lib/beasts';
+
+const { id, class: className } = Astro.props;
+---
+
+<svg class:list={['beast', className]} viewBox="0 0 400 400" fill="var(--beast)" aria-hidden="true" set:html={beasts[id]} />

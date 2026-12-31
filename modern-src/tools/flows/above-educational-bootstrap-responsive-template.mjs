@@ -1,0 +1,32 @@
+/* Above: the headline that can be changed, the exercises, the pace, the bill and the form. */
+export const walk = async ({ open, is, shot }) => {
+  const page = await open('index.html');
+  await page.locator('#word').fill('Hello');
+  await page.locator('#weight').focus();
+  await page.keyboard.press('Home');
+  await is('the headline follows', async () => (await page.getByRole('heading', { level: 1, name: 'Hello' }).count()) === 1);
+  await is('the CSS follows', async () => /font-weight: 300/.test(await page.locator('.tool pre').textContent()));
+  await page.locator('input[name=back][value="#ffffff"]').check({ force: true });
+  await page.locator('input[name=front][value="#ffd84a"]').check({ force: true });
+  await is('yellow on white is refused', async () => /Nobody will read this/.test(await page.locator('.lesson').textContent()));
+  await shot(page, 'headline');
+  const tries = await open('try.html');
+  await tries.locator('#dark').fill('50');
+  await tries.locator('#near').fill('6');
+  await tries.locator('#far').fill('30');
+  await tries.locator('#size').fill('60');
+  for (let press = 0; press < 4; press += 1) await tries.locator('.target').click();
+  await is('all three are solved', async () => /3 of 3/.test(await tries.locator('.tries__score').textContent()));
+  await shot(tries, 'tries');
+  const courses = await open('courses.html');
+  await courses.locator('input[value=online]').check({ force: true });
+  await is('online takes longer', async () => (await courses.locator('#web [data-weeks]').textContent()) === '21');
+  const bill = await open('prices.html');
+  await bill.getByLabel('Web development').check();
+  await is('the second course is cheaper', async () => /20% off/.test(await bill.locator('.slip').textContent()) && /€687/.test(await bill.locator('.slip__sum').textContent()));
+  await bill.locator('.slip .btn').click();
+  await bill.waitForURL(/contact\.html\?for=/);
+  await is('the form knows there are two', async () => (await bill.locator('#course').inputValue()) === 'More than one');
+  await bill.locator('form .btn[type=submit]').click();
+  await is('an empty form shows an error', async () => (await bill.locator('.field__error:visible').count()) > 0);
+};

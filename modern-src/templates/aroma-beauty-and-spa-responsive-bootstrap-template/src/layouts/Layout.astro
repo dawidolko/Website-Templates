@@ -1,0 +1,57 @@
+---
+/* The frame of every page: head, saved colours, a header with the name in the middle, footer. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <nav aria-label="Main">
+        <ul>
+          {site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="top__name" href="/index.html" aria-current={current === '/index.html' ? 'page' : undefined}>{site.name}</a>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <svg class="foot__rings" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        {Array.from({ length: 13 }, (_, index) => [84, 66, 48, 30, 12].map((r) => <circle cx={index * 100} cy="90" r={r} />))}
+      </svg>
+      <div class="wrap foot__in">
+        <dl>{site.hours.map(([day, open]) => <div><dt>{day}</dt><dd>{open}</dd></div>)}</dl>
+        <address>
+          {site.address.map((line) => <span>{line}</span>)}
+          <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
+          <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <div class="foot__small">
+          <p>Sample content. The spa, its rooms and its prices are made up for this template.</p>
+          <p><a class="link" href="/CREDITS.txt">Picture and font credits</a><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

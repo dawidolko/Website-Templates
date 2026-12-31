@@ -1,0 +1,14 @@
+---
+/* One photo, written as AVIF and WebP in the sizes that are needed. */
+import { Picture } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class?: string;
+  sizes: string;
+}
+const { src, alt, class: className, sizes } = Astro.props;
+---
+
+<Picture src={src} alt={alt} class={className} sizes={sizes} widths={[480, 800, 1120].filter((width) => width <= src.width)} formats={['avif']} fallbackFormat="webp" quality={52} pictureAttributes={{ class: 'contents' }} />
