@@ -1,0 +1,43 @@
+---
+/* One home: the door, the plan with the sun, the rooms by size and what it costs besides the price. */
+import Door from '../components/Door.astro';
+import Light from '../components/Light.astro';
+import Layout from '../layouts/Layout.astro';
+import { homes, money, type Home } from '../site.config';
+
+export const getStaticPaths = () => homes.map((home, index) => ({ params: { home: home.id }, props: { home, next: homes[(index + 1) % homes.length] } }));
+const { home, next } = Astro.props as { home: Home; next: Home };
+const rooms = [...home.plan.rooms].sort((one, two) => two.w * two.h - one.w * one.h);
+const tax = Math.round(home.price * 0.02);
+const costs: [string, string][] = [['The home', money(home.price)], ['Tax, 2% in this sample', money(tax)], ['Notary and register', money(1400)], ['Our work', 'The seller pays it'], ['A pot of paint for the door', 'From us']];
+---
+
+<Layout title={`${home.street} ${home.number} | My Home`} description={`${home.line} ${home.size} square metres, ${home.floor.toLowerCase()}, with a floor plan and the sun on it.`} current="/index.html">
+  <section class="front">
+    <div class="wrap front__in">
+      <Door door={home.door} number={home.number} />
+      <div>
+        <h1>{home.street} {home.number}</h1>
+        <p class="front__line">{home.line}</p>
+        <p>{home.text}</p>
+        <p class="inside__do"><a class="btn" href={`/contact.html?home=${home.id}`}>Visit it</a></p>
+      </div>
+      <p class="front__price">{money(home.price)}<span>{home.size} m², {home.floor.toLowerCase()}</span></p>
+    </div>
+  </section>
+  <section class="wrap house">
+    <h2>A day in it</h2>
+    <Light home={home} hour={13} class="light--wide" />
+  </section>
+  <section class="wrap house house--two">
+    <div>
+      <h2>Rooms by size</h2>
+      <ul class="sizes">{rooms.map((room) => <li style={`--part:${(room.w * room.h) / (rooms[0].w * rooms[0].h)}`}><span>{room.name}</span><b>{(room.w * room.h).toFixed(1).replace('.0', '')} m²</b></li>)}</ul>
+    </div>
+    <div>
+      <h2>All of the money</h2>
+      <table><tbody>{costs.map(([name, value]) => <tr><th scope="row">{name}</th><td>{value}</td></tr>)}<tr class="is-sum"><th scope="row">Together</th><td>{money(home.price + tax + 1400)}</td></tr></tbody></table>
+    </div>
+  </section>
+  <section class="wrap house"><a class="onward" href={`/${next.id}.html`}><Door door={next.door} number={next.number} /><span>Next door: {next.street} {next.number}</span></a></section>
+</Layout>

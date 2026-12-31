@@ -1,0 +1,64 @@
+---
+/* The floor plan with the sun on it: a slider for the hour, a choice of month, and a sentence that says the same. */
+import { clock, ends, patch, seasons, sentence, sunAt } from '../lib/sun';
+import type { Home } from '../site.config';
+
+interface Props { home: Home; hour?: number; class?: string }
+const { home, hour = 9, class: className } = Astro.props;
+const { plan, id } = home;
+const mid: [number, number] = [plan.w / 2, plan.h / 2];
+const ring = Math.hypot(plan.w, plan.h) / 2 + 0.5;
+const sun = sunAt(hour, seasons[0].tilt);
+const pad = ring + 0.9;
+---
+
+<div class:list={['light', className]} data-light={JSON.stringify(plan)}>
+  <svg viewBox={`${mid[0] - pad} ${mid[1] - pad} ${pad * 2} ${pad * 2}`} role="img" aria-label={`Floor plan of number ${home.number}: ${plan.rooms.map((room) => `${room.name}, ${Math.round(room.w * room.h)} square metres`).join('; ')}`}>
+    <defs>{plan.rooms.map((room, index) => <clipPath id={`${id}-${index}`}><rect x={room.x} y={room.y} width={room.w} height={room.h} /></clipPath>)}</defs>
+    <circle class="light__ring" cx={mid[0]} cy={mid[1]} r={ring} />
+    <text class="light__north" x={mid[0]} y={mid[1] - ring + 0.22}>N</text>
+    <rect class="light__floor" width={plan.w} height={plan.h} />
+    {plan.panes.map((pane) => <polygon class="light__sun" clip-path={`url(#${id}-${pane.room})`} points={patch(plan, pane, hour, seasons[0].tilt)} />)}
+    {plan.rooms.map((room) => <path class="light__wall" d={`M${room.x} ${room.y}h${room.w}v${room.h}h${-room.w}z`} />)}
+    <path class="light__out" d={`M0 0h${plan.w}v${plan.h}H0z`} />
+    {plan.gaps.map((gap) => <path class="light__gap" d={gap} />)}
+    {plan.panes.map((pane) => { const [one, two] = ends(plan, pane); return <path class="light__pane" d={`M${one[0]} ${one[1]}L${two[0]} ${two[1]}`} />; })}
+    {plan.rooms.map((room) => <text class="light__room" x={room.x + room.w / 2} y={room.y + room.h / 2 + 0.15}>{room.name.split(' ').map((word, index, all) => <tspan x={room.x + room.w / 2} dy={index ? 0.5 : (all.length - 1) * -0.25}>{word}</tspan>)}</text>)}
+    <circle class="light__ball" cx={mid[0] + sun.x * ring} cy={mid[1] + sun.y * ring} r=".5" />
+  </svg>
+  <div class="light__set">
+    <label for={`${id}-hour`}><span>Hour</span><output>{clock(hour)}</output></label>
+    <input id={`${id}-hour`} type="range" min="4" max="22" step="0.25" value={hour} />
+    <fieldset><legend class="sr-only">Month</legend>{seasons.map((season, index) => <label class="pick"><input type="radio" name={`${id}-season`} value={season.tilt} checked={index === 0} /><span>{season.name}</span></label>)}</fieldset>
+    <p class="light__say" role="status">{sentence(plan, hour, seasons[0].tilt)}</p>
+  </div>
+</div>
+
+<script>
+  import { clock, patch, sentence, sunAt, type Plan } from '../lib/sun';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-light]')) {
+    const plan = JSON.parse(root.dataset.light!) as Plan;
+    const range = root.querySelector<HTMLInputElement>('input[type="range"]')!;
+    const suns = [...root.querySelectorAll('.light__sun')];
+    const ball = root.querySelector('.light__ball')!;
+    const middle = [plan.w / 2, plan.h / 2];
+    const ring = Math.hypot(plan.w, plan.h) / 2 + 0.5;
+    const show = () => {
+      const hour = Number(range.value);
+      const tilt = Number(root.querySelector<HTMLInputElement>('input[type="radio"]:checked')!.value);
+      const sun = sunAt(hour, tilt);
+      plan.panes.forEach((pane, index) => suns[index].setAttribute('points', patch(plan, pane, hour, tilt)));
+      ball.setAttribute('cx', String(middle[0] + sun.x * ring));
+      ball.setAttribute('cy', String(middle[1] + sun.y * ring));
+      root.dataset.night = String(sun.height < 0);
+      root.querySelector('output')!.textContent = clock(hour);
+      range.setAttribute('aria-valuetext', clock(hour));
+      const say = root.querySelector('.light__say')!;
+      const text = sentence(plan, hour, tilt);
+      if (say.textContent !== text) say.textContent = text;
+    };
+    root.addEventListener('input', show);
+    show();
+  }
+</script>

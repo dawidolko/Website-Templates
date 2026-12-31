@@ -1,0 +1,14 @@
+---
+/* A door in its frame: stone, light above, the leaf that swings, the hall behind it and a step. */
+import { leaf } from '../lib/door';
+import type { Door } from '../site.config';
+
+interface Props { door: Door; number: number | string; hall?: boolean }
+const { door, number, hall = true } = Astro.props;
+---
+
+<span class="door" style={`--door:${door.color}`} data-glass={door.glass} aria-hidden="true">
+  <svg class="door__frame" viewBox="0 0 150 320"><path class="d-stone" d="M0 304V72a75 70 0 0 1 150 0v232z" /><path class="d-fan" d="M15 54a60 45 0 0 1 120 0z" /><path class="d-bar" d="M75 54V9M75 54L35 20M75 54l40-34" /><path class="d-hall" d="M15 54h120v250H15z" /><path class="d-step" d="M-6 304h162v16H-6z" /></svg>
+  {hall && <svg class="door__hall" viewBox="0 0 120 250"><path fill="#ffe7a8" d="M0 0h120v250H0z" /><path fill="#f3cf7d" d="M0 0h26v206L0 250zM120 0H94v206l26 44z" /><path fill="#c98f58" d="M0 250l26-44h68l26 44z" /><path fill="#b8dcc7" d="M42 96h36v110H42z" /><circle cx="60" cy="42" r="10" fill="#fff" /><path stroke="#6b4a33" stroke-width="2" d="M60 0v32" /><path fill="#d8504a" d="M100 92l10-6v62l-12-8z" /></svg>}
+  <svg class="door__leaf" viewBox="0 0 120 250" set:html={leaf(door, number)} />
+</span>

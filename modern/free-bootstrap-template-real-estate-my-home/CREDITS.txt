@@ -1,0 +1,7 @@
+My Home, a free website template
+Code, texts and drawings: Dawid Olko, MIT License
+Doors and floor plans are drawn by the page itself (src/components/Door.astro, src/lib/sun.ts).
+
+Font
+Bricolage Grotesque, The Bricolage Grotesque Project Authors, SIL Open Font License 1.1
+https://github.com/ateliertriay/bricolage (licence in licenses/)

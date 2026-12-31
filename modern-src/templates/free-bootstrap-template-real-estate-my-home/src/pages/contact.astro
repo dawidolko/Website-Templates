@@ -1,0 +1,59 @@
+---
+/* Contact: the door you came from stands next to the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Door from '../components/Door.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { homes, site } from '../site.config';
+---
+
+<Layout title="Knock | My Home" description="Ask for a visit. You can come twice: once with the sun and once without." current="/contact.html">
+  <div class="wrap page reach">
+    <div class="reach__door"><Door door={{ color: '#8f9a94', panels: 'plain', glass: 'pair', knock: 'bell' }} number={1} /><p id="which">This one is ours: {site.address[0]}. Open from Tuesday to Saturday, 10:00 to 17:00.</p></div>
+    <div>
+      <h1>Knock knock</h1>
+      <DemoForm button="Knock" done="All filled in. In a real street somebody would open now. Here nothing left your device." label="Ask for a visit">
+        <div class="reach__two">
+          <Field id="name" label="Who is there?" required autocomplete="name" data-missing="Tell us your name." />
+          <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+          <Field id="home" label="Which door?" options={['I only want to talk', ...homes.map((home) => `${home.street} ${home.number}`), 'One I painted myself']} required />
+          <Field id="sun" label="When?" options={['When the sun is there', 'When it is not', 'Both, please']} required />
+        </div>
+        <Field id="note" label="What did you like about your last home?" type="textarea" hint="It helps more than the number of rooms." />
+      </DemoForm>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { leaf } from '../lib/door';
+  import { colors, coming, glassNames, homes, knockNames, panelNames, type Door } from '../site.config';
+
+  const query = new URLSearchParams(location.search);
+  const door = document.querySelector<HTMLElement>('.reach .door')!;
+  const say = document.querySelector('#which')!;
+  const select = document.querySelector<HTMLSelectElement>('#home')!;
+  const show = (made: Door, number: string | number, text: string) => {
+    door.style.setProperty('--door', made.color);
+    door.dataset.glass = made.glass;
+    door.querySelector('.door__leaf')!.innerHTML = leaf(made, number);
+    say.textContent = text;
+  };
+  const visit = () => {
+    const home = homes.find((entry) => `${entry.street} ${entry.number}` === select.value);
+    if (home) show(home.door, home.number, `${home.street} ${home.number}. ${home.line}`);
+  };
+  const home = homes.find((entry) => entry.id === query.get('home'));
+  const color = colors.find((entry) => entry.id === query.get('color'));
+  const street = coming[Number(query.get('street'))];
+  const known = <T extends string>(list: [T, string][], value: string | null) => list.find(([id]) => id === value)?.[0] ?? list[0][0];
+  if (home) {
+    select.value = `${home.street} ${home.number}`;
+    visit();
+  } else if (color && street) {
+    const number = Math.min(street.homes, Math.max(1, Number(query.get('number')) || 1));
+    select.value = 'One I painted myself';
+    show({ color: color.value, panels: known(panelNames, query.get('panels')), glass: known(glassNames, query.get('glass')), knock: known(knockNames, query.get('knock')) }, number, `Your door: ${color.name}, number ${number}, ${street.name}.`);
+  }
+  select.addEventListener('change', visit);
+</script>
