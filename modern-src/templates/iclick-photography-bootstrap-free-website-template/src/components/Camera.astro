@@ -1,0 +1,173 @@
+---
+/* The camera: viewfinder, three rings to turn, the button, the strip of taken pictures and the homework. */
+import { site } from '../site.config';
+---
+
+<section class="cam" aria-label="Camera" data-camera>
+  <div class="wrap cam__in">
+    <div>
+      <div class="finder" data-finder><canvas width="1200" height="800" role="img" aria-label="A paper pinwheel in a flower box, with the lights of a town behind it" data-canvas></canvas></div>
+    </div>
+    <div class="cam__side">
+      <div role="status">
+        <div class="meter" aria-hidden="true" style="--off:0" data-meter>{Array.from({ length: 13 }, () => <i />)}<span></span></div>
+        <div class="meter__words" aria-hidden="true"><span>darker</span><span>brighter</span></div>
+        <p class="finder__line"><b data-says="light">The light is right</b><span data-says="wheel">pinwheel sharp</span><span data-says="town">town soft</span><span data-says="grain">a little grain</span></p>
+      </div>
+      {site.rings.map((ring) => (
+        <div class="lens" data-ring={ring.id}>
+          <p class="lens__name"><b>{ring.label}</b><span>{ring.says}</span></p>
+          <div class="lens__body">
+            <input type="range" min="0" max={ring.values.length - 1} step="1" value={ring.start} aria-label={ring.label} data-before={ring.before} data-values={ring.values.join(' ')} />
+            <div class="lens__strip" aria-hidden="true" style={`--at:${ring.start}`}>{ring.values.map((value, i) => <span class:list={{ 'is-on': i === ring.start }}>{ring.id === 'shutter' && value === '1' ? '1 s' : `${ring.before}${value}`}</span>)}</div>
+          </div>
+        </div>
+      ))}
+      <div class="cam__do">
+        <button type="button" class="fire" data-fire>Click</button>
+        <label class="tick"><input type="checkbox" data-tripod /> On a tripod</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap part" aria-labelledby="homework">
+  <div class="two two--wide"><h2 id="homework">Four pictures to take tonight</h2><p class="lead">Same window, same dusk, same pinwheel. Turn the rings, click, and the list ticks itself.</p></div>
+  <ul class="tasks">
+    {site.homework.map((task) => <li data-task={task.id}><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"><rect x="2" y="2" width="28" height="28" stroke-width="3" /><path d="M7 17l6 7L26 7" stroke-width="4.5" /></svg><h3>{task.title}<span class="sr-only" data-state></span></h3><p>{task.text}</p></li>)}
+  </ul>
+  <div data-roll hidden style="margin-top:3rem"><h2 style="margin-bottom:1.25rem">Your pictures</h2><ul class="film" data-film tabindex="0" aria-label="Your pictures"></ul></div>
+</section>
+
+<script>
+  import { melt, stops, takePicture, type Settings } from '../lib/scene';
+
+  const root = document.querySelector<HTMLElement>('[data-camera]')!;
+  const canvas = root.querySelector<HTMLCanvasElement>('[data-canvas]')!;
+  const finder = root.querySelector<HTMLElement>('[data-finder]')!;
+  const tripod = root.querySelector<HTMLInputElement>('[data-tripod]')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inputs = new Map([...root.querySelectorAll<HTMLElement>('[data-ring]')].map((ring) => [ring.dataset.ring!, ring.querySelector('input')!]));
+  const value = (id: string) => Number(inputs.get(id)!.dataset.values!.split(' ')[Number(inputs.get(id)!.value)]);
+  const read = (): Settings => ({ f: value('aperture'), s: 1 / value('shutter'), iso: value('iso'), tripod: tripod.checked });
+  const say = (name: string, text: string) => {
+    const place = root.querySelector(`[data-says="${name}"]`)!;
+    if (place.textContent !== text) place.textContent = text;
+  };
+  const seconds = (s: number) => (s === 1 ? '1 s' : `1/${Math.round(1 / s)} s`);
+
+  let time = 0.31;
+  let queued = false;
+  const draw = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      takePicture(canvas, read(), time);
+    });
+  };
+
+  const show = () => {
+    for (const input of inputs.values()) {
+      const strip = input.parentElement!.querySelector<HTMLElement>('.lens__strip')!;
+      strip.style.setProperty('--at', input.value);
+      [...strip.children].forEach((cell, i) => cell.classList.toggle('is-on', i === Number(input.value)));
+      const text = strip.children[Number(input.value)]!.textContent!;
+      input.setAttribute('aria-valuetext', text === '1 s' ? '1 second' : text);
+    }
+    const now = read();
+    const off = stops(now);
+    const whole = Math.round(Math.abs(off));
+    root.querySelector<HTMLElement>('[data-meter]')!.style.setProperty('--off', String(Math.max(-6, Math.min(6, off))));
+    say('light', whole === 0 ? 'The light is right' : `${whole} ${whole === 1 ? 'stop' : 'stops'} too ${off < 0 ? 'dark' : 'bright'}`);
+    say('wheel', now.s <= 1 / 500 ? 'pinwheel frozen' : now.s <= 1 / 60 ? 'pinwheel soft at the tips' : now.s <= 1 / 8 ? 'pinwheel blurred' : 'pinwheel is a plate');
+    say('town', now.s > 1 / 30 && !now.tripod ? 'your hands shake' : melt(now.f) > 20 ? 'town melted' : melt(now.f) > 4 ? 'town soft' : 'town sharp');
+    say('grain', now.iso <= 400 ? 'no grain' : now.iso <= 1600 ? 'a little grain' : 'a lot of grain');
+    draw();
+  };
+
+  for (const input of inputs.values()) {
+    input.addEventListener('input', show);
+    const body = input.parentElement!;
+    let from: { x: number; at: number; moved: boolean } | undefined;
+    const cell = () => body.querySelector('.lens__strip span')!.getBoundingClientRect().width;
+    const set = (at: number) => {
+      const next = String(Math.max(0, Math.min(Number(input.max), Math.round(at))));
+      if (next !== input.value) {
+        input.value = next;
+        show();
+      }
+    };
+    body.addEventListener('pointerdown', (event) => {
+      from = { x: event.clientX, at: Number(input.value), moved: false };
+      body.setPointerCapture(event.pointerId);
+    });
+    body.addEventListener('pointermove', (event) => {
+      if (!from) return;
+      if (Math.abs(event.clientX - from.x) > 5) from.moved = true;
+      if (from.moved) set(from.at - (event.clientX - from.x) / cell());
+    });
+    body.addEventListener('pointerup', (event) => {
+      if (from && !from.moved) {
+        const box = body.getBoundingClientRect();
+        set(from.at + (event.clientX - box.left - box.width / 2) / cell());
+      }
+      from = undefined;
+      input.focus({ preventScroll: true });
+    });
+    body.addEventListener('pointercancel', () => (from = undefined));
+  }
+  tripod.addEventListener('change', show);
+
+  const passed: Record<string, (now: Settings) => boolean> = {
+    freeze: ({ s }) => s <= 1 / 500,
+    disc: ({ s, tripod: stand }) => s >= 1 / 4 && stand,
+    melt: ({ f }) => f <= 2,
+    clean: ({ f, iso, s, tripod: stand }) => f >= 11 && iso <= 200 && (stand || s <= 1 / 30),
+  };
+  const film = document.querySelector<HTMLElement>('[data-film]')!;
+  root.querySelector('[data-fire]')!.addEventListener('click', () => {
+    const now = read();
+    time += 0.37;
+    takePicture(canvas, now, time);
+    if (!calm) {
+      finder.classList.add('is-shut');
+      setTimeout(() => finder.classList.remove('is-shut'), 70 + now.s * 700);
+    }
+    const settings = `f/${now.f}, ${seconds(now.s)}, ISO ${now.iso}`;
+    const picture = canvas.toDataURL('image/jpeg', 0.88);
+    const item = document.createElement('li');
+    const image = Object.assign(new Image(), { src: picture, alt: `Your picture at ${settings}`, width: 1200, height: 800 });
+    const line = document.createElement('p');
+    const link = Object.assign(document.createElement('a'), { href: picture, download: `click-${film.children.length + 1}.jpg`, textContent: 'Save' });
+    link.setAttribute('aria-label', `Save picture ${film.children.length + 1}`);
+    line.append(Object.assign(document.createElement('span'), { textContent: settings }), link);
+    item.append(image, line);
+    film.prepend(item);
+    if (film.children.length > 12) film.lastElementChild!.remove();
+    document.querySelector<HTMLElement>('[data-roll]')!.hidden = false;
+    if (Math.abs(stops(now)) > 1.4) return;
+    for (const task of document.querySelectorAll<HTMLElement>('[data-task]')) {
+      if (!passed[task.dataset.task!]!(now) || task.classList.contains('is-done')) continue;
+      task.classList.add('is-done');
+      task.querySelector('[data-state]')!.textContent = ', done';
+    }
+  });
+
+  show();
+  /* The wind turns the pinwheel in the viewfinder, but only while it can be seen. */
+  if (!calm) {
+    let seen = true;
+    let last = 0;
+    new IntersectionObserver(([entry]) => (seen = entry!.isIntersecting)).observe(canvas);
+    const wind = (at: number) => {
+      if (seen && !document.hidden && at - last > 90) {
+        time += Math.min(0.12, (at - last) / 1000) * 0.35;
+        last = at;
+        takePicture(canvas, read(), time);
+      }
+      requestAnimationFrame(wind);
+    };
+    requestAnimationFrame(wind);
+  }
+</script>

@@ -1,0 +1,128 @@
+---
+/*
+ * The projector: a screen, a tray with twelve slides, focus, and two ways to look. "Half" lays the
+ * slide as it is today next to the same slide with its colours back. "Full" shows it as it is today.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { dyes, matrix } from '../lib/fade';
+import { site } from '../site.config';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const slides = await Promise.all(
+  site.slides.map(async (slide) => {
+    const src = files[`../assets/${slide.id}.jpg`]!.default;
+    return { ...slide, small: (await getImage({ src, width: 260, format: 'avif', quality: 50 })).src, large: (await getImage({ src, width: 1300, format: 'avif', quality: 54 })).src };
+  }),
+);
+const first = slides[0]!;
+const years = 40;
+const start = dyes(years);
+---
+
+<section class="room wall" aria-label="Projector" data-projector>
+  <svg width="0" height="0" class="absolute" aria-hidden="true"><filter id="fade" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values={matrix(years)} data-matrix /></filter></svg>
+  <div class="wrap room__say">
+    <h1>Your slides are turning pink</h1>
+    <p class="lead">Forty years in an attic do that. We scan them, give the colours back, and send the tray home in the right order.</p>
+  </div>
+  <div class="wrap">
+    <div class="room__in">
+      <div class="screen" style="--cut:50%" data-screen>
+        <div class="screen__in">
+          <img src={first.large} alt={first.alt} width="1300" height="867" data-new />
+          <img class="is-old" src={first.large} alt="" width="1300" height="867" data-old />
+        </div>
+        <div class="screen__line" data-half></div>
+        <p class="screen__tag screen__tag--old" aria-hidden="true">today</p><p class="screen__tag screen__tag--new" aria-hidden="true" data-half>colours back</p>
+        <input type="range" min="0" max="100" value="50" aria-label="Where today ends and the colours begin" data-cut data-half />
+      </div>
+      <div class="knobs">
+        <div class="go"><button type="button" data-go="-1" aria-label="Slide before">◂</button><button type="button" data-go="1" aria-label="Next slide">▸</button></div>
+        <fieldset><legend class="sr-only">View</legend><div class="pair"><label><input type="radio" name="view" value="half" checked /><span>Half</span></label><label><input type="radio" name="view" value="full" /><span>Full</span></label></div></fieldset>
+        <label>Focus<input class="slide-input" type="range" min="0" max="20" value="10" data-focus /></label>
+        <label><span>Years in the attic: <b data-years>{years}</b></span><input class="slide-input" type="range" min="0" max="60" value={years} data-age /></label>
+        <p class="cap" role="status" data-note>1. {first.note}</p>
+      </div>
+    </div>
+  </div>
+  <ol class="tray" data-tray style="--turn:var(--gate)">
+    {slides.map((slide, i) => <li style={`--i:${i}`}><button type="button" aria-label={`Slide ${i + 1}, ${slide.note}`} aria-current={i ? undefined : 'true'} data-src={slide.large} data-alt={slide.alt} data-text={slide.note}><img src={slide.small} alt="" width="260" height="173" /><b aria-hidden="true">{i + 1}</b></button></li>)}
+  </ol>
+</section>
+
+<section class="light">
+  <div class="wrap part two">
+    <div class="grid gap-5"><h2>Why pink?</h2><p class="lead">A slide is three layers of dye. The blue-green one gives up first, even in the dark. What it held back now comes through, and the sky, the grass and your aunt go the same way.</p><p class="lead">After <b data-years>{years}</b> years in the attic, roughly this much is left. A scan stops the clock.</p></div>
+    <dl class="dyes" data-dyes>
+      {[['Blue-green', 'cyan', '#0b98b5'], ['Magenta', 'magenta', '#c92f84'], ['Yellow', 'yellow', '#e2b400']].map(([name, id, color]) => <div><dt>{name}</dt><dd><i style={`display:block;--dye:${color};--left:${start[id as keyof typeof start].toFixed(3)}`} data-dye={id}></i></dd><dd data-left={id}>{Math.round(start[id as keyof typeof start] * 100)}%</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<script>
+  import { dyes, matrix } from '../lib/fade';
+
+  const root = document.querySelector<HTMLElement>('[data-projector]')!;
+  const one = <T extends Element = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+  const screen = one('[data-screen]');
+  const tray = one('[data-tray]');
+  const slides = [...tray.querySelectorAll('button')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at = 0;
+  let turn = 0;
+  let last = 0;
+
+  const show = (next: number) => {
+    const goal = (next + slides.length) % slides.length;
+    if (goal === at) return;
+    /* The tray takes the short way round. */
+    let way = goal - at;
+    if (way > slides.length / 2) way -= slides.length;
+    if (way < -slides.length / 2) way += slides.length;
+    turn -= way * 30;
+    slides[at]!.removeAttribute('aria-current');
+    at = goal;
+    const slide = slides[at]!;
+    slide.setAttribute('aria-current', 'true');
+    tray.style.setProperty('--turn', `calc(var(--gate) + ${turn}deg)`);
+    one('[data-note]').textContent = `${at + 1}. ${slide.dataset.text}`;
+    const id = (last += 1);
+    screen.classList.add('is-dark');
+    const image = new Image();
+    image.src = slide.dataset.src!;
+    Promise.all([image.decode().catch(() => undefined), new Promise((done) => setTimeout(done, calm ? 0 : 360))]).then(() => {
+      if (id !== last) return;
+      for (const name of ['[data-new]', '[data-old]']) one<HTMLImageElement>(name).src = image.src;
+      one<HTMLImageElement>('[data-new]').alt = slide.dataset.alt!;
+      screen.classList.remove('is-dark');
+    });
+  };
+  root.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest('button');
+    if (!button) return;
+    if (button.dataset.go) show(at + Number(button.dataset.go));
+    else show(slides.indexOf(button));
+  });
+  const cut = one<HTMLInputElement>('[data-cut]');
+  const half = () => root.querySelector<HTMLInputElement>('[name=view]:checked')!.value === 'half';
+  const place = () => {
+    screen.style.setProperty('--cut', half() ? `${cut.value}%` : '100%');
+    for (const part of root.querySelectorAll<HTMLElement>('[data-half]')) part.hidden = !half();
+  };
+  root.addEventListener('change', place);
+  cut.addEventListener('input', place);
+  one<HTMLInputElement>('[data-focus]').addEventListener('input', (event) => {
+    const off = Math.abs(Number((event.target as HTMLInputElement).value) - 10);
+    screen.style.setProperty('--blur', `${off * 1.1}px`);
+  });
+  one<HTMLInputElement>('[data-age]').addEventListener('input', (event) => {
+    const years = Number((event.target as HTMLInputElement).value);
+    one('[data-matrix]').setAttribute('values', matrix(years));
+    for (const place of document.querySelectorAll('[data-years]')) place.textContent = String(years);
+    for (const [name, left] of Object.entries(dyes(years))) {
+      document.querySelector<HTMLElement>(`[data-dye=${name}]`)!.style.setProperty('--left', left.toFixed(3));
+      document.querySelector(`[data-left=${name}]`)!.textContent = `${Math.round(left * 100)}%`;
+    }
+  });
+  place();
+</script>

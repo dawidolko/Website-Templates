@@ -54,7 +54,8 @@ for (const slug of existsSync(join(root, 'modern')) ? readdirSync(join(root, 'mo
       else if (anchor && goal.endsWith('.html') && !ids(goal).has(anchor)) problems.push(`${name}: there is no #${anchor} in ${relative(folder, goal)}`);
     };
     for (const [, address] of text.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
-      if (address.startsWith('#') || address.startsWith('data:')) continue;
+      /* `${...}` is a template string in a script, not an address. */
+      if (address.startsWith('#') || address.startsWith('data:') || address.includes('${')) continue;
       if (/^(https?:)?\/\//.test(address)) problems.push(`${name}: loads ${address}`);
       target(address);
     }

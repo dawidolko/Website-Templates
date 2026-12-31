@@ -1,0 +1,44 @@
+---
+/* Six photographs and one question about each: which way was the ring turned? */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const file = (id: string) => files[`../assets/${id}.jpg`]!.default;
+---
+
+<Layout title={`Read a picture: ${site.name}`} description="Six photographs, one question each. Can you see how the camera was set?" current="/read.html">
+  <div class="wrap say"><h1>What was the camera set to?</h1><p class="lead">A picture tells you how it was taken. Six of them, one question each.</p></div>
+  <div class="wrap quiz" style="padding-top:1rem">
+    {site.shots.map((shot, i) => (
+      <section class="ask" aria-label={`Picture ${i + 1}`} data-ask={shot.right}>
+        <Image class="ask__pic" src={file(shot.id)} alt={shot.alt} format="avif" quality={58} widths={[480, 1100]} sizes="(min-width: 60rem) 60vw, 100vw" loading={i ? 'lazy' : 'eager'} />
+        <div class="ask__text">
+          <h2>{shot.ask}</h2>
+          <p class="ask__do">{(i % 2 ? [shot.right, shot.wrong] : [shot.wrong, shot.right]).map((answer) => <button type="button" aria-pressed="false" data-answer={answer}>{answer}</button>)}</p>
+          <p class="ask__why" role="status" data-why={shot.why}></p>
+        </div>
+      </section>
+    ))}
+  </div>
+  <div class="score"><p class="wrap" role="status" data-score>Nothing answered yet</p></div>
+</Layout>
+
+<script>
+  const asks = [...document.querySelectorAll<HTMLElement>('[data-ask]')];
+  const ends = ['The Tuesdays were made for you.', 'You look before you click. Come for the rest.', 'You could give the course. Come anyway.'];
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-answer]');
+    const ask = button?.closest<HTMLElement>('[data-ask]');
+    if (!button || !ask || ask.dataset.given) return;
+    ask.dataset.given = button.dataset.answer;
+    button.setAttribute('aria-pressed', 'true');
+    const right = button.dataset.answer === ask.dataset.ask;
+    const why = ask.querySelector<HTMLElement>('[data-why]')!;
+    why.textContent = `${right ? 'Yes.' : `No: ${ask.dataset.ask!.toLowerCase()}.`} ${why.dataset.why}`;
+    const given = asks.filter((item) => item.dataset.given);
+    const good = given.filter((item) => item.dataset.given === item.dataset.ask).length;
+    document.querySelector('[data-score]')!.textContent = `${good} right out of ${given.length}. ${given.length === asks.length ? ends[good < 3 ? 0 : good < 6 ? 1 : 2] : `${asks.length - given.length} to go.`}`;
+  });
+</script>

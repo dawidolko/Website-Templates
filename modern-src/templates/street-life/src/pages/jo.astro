@@ -1,0 +1,16 @@
+---
+/* About the photographer and the rules of the project. */
+import { Image } from 'astro:assets';
+import square from '../assets/square.jpg';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const rules = ['One street. If it is round the corner, it does not count.', 'One lens, 35 millimetres. For a closer look I walk closer.', 'Nobody poses, nobody is made fun of.', 'No picture without a door number.', 'If it rains, stay.'];
+---
+
+<Layout title={`Jo: ${site.name}`} description="Jo Pflaster photographs one street. These are the rules." current="/jo.html">
+  <div class="wrap part two" style="padding-top:1rem">
+    <div class="grid gap-5"><h1>Why one street?</h1><p class="lead">I am Jo Pflaster. I used to travel for pictures. Then I had my leg in plaster for a winter and could get as far as No. 16.</p><p class="lead">It turned out to be enough. A street is sixteen stages with the curtain always up. You only have to stay until something happens, and something does.</p><p class="flex flex-wrap gap-x-7 gap-y-2"><a class="btn" href="/walks.html">Walk along</a><a class="link" href={`mailto:${site.email}`}>Write to Jo</a></p></div>
+    <Image src={square} alt="A wet square at night with a person under a red umbrella" format="avif" quality={55} widths={[520, 1200]} sizes="(min-width: 60rem) 45vw, 100vw" />
+  </div>
+  <section class="band band--night"><div class="wrap part"><h2>The rules</h2><ol class="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3" style="margin-top:2rem">{rules.map((rule, i) => <li class="flex gap-4 items-start"><span class="plate" style="font-size:3rem;min-width:1.15em;padding:.1em .2em .02em" aria-hidden="true">{i + 1}</span><span class="lead">{rule}</span></li>)}</ol></div></section>
+</Layout>

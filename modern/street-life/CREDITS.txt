@@ -1,0 +1,94 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+cafe.jpg
+  Author: https://wordpress.org/photos/author/olgakuligina/
+  Source: https://wordpress.org/photos/photo/9269ce23fa/
+  Licence: CC0 1.0
+
+bicycle.jpg
+  Author: https://wordpress.org/photos/author/nilovelez/
+  Source: https://wordpress.org/photos/photo/6766ab68f5/
+  Licence: CC0 1.0
+
+roses.jpg
+  Author: https://wordpress.org/photos/author/pratikansha/
+  Source: https://wordpress.org/photos/photo/4266b27688/
+  Licence: CC0 1.0
+
+yellow.jpg
+  Author: https://wordpress.org/photos/author/swethabc9/
+  Source: https://wordpress.org/photos/photo/3146b325e5/
+  Licence: CC0 1.0
+
+blue.jpg
+  Author: https://wordpress.org/photos/author/nilovelez/
+  Source: https://wordpress.org/photos/photo/9446786923/
+  Licence: CC0 1.0
+
+vintage.jpg
+  Author: https://wordpress.org/photos/author/nilovelez/
+  Source: https://wordpress.org/photos/photo/7146b213b3/
+  Licence: CC0 1.0
+
+tandem.jpg
+  Author: https://wordpress.org/photos/author/nilovelez/
+  Source: https://wordpress.org/photos/photo/40267dd37a/
+  Licence: CC0 1.0
+
+shutters.jpg
+  Author: https://wordpress.org/photos/author/vishnuchandra/
+  Source: https://wordpress.org/photos/photo/8469f205a7/
+  Licence: CC0 1.0
+
+ivy.jpg
+  Author: https://wordpress.org/photos/author/katiejrichards/
+  Source: https://wordpress.org/photos/photo/347684162b/
+  Licence: CC0 1.0
+
+sparrows.jpg
+  Author: https://wordpress.org/photos/author/javiercasares/
+  Source: https://wordpress.org/photos/photo/8926530e14/
+  Licence: CC0 1.0
+
+trinkets.jpg
+  Author: https://wordpress.org/photos/author/wprashed/
+  Source: https://wordpress.org/photos/photo/22469e5c9d/
+  Licence: CC0 1.0
+
+lantern.jpg
+  Author: https://wordpress.org/photos/author/jhimross/
+  Source: https://wordpress.org/photos/photo/7116789551/
+  Licence: CC0 1.0
+
+cobbles.jpg
+  Author: https://wordpress.org/photos/author/roblesloaiza/
+  Source: https://wordpress.org/photos/photo/7306a5ee57/
+  Licence: CC0 1.0
+
+square.jpg
+  Author: https://wordpress.org/photos/author/nilovelez/
+  Source: https://wordpress.org/photos/photo/1286790e6f/
+  Licence: CC0 1.0
+
+crossing.jpg
+  Author: https://wordpress.org/photos/author/adzmush/
+  Source: https://wordpress.org/photos/photo/84865f32cc/
+  Licence: CC0 1.0
+
+bus.jpg
+  Author: https://wordpress.org/photos/author/nilovelez/
+  Source: https://wordpress.org/photos/photo/355665d7fa/
+  Licence: CC0 1.0
+
+FONTS
+League Gothic, copyright 2010 The League of Moveable Type.
+Rethink Sans, copyright 2023 The Rethink Sans Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+Jo Pflaster, the street, the walks and the stories are made up. The photos were not taken by one person or in one street.

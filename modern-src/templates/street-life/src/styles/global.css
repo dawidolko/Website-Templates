@@ -1,0 +1,61 @@
+/*
+ * The look of the street: asphalt with white paint down the middle, a pavement on both sides,
+ * enamel plates with numbers. The pavement changes its colour with the time of day.
+ */
+@import "tailwindcss";
+@import "@fontsource-variable/league-gothic/standard.css";
+@import "@fontsource-variable/rethink-sans";
+@import "./base.css";
+
+:root { --font-head: "League Gothic Variable", Impact, sans-serif; --font-sans: "Rethink Sans Variable", sans-serif; --way: clamp(5.5rem, 21vw, 24rem); }
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: .92; }
+  h1 { font-size: clamp(4rem, 2rem + 9vw, 10rem); } h2 { font-size: clamp(3rem, 2rem + 4vw, 6rem); } h3 { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.9rem); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.75rem); }
+  .part { padding-block: clamp(2rem, 6vw, 5.5rem); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .5rem 1.5rem; background: var(--brand); color: var(--on-brand); font-weight: 700; } .btn:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+  .lead { font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); line-height: 1.4; max-width: 30rem; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; padding-block: .6rem; } .top__name { font-family: var(--font-head); font-size: 2rem; margin-right: auto; min-height: 2.75rem; display: inline-flex; align-items: center; } .top nav { display: flex; gap: 1.5rem; } .top nav a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; } .top nav a:hover { text-decoration: underline; text-underline-offset: .3em; } .top nav a[aria-current] { box-shadow: inset 0 -4px var(--brand); }
+  @media (max-width: 39.99rem) { .top nav { order: 3; width: 100%; } }
+  .foot { display: grid; gap: 1.5rem 3rem; padding-block: 2.5rem 6.5rem; } .foot address { font-style: normal; display: grid; justify-items: start; } .foot address a, .foot__links a { text-decoration: underline; text-underline-offset: .2em; min-height: 1.75rem; } .foot p { max-width: 31rem; } .foot__links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-content: start; } @media (min-width: 48rem) { .foot { grid-template-columns: 1.2fr 1.4fr auto; } }
+
+  /* Plates */
+  .plate { display: inline-grid; place-items: center; background: var(--kerb2); color: #fff; font-family: var(--font-head); line-height: 1; border: .09em solid #fff; outline: .09em solid var(--kerb2); border-radius: .09em; box-shadow: 0 .06em .12em rgb(0 0 0 / .35); }
+  .sign { padding: .1em .32em .04em; font-size: clamp(4.4rem, 2rem + 8.4vw, 10rem); justify-self: start; }
+
+  /* The road */
+  .band { position: relative; background: var(--pave); color: var(--on-pave); --focus: var(--on-pave); } .band--morning { --pave: var(--p1); --on-pave: var(--i1); } .band--noon { --pave: var(--p2); --on-pave: var(--i2); } .band--evening { --pave: var(--p3); --on-pave: var(--i3); } .band--night { --pave: var(--p4); --on-pave: var(--i4); }
+  .road { position: absolute; inset-block: 0; left: 50%; width: var(--way); margin-left: calc(var(--way) / -2); background: var(--road); border-inline: clamp(.4rem, .8vw, .8rem) solid var(--kerb); } .road::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: clamp(.35rem, .6vw, .6rem); translate: -50%; background: repeating-linear-gradient(var(--paint) 0 4.5rem, #0000 4.5rem 9rem); }
+  .kerbs { border-image: repeating-linear-gradient(var(--kerb) 0 3rem, var(--kerb2) 3rem 6rem) 12 / 0 clamp(.4rem, .8vw, .8rem); }
+  .zebra { position: relative; height: clamp(5rem, 9vw, 9rem); background: linear-gradient(var(--pave) 50%, var(--then) 50%); } .zebra::before { content: ""; position: absolute; inset-block: 0; left: 50%; width: var(--way); margin-left: calc(var(--way) / -2); background: repeating-linear-gradient(90deg, var(--paint) 0 calc(var(--way) / 13), var(--road) calc(var(--way) / 13) calc(var(--way) / 6.5)); }
+  .word { position: relative; z-index: 1; width: calc(var(--way) * .8); height: calc(var(--way) * 1.15); display: block; fill: var(--paint); }
+  .street { position: relative; z-index: 1; display: grid; gap: clamp(3rem, 6vw, 6.5rem) 0; padding-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 8vw, 8rem); }
+  .street__say { display: grid; gap: .8rem; }
+  .door { min-width: 0; position: relative; scroll-margin-block: 6rem; } .door__pic { display: block; width: 100%; position: relative; } .door__pic img { width: 100%; display: block; } .door__pic:hover img { filter: brightness(1.06); }
+  .door .plate { position: absolute; z-index: 2; bottom: -.35em; font-size: clamp(2.6rem, 4vw, 4.4rem); min-width: 1.15em; padding: .1em .2em .02em; } .door__text { padding-top: .8rem; display: grid; gap: .2rem; } .door__text h3 { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; } .door__text time { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+  @media (min-width: 56rem) {
+    .street { grid-template-columns: minmax(0, 1fr) var(--way) minmax(0, 1fr); } .street > .word { grid-area: 1 / 2; justify-self: center; } .street__say { grid-area: 1 / 1; padding-inline: clamp(1rem, 3vw, 2.75rem); align-content: center; }
+    .door:nth-of-type(odd) { grid-column: 1; padding-right: 0; } .door:nth-of-type(even) { grid-column: 3; margin-top: clamp(6rem, 13vw, 15rem); margin-bottom: calc(-1 * clamp(4rem, 9vw, 11rem)); } .door--tall .door__pic { width: 84%; } .door--tall:nth-of-type(odd) .door__pic, .door--tall:nth-of-type(odd) .door__text { margin-left: 16%; } .door--tall:nth-of-type(even) .door__text { width: 84%; }
+    .door:nth-of-type(odd) .plate { right: -.55em; } .door:nth-of-type(even) .plate { left: -.55em; } .door:nth-of-type(odd) .door__text { padding-inline: clamp(1rem, 3vw, 2.75rem) 2.6rem; } .door:nth-of-type(even) .door__text { padding-inline: 2.6rem clamp(1rem, 3vw, 2.75rem); }
+    .street { padding-bottom: clamp(10rem, 18vw, 20rem); }
+  }
+  @media (max-width: 55.99rem) {
+    .street > .word { margin-inline: auto; } .street__say { background: var(--pave); padding: 1rem; margin-inline: 1rem; } .door { width: 86%; background: var(--pave); padding-bottom: .8rem; } .door:nth-of-type(even) { justify-self: end; } .door:nth-of-type(odd) .plate { right: .5rem; } .door:nth-of-type(even) .plate { left: .5rem; } .door__text { padding-inline: 1rem; } .door:nth-of-type(even) .door__text { padding-left: 1rem; }
+    .door .plate { bottom: auto; top: -.5em; }
+  }
+  .start { position: relative; background: var(--p1); color: var(--i1); overflow: clip; } .start__in { position: relative; z-index: 1; display: grid; gap: 1.5rem; padding-block: clamp(1.25rem, 3vw, 3rem) clamp(2.5rem, 6vw, 6rem); } @media (min-width: 56rem) { .start__in { grid-template-columns: minmax(0, 1fr) var(--way) minmax(0, 1fr); align-items: end; min-height: min(64svh, 38rem); } .start__in > :nth-child(2) { grid-column: 3; padding-left: 2rem; } .sign { margin-left: 0; margin-right: -4vw; z-index: 2; } } @media (max-width: 55.99rem) { .start__card { background: var(--p1); padding: 1rem 0; } }
+  .find { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin-top: 1.25rem; } .find label { width: 100%; font-weight: 700; } .find input { width: 6rem; min-height: 3.1rem; padding: .3rem .8rem; background: var(--surface); border: 2px solid var(--ink); font-family: var(--font-head); font-size: 1.9rem; line-height: 1; } .find p { width: 100%; min-height: 1.5rem; font-weight: 600; }
+
+  .feet { position: fixed; z-index: 10; bottom: 1rem; left: 50%; translate: -50%; display: flex; align-items: stretch; gap: .5rem; background: var(--road); color: var(--paint); padding: .4rem; box-shadow: 0 8px 26px -8px rgb(0 0 0 / .6); border-radius: .3rem; white-space: nowrap; } .feet p { display: grid; align-content: center; padding-inline: .6rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; min-width: 8.5rem; text-align: center; } .feet button { width: 2.9rem; min-height: 2.9rem; font-size: 1.3rem; font-weight: 700; border: 2px solid var(--paint); border-radius: .2rem; } .feet button:hover { background: var(--paint); color: var(--road); } .feet { --focus: var(--paint); }
+
+  .view { margin: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #101214; color: #f3f4f5; --focus: #fff; } .view[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .view img { width: 100%; height: 100%; object-fit: contain; } .view__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 2rem; padding: .9rem clamp(1rem, 3vw, 2.75rem); } .view__bar h2 { font-size: 2.6rem; } .view__do { display: flex; flex-wrap: wrap; gap: .5rem; margin-left: auto; } .view button { min-height: 2.9rem; padding: .3rem 1.1rem; border: 1.5px solid #f3f4f5; font-weight: 600; } .view button:hover { background: #f3f4f5; color: #101214; }
+
+  .walk { display: grid; gap: .8rem 2.5rem; padding-block: clamp(1.75rem, 4vw, 3.25rem); background: var(--pave); color: var(--on-pave); --focus: var(--on-pave); } .walk__day { font-family: var(--font-head); font-size: clamp(4.5rem, 10vw, 9rem); line-height: .82; } .walk__day small { display: block; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; line-height: 1.3; } @media (min-width: 60rem) { .walk .wrap { display: grid; grid-template-columns: 13rem 1.4fr 1fr auto; gap: 2.5rem; align-items: end; } } @media (max-width: 59.99rem) { .walk .wrap { display: grid; gap: 1rem; } }
+  .two { display: grid; gap: 2rem 4rem; align-items: start; } @media (min-width: 60rem) { .two { grid-template-columns: 1.15fr 1fr; } }
+}

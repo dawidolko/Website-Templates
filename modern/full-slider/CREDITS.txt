@@ -1,0 +1,75 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+The faded version is made in the browser with a colour matrix.
+
+wing.jpg
+  Author: https://wordpress.org/photos/author/gvillalobos13/
+  Source: https://wordpress.org/photos/photo/9036afdc53/
+  Licence: CC0 1.0
+
+lunch.jpg
+  Author: https://wordpress.org/photos/author/muroki/
+  Source: https://wordpress.org/photos/photo/8316b1ef76/
+  Licence: CC0 1.0
+
+cabin.jpg
+  Author: https://wordpress.org/photos/author/rathimegha/
+  Source: https://wordpress.org/photos/photo/2016b34a84/
+  Licence: CC0 1.0
+
+ride.jpg
+  Author: https://wordpress.org/photos/author/wprashed/
+  Source: https://wordpress.org/photos/photo/9706b3249d/
+  Licence: CC0 1.0
+
+pier.jpg
+  Author: https://wordpress.org/photos/author/shernna/
+  Source: https://wordpress.org/photos/photo/33369d687c/
+  Licence: CC0 1.0
+
+tent.jpg
+  Author: https://wordpress.org/photos/author/mjtyap/
+  Source: https://wordpress.org/photos/photo/3686a9112d/
+  Licence: CC0 1.0
+
+chapel.jpg
+  Author: https://wordpress.org/photos/author/jbarquero90228/
+  Source: https://wordpress.org/photos/photo/7496b04e74/
+  Licence: CC0 1.0
+
+bridge.jpg
+  Author: https://wordpress.org/photos/author/nilovelez/
+  Source: https://wordpress.org/photos/photo/875663a279/
+  Licence: CC0 1.0
+
+boat.jpg
+  Author: https://wordpress.org/photos/author/vishnuchandra/
+  Source: https://wordpress.org/photos/photo/5416b13bb8/
+  Licence: CC0 1.0
+
+cat.jpg
+  Author: https://wordpress.org/photos/author/mvargas10874/
+  Source: https://wordpress.org/photos/photo/5706aee23c/
+  Licence: CC0 1.0
+
+station.jpg
+  Author: https://wordpress.org/photos/author/evelynmasisg/
+  Source: https://wordpress.org/photos/photo/566a5ab2e2/
+  Licence: CC0 1.0
+
+path.jpg
+  Author: https://wordpress.org/photos/author/devmuhib/
+  Source: https://wordpress.org/photos/photo/39568b0849/
+  Licence: CC0 1.0
+
+FONTS
+Sansita, copyright 2016 The Sansita Project Authors.
+Readex Pro, copyright 2021 The Readex Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+The shop, its prices and the notes on the slides are made up. The fading is a drawing of the usual pattern, not a measurement.

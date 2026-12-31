@@ -1,0 +1,32 @@
+---
+/* The start page: the whole roll first, then what was left of it, large. */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Sheet from '../components/Sheet.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+/* The same size and quality as the large view of the sheet, so each picture is stored once. */
+const kept = await Promise.all(
+  site.frames.filter((frame) => ['pool', 'still', 'red', 'thaw'].includes(frame.id)).map(async (frame) => ({ ...frame, large: await getImage({ src: files[`../assets/${frame.id}.jpg`]!.default, width: 1400, format: 'avif', quality: 52 }) })),
+);
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="wrap head">
+    <h1>The whole roll</h1>
+    <p class="lead">Most photographers show you the good ones. Here are all eighteen, with my pencil on them. Take the loupe and disagree.</p>
+  </div>
+  <Sheet />
+  <section class="wrap part" aria-labelledby="left">
+    <div class="grid gap-3" style="margin-bottom:clamp(2rem,5vw,4rem)"><h2 id="left">What a month comes down to</h2><p class="lead">Seven frames get a red ring. Four of them are still on the wall a week later.</p></div>
+    <div class="kept">
+      {kept.map((frame) => (
+        <article class="kept__one">
+          <img src={frame.large.src} alt={frame.alt} width={frame.large.attributes.width} height={frame.large.attributes.height} loading="lazy" />
+          <div class="kept__text"><h3>{frame.name}</h3><p class="lead">{frame.text}</p><p><a class="link" href={`/prints.html?frame=${frame.id}`}>Print “{frame.name}”</a></p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

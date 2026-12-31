@@ -1,0 +1,37 @@
+---
+/* The six evenings, to filter by what you want to learn. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const part = (date: string, options: Intl.DateTimeFormatOptions) => new Date(`${date}T12:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+const topics = [['any', 'Everything'], ['aperture', 'Aperture'], ['shutter', 'Shutter'], ['iso', 'ISO'], ['all', 'All three at once']] as const;
+---
+
+<Layout title={`Evenings: ${site.name}`} description="Six Tuesday evenings: aperture, shutter, ISO, all three, a night outside and a wall of pictures." current="/evenings.html">
+  <div class="wrap part" style="padding-top:clamp(1rem,3vw,2.5rem)">
+    <div class="grid gap-6" style="margin-bottom:clamp(2rem,5vw,4rem)">
+      <h1>Six Tuesdays</h1>
+      <fieldset class="chips" data-topics><legend class="lead" style="margin-bottom:.8rem">What do you want to get better at?</legend>{topics.map(([id, name]) => <label><input type="radio" name="topic" value={id} checked={id === 'any'} /><span>{name}</span></label>)}</fieldset>
+    </div>
+    {site.evenings.map((evening) => (
+      <article class="night" data-topic={evening.topic}>
+        <p class="night__date"><small>{part(evening.date, { month: 'long' })}</small>{part(evening.date, { day: 'numeric' })}</p>
+        <div class="night__text"><h2>{evening.title}</h2><p>{evening.text}</p></div>
+        <dl><dt>Bring</dt><dd>{evening.bring}</dd></dl>
+        <a class="link" href={`/join.html?from=${evening.date}`}>Come to {evening.title}</a>
+      </article>
+    ))}
+    <p class="sr-only" role="status" data-count></p>
+  </div>
+</Layout>
+
+<script>
+  document.querySelector('[data-topics]')!.addEventListener('change', (event) => {
+    const topic = (event.target as HTMLInputElement).value;
+    let count = 0;
+    for (const evening of document.querySelectorAll<HTMLElement>('[data-topic]')) {
+      evening.hidden = topic !== 'any' && evening.dataset.topic !== topic;
+      if (!evening.hidden) count += 1;
+    }
+    document.querySelector('[data-count]')!.textContent = `${count} ${count === 1 ? 'evening' : 'evenings'}`;
+  });
+</script>

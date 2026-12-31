@@ -1,0 +1,55 @@
+---
+/* What it costs: count trays, boxes and loose slides, choose a size, read the sum. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`What it costs: ${site.name}`} description="Count your trays and boxes and see the price, the size of the files and how long the slide show will be." current="/cost.html">
+  <form class="wrap part two two--top" style="padding-top:clamp(1rem,3vw,2rem)" data-cost>
+    <div class="grid gap-8">
+      <h1>Count your trays</h1>
+      <div class="count">{site.kinds.map((kind, i) => <div><label for={kind.id}><strong style="font-size:1.35rem">{kind.name}</strong><br /><small>{kind.hint}</small></label><span class="step"><button type="button" data-less={kind.id} aria-label={`Fewer: ${kind.name}`}>−</button><input id={kind.id} type="number" min="0" max="999" value={[2, 1, 0][i]} data-each={kind.each} inputmode="numeric" /><button type="button" data-more={kind.id} aria-label={`More: ${kind.name}`}>+</button></span></div>)}</div>
+      <fieldset class="opts"><legend style="margin-bottom:.8rem"><strong style="font-size:1.35rem">What for?</strong></legend>{site.sizes.map((size, i) => <label><input type="radio" name="size" value={size.id} checked={!i} data-price={size.price} data-mb={size.mb} /><strong>{size.name}, €{size.price.toFixed(2)} a slide</strong><span>{size.text}</span></label>)}</fieldset>
+      <div class="opts"><label><input type="checkbox" checked data-colour={site.colour} /><strong>Give the colours back, €{site.colour.toFixed(2)} a slide</strong><span>By a person, not by a button. You get both files.</span></label></div>
+    </div>
+    <div class="bill light" style="position:sticky;top:1rem">
+      <h2>That makes</h2>
+      <p class="bill__sum" role="status" data-sum>€98</p>
+      <dl><div><dt>Slides</dt><dd data-slides></dd></div><div><dt>Files</dt><dd data-files></dd></div><div><dt>The parcel weighs</dt><dd data-weight></dd></div><div><dt>Slide show at 8 seconds each</dt><dd data-show></dd></div></dl>
+      <p>Sample prices. Pictures of the inside of a pocket are free of charge.</p>
+      <p><a class="btn" href="/send.html" data-next>Send a box</a></p>
+    </div>
+  </form>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-cost]')!;
+  const say = (name: string, text: string) => (form.querySelector(`[data-${name}]`)!.textContent = text);
+  const numbers = [...form.querySelectorAll<HTMLInputElement>('[data-each]')];
+  const count = () => {
+    const slides = numbers.reduce((sum, field) => sum + Math.max(0, Math.min(999, Math.floor(Number(field.value) || 0))) * Number(field.dataset.each), 0);
+    const size = form.querySelector<HTMLInputElement>('[name=size]:checked')!;
+    const colour = form.querySelector<HTMLInputElement>('[data-colour]')!;
+    const price = slides * (Number(size.dataset.price) + (colour.checked ? Number(colour.dataset.colour) : 0));
+    const gb = (slides * Number(size.dataset.mb) * (colour.checked ? 2 : 1)) / 1000;
+    const minutes = Math.round((slides * 8) / 60);
+    const trays = Math.floor(Number(numbers[0]!.value) || 0);
+    const euro = (value: number) => `€${value.toLocaleString('en-GB', { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+    say('sum', slides ? euro(Math.round(price * 100) / 100) : 'Nothing yet');
+    say('slides', slides.toLocaleString('en-GB'));
+    say('files', gb < 1 ? `${Math.round(gb * 1000)} MB` : `${gb.toFixed(1)} GB`);
+    say('weight', `about ${((slides * 5 + trays * 450 + 300) / 1000).toFixed(1)} kg`);
+    say('show', minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`);
+    form.querySelector<HTMLAnchorElement>('[data-next]')!.href = `send.html?slides=${slides}`;
+  };
+  form.addEventListener('input', count);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-less], [data-more]');
+    if (!button) return;
+    const field = form.querySelector<HTMLInputElement>(`#${button.dataset.less ?? button.dataset.more}`)!;
+    field.value = String(Math.max(0, Math.min(999, (Number(field.value) || 0) + (button.dataset.more ? 1 : -1))));
+    count();
+  });
+  count();
+</script>

@@ -1,0 +1,128 @@
+---
+/*
+ * The street: four parts of a day, sixteen doors, a road with words painted on it, a bar that says
+ * where you are, and the large view. Left and right stay on one side, up and down cross the road.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../site.config';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const file = (id: string) => files[`../assets/${id}.jpg`]!.default;
+---
+
+{site.parts.map((part, i) => (
+  <Fragment>
+  <section class={`band band--${part.id}`} aria-labelledby={part.id}>
+    <div class:list={['road', { kerbs: i % 2 }]} aria-hidden="true"></div>
+    <div class="street">
+      <svg class="word" viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true"><text x="100" y="246" text-anchor="middle" font-family="League Gothic Variable, Impact, sans-serif" font-size="342" textLength="196" lengthAdjust="spacingAndGlyphs">{part.word}</text></svg>
+      <div class="street__say"><h2 id={part.id}><span class="sr-only">{part.word.charAt(0) + part.word.slice(1).toLowerCase()}: </span>{part.title}</h2><p class="lead">{part.text}</p></div>
+      {part.doors.map((door) => (
+        <article class:list={['door', { 'door--tall': file(door.id).height > file(door.id).width }]} id={`no-${door.no}`} data-door={door.no} data-at={door.at}>
+          <button type="button" class="door__pic" aria-label={`Open No. ${door.no}, ${door.name}`}>
+            <Image src={file(door.id)} alt={door.alt} format="avif" quality={55} widths={[520, 1200]} sizes="(min-width: 56rem) 40vw, 86vw" loading={door.no < 3 ? 'eager' : 'lazy'} />
+            <span class="plate" aria-hidden="true">{door.no}</span>
+          </button>
+          <div class="door__text"><h3><span>{door.name}</span><time>{door.at}</time></h3><p>{door.text}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  {site.parts[i + 1] && <div class={`zebra band--${part.id}`} style={`--then:var(--p${i + 2})`} aria-hidden="true"></div>}
+  </Fragment>
+))}
+
+<div class="feet" role="group" aria-label="Walk">
+  <button type="button" data-go="-1" aria-label="Door before">↑</button>
+  <p data-where>Start of the street</p>
+  <button type="button" data-go="1" aria-label="Next door">↓</button>
+</div>
+
+<dialog class="view" data-view aria-labelledby="view-name">
+  <img alt="" data-picture />
+  <div class="view__bar"><h2 id="view-name" data-name></h2><p data-text></p><p class="view__do"><button type="button" data-step="-2" aria-label="Back on this side">←</button><button type="button" data-step="2" aria-label="On along this side">→</button><button type="button" data-step="cross">Cross the road</button><button type="button" data-step="close">Close</button></p></div>
+</dialog>
+
+<script>
+  const doors = [...document.querySelectorAll<HTMLElement>('[data-door]')];
+  const where = document.querySelector('[data-where]')!;
+  const view = document.querySelector<HTMLDialogElement>('[data-view]')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at = -1;
+
+  /* The door you stand in front of is the last one whose middle has passed the middle of the window. */
+  let waiting = false;
+  const look = () => {
+    waiting = false;
+    const line = innerHeight * 0.55;
+    let next = -1;
+    let best = Infinity;
+    doors.forEach((door, i) => {
+      const box = door.getBoundingClientRect();
+      const far = Math.abs(box.top + box.height / 2 - line);
+      if (box.top < innerHeight * 0.85 && far < best) [next, best] = [i, far];
+    });
+    if (next === at) return;
+    at = next;
+    where.textContent = at < 0 ? 'Start of the street' : `No. ${doors[at]!.dataset.door}, ${doors[at]!.dataset.at}`;
+  };
+  addEventListener('scroll', () => {
+    if (!waiting) requestAnimationFrame(look);
+    waiting = true;
+  }, { passive: true });
+  look();
+
+  const walkTo = (index: number) => {
+    const door = doors[Math.max(0, Math.min(doors.length - 1, index))]!;
+    door.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    return door;
+  };
+  document.querySelector('.feet')!.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-go]');
+    if (button) walkTo(at + Number(button.dataset.go));
+  });
+
+  document.querySelector<HTMLFormElement>('[data-find]')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement;
+    const number = Number(form.querySelector('input')!.value);
+    const door = doors[number - 1];
+    form.querySelector('[role=status]')!.textContent = door ? `There it is: ${door.querySelector('h3 span')!.textContent}.` : number > 0 ? `The street ends at 16. No. ${number} is still to be photographed.` : 'Give a house number, for example 7.';
+    if (door) walkTo(number - 1).querySelector('button')!.focus({ preventScroll: true });
+  });
+
+  let open = 0;
+  const show = (index: number) => {
+    open = (index + doors.length) % doors.length;
+    const door = doors[open]!;
+    const image = door.querySelector('img')!;
+    const picture = view.querySelector<HTMLImageElement>('[data-picture]')!;
+    picture.src = image.srcset.split(',').pop()!.trim().split(' ')[0]!;
+    picture.alt = image.alt;
+    view.querySelector('[data-name]')!.textContent = `No. ${door.dataset.door}, ${door.querySelector('h3 span')!.textContent}`;
+    view.querySelector('[data-text]')!.textContent = door.querySelector('.door__text p')!.textContent;
+  };
+  const cross = () => show(open % 2 ? open - 1 : open + 1);
+  for (const [i, door] of doors.entries()) {
+    door.querySelector('button')!.addEventListener('click', () => {
+      show(i);
+      view.showModal();
+    });
+  }
+  view.addEventListener('click', (event) => {
+    const step = (event.target as HTMLElement).closest<HTMLElement>('[data-step]')?.dataset.step;
+    if (step === 'close') view.close();
+    else if (step === 'cross') cross();
+    else if (step) show(open + Number(step));
+  });
+  view.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') show(open + 2);
+    else if (event.key === 'ArrowLeft') show(open - 2);
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') cross();
+    else return;
+    event.preventDefault();
+  });
+  view.addEventListener('close', () => {
+    walkTo(open).querySelector('button')!.focus({ preventScroll: true });
+  });
+</script>

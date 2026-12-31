@@ -1,0 +1,32 @@
+---
+/* How to pack slides, and the form for a box. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const rules = [
+  ['Leave them in the tray', 'Screw the ring on. The order is half of the story.'],
+  ['Do not clean them', 'A sleeve scratches more than dust does. That is our job.'],
+  ['Put the trays upright', 'Like plates in a dishwasher, with a towel between them.'],
+  ['Write your name inside', 'On a slide mount, if you can spare one.'],
+];
+---
+
+<Layout title={`Send a box: ${site.name}`} description="How to pack slides so that they arrive in order, and a form to tell us what is coming." current="/send.html">
+  <div class="wrap part two two--top" style="padding-top:clamp(1rem,3vw,2rem)">
+    <div class="grid gap-7"><h1>Pack them like plates</h1><ol class="grid gap-5">{rules.map(([title, text], i) => <li class="flex gap-5"><span style="font-family:var(--font-head);font-size:3rem;line-height:1;min-width:2rem;color:var(--brand)" aria-hidden="true">{i + 1}</span><span><strong style="font-size:1.35rem">{title}</strong><br />{text}</span></li>)}</ol><p class="lead">Boxes come back within four weeks. In January it takes six, because everybody was at their parents’ for the holidays.</p></div>
+    <div class="bill light"><h2>A box is coming</h2>
+      <DemoForm button="Tell us" label="Announce a box" done="All complete. On a real site a label for the parcel would now be in your mail.">
+        <Field id="slides" label="How many slides, roughly" type="number" min="1" max="50000" required />
+        <Field id="name" label="Name" autocomplete="name" required />
+        <Field id="email" label="Email" type="email" autocomplete="email" required />
+        <Field id="first" label="Which one should we look at first?" type="textarea" hint="Tell us what is on it. We are curious." />
+      </DemoForm>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const slides = Number(new URLSearchParams(location.search).get('slides'));
+  if (slides > 0) document.querySelector<HTMLInputElement>('#slides')!.value = String(Math.round(slides));
+</script>

@@ -1,0 +1,35 @@
+---
+/* Four walks with a camera, one for each part of the day, and the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const show = (date: string, options: Intl.DateTimeFormatOptions) => new Date(`${date}T12:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+---
+
+<Layout title={`Walk along: ${site.name}`} description="Four walks with a camera down the same street, each at another time of day." current="/walks.html">
+  <div class="wrap grid gap-4" style="padding-block:1rem 2.5rem"><h1>Walk along</h1><p class="lead">Four Saturdays, two hours each, never more than six people. Any camera, flat shoes.</p></div>
+  {site.walks.map((walk) => (
+    <section class={`walk band--${walk.id}`}><div class="wrap">
+      <p class="walk__day"><small>{show(walk.date, { month: 'long' })}</small>{show(walk.date, { day: 'numeric' })}</p>
+      <div class="grid gap-2"><h2>{walk.title}</h2><p class="lead">{walk.text}</p></div>
+      <p><strong>{walk.from}</strong><br />{walk.meet}</p>
+      <a class="link" href="#come" data-walk={walk.title}>Come to {walk.title}</a>
+    </div></section>
+  ))}
+  <div class="wrap part two" id="come">
+    <div class="grid gap-5"><h2>Who is coming?</h2><p class="lead">€35 a walk. If you live in the street it costs a coffee.</p><p class="lead">We photograph people only if they nod. If they shake their head we photograph their dog.</p></div>
+    <DemoForm button="I am coming" label="Come along on a walk" done="All filled in. On a real site you would now be on the list.">
+      <Field id="walk" label="Which walk" options={site.walks.map((walk) => walk.title)} required />
+      <Field id="name" label="Name" autocomplete="name" required />
+      <Field id="email" label="Email" type="email" autocomplete="email" required />
+      <Field id="people" label="How many of you" type="number" min="1" max="6" value="1" required />
+    </DemoForm>
+  </div>
+</Layout>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLElement>('[data-walk]')) {
+    link.addEventListener('click', () => (document.querySelector<HTMLSelectElement>('#walk')!.value = link.dataset.walk!));
+  }
+</script>

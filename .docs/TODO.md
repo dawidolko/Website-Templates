@@ -2,7 +2,7 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 62 are done, 6 are left.
+170 old templates come down to 68 new ones. All of them are done.
 
 ## Batch 1: done
 
@@ -53,16 +53,16 @@ Portfolios and CVs, with a print version. Covers 12 old templates.
 - [x] Stylish Portfolio 1.0.2 (158), Stylish Portfolio (161)
 - [x] Freelancer (154)
 
-## Batch 6: photography
+## Batch 6: photography, done
 
 Galleries by keyboard, a story on scroll, the one shop. Covers 12 old templates.
 
-- [ ] Amaze Photography (6), iClick (122)
-- [ ] HTML5 Portfolio (121), Photo Art (136), Photo Style Two (137), Scenic Photo (145)
-- [ ] Street Life (159)
-- [ ] Full Slider (111), Half Slider (120)
-- [ ] One Page Wonder (135), Grayscale (155)
-- [ ] Funky Cool Blue (112)
+- [x] Amaze Photography (6), iClick (122)
+- [x] HTML5 Portfolio (121), Photo Art (136), Photo Style Two (137), Scenic Photo (145)
+- [x] Street Life (159)
+- [x] Full Slider (111), Half Slider (120)
+- [x] One Page Wonder (135), Grayscale (155)
+- [x] Funky Cool Blue (112)
 
 ## Batch 7: coming soon, done
 

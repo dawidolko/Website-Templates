@@ -1,0 +1,84 @@
+---
+/* The basket: lines with their prints, the sum with postage, and the address form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Basket: ${site.name}`} description="What you chose, what it costs, and where it should go." current="/basket.html">
+  <div class="wrap order" style="padding-block:1rem clamp(3rem,7vw,6rem)">
+    <section aria-label="Your prints" data-post={site.post} data-free={site.free} data-place>
+      <h1>Basket</h1>
+      <div data-empty style="margin-top:1.5rem"><p class="lead">Still empty. The sun is out, go and make something.</p><p class="flex flex-wrap gap-4" style="margin-top:1rem"><a class="btn" href="/index.html">Make one</a><a class="link" href="/prints.html">Take a ready one</a></p></div>
+      <div data-lines></div>
+      <dl class="sum" data-sum hidden style="margin-top:1rem"><div><dt>Prints</dt><dd data-prints></dd></div><div><dt data-posttext>Postage in a flat box</dt><dd data-postage></dd></div><div><dt>Together</dt><dd data-total></dd></div></dl>
+    </section>
+    <section class="card" aria-labelledby="where"><h2 id="where" style="font-size:3.4rem">Where to?</h2>
+      <DemoForm button="Order" label="Order" done="The order is complete. This is a template, so nothing was ordered and nothing will be charged.">
+        <Field id="name" label="Name" autocomplete="name" required />
+        <Field id="email" label="Email" type="email" autocomplete="email" required />
+        <Field id="street" label="Street and number" autocomplete="street-address" required />
+        <Field id="town" label="Postcode and town" required />
+        <Field id="note" label="A note on the back" type="textarea" hint="We write it in pencil." />
+      </DemoForm></section>
+  </div>
+</Layout>
+
+<script>
+  interface Line { key: string; name: string; size: string; price: number; count: number; art: string }
+  interface Art { things: [string, number, number, number, number][]; blue: string; white: string }
+  const NS = 'http://www.w3.org/2000/svg';
+  const place = document.querySelector<HTMLElement>('[data-place]')!;
+  const list = place.querySelector<HTMLElement>('[data-lines]')!;
+  const say = (name: string, text: string) => (place.querySelector(`[data-${name}]`)!.textContent = text);
+  const send = (detail: object) => document.dispatchEvent(new CustomEvent('basket', { detail }));
+  const node = (name: string, values: Record<string, string | number>) => {
+    const made = document.createElementNS(NS, name);
+    for (const [key, value] of Object.entries(values)) made.setAttribute(key, String(value));
+    return made;
+  };
+  const picture = ({ things, blue, white }: Art) => {
+    const svg = node('svg', { viewBox: '0 0 300 400', 'aria-hidden': 'true', class: 'print' });
+    const layer = node('g', {}) as SVGGElement;
+    layer.style.color = white;
+    layer.append(...things.map(([thing, x, y, turn, size]) => node('use', { href: `#t-${thing}`, x: -110, y: -115, width: 220, height: 230, transform: `translate(${x} ${y}) rotate(${turn}) scale(${size})` })));
+    svg.append(node('rect', { width: 300, height: 400, fill: '#fbfaf4' }), node('use', { href: '#coat', width: 300, height: 400, fill: blue }), layer);
+    return svg;
+  };
+  const make = <K extends keyof HTMLElementTagNameMap>(name: K, values: Partial<HTMLElementTagNameMap[K]>) => Object.assign(document.createElement(name), values);
+  let after = '';
+  document.addEventListener('basketchange', (event) => {
+    const lines = (event as CustomEvent<Line[]>).detail;
+    list.replaceChildren(
+      ...lines.map((line) => {
+        const row = make('div', { className: 'line' });
+        const text = make('div', {});
+        text.append(make('h3', { textContent: line.name }), make('p', { textContent: `${line.size}, €${line.price}` }));
+        const tools = make('div', { className: 'line__do' });
+        const button = (sign: string, change: number, label: string) => {
+          const made = make('button', { type: 'button', textContent: sign });
+          made.setAttribute('aria-label', `${label}: ${line.name}`);
+          made.addEventListener('click', () => {
+            after = `${label}: ${line.name}`;
+            send({ set: { key: line.key, count: Math.min(20, line.count + change) } });
+          });
+          return made;
+        };
+        tools.append(button('−', -1, 'One less'), make('b', { textContent: String(line.count) }), button('+', 1, 'One more'));
+        row.append(picture(JSON.parse(line.art)), text, tools);
+        return row;
+      }),
+    );
+    if (after) ([...list.querySelectorAll('button')].find((button) => button.getAttribute('aria-label') === after) ?? list.querySelector('button') ?? place.querySelector<HTMLElement>('[data-empty] a'))!.focus();
+    after = '';
+    const prints = lines.reduce((sum, line) => sum + line.count * line.price, 0);
+    const free = prints >= Number(place.dataset.free);
+    place.querySelector<HTMLElement>('[data-empty]')!.hidden = lines.length > 0;
+    place.querySelector<HTMLElement>('[data-sum]')!.hidden = !lines.length;
+    say('prints', `€${prints}`);
+    say('posttext', free ? 'Postage' : `Postage, free from €${place.dataset.free}`);
+    say('postage', free ? 'free' : `€${place.dataset.post}`);
+    say('total', `€${prints + (free ? 0 : Number(place.dataset.post))}`);
+  });
+</script>

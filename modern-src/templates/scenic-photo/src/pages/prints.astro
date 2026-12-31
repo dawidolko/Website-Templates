@@ -1,0 +1,97 @@
+---
+/* The prints: the frames with your mark, a size for each, the sum, and a form. */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const frames = await Promise.all(site.frames.map(async (frame) => ({ id: frame.id, name: frame.name, alt: frame.alt, src: (await getImage({ src: files[`../assets/${frame.id}.jpg`]!.default, width: 460, format: 'avif', quality: 52 })).src })));
+---
+
+<Layout title={`Prints: ${site.name}`} description="Choose a size for the frames you marked and ask for prints." current="/prints.html">
+  <div class="wrap part order" style="padding-top:.5rem">
+    <section aria-labelledby="chosen">
+      <h1 id="chosen">Your prints</h1>
+      <p class="lead" data-empty>Nothing chosen yet. Take one from the roll below, or <a class="underline" href="/index.html">go back to the loupe</a>.</p>
+      <div class="lines" data-lines></div>
+      <p class="sum" role="status" data-sum></p>
+      <h2 style="font-size:2.2rem;margin:2.5rem 0 .8rem">Add one from the roll</h2>
+      <div class="add" data-add>{frames.map((frame) => <button type="button" data-id={frame.id} data-name={frame.name} aria-label={`Add ${frame.name}`}><img src={frame.src} alt="" width="460" height="307" loading="lazy" /></button>)}</div>
+    </section>
+    <div class="card">
+      <h2 style="margin-bottom:1.2rem">Ask Ona</h2>
+      <DemoForm button="Send the list" label="Ask for prints" done="The list is complete. On a real site Ona would write back with a date for the darkroom.">
+        <Field id="name" label="Name" autocomplete="name" required />
+        <Field id="email" label="Email" type="email" autocomplete="email" required />
+        <Field id="wall" label="Where will they hang?" hint="A north wall can take a darker print." />
+      </DemoForm>
+      <dl class="cv" style="margin-top:2rem">{site.sizes.map((size) => <div><dt>{size.cm}</dt><dd>€{size.price}, on cotton paper, signed</dd></div>)}</dl>
+    </div>
+  </div>
+  <script is:inline type="application/json" id="sizes" set:html={JSON.stringify(site.sizes)}></script>
+</Layout>
+
+<script>
+  interface Line { id: string; size: string }
+  const sizes = JSON.parse(document.querySelector('#sizes')!.textContent!) as { id: string; name: string; cm: string; price: number }[];
+  const shelf = new Map([...document.querySelectorAll<HTMLElement>('[data-add] button')].map((button) => [button.dataset.id!, button]));
+  const place = document.querySelector<HTMLElement>('[data-lines]')!;
+  const read = (): string[] => {
+    try {
+      return JSON.parse(sessionStorage.getItem('scenic-marks') ?? '[]');
+    } catch {
+      return [];
+    }
+  };
+  let lines: Line[] = read().filter((id) => shelf.has(id)).map((id) => ({ id, size: 'm' }));
+  const wish = new URLSearchParams(location.search).get('frame');
+  if (wish && shelf.has(wish) && !lines.some((line) => line.id === wish)) lines.push({ id: wish, size: 'm' });
+
+  const count = () => {
+    const sum = lines.reduce((total, line) => total + sizes.find((size) => size.id === line.size)!.price, 0);
+    document.querySelector('[data-sum]')!.textContent = lines.length ? `${lines.length} ${lines.length === 1 ? 'print' : 'prints'}, €${sum}` : '';
+    document.querySelector<HTMLElement>('[data-empty]')!.hidden = lines.length > 0;
+    try {
+      sessionStorage.setItem('scenic-marks', JSON.stringify(lines.map((line) => line.id)));
+    } catch {
+      /* Without storage the list lasts until the page is left. */
+    }
+  };
+  const draw = () => {
+    place.replaceChildren(
+      ...lines.map((line) => {
+        const button = shelf.get(line.id)!;
+        const name = button.dataset.name!;
+        const row = Object.assign(document.createElement('div'), { className: 'line' });
+        const image = Object.assign(new Image(), { src: button.querySelector('img')!.src, alt: '' });
+        const tools = Object.assign(document.createElement('p'), { className: 'line__do' });
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', `Size of ${name}`);
+        select.append(...sizes.map((size) => new Option(`${size.name}, ${size.cm}`, size.id, false, size.id === line.size)));
+        select.addEventListener('change', () => {
+          line.size = select.value;
+          count();
+        });
+        const away = Object.assign(document.createElement('button'), { type: 'button', textContent: `Leave out ${name}` });
+        away.addEventListener('click', () => {
+          lines = lines.filter((other) => other !== line);
+          draw();
+          (place.querySelector('button') ?? document.querySelector<HTMLElement>('[data-add] button'))!.focus();
+        });
+        tools.append(select, away);
+        row.append(image, Object.assign(document.createElement('h3'), { textContent: name }), tools);
+        return row;
+      }),
+    );
+    count();
+  };
+  document.querySelector('[data-add]')!.addEventListener('click', (event) => {
+    const id = (event.target as HTMLElement).closest<HTMLElement>('button')?.dataset.id;
+    if (!id || lines.some((line) => line.id === id)) return;
+    lines.push({ id, size: 'm' });
+    draw();
+  });
+  draw();
+</script>

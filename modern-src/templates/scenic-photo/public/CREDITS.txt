@@ -1,0 +1,105 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+thaw.jpg
+  Author: https://wordpress.org/photos/author/therssoftware/
+  Source: https://wordpress.org/photos/photo/7946b2652d/
+  Licence: CC0 1.0
+
+crater.jpg
+  Author: https://wordpress.org/photos/author/alopcha/
+  Source: https://wordpress.org/photos/photo/1966b0db5c/
+  Licence: CC0 1.0
+
+rime.jpg
+  Author: https://wordpress.org/photos/author/jeffersonch/
+  Source: https://wordpress.org/photos/photo/6306afb943/
+  Licence: CC0 1.0
+
+cloud.jpg
+  Author: https://wordpress.org/photos/author/dangrijal/
+  Source: https://wordpress.org/photos/photo/896afd212b/
+  Licence: CC0 1.0
+
+red.jpg
+  Author: https://wordpress.org/photos/author/jordanmupe/
+  Source: https://wordpress.org/photos/photo/7236afa21d/
+  Licence: CC0 1.0
+
+valley.jpg
+  Author: https://wordpress.org/photos/author/anunez2005/
+  Source: https://wordpress.org/photos/photo/2056af9eb8/
+  Licence: CC0 1.0
+
+wall.jpg
+  Author: https://wordpress.org/photos/author/jose3001/
+  Source: https://wordpress.org/photos/photo/6606ae7fca/
+  Licence: CC0 1.0
+
+tarn.jpg
+  Author: https://wordpress.org/photos/author/jose3001/
+  Source: https://wordpress.org/photos/photo/5366ae7fa4/
+  Licence: CC0 1.0
+
+pool.jpg
+  Author: https://wordpress.org/photos/author/matt/
+  Source: https://wordpress.org/photos/photo/5286a6db4f/
+  Licence: CC0 1.0
+
+still.jpg
+  Author: https://wordpress.org/photos/author/appealdahal/
+  Source: https://wordpress.org/photos/photo/7506a294ac/
+  Licence: CC0 1.0
+
+boats.jpg
+  Author: https://wordpress.org/photos/author/appealdahal/
+  Source: https://wordpress.org/photos/photo/2466a294a0/
+  Licence: CC0 1.0
+
+dog.jpg
+  Author: https://wordpress.org/photos/author/appealdahal/
+  Source: https://wordpress.org/photos/photo/3406a2910a/
+  Licence: CC0 1.0
+
+two.jpg
+  Author: https://wordpress.org/photos/author/appealdahal/
+  Source: https://wordpress.org/photos/photo/95269fc100/
+  Licence: CC0 1.0
+
+acid.jpg
+  Author: https://wordpress.org/photos/author/alyson1301/
+  Source: https://wordpress.org/photos/photo/57969e3bd0/
+  Licence: CC0 1.0
+
+blue.jpg
+  Author: https://wordpress.org/photos/author/kaifshaikh/
+  Source: https://wordpress.org/photos/photo/92667be9f8/
+  Licence: CC0 1.0
+
+folds.jpg
+  Author: https://wordpress.org/photos/author/shirishpoudel07/
+  Source: https://wordpress.org/photos/photo/1046a256c6/
+  Licence: CC0 1.0
+
+falls.jpg
+  Author: https://wordpress.org/photos/author/mbigul/
+  Source: https://wordpress.org/photos/photo/3096b1a387/
+  Licence: CC0 1.0
+
+sun.jpg
+  Author: https://wordpress.org/photos/author/masjidul60/
+  Source: https://wordpress.org/photos/photo/7576aee0e2/
+  Licence: CC0 1.0
+
+FONTS
+Covered By Your Grace, copyright 2010 Kimberly Geswein.
+Wix Madefor Text, copyright 2021 The Wix Madefor Text Project Authors.
+Spline Sans Mono, copyright 2022 The Spline Sans Mono Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+Ona Scenic, her stories and her prices are made up. The photos were not taken by her.

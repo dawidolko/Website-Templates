@@ -1,0 +1,49 @@
+---
+/*
+ * The basket in the header. It is the only script that writes to the basket: pages send the event
+ * "basket" with { add }, { set } or { clear } and get "basketchange" back with all lines.
+ */
+---
+
+<a class="basket" href="/basket.html" data-basket>Basket <b data-pieces>0</b></a>
+<p class="note" role="status" data-note></p>
+
+<script>
+  interface Line { key: string; name: string; size: string; price: number; count: number; art: string }
+  type Order = { add?: Line; set?: { key: string; count: number }; clear?: boolean };
+  const store = 'cool-basket';
+  const note = document.querySelector<HTMLElement>('[data-note]')!;
+  let lines: Line[] = [];
+  let hide = 0;
+  try {
+    lines = JSON.parse(localStorage.getItem(store) ?? '[]');
+  } catch {
+    /* Without storage the basket lasts until the page is left. */
+  }
+  const tell = () => {
+    const pieces = lines.reduce((sum, line) => sum + line.count, 0);
+    document.querySelector('[data-pieces]')!.textContent = String(pieces);
+    document.dispatchEvent(new CustomEvent('basketchange', { detail: lines }));
+  };
+  document.addEventListener('basket', (event) => {
+    const { add, set, clear } = (event as CustomEvent<Order>).detail;
+    if (add) {
+      const same = lines.find((line) => line.key === add.key);
+      if (same) same.count = Math.min(20, same.count + add.count);
+      else lines.push(add);
+      note.textContent = `${add.name} is in the basket`;
+      clearTimeout(hide);
+      hide = window.setTimeout(() => (note.textContent = ''), 3500);
+    }
+    if (set) lines = lines.map((line) => (line.key === set.key ? { ...line, count: set.count } : line)).filter((line) => line.count > 0);
+    if (clear) lines = [];
+    try {
+      localStorage.setItem(store, JSON.stringify(lines));
+    } catch {
+      /* See above. */
+    }
+    tell();
+  });
+  addEventListener('load', tell);
+  tell();
+</script>

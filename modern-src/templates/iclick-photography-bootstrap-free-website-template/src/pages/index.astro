@@ -1,0 +1,26 @@
+---
+/* The start page is the camera. */
+import Camera from '../components/Camera.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const day = (date: string) => new Date(`${date}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="wrap say">
+    <h1>Get it off automatic</h1>
+    <p class="lead">An evening school for people who own a good camera and use one button of it. Here is the rest. Turn a ring.</p>
+  </div>
+  <Camera />
+  <section style="background:var(--surface)">
+    <div class="wrap part two">
+      <div class="grid gap-5"><h2>Six Tuesdays, ten chairs</h2><p class="lead">We start on {day(site.evenings[0]!.date)}. One ring an evening, then all of them at once, then outside in the dark.</p><p class="flex flex-wrap gap-x-7 gap-y-2"><a class="btn" href="/join.html">Keep a chair</a><a class="link" href="/evenings.html">What happens each Tuesday</a></p></div>
+      <dl class="rows">
+        <div><dt>When</dt><dd>Tuesdays, {site.hours}</dd></div>
+        <div><dt>Where</dt><dd>{site.rooms}</dd></div>
+        <div><dt>Who</dt><dd>At most {site.seats} people</dd></div>
+        <div><dt>All six evenings</dt><dd>€{site.price}, prints included</dd></div>
+      </dl>
+    </div>
+  </section>
+</Layout>

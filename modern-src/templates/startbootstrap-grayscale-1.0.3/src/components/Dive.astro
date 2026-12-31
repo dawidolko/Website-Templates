@@ -1,0 +1,148 @@
+---
+/*
+ * The dive: nine stops, each with a picture as it looks at that depth and the same picture with
+ * light on it. The computer reads the depth from the scroll position and says which colours are gone.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { matrix, sink } from '../lib/water';
+import { site } from '../site.config';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const water = site.palettes.find((palette) => palette.id === site.palette)!;
+const stops = await Promise.all(site.stops.map(async (stop) => ({ ...stop, large: await getImage({ src: files[`../assets/${stop.id}.jpg`]!.default, width: stop.wide ? 1400 : 1000, format: 'avif', quality: 52 }) })));
+const chart = [['Red', '#e0162b'], ['Orange', '#ff7a14'], ['Yellow', '#ffd400'], ['Green', '#35a03a'], ['Blue', '#1f57d6']] as const;
+---
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">{stops.map((stop) => <filter id={`at-${stop.depth}`} color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values={matrix(water.loss, stop.depth)} data-depth={stop.depth} /></filter>)}</svg>
+<script is:inline type="application/json" id="waters" set:html={JSON.stringify(site.palettes.map(({ id, loss, place }) => ({ id, loss, place })))}></script>
+
+<div id="dive">
+  {stops.map((stop, i) => (
+    <section class:list={['stop', { 'stop--deep': i > 3, 'stop--wide': stop.wide }]} style={`--a:var(--w${i});--b:var(--w${i + 1})`} aria-labelledby={`t-${stop.id}`} data-stop={stop.depth}>
+      <div class="wrap stop__in">
+        <div class="shot">
+          <div class="shot__pic" data-pic style={`aspect-ratio:${stop.large.attributes.width}/${stop.large.attributes.height}`}>
+            <img src={stop.large.src} alt={stop.alt} width={stop.large.attributes.width} height={stop.large.attributes.height} loading={i ? 'lazy' : 'eager'} style={`filter:url(#at-${stop.depth})`} />
+            <img class="shot__true" src={stop.large.src} alt="" width={stop.large.attributes.width} height={stop.large.attributes.height} loading={i ? 'lazy' : 'eager'} />
+          </div>
+        </div>
+        <div class="stop__text"><p class="stop__depth">{stop.depth} {stop.depth === 1 ? 'metre' : 'metres'}</p><h2 id={`t-${stop.id}`}>{stop.title}</h2><p class="lead">{stop.text}</p><button type="button" class="shot__do" aria-pressed="false" data-flash>Flash<span class="sr-only"> at {stop.depth} metres</span></button></div>
+      </div>
+    </section>
+  ))}
+</div>
+
+<aside class="comp" aria-label="Dive computer" data-comp>
+  <p class="comp__m"><span data-m>0</span><small>m</small></p>
+  <p class="comp__bar"><span data-bar>1.0 bar</span><span data-clock>0 min</span></p>
+  <ul aria-hidden="true">{chart.map(([name, value]) => <li style={`background:${sink(value, water.loss, 0)}`} data-chart={value} data-name={name}></li>)}</ul>
+  <p class="comp__gone" data-gone>All colours on board</p>
+</aside>
+
+<section class="yours" id="yours" aria-labelledby="yours-title">
+  <div class="wrap yours__in">
+    <h2 id="yours-title">Take a colour down</h2>
+    <p class="lead">Your new fins, your lipstick, the sofa. Choose a colour and see how far it comes along in <span data-place>{water.place}</span>.</p>
+    <div class="pick">{site.presets.map((preset, i) => <button type="button" aria-pressed={i ? 'false' : 'true'} data-preset={preset.value}><i style={`background:${preset.value}`}></i>{preset.name}</button>)}<label>Your own<input type="color" value={site.presets[0]!.value} data-own /></label></div>
+    <ol class="strip" data-strip>{site.marks.map((mark) => <li data-mark={mark}><i style={`background:${sink(site.presets[0]!.value, water.loss, mark)}`}></i><span>{mark} m</span></li>)}</ol>
+    <p class="verdict" role="status" data-verdict></p>
+  </div>
+</section>
+
+<script>
+  import { apart, lost, matrix, sink, type Loss } from '../lib/water';
+
+  const root = document.documentElement;
+  const waters = JSON.parse(document.querySelector('#waters')!.textContent!) as { id: string; loss: Loss; place: string }[];
+  const stops = [...document.querySelectorAll<HTMLElement>('[data-stop]')];
+  const say = (name: string, text: string) => {
+    const place = document.querySelector(`[data-${name}]`)!;
+    if (place.textContent !== text) place.textContent = text;
+  };
+  let water = waters[0]!;
+  let color = document.querySelector<HTMLInputElement>('[data-own]')!.value;
+
+  /* Depth: known at the middle of every stop, a straight line in between. */
+  const depth = () => {
+    const eye = innerHeight * 0.5;
+    const first = stops[0]!.getBoundingClientRect().top;
+    if (first > eye) return 0;
+    const points = [{ at: first, m: 0 }, ...stops.map((stop) => ({ at: stop.getBoundingClientRect().top + stop.offsetHeight / 2, m: Number(stop.dataset.stop) }))];
+    const last = stops.at(-1)!.getBoundingClientRect().bottom;
+    points.push({ at: last, m: 40 });
+    for (let i = 1; i < points.length; i += 1) {
+      const [a, b] = [points[i - 1]!, points[i]!];
+      if (b.at > eye) return a.m + ((b.m - a.m) * (eye - a.at)) / (b.at - a.at);
+    }
+    return 40;
+  };
+  let shown = -1;
+  const read = () => {
+    const m = Math.round(depth() * 2) / 2;
+    if (m === shown) return;
+    shown = m;
+    say('m', m < 10 && m % 1 ? m.toFixed(1) : String(Math.round(m)));
+    say('bar', `${(1 + m / 10).toFixed(1)} bar`);
+    say('clock', `${Math.round(m * 0.6)} min`);
+    const gone: string[] = [];
+    for (const field of document.querySelectorAll<HTMLElement>('[data-chart]')) {
+      field.style.background = sink(field.dataset.chart!, water.loss, m);
+      if (lost(field.dataset.chart!, water.loss, m) > 0.42) gone.push(field.dataset.name!);
+    }
+    say('gone', !m ? 'All colours on board' : !gone.length ? 'All colours still here' : gone.length === 5 ? 'Gone: every one of them' : `Gone: ${gone.join(', ').toLowerCase()}`);
+  };
+  let waiting = false;
+  const later = () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => {
+      waiting = false;
+      read();
+    });
+  };
+  addEventListener('scroll', later, { passive: true });
+  addEventListener('resize', later);
+
+  const mix = () => {
+    for (const mark of document.querySelectorAll<HTMLElement>('[data-mark]')) mark.querySelector('i')!.style.background = sink(color, water.loss, Number(mark.dataset.mark));
+    for (const button of document.querySelectorAll<HTMLElement>('[data-preset]')) button.setAttribute('aria-pressed', String(button.dataset.preset === color));
+    let grey = 0;
+    while (grey <= 40 && apart(color, water.loss, grey) >= 40) grey += 1;
+    say('verdict', grey > 40 ? 'It comes all the way down with you.' : grey === 0 ? 'That is a grey already. It has nothing to lose.' : `From about ${grey} ${grey === 1 ? 'metre' : 'metres'} on, nobody could tell it from grey.`);
+  };
+  const fill = () => {
+    water = waters.find((item) => item.id === root.dataset.palette) ?? waters[0]!;
+    for (const part of document.querySelectorAll<SVGElement>('feColorMatrix[data-depth]')) part.setAttribute('values', matrix(water.loss, Number(part.dataset.depth)));
+    say('place', water.place);
+    shown = -1;
+    read();
+    mix();
+  };
+  document.addEventListener('lookchange', fill);
+  document.querySelector('.pick')!.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-preset]');
+    if (!button) return;
+    color = button.dataset.preset!;
+    document.querySelector<HTMLInputElement>('[data-own]')!.value = color;
+    mix();
+  });
+  document.querySelector('[data-own]')!.addEventListener('input', (event) => {
+    color = (event.target as HTMLInputElement).value;
+    mix();
+  });
+
+  /* The torch follows the pointer, the flash lights everything until you press it again. */
+  for (const stop of stops) {
+    const pic = stop.querySelector<HTMLElement>('[data-pic]')!;
+    const button = stop.querySelector<HTMLElement>('[data-flash]')!;
+    pic.addEventListener('pointermove', (event) => {
+      const box = pic.getBoundingClientRect();
+      pic.style.setProperty('--x', `${event.clientX - box.left}px`);
+      pic.style.setProperty('--y', `${event.clientY - box.top}px`);
+      pic.classList.add('is-lit');
+    });
+    pic.addEventListener('pointerleave', () => pic.classList.remove('is-lit'));
+    button.addEventListener('click', () => button.setAttribute('aria-pressed', String(pic.classList.toggle('is-flash'))));
+  }
+  fill();
+</script>

@@ -1,0 +1,189 @@
+---
+/*
+ * The contact sheet: eighteen frames, her red marks, a loupe that follows the pointer, a large view
+ * and your own blue marks. The marks stay on the device and lead to the page with the prints.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { cross, ring } from '../lib/pen';
+import { site } from '../site.config';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const frames = await Promise.all(
+  site.frames.map(async (frame) => {
+    const src = files[`../assets/${frame.id}.jpg`]!.default;
+    return { ...frame, small: (await getImage({ src, width: 460, format: 'avif', quality: 52 })).src, large: (await getImage({ src, width: 1400, format: 'avif', quality: 52 })).src };
+  }),
+);
+---
+
+<div class="wrap" data-sheet>
+  <fieldset class="sieve">
+    <legend class="sr-only">Show</legend>
+    <label><input type="radio" name="show" value="all" checked /> The whole roll</label>
+    <label><input type="radio" name="show" value="yes" /> What Ona kept</label>
+    <label><input type="radio" name="show" value="no" /> What she threw out</label>
+    <label><input type="radio" name="show" value="yours" /> Your marks</label>
+    <p role="status" data-count>18 frames</p>
+  </fieldset>
+  <div class="lie">
+    <ul class="sheet" data-frames>
+      {frames.map((frame, i) => (
+        <li class="frame" data-frame={frame.id} data-mark={frame.mark ?? ''} data-name={frame.name} data-text={frame.text}>
+          <span class="frame__edge frame__edge--top" aria-hidden="true"><span>{i % 3 === 0 ? `${site.roll.toUpperCase()} · SAMPLE FILM 200` : ''}</span></span>
+          <button type="button" tabindex={i ? -1 : 0} aria-label={`Frame ${i + 1}, ${frame.name}${frame.mark ? `, ${frame.mark === 'yes' ? 'kept' : 'thrown out'}` : ''}`}>
+            <img src={frame.small} data-src={frame.large} alt={frame.alt} width="460" height="307" loading={i > 11 ? 'lazy' : 'eager'} />
+          </button>
+          {frame.mark && <svg class="pen" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d={frame.mark === 'yes' ? ring(i) : cross(i)} /></svg>}
+          {frame.note && <span class="frame__note">{frame.note}</span>}
+          <svg class="pen pen--yours" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true" data-yours hidden><path vector-effect="non-scaling-stroke" d={ring(i + 1)} /></svg>
+          <span class="frame__edge" aria-hidden="true"><span>▸ {i + 1}</span><span>▹ {i + 1}A</span></span>
+        </li>
+      ))}
+    </ul>
+    <div class="loupe" data-loupe hidden></div>
+  </div>
+</div>
+
+<div class="pack" data-pack hidden><p class="wrap"><span role="status" data-packed></span><a href="/prints.html">Print them</a></p></div>
+
+<dialog class="big" data-big aria-labelledby="big-name">
+  <div class="big__bar"><p data-no></p><button type="button" data-close>Back to the sheet</button></div>
+  <img alt="" data-picture />
+  <div class="big__text"><h2 id="big-name" data-title></h2><p data-story></p><p class="big__do"><button type="button" data-step="-1" aria-label="Frame before">←</button><button type="button" data-step="1" aria-label="Next frame">→</button><button type="button" aria-pressed="false" data-pick>Mark it</button></p></div>
+</dialog>
+
+<script>
+  const sheet = document.querySelector<HTMLElement>('[data-sheet]')!;
+  const list = sheet.querySelector<HTMLElement>('[data-frames]')!;
+  const frames = [...list.children] as HTMLElement[];
+  const buttons = frames.map((frame) => frame.querySelector('button')!);
+  const loupe = sheet.querySelector<HTMLElement>('[data-loupe]')!;
+  const big = document.querySelector<HTMLDialogElement>('[data-big]')!;
+  const one = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const key = 'scenic-marks';
+  let marks: string[] = [];
+  try {
+    marks = JSON.parse(sessionStorage.getItem(key) ?? '[]');
+  } catch {
+    /* Without storage the marks last until the page is left. */
+  }
+  let open = 0;
+
+  const sieve = () => {
+    const show = sheet.querySelector<HTMLInputElement>('[name=show]:checked')!.value;
+    let count = 0;
+    for (const frame of frames) {
+      const inside = show === 'all' || (show === 'yours' ? marks.includes(frame.dataset.frame!) : frame.dataset.mark === show);
+      frame.classList.toggle('is-out', !inside);
+      if (inside) count += 1;
+    }
+    one('[data-count]').textContent = show === 'yours' && !count ? 'Open a frame and mark it' : `${count} ${count === 1 ? 'frame' : 'frames'}`;
+  };
+  const showMarks = () => {
+    for (const frame of frames) frame.querySelector('[data-yours]')!.toggleAttribute('hidden', !marks.includes(frame.dataset.frame!));
+    one('[data-pack]').hidden = !marks.length;
+    one('[data-packed]').textContent = `${marks.length} ${marks.length === 1 ? 'frame' : 'frames'} with your mark`;
+    try {
+      sessionStorage.setItem(key, JSON.stringify(marks));
+    } catch {
+      /* See above. */
+    }
+    sieve();
+  };
+
+  /* The loupe: the large file of the frame under the pointer, three times the size of the frame. */
+  const look = (frame: HTMLElement, x: number, y: number) => {
+    const image = frame.querySelector('img')!;
+    const box = image.getBoundingClientRect();
+    const home = list.getBoundingClientRect();
+    const zoom = 2.6;
+    loupe.hidden = false;
+    const size = loupe.clientWidth;
+    loupe.style.left = `${x - home.left}px`;
+    loupe.style.top = `${y - home.top}px`;
+    const ratio = Number(image.dataset.ratio) || 1.5;
+    const [w, h] = ratio > 1.5 ? [box.height * ratio, box.height] : [box.width, box.width / ratio];
+    loupe.style.backgroundImage = `url("${image.dataset.src}"), url("${image.src}")`;
+    loupe.style.backgroundSize = `${w * zoom}px ${h * zoom}px`;
+    loupe.style.backgroundPosition = `${size / 2 - (x - box.left + (w - box.width) / 2) * zoom}px ${size / 2 - (y - box.top + (h - box.height) / 2) * zoom}px`;
+  };
+  for (const image of list.querySelectorAll('img')) {
+    const measure = () => (image.dataset.ratio = String(image.naturalWidth / image.naturalHeight));
+    if (image.complete) measure();
+    else image.addEventListener('load', measure);
+  }
+  list.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const frame = (event.target as HTMLElement).closest<HTMLElement>('.frame');
+    const box = frame?.querySelector('img')!.getBoundingClientRect();
+    if (frame && box && event.clientY > box.top && event.clientY < box.bottom) look(frame, event.clientX, event.clientY);
+    else loupe.hidden = true;
+  });
+  list.addEventListener('pointerleave', () => (loupe.hidden = true));
+
+  const go = (index: number) => {
+    const at = Math.max(0, Math.min(frames.length - 1, index));
+    buttons.forEach((button, i) => (button.tabIndex = i === at ? 0 : -1));
+    buttons[at]!.focus();
+    const box = buttons[at]!.getBoundingClientRect();
+    look(frames[at]!, box.left + box.width / 2, box.top + box.height / 2);
+  };
+  list.addEventListener('keydown', (event) => {
+    const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    const row = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: row, ArrowUp: -row }[event.key];
+    if (at < 0 || (!step && !['Home', 'End'].includes(event.key))) return;
+    event.preventDefault();
+    go(event.key === 'Home' ? 0 : event.key === 'End' ? frames.length - 1 : at + step! < 0 || at + step! >= frames.length ? at : at + step!);
+  });
+  list.addEventListener('focusout', () => (loupe.hidden = true));
+
+  const view = (index: number) => {
+    open = (index + frames.length) % frames.length;
+    const frame = frames[open]!;
+    const image = frame.querySelector('img')!;
+    const picture = one<HTMLImageElement>('[data-picture]');
+    picture.src = image.dataset.src!;
+    picture.alt = image.alt;
+    one('[data-no]').textContent = `${open + 1} of ${frames.length}`;
+    one('[data-title]').textContent = frame.dataset.name!;
+    one('[data-story]').textContent = frame.dataset.text!;
+    pick();
+  };
+  const pick = () => {
+    const button = one('[data-pick]');
+    const on = marks.includes(frames[open]!.dataset.frame!);
+    button.setAttribute('aria-pressed', String(on));
+    button.textContent = on ? 'Marked' : 'Mark it';
+  };
+  list.addEventListener('click', (event) => {
+    const frame = (event.target as HTMLElement).closest<HTMLElement>('.frame');
+    if (!frame) return;
+    loupe.hidden = true;
+    view(frames.indexOf(frame));
+    big.showModal();
+  });
+  big.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest('button');
+    if (!button) return;
+    if (button.dataset.step) view(open + Number(button.dataset.step));
+    else if ('close' in button.dataset) big.close();
+    else {
+      const id = frames[open]!.dataset.frame!;
+      marks = marks.includes(id) ? marks.filter((mark) => mark !== id) : [...marks, id];
+      pick();
+      showMarks();
+    }
+  });
+  big.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') view(open + 1);
+    if (event.key === 'ArrowLeft') view(open - 1);
+  });
+  big.addEventListener('close', () => {
+    buttons.forEach((button, i) => (button.tabIndex = i === open ? 0 : -1));
+    buttons[open]!.focus();
+  });
+  sheet.addEventListener('change', sieve);
+  showMarks();
+</script>

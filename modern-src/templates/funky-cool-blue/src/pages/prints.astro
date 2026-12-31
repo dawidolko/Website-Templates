@@ -1,0 +1,39 @@
+---
+/* The ready prints on the line: choose a kind, a size, and put one in the basket. */
+import Print from '../components/Print.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Ready prints: ${site.name}`} description="Eight sun prints that are dry and ready to go, each made only a few times." current="/prints.html">
+  <div class="line-clip"><div class="wrap" style="padding-block:1rem clamp(3rem,7vw,6rem)">
+    <div class="grid gap-6" style="margin-bottom:clamp(2rem,4vw,3.5rem)"><h1>On the line</h1><p class="lead">Ferns do not hold still twice, so there are only a few of each. When one is gone, it is gone.</p>
+      <fieldset class="chips" data-kinds><legend class="sr-only">Show</legend>{['Everything', ...site.kinds].map((kind, i) => <label><input type="radio" name="kind" value={i ? kind : ''} checked={!i} /><span>{kind}</span></label>)}</fieldset><p class="sr-only" role="status" data-count></p></div>
+    <ul class="hang">{site.prints.map((print, i) => (
+      <li data-kind={print.kind} style={`--tilt:${[-1.4, 0.9, -0.5, 1.7, 0.6, -1.8, 1.2, -0.8][i]}deg`}>
+        <i class="peg" aria-hidden="true"></i><i class="peg" aria-hidden="true"></i>
+        <Print {...print} label={`Print: ${print.name}`} />
+        <h2>{print.name}</h2><p>{print.text}</p><p class="font-semibold">{print.left ? `${print.left} left` : 'All gone'}</p>
+        {print.left > 0 && <div class="hang__do card" style="padding:0;background:none"><select aria-label={`Size of ${print.name}`}>{site.sizes.map((size) => <option value={size.id} data-price={size.price} selected={size.id === 'm'}>{size.name}, €{size.price}</option>)}</select><button type="button" class="btn" data-take={print.id} data-name={print.name} data-art={JSON.stringify({ things: print.things, blue: print.blue, white: print.white })}>Take {print.name}</button></div>}
+      </li>
+    ))}</ul>
+  </div></div>
+</Layout>
+
+<script>
+  document.querySelector('[data-kinds]')!.addEventListener('change', (event) => {
+    const kind = (event.target as HTMLInputElement).value;
+    let count = 0;
+    for (const item of document.querySelectorAll<HTMLElement>('[data-kind]')) {
+      item.hidden = Boolean(kind) && item.dataset.kind !== kind;
+      if (!item.hidden) count += 1;
+    }
+    document.querySelector('[data-count]')!.textContent = `${count} prints`;
+  });
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-take]');
+    if (!button) return;
+    const size = button.parentElement!.querySelector('select')!.selectedOptions[0]!;
+    document.dispatchEvent(new CustomEvent('basket', { detail: { add: { key: `${button.dataset.take}-${size.value}`, name: button.dataset.name, size: size.textContent!.split(', €')[0], price: Number(size.dataset.price), count: 1, art: button.dataset.art } } }));
+  });
+</script>
