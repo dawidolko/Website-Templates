@@ -1,0 +1,38 @@
+/* Click School: turn the rings, take pictures, tick the homework, read a picture, keep a chair. */
+export const alone = true;
+export const walk = async ({ open, is, shot }) => {
+  const page = await open('index.html');
+  const says = (name) => page.locator(`[data-says="${name}"]`).textContent();
+  await is('the camera starts nearly right', async () => /right|1 stop/.test(await says('light')));
+  await page.getByLabel('Shutter').fill('1');
+  await page.getByLabel('Aperture').fill('0');
+  await is('a short shutter freezes the pinwheel', async () => (await says('wheel')) === 'pinwheel frozen');
+  await page.getByRole('button', { name: 'Click', exact: true }).click();
+  await is('two pieces of homework in one picture', async () => (await page.locator('[data-task].is-done').count()) === 2);
+  await page.waitForTimeout(200);
+  await shot(page, 'open');
+  const ring = page.locator('[data-ring=shutter] .lens__body');
+  const box = await ring.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + 30);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 500, box.y + 30, { steps: 8 });
+  await page.mouse.up();
+  await is('the ring turns by hand', async () => Number(await page.getByLabel('Shutter').inputValue()) >= 7);
+  await page.getByLabel('Shutter').fill('10');
+  await page.getByLabel('Aperture').fill('7');
+  await page.getByLabel('ISO').fill('0');
+  await page.getByLabel('On a tripod').check();
+  await page.getByRole('button', { name: 'Click', exact: true }).click();
+  await is('the slow picture ticks the rest', async () => (await page.locator('[data-task].is-done').count()) === 4 && (await page.locator('[data-film] li').count()) === 2);
+  await page.waitForTimeout(900);
+  await shot(page, 'slow');
+  const read = await open('read.html');
+  await read.getByRole('button', { name: 'Long' }).first().click();
+  await is('the answer explains itself', async () => (await read.locator('[data-why]').first().textContent()).startsWith('Yes.') && (await read.locator('[data-score]').textContent()).startsWith('1 right out of 1'));
+  const nights = await open('evenings.html');
+  await nights.getByRole('radio', { name: 'ISO' }).check({ force: true });
+  await is('one evening for ISO', async () => (await nights.locator('[data-topic]:visible').count()) === 1);
+  await nights.getByRole('link', { name: 'Come to The help' }).click();
+  await nights.waitForLoadState();
+  await is('the form knows the evening', async () => (await nights.locator('#which').inputValue()).includes('The help'));
+};

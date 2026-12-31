@@ -1,0 +1,38 @@
+/* Funky Cool Blue: lay things, move them, print, buy, count, order. */
+export const alone = true;
+export const walk = async ({ open, is, shot }) => {
+  const page = await open('index.html');
+  await page.getByRole('button', { name: 'Feather' }).first().click();
+  await is('a feather more on the paper', async () => (await page.locator('[data-item]').count()) === 4);
+  const last = page.locator('[data-item]').last();
+  const before = await last.getAttribute('transform');
+  const box = await last.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 - 40, { steps: 5 });
+  await page.mouse.up();
+  await is('it moves by hand', async () => (await last.getAttribute('transform')) !== before);
+  const byHand = await last.getAttribute('transform');
+  await last.focus();
+  await page.keyboard.press('ArrowLeft');
+  await page.getByRole('button', { name: 'Turn right' }).click();
+  await is('it moves by key and turns', async () => (await last.getAttribute('transform')) !== byHand);
+  await shot(page, 'laid');
+  await is('nothing to buy before the sun', async () => page.getByRole('button', { name: 'Into the basket' }).isDisabled());
+  await page.getByRole('button', { name: 'Put it in the sun' }).click();
+  await page.waitForTimeout(1300);
+  await shot(page, 'print');
+  await page.getByRole('button', { name: 'Into the basket' }).click();
+  await is('one piece in the basket', async () => (await page.locator('[data-pieces]').textContent()) === '1');
+  const prints = await open('prints.html');
+  await prints.getByRole('radio', { name: 'Plants' }).check({ force: true });
+  await is('three prints with plants', async () => (await prints.locator('[data-kind]:visible').count()) === 3);
+  await prints.getByLabel('Size of Three wishes').selectOption('l');
+  await prints.getByRole('button', { name: 'Take Three wishes' }).click();
+  await prints.getByRole('link', { name: /^Basket/ }).click();
+  await prints.waitForLoadState();
+  await is('the basket adds up', async () => ['€88', '€64', '€82'].includes(await prints.locator('[data-total]').textContent()));
+  await prints.getByRole('button', { name: 'One more: Three wishes' }).click();
+  await is('postage is free from 80 euros', async () => (await prints.locator('[data-postage]').textContent()) === 'free');
+  await shot(prints, 'basket');
+};

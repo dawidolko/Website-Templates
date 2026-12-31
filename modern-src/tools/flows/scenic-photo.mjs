@@ -1,0 +1,32 @@
+/* Ona Scenic: loupe, keyboard, marks and prints. */
+export const alone = true;
+export const walk = async ({ open, is, shot }) => {
+  const page = await open('index.html');
+  const frames = page.locator('[data-frames] button');
+  const box = await frames.nth(2).boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await is('the loupe follows the pointer', async () => page.locator('[data-loupe]').isVisible());
+  await page.waitForTimeout(500);
+  await shot(page, 'loupe');
+  await page.getByLabel('What Ona kept').check();
+  await is('seven frames were kept', async () => (await page.locator('[data-count]').textContent()) === '7 frames' && (await page.locator('.is-out').count()) === 11);
+  await page.getByLabel('The whole roll').check();
+  await frames.first().focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  await is('arrow keys walk over the sheet', async () => (await page.evaluate(() => document.activeElement.getAttribute('aria-label'))).startsWith('Frame 8,'));
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowRight');
+  await is('the large view goes on', async () => (await page.locator('[data-title]').textContent()) === 'Tarn');
+  await page.waitForTimeout(400);
+  await is('the large picture has arrived', async () => page.locator('[data-picture]').evaluate((image) => image.complete && image.naturalWidth > 1000));
+  await shot(page, 'large');
+  await page.getByRole('button', { name: 'Mark it' }).click();
+  await page.keyboard.press('Escape');
+  await is('the mark is on the sheet and the focus is back', async () => (await page.locator('[data-frame=tarn] [data-yours]').isVisible()) && (await page.evaluate(() => document.activeElement.getAttribute('aria-label'))).startsWith('Frame 9,'));
+  await page.getByRole('link', { name: 'Print them' }).click();
+  await page.waitForLoadState();
+  await page.getByRole('button', { name: 'Add Pool' }).click();
+  await page.getByLabel('Size of Pool').selectOption('l');
+  await is('the prints are added up', async () => (await page.locator('[data-sum]').textContent()) === '2 prints, €400');
+};
