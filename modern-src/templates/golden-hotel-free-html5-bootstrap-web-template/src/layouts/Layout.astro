@@ -1,0 +1,74 @@
+---
+/* The frame of every page: head, saved colours, header, a full sheet menu on the phone, footer. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap top__row">
+      <a class="top__name" href="/index.html">{site.name}</a>
+      <nav class="top__nav" aria-label="Main">
+        {site.nav.map((item) => <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>)}
+      </nav>
+      <LookSwitch />
+      <a class="btn" href="/book.html" aria-current={current === '/book.html' ? 'page' : undefined}>Book a room</a>
+      <button type="button" class="top__menu" popovertarget="sheet">Menu</button>
+    </header>
+    <div id="sheet" popover class="sheet">
+      <div class="flex items-center justify-between">
+        <p class="top__name">{site.name}</p>
+        <button type="button" class="min-h-11 px-4 font-semibold shadow-[inset_0_0_0_1.5px_currentColor]" popovertarget="sheet" popovertargetaction="hide">Close</button>
+      </div>
+      <nav class="mt-10" aria-label="Main, on small screens">
+        {[{ href: '/index.html', label: 'Home' }, ...site.nav, { href: '/book.html', label: 'Book a room' }].map((item) => <a href={item.href} data-close-sheet>{item.label}</a>)}
+      </nav>
+    </div>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="mt-28">
+      <div class="stripes" aria-hidden="true"></div>
+      <div class="wrap grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div>
+          <p class="top__name !text-3xl">{site.name}</p>
+          <p class="mt-3 max-w-sm text-muted">Sample content. The house, its rooms and its prices are made up for this template.</p>
+        </div>
+        <address class="not-italic">
+          {site.address.map((line) => <span class="block">{line}</span>)}
+          <a class="link mt-2 inline-block" href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <ul class="grid content-start gap-2">
+          <li><a class="link" href="/rooms.html#prices">Prices by season</a></li>
+          <li><a class="link" href="/CREDITS.txt">Picture credits</a></li>
+          <li><a class="link" href={site.credit.href}>{site.credit.text}</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const sheet = document.getElementById('sheet');
+  sheet?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('[data-close-sheet]')) sheet.hidePopover();
+  });
+</script>

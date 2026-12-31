@@ -1,0 +1,96 @@
+---
+/* All rooms with filters, a table that compares them and the prices by season. */
+import Shot from '../components/Shot.astro';
+import SunBar from '../components/SunBar.astro';
+import Layout from '../layouts/Layout.astro';
+import { photo } from '../lib/photos';
+import { site } from '../site.config';
+
+const money = (value: number) => `${site.currency}${Math.round(value)}`;
+---
+
+<Layout title={`Rooms: ${site.name}`} description="Four kinds of room with their size, beds, hours of sun and prices by season." current="/rooms.html">
+  <div class="wrap pt-6">
+    <h1>Rooms</h1>
+    <form class="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4" aria-label="Filter the rooms" data-filter>
+      <div class="field w-44">
+        <label for="guests">Guests</label>
+        <span class="field__select"><select id="guests" name="guests"><option value="1">1 or 2</option><option value="3">3</option><option value="4">4</option></select></span>
+      </div>
+      <label class="tick"><input type="checkbox" name="step" /> Step-free</label>
+      <label class="tick"><input type="checkbox" name="bath" /> With a bath</label>
+      <p class="min-h-6 pb-3 text-muted" role="status" data-count>4 kinds of room</p>
+    </form>
+  </div>
+
+  <ul class="wrap mt-10 grid gap-20" data-rooms>
+    {
+      site.rooms.map((room, index) => (
+        <li class="grid items-center gap-8 lg:grid-cols-12 lg:gap-14" data-sleeps={room.sleeps} data-step={String(room.stepFree)} data-bath={String(room.bath)}>
+          <div class:list={['photo h-72 lg:col-span-7 lg:h-[30rem]', index % 2 && 'lg:order-2']}>
+            <Shot src={photo(room.photo)} alt={`${room.name}: ${room.beds.toLowerCase()}`} sizes="(min-width: 64rem) 58vw, 92vw" eager={index === 0} />
+          </div>
+          <div class="lg:col-span-5">
+            <h2>{room.name}</h2>
+            <p class="mt-4 text-lg">{room.text}</p>
+            <p class="mt-4 text-muted">{room.beds}. {room.size} m². {room.stepFree ? 'Step-free from the street.' : 'Up one flight of stairs from the lift.'}</p>
+            <div class="mt-6 max-w-sm"><SunBar sun={room.sun} /></div>
+            <p class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a class="btn" href={`/rooms/${room.id}.html`}>See the {room.name.toLowerCase()}</a>
+              <span>from <strong class="tabular-nums">{money(room.price * 0.75)}</strong> a night</span>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="wrap" data-empty hidden>
+    <p class="mt-6 max-w-lg font-sign text-3xl leading-tight">No single room fits that. Two garden rooms next to each other share a door.</p>
+    <button type="button" class="btn mt-6" data-reset>Clear the filters</button>
+  </div>
+
+  <section class="wrap mt-28" id="prices">
+    <h2>Prices by season</h2>
+    <p class="mt-4 max-w-xl text-lg text-muted">For one night, breakfast and pool included. The rooms cost the same at the weekend.</p>
+    <div class="scroller mt-8" tabindex="0" role="region" aria-label="Prices by season, scrolls sideways">
+      <table class="prices min-w-[40rem]">
+        <thead>
+          <tr><th scope="col">Room</th>{site.seasonNames.map((season) => <th scope="col">{season.name}<span class="block font-sans text-sm text-muted">{season.months}</span></th>)}</tr>
+        </thead>
+        <tbody>
+          {site.rooms.map((room) => (
+            <tr>
+              <th scope="row" class="font-semibold">{room.name}<span class="block font-normal text-muted">sleeps {room.sleeps}</span></th>
+              {site.seasonNames.map((season) => <td class="font-sign text-2xl tabular-nums">{money(room.price * season.factor)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filter]');
+  if (form) {
+    const rooms = [...document.querySelectorAll<HTMLElement>('[data-rooms] > li')];
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const apply = () => {
+      const values = new FormData(form);
+      let shown = 0;
+      for (const room of rooms) {
+        const fits = Number(room.dataset.sleeps) >= Number(values.get('guests')) && (!values.has('step') || room.dataset.step === 'true') && (!values.has('bath') || room.dataset.bath === 'true');
+        room.hidden = !fits;
+        if (fits) shown += 1;
+      }
+      empty.hidden = shown > 0;
+      form.querySelector('[data-count]')!.textContent = shown === 1 ? '1 kind of room' : `${shown} kinds of room`;
+    };
+    form.addEventListener('change', apply);
+    document.querySelector('[data-reset]')?.addEventListener('click', () => {
+      form.reset();
+      apply();
+      form.querySelector('select')?.focus();
+    });
+  }
+</script>

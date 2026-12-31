@@ -1,0 +1,69 @@
+---
+/* The house: pictures on a strip, the restaurant, rooms for parties, the way here and a message form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import { photo } from '../lib/photos';
+import { site } from '../site.config';
+
+const strip = [
+  ['terrace', 'The terrace at eleven, before lunch'],
+  ['pool', 'Eighteen metres of pool'],
+  ['stairs', 'The back stairs, past the rubber plant'],
+  ['loungers', 'Two loungers, one umbrella'],
+  ['umbrella', 'Shade by the sea'],
+];
+---
+
+<Layout title={`The house: ${site.name}`} description="The terrace, the pool, the restaurant, the hall for long tables and how to find us." current="/house.html">
+  <div class="wrap grid items-end gap-x-16 gap-y-5 pt-6 lg:grid-cols-[1.4fr_1fr]">
+    <h1>The house</h1>
+    <p class="max-w-md text-lg lg:pb-2">Built as a boarding house for sailors, painted again every spring. The stairs creak on the third step, and we like it that way.</p>
+  </div>
+  <ul class="strip mt-10" tabindex="0" aria-label="Pictures of the house, scroll sideways">
+    {strip.map(([name, text], index) => <li><figure><Shot src={photo(name)} alt="" sizes="(min-width: 64rem) 45vw, 86vw" eager={index < 2} /><figcaption class="mt-2 text-muted">{text}</figcaption></figure></li>)}
+  </ul>
+
+  <section class="wrap mt-24 grid gap-12 lg:grid-cols-2 lg:gap-20">
+    <div class="grid content-start gap-5">
+      <div class="photo h-72 lg:h-96"><Shot src={photo('table')} alt="Yellow and white flowers in a glass vase between wine glasses" /></div>
+      <div class="photo ml-auto h-52 w-2/3"><Shot src={photo('breakfast')} alt="Small toasts with quail eggs and ham" /></div>
+    </div>
+    <div>
+      <h2>The table</h2>
+      <p class="mt-5 max-w-md text-lg">Lunch from one, dinner from eight. The card is short because the boat decides.</p>
+      <div class="mt-8 grid gap-7">
+        {site.menu.map((part) => (
+          <div class="grid gap-x-8 border-t border-line pt-4 sm:grid-cols-[6rem_1fr]">
+            <h3>{part.course}</h3>
+            <ul class="grid gap-1.5 pt-1 text-lg">{part.dishes.map((dish) => <li>{dish}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <h3 class="mt-12">Long tables and weddings</h3>
+      <p class="mt-2 max-w-md">The hall seats eighty at two long tables. The terrace takes a hundred and twenty guests standing. We lend you candles, chairs and patience.</p>
+    </div>
+  </section>
+
+  <section class="wrap mt-24 grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20" id="contact">
+    <div>
+      <h2>Ask the desk</h2>
+      <address class="mt-6 text-lg not-italic">
+        {site.address.map((line) => <span class="block">{line}</span>)}
+        <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
+      </address>
+      <dl class="mt-8 grid gap-4">
+        <div><dt class="font-semibold">By train</dt><dd>Fifteen minutes on foot along the quay. We can fetch your bags.</dd></div>
+        <div><dt class="font-semibold">By car</dt><dd>Eight places behind the house, two of them with a charger.</dd></div>
+        <div><dt class="font-semibold">By boat</dt><dd>Visitors tie up at the yellow rings.</dd></div>
+      </dl>
+    </div>
+    <DemoForm button="Send the question" label="Ask the desk" done="Everything is filled in. This is a template, so nothing was sent." class="content-start sm:grid-cols-2 [&>.form__done]:col-span-full [&>.form__end]:col-span-full">
+      <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write your email, so the desk could answer." />
+      <Field id="about" label="About" options={['A stay', 'A long table or a wedding', 'The restaurant', 'Something else']} class="col-span-full" />
+      <Field id="message" label="Your question" type="textarea" required minlength="10" class="col-span-full" data-missing="Write your question." />
+    </DemoForm>
+  </section>
+</Layout>

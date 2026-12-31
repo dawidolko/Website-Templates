@@ -1,0 +1,121 @@
+/*
+ * The look of Golden Hotel: a poster for a seaside house. Thin geometric letters, flat walls and
+ * shutters, awning stripes, pictures with straight edges.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Josefin Sans"; src: url("@fontsource-variable/josefin-sans/files/josefin-sans-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Josefin Sans"; src: url("@fontsource-variable/josefin-sans/files/josefin-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Hanken Grotesk"; src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Hanken Grotesk"; src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sign: "Josefin Sans", "Century Gothic", "Futura", sans-serif;
+}
+
+:root { --stripes: repeating-linear-gradient(90deg, var(--wall) 0 1.5rem, var(--trim) 1.5rem 3rem); }
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; }
+  h1, h2, h3 { font-family: var(--font-sign); font-weight: 300; line-height: 1.04; letter-spacing: -.025em; }
+  h1 { font-size: clamp(2.7rem, 1.5rem + 5vw, 6.25rem); }
+  h2 { font-size: clamp(2.1rem, 1.5rem + 2.5vw, 4rem); }
+  h3 { font-size: 1.6rem; font-weight: 400; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .3rem 1.9rem 0; background: var(--brand); color: var(--on-brand); font-family: var(--font-sign); font-weight: 600; font-size: 1.15rem; transition: box-shadow .2s; }
+  .btn:hover { box-shadow: inset 0 -.4rem 0 0 var(--accent); }
+  .btn--line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn--line:hover { box-shadow: inset 0 0 0 1.5px currentColor, inset 0 -.4rem 0 0 var(--accent); }
+  .link { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; font-weight: 600; }
+  .link:hover { text-decoration-thickness: 3px; }
+
+  .top__row { display: flex; align-items: center; gap: .5rem 2rem; min-height: 5.5rem; }
+  .top__name { font-family: var(--font-sign); font-weight: 600; font-size: 1.6rem; letter-spacing: -.02em; padding-top: .35rem; margin-right: auto; }
+  .top__nav { display: flex; gap: 2rem; }
+  .top__nav a { min-height: 2.75rem; display: inline-flex; align-items: center; box-shadow: inset 0 0 0 0 var(--accent); }
+  .top__nav a:hover, .top__nav a[aria-current] { box-shadow: inset 0 -3px 0 0 var(--accent); }
+  .top__menu { display: none; min-height: 2.75rem; padding: 0 1rem; font-weight: 600; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 1.25rem; background: var(--brand); color: var(--on-brand); --focus: var(--on-brand); }
+  .sheet a { display: block; font-family: var(--font-sign); font-weight: 300; font-size: 2.9rem; line-height: 1.2; padding: .75rem 0 .5rem; border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
+  .look__word { display: none; }
+  .look__panel { border: 0; border-top: 1.25rem solid; border-image: var(--stripes) 1; }
+  @media (max-width: 57.99rem) {
+    .top__nav, .top__row > .btn { display: none; }
+    .top__menu { display: inline-flex; align-items: center; }
+    .top__row { gap: .5rem; }
+  }
+
+  .stripes { height: 1.25rem; background: var(--stripes) 50% 0; }
+
+  .scene { position: relative; overflow: hidden; background: var(--sky-now, var(--sky)); transition: background-color .6s; }
+  .scene svg { display: block; width: max(100%, 42rem); max-width: none; height: auto; max-height: 40rem; margin-left: 50%; transform: translateX(-50%); }
+  .scene .sun { transition: transform .6s, opacity .6s; }
+  .scene .night { mix-blend-mode: multiply; opacity: var(--night, 0); transition: opacity .6s; }
+  .win { cursor: pointer; }
+  .win .leaf { transition: transform .45s; transform-box: fill-box; }
+  .win .leaf--l { transform-origin: 0 50%; }
+  .win .leaf--r { transform-origin: 100% 50%; }
+  .win .light { opacity: 0; transition: opacity .4s; }
+  .glows { opacity: var(--late, 0); transition: opacity .6s; pointer-events: none; }
+  .glow { opacity: 0; transition: opacity .4s; }
+  .glow[data-late], .glow[data-on] { opacity: 1; }
+  .win[data-on] .leaf { transform: scaleX(.42); }
+  .win[data-on] .light { opacity: 1; }
+
+  .clock { width: 100%; height: 2.75rem; appearance: none; background: none; --pos: 25%; }
+  .clock::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, var(--brand) var(--pos), var(--line) 0); }
+  .clock::-moz-range-track { height: 6px; background: linear-gradient(90deg, var(--brand) var(--pos), var(--line) 0); }
+  .clock::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; margin-top: -13px; border-radius: 50%; background: var(--accent); border: 4px solid var(--brand); }
+  .clock::-moz-range-thumb { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); border: 4px solid var(--brand); }
+
+  .pick { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 1rem; padding: 1rem 0 .75rem; border-top: 1px solid var(--line); }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .pick__name { font-family: var(--font-sign); font-size: 1.6rem; line-height: 1.1; }
+  .pick:hover .pick__name { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+  .pick:has(:checked) { box-shadow: inset .5rem 0 0 var(--accent); padding-left: 1.4rem; }
+  .pick:has(:focus-visible) { outline: 3px solid var(--brand); }
+
+  .sunbar { position: relative; height: .75rem; background: var(--line); }
+  .sunbar i { position: absolute; inset-block: 0; background: var(--accent); }
+  [data-theme="light"][data-palette="noon"] .sunbar i { background: #d99a12; }
+
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .strip { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(1.25rem, (100vw - 78rem) / 2); padding-inline: max(1.25rem, (100vw - 78rem) / 2); scrollbar-width: thin; }
+  .strip li { flex: none; scroll-snap-align: start; }
+  .strip img { height: clamp(18rem, 46vw, 32rem); width: auto; max-width: 86vw; object-fit: cover; }
+
+  .prices { width: 100%; }
+  .prices th, .prices td { padding: .9rem 1rem .9rem 0; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+  .prices thead th { border-top: 0; font-family: var(--font-sign); font-size: 1.3rem; font-weight: 400; }
+  .scroller { overflow-x: auto; }
+
+  .tick { position: relative; display: inline-flex; align-items: center; gap: .65rem; min-height: 3rem; }
+  .tick input { width: 1.35rem; height: 1.35rem; accent-color: var(--brand); }
+
+  .cal { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .cal th { font-weight: 600; font-size: .9rem; padding: .4rem 0; color: var(--muted); }
+  .cal td { padding: 1px 0; }
+  .cal button { width: 100%; min-height: 3.4rem; display: grid; place-content: center; line-height: 1.15; text-align: center; font-weight: 600; }
+  .cal button small { font-weight: 400; font-size: .72rem; color: var(--muted); }
+  .cal button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--brand); }
+  .cal button:disabled { color: var(--muted); font-weight: 400; text-decoration: line-through; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--line) 60%, transparent) 6px 8px); }
+  .cal button[data-in] { background: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+  .cal button[data-in] small { color: inherit; }
+  .cal button[data-end], .cal button[data-end] small { background: var(--brand); color: var(--on-brand); }
+}

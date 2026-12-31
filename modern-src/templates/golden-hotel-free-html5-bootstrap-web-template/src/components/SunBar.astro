@@ -1,0 +1,11 @@
+---
+/* The hours of direct sun in a room, drawn on a bar from six in the morning to ten at night. */
+const { sun } = Astro.props;
+const at = (hour: number) => ((hour - 6) / 16) * 100;
+---
+
+<div>
+  <p class="flex justify-between gap-4"><span class="font-semibold">Sun in the room</span><span class="tabular-nums">{sun[0]}:00 to {sun[1]}:00</span></p>
+  <div class="sunbar mt-2" aria-hidden="true"><i style={`left:${at(sun[0])}%;right:${100 - at(sun[1])}%`}></i></div>
+  <p class="mt-1 flex justify-between text-sm text-muted" aria-hidden="true"><span>6:00</span><span>14:00</span><span>22:00</span></p>
+</div>
