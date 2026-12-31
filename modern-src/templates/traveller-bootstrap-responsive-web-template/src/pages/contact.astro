@@ -1,0 +1,35 @@
+---
+/* The question form. A trip can be chosen in advance by its address. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import Sheet from '../components/Sheet.vue';
+import { site, trips, ways } from '../site.config';
+---
+
+<Layout title={`Ask us: ${site.name}`} description="A form for dates, company and questions about the trips." current="/contact.html">
+  <div class="wrap page contact">
+    <div>
+      <h1>Ask us</h1>
+      <DemoForm class="mt-8" button="Send the question" label="Question about a trip" done="All the answers fit. This is a template, so nothing was sent and nobody is packing yet.">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <Field id="name" label="Name" autocomplete="name" required data-missing="Write your name." />
+          <Field id="email" label="Email" type="email" autocomplete="email" required data-missing="Write your email, so we could answer." />
+          <Field id="trip" label="Trip" options={['Not decided', ...trips.map((trip) => trip.name)]} data-trips={JSON.stringify(Object.fromEntries(trips.map((trip) => [trip.id, trip.name])))} />
+          <Field id="way" label="Way" options={ways.map((way) => way.name)} />
+          <Field id="month" label="Month" type="month" required placeholder="2027-05" pattern="\d{4}-\d{2}" data-missing="Choose a month." data-pattern="Write the month like 2027-05." />
+          <Field id="people" label="How many of you" type="number" min="1" max="12" value="2" inputmode="numeric" required data-missing="Tell us how many." />
+        </div>
+        <Field id="question" label="Question" type="textarea" hint="Knees, dogs, vegetarians, fear of bridges." />
+      </DemoForm>
+    </div>
+    <div class="contact__map"><Sheet trip={trips[3]} days={4} /></div>
+  </div>
+</Layout>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#trip');
+  const names: Record<string, string> = JSON.parse(select?.dataset.trips ?? '{}');
+  const wanted = names[new URLSearchParams(location.search).get('trip') ?? ''];
+  if (select && wanted) select.value = wanted;
+</script>

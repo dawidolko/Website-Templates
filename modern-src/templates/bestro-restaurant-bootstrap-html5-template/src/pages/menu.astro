@@ -1,0 +1,64 @@
+---
+/* The whole menu with a filter for what a guest does not eat. */
+import Layout from '../layouts/Layout.astro';
+import Shot from '../components/Shot.astro';
+import { courses, site } from '../site.config';
+import steak from '../assets/steak.jpg';
+import chocolate from '../assets/chocolate.jpg';
+
+const tags = [['v', 'Vegetarian'], ['g', 'Without gluten'], ['m', 'Without milk']];
+const names = Object.fromEntries(tags);
+const all = courses.flatMap((course) => course.dishes).length;
+---
+
+<Layout title={`Menu: ${site.name}`} description="Starters, mains, desserts and drinks, with a filter for vegetarian, gluten and milk." current="/menu.html">
+  <div class="wrap pt-12 lg:pt-16" data-menu>
+    <div class="head">
+      <h1>The menu</h1>
+      <form class="sift">
+        <fieldset>
+          <legend>Show only what is</legend>
+          <div class="flex flex-wrap gap-2.5">{tags.map(([id, name]) => <label class="pin"><input type="checkbox" name="tag" value={id} />{name}</label>)}</div>
+        </fieldset>
+        <p role="status" data-count>{all} dishes and drinks</p>
+      </form>
+    </div>
+    <div class="carte">
+      {
+        courses.map((course) => (
+          <section aria-labelledby={course.id} data-course>
+            <h2 id={course.id}>{course.name}</h2>
+            <ul>
+              {course.dishes.map((dish) => (
+                <li data-tags={dish.tags}>
+                  <p class="carte__line"><strong>{dish.name}</strong><span>{dish.price ? `${site.currency}${dish.price}` : 'free'}</span></p>
+                  <p class="text-muted">{dish.text}</p>
+                  <p class="carte__tags">{[...dish.tags].map((tag) => names[tag]).join(', ')}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <Shot src={steak} alt="Sliced steak with potatoes and sauce on a grey plate" class="carte__pic" sizes="(min-width: 64rem) 40vw, 92vw" />
+      <Shot src={chocolate} alt="A bar of chocolate cake with an orange cream" class="carte__pic carte__pic--two" sizes="(min-width: 64rem) 40vw, 92vw" />
+    </div>
+    <p class="mt-10 max-w-2xl text-muted">Prices are samples. In a real menu, name the allergens the law of your country asks for.</p>
+  </div>
+</Layout>
+
+<script>
+  const menu = document.querySelector('[data-menu]');
+  const form = menu?.querySelector('form');
+  if (menu && form) {
+    form.addEventListener('change', () => {
+      const wanted = new FormData(form).getAll('tag').map(String);
+      let shown = 0;
+      for (const dish of menu.querySelectorAll<HTMLElement>('[data-tags]')) {
+        dish.hidden = !wanted.every((tag) => dish.dataset.tags!.includes(tag));
+        shown += Number(!dish.hidden);
+      }
+      menu.querySelector('[data-count]')!.textContent = `${shown} dishes and drinks`;
+    });
+  }
+</script>

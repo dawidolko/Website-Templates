@@ -10,6 +10,7 @@
   h1, h2, h3 { text-wrap: balance; }
   p, li, dd { text-wrap: pretty; }
   img, svg { max-width: 100%; }
+  picture > source { display: none; }
   button, summary, label, select { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   [hidden] { display: none !important; }

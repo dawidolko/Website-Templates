@@ -82,9 +82,23 @@ for (const slug of slugs) {
         for (let up = element.parentElement; up && up !== document.body; up = up.parentElement) if (getComputedStyle(up).overflowX !== 'visible') return false;
         return true;
       });
-      return { scroll: document.documentElement.scrollWidth > limit, offenders: offenders.slice(0, 3).map((element) => `${element.tagName}.${element.getAttribute('class')}`) };
+      const cut = [...document.querySelectorAll('h1, h2, h3, p, a, button, label, li, dt, dd, th, td, strong, span')].filter((element) => {
+        const texts = [...element.childNodes].filter((node) => node.nodeType === 3 && node.data.trim());
+        if (!texts.length || !element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+        const past = texts.some((node) => {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const box = range.getBoundingClientRect();
+          return box.width > 2 && (box.right > limit + 2 || box.left < -2);
+        });
+        if (!past) return false;
+        for (let up = element; up && up !== document.body; up = up.parentElement) if (['auto', 'scroll'].includes(getComputedStyle(up).overflowX) || getComputedStyle(up).clipPath !== 'none') return false;
+        return true;
+      });
+      return { cut: cut.slice(0, 3).map((element) => `${element.tagName}.${element.getAttribute('class')} "${element.textContent.trim().slice(0, 30)}"`), scroll: document.documentElement.scrollWidth > limit, offenders: offenders.slice(0, 3).map((element) => `${element.tagName}.${element.getAttribute('class')}`) };
     });
     if (wide.scroll || wide.offenders.length) report(`${slug}/${file}: wider than 320 px: ${wide.offenders.join(' | ')}`);
+    if (wide.cut.length) report(`${slug}/${file}: text cut at the side at 320 px: ${wide.cut.join(' | ')}`);
     await context.close();
   }
   console.log(`${slug}: ${pages.length} pages looked at`);

@@ -1,0 +1,52 @@
+---
+/* The start page: the planner on the map and the six trips. */
+import Layout from '../layouts/Layout.astro';
+import Planner from '../components/Planner.vue';
+import Shot from '../components/Shot.astro';
+import { photo } from '../lib/photos';
+import { site, trips } from '../site.config';
+
+const sum = (days: { km: number }[]) => days.reduce((total, day) => total + day.km, 0);
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <Planner client:load />
+
+  <section class="wrap pt-24" id="trips" aria-labelledby="six">
+    <div class="trips__head">
+      <h2 id="six">Six courses</h2>
+      <form data-levels><fieldset><legend class="sr-only">How hard</legend>{['any', 'easy', 'steady', 'hard'].map((level, index) => <label class="notch"><input type="radio" name="level" value={level} checked={index === 0} /><span>{level === 'any' ? 'All of them' : level[0].toUpperCase() + level.slice(1)}</span></label>)}</fieldset></form>
+    </div>
+    <ul class="trips">
+      {
+        trips.map((trip) => (
+          <li data-level={trip.level}>
+            <Shot src={photo(trip.photo)} alt={trip.alt} sizes="(min-width: 64rem) 46vw, 92vw" />
+            <div>
+              <h3><a href={`/trips/${trip.id}.html`}>{trip.name}</a></h3>
+              <p class="trips__facts">{trip.days.length} days, {sum(trip.days)} km, {trip.level}</p>
+              <p>{trip.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap how" aria-labelledby="how">
+    <h2 id="how">What we do, and what we leave to you</h2>
+    <div>
+      <p>We walk every course ourselves before we print it. We book the beds, mark the water and write down the name of the dog at the third farm.</p>
+      <p>You choose the pace, the company and whether to swim. There is no flag to follow and nobody counts you after lunch.</p>
+      <a class="btn" href="/prices.html">What it costs</a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-levels]');
+  form?.addEventListener('change', () => {
+    const level = new FormData(form).get('level');
+    for (const trip of document.querySelectorAll<HTMLElement>('[data-level]')) trip.hidden = level !== 'any' && trip.dataset.level !== level;
+  });
+</script>

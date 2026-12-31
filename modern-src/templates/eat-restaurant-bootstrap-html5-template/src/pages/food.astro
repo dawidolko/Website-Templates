@@ -1,0 +1,118 @@
+---
+/* The food with a filter and a tray that adds up the price and the wait. */
+import Layout from '../layouts/Layout.astro';
+import Print from '../components/Print.astro';
+import { food, kinds, site } from '../site.config';
+import burger from '../assets/burger.jpg';
+import chicken from '../assets/chicken.jpg';
+import cookies from '../assets/cookies.jpg';
+import doughnuts from '../assets/doughnuts.jpg';
+import loaded from '../assets/loaded.jpg';
+import ramen from '../assets/ramen.jpg';
+import skewers from '../assets/skewers.jpg';
+import tacos from '../assets/tacos.jpg';
+
+const pictures = { burger, chicken, loaded, skewers, tacos, ramen, doughnuts, cookies } as Record<string, ImageMetadata>;
+const shapes = ['disc', 'block', 'dots'] as const;
+const heat = ['not hot', 'a little hot', 'hot'];
+const price = (value: number) => `${site.currency}${value.toFixed(2)}`;
+---
+
+<Layout title={`Food: ${site.name}`} description="Eight things to eat, a filter for plants and heat, and a tray that adds up." current="/food.html">
+  <div class="wrap pt-10" data-food data-currency={site.currency}>
+    <div class="food__head">
+      <h1>Eight things</h1>
+      <form>
+        <label class="tick"><input type="checkbox" name="plants" />Can be made with plants only</label>
+        <label class="tick"><input type="checkbox" name="mild" />Not hot</label>
+      </form>
+    </div>
+    <div class="food__body">
+      <div>
+        {
+          kinds.map((kind) => (
+            <section aria-labelledby={kind.id} data-kind>
+              <h2 id={kind.id}>{kind.name}</h2>
+              <ul class="things">
+                {food.filter((dish) => dish.kind === kind.id).map((dish) => (
+                  <li data-dish data-price={dish.price} data-heat={dish.heat} data-plants={dish.plants ? '' : undefined}>
+                    <Print src={pictures[dish.id]} alt="" shape={shapes[food.indexOf(dish) % 3]} sizes="(min-width: 64rem) 16rem, 40vw" />
+                    <div>
+                      <h3>{dish.name}</h3>
+                      <p>{dish.text}</p>
+                      <p class="things__facts">{price(dish.price)}, {heat[dish.heat]}{dish.plants && ', plants on request'}</p>
+                    </div>
+                    <div class="count">
+                      <button type="button" data-less aria-label={`One ${dish.name} less`} disabled>-</button>
+                      <output aria-label={`On the tray: ${dish.name}`}>0</output>
+                      <button type="button" data-more aria-label={`One ${dish.name} more`}>+</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+        <p data-none hidden class="mt-6 text-xl">Nothing fits both. Untick one and look again.</p>
+      </div>
+      <aside class="tray" aria-labelledby="tray">
+        <h2 id="tray">Your tray</h2>
+        <p data-empty>Empty. Press plus on something.</p>
+        <ul data-lines></ul>
+        <p class="tray__sum" role="status"><span data-sum></span><span data-wait></span></p>
+        <button type="button" class="btn" data-clear hidden>Clear the tray</button>
+        <p class="tray__note">Show this at the window. It is a template: no order is sent.</p>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('[data-food]');
+  if (page) {
+    const dishes = [...page.querySelectorAll<HTMLElement>('[data-dish]')];
+    const form = page.querySelector('form')!;
+    const number = (dish: HTMLElement) => Number(dish.querySelector('output')!.textContent);
+    const show = () => {
+      const lines = dishes.filter((dish) => number(dish) > 0);
+      const sum = lines.reduce((total, dish) => total + number(dish) * Number(dish.dataset.price), 0);
+      const pieces = lines.reduce((total, dish) => total + number(dish), 0);
+      page.querySelector('[data-lines]')!.replaceChildren(
+        ...lines.map((dish) => {
+          const line = document.createElement('li');
+          line.textContent = `${number(dish)} × ${dish.querySelector('h3')!.textContent}`;
+          return line;
+        }),
+      );
+      page.querySelector<HTMLElement>('[data-empty]')!.hidden = pieces > 0;
+      page.querySelector<HTMLElement>('[data-clear]')!.hidden = pieces === 0;
+      page.querySelector('[data-sum]')!.textContent = pieces ? `${page.dataset.currency}${sum.toFixed(2)}` : '';
+      page.querySelector('[data-wait]')!.textContent = pieces ? `about ${4 + pieces * 2} minutes` : '';
+    };
+    for (const dish of dishes) {
+      const set = (by: number) => {
+        const next = Math.min(9, Math.max(0, number(dish) + by));
+        dish.querySelector('output')!.textContent = String(next);
+        dish.querySelector<HTMLButtonElement>('[data-less]')!.disabled = next === 0;
+        show();
+      };
+      dish.querySelector('[data-more]')!.addEventListener('click', () => set(1));
+      dish.querySelector('[data-less]')!.addEventListener('click', () => {
+        set(-1);
+        if (!number(dish)) dish.querySelector<HTMLButtonElement>('[data-more]')!.focus();
+      });
+      dish.addEventListener('clear', () => set(-9));
+    }
+    page.querySelector('[data-clear]')!.addEventListener('click', () => {
+      dishes.forEach((dish) => dish.dispatchEvent(new Event('clear')));
+      dishes[0].querySelector<HTMLButtonElement>('[data-more]')!.focus();
+    });
+    form.addEventListener('change', () => {
+      const data = new FormData(form);
+      for (const dish of dishes) dish.hidden = (data.has('plants') && !('plants' in dish.dataset)) || (data.has('mild') && dish.dataset.heat !== '0');
+      for (const kind of page.querySelectorAll<HTMLElement>('[data-kind]')) kind.hidden = !kind.querySelector('[data-dish]:not([hidden])');
+      page.querySelector<HTMLElement>('[data-none]')!.hidden = dishes.some((dish) => !dish.hidden);
+    });
+    show();
+  }
+</script>

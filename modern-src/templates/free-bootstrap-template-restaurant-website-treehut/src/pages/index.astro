@@ -1,0 +1,85 @@
+---
+/* The start page is the tree itself: it begins in the crown and ends at the roots. */
+import Crown from '../components/Crown.astro';
+import Layout from '../layouts/Layout.astro';
+import Season from '../components/Season.astro';
+import Shot from '../components/Shot.astro';
+import { nests, site } from '../site.config';
+import breakfast from '../assets/breakfast.jpg';
+import plate from '../assets/plate.jpg';
+import tree from '../assets/tree.jpg';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="crown">
+    <Crown />
+    <div class="wrap crown__text">
+      <h1>Supper among the leaves</h1>
+      <p>Five nests in one old oak, a kitchen eleven metres up, and a menu that turns with the leaves.</p>
+      <a class="btn" href="/nests.html">Choose a nest</a>
+    </div>
+  </div>
+
+  <div class="trunk" data-trunk>
+    <p class="gauge" aria-hidden="true"><span data-metres>13</span> m</p>
+
+    <section class="level level--left" aria-labelledby="kitchen">
+      <div class="level__text">
+        <h2 id="kitchen">The kitchen is up here</h2>
+        <p>Pans hang from the branches. What the cooks need comes up by rope, what they make goes out by hand.</p>
+        <dl class="meals">{site.meals.map((meal) => <div><dt>{meal.name} <span>{meal.time}</span></dt><dd>{meal.text}</dd></div>)}</dl>
+      </div>
+      <Shot src={breakfast} alt="A board with egg, sausage, avocado and flowers" class="level__pic" />
+    </section>
+
+    <section class="level level--right" aria-labelledby="season">
+      <div class="level__text">
+        <h2 id="season">What the season gives</h2>
+        <Season />
+        <a class="btn mt-8" href="/menu.html">The whole menu</a>
+      </div>
+      <Shot src={plate} alt="Potato cakes, salad and red sauce on a blue plate" class="level__pic" />
+    </section>
+
+    <section class="level level--left" aria-labelledby="nests">
+      <div class="level__text">
+        <h2 id="nests">Five nests</h2>
+        <ul class="perches">
+          {nests.map((nest) => <li><a href={`/nests.html?nest=${nest.id}`}><strong>{nest.name}</strong><span>{nest.height ? `${nest.height} m up` : 'on the ground'}, {nest.seats} seats</span></a></li>)}
+        </ul>
+      </div>
+      <Shot src={tree} alt="A very old tree seen from its roots" class="level__pic" />
+    </section>
+
+    <section class="level level--right level--ground" id="ground" aria-labelledby="up">
+      <div class="level__text">
+        <h2 id="up">How do I get up?</h2>
+        <div class="ask">
+          <details open><summary>By the stairs</summary><p>Sixty-two steps around the trunk, with a rail on both sides and a bench halfway.</p></details>
+          <details><summary>By the lift</summary><p>A wooden cabin for a wheelchair and one more person. It goes to the Squirrel and the Jay. Ring at the root.</p></details>
+          <details><summary>Not at all</summary><p>The Badger is on the ground, with the same menu and the same lanterns.</p></details>
+          <details><summary>And when it storms?</summary><p>Above a certain wind the tree closes. We call you by three in the afternoon and find you another evening.</p></details>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const trunk = document.querySelector<HTMLElement>('[data-trunk]');
+  const metres = trunk?.querySelector('[data-metres]');
+  if (trunk && metres) {
+    let waiting = false;
+    const measure = () => {
+      waiting = false;
+      const box = trunk.getBoundingClientRect();
+      const way = Math.min(1, Math.max(0, (innerHeight * 0.5 - box.top) / (box.height - innerHeight * 0.35)));
+      metres.textContent = String(Math.round(13 * (1 - way)));
+    };
+    addEventListener('scroll', () => {
+      if (!waiting) requestAnimationFrame(measure);
+      waiting = true;
+    }, { passive: true });
+    measure();
+  }
+</script>

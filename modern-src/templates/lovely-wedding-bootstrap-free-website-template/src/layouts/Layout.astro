@@ -1,0 +1,52 @@
+---
+/* The frame of every page: head, saved colours, a quiet header and the footer where both threads end. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { couple, day, site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/index.html"><span class="text-one">{couple.one[0]}<span class="sr-only">{couple.one.slice(1)}</span></span><span class="sr-only"> and </span><span class="text-two">{couple.two[0]}<span class="sr-only">{couple.two.slice(1)}</span></span></a>
+      <nav aria-label="Main">
+        <ul>{site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <svg class="foot__bow" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <g class="rope rope--one"><path d="M-2000 60L420 60C520 60 560 100 600 100C660 100 700 10 640 10C590 10 590 90 540 150"></path></g>
+        <g class="rope rope--two"><path class="gap" d="M3200 60L780 60C680 60 640 100 600 100C540 100 500 10 560 10C610 10 610 90 660 150"></path><path d="M3200 60L780 60C680 60 640 100 600 100C540 100 500 10 560 10C610 10 610 90 660 150"></path></g>
+      </svg>
+      <div class="wrap foot__in">
+        <p class="foot__say">{day.text},<br />{day.place}, {day.town}</p>
+        <p>Lost, late or stuck? <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br />Anything else: <a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <div>
+          <p>Sample content. The couple, their story and the places are made up for this template.</p>
+          <p class="flex flex-wrap gap-x-5 gap-y-2 pt-3"><a class="link" href="/CREDITS.txt">Picture and font credits</a><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

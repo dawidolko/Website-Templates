@@ -1,0 +1,82 @@
+---
+/* Parties: three set menus and a calculator that adds up the evening. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Parties: ${site.name}`} description="Three set menus for groups from six to forty people and a calculator for the whole evening." current="/parties.html">
+  <form class="wrap pt-12 lg:pt-16" data-party data-currency={site.currency}>
+    <h1>Bring everybody</h1>
+    <p class="lead mt-6 max-w-2xl">Six people or forty, one bill or many. Pick a menu, move the slider and see what the evening costs.</p>
+    <fieldset class="mt-12">
+      <legend class="sub">Choose a menu</legend>
+      <div class="sets">
+        {
+          site.sets.map((set, index) => (
+            <label class="set">
+              <input type="radio" name="set" value={set.id} data-price={set.price} checked={index === 1} />
+              <span class="set__name">{set.name}</span>
+              <span class="set__price">{site.currency}{set.price} <small>for each guest</small></span>
+              <span class="set__list">{set.courses.map((course) => <span>{course}</span>)}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <div class="reckon">
+      <div>
+        <label class="sub block" for="guests">How many of you?</label>
+        <div class="mt-4 flex items-center gap-6"><input id="guests" name="guests" type="range" min="6" max="40" value="14" /><output class="reckon__many" for="guests" data-many>14</output></div>
+        <svg class="chairs" viewBox="0 0 640 150" aria-hidden="true">
+          <rect x="6" y="45" width="628" height="60" rx="6" fill="var(--check)"></rect>
+          {Array.from({ length: 40 }, (_, index) => <circle data-chair cx={22 + Math.floor(index / 2) * 31.4} cy={index % 2 ? 128 : 22} r="12" />)}
+        </svg>
+        <fieldset class="mt-6">
+          <legend class="font-bold">And also</legend>
+          {site.extras.map((extra) => <label class="extra"><input type="checkbox" name="extra" data-price={extra.price} data-each={extra.each ? '' : undefined} /><span>{extra.name}</span><span>{site.currency}{extra.price}</span></label>)}
+        </fieldset>
+      </div>
+      <div class="bill">
+        <h2>The bill</h2>
+        <dl data-lines></dl>
+        <p class="bill__sum"><span>Together</span><output data-total></output></p>
+        <p class="bill__note" data-one></p>
+        <a class="btn mt-6" href="/book.html">Ask for a date</a>
+        <p class="mt-3 text-muted">Sample prices. Nothing is ordered here.</p>
+      </div>
+    </div>
+  </form>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-party]');
+  if (form) {
+    const money = (value: number) => `${form.dataset.currency}${value.toLocaleString('en-GB')}`;
+    const reckon = () => {
+      const guests = Number(form.querySelector<HTMLInputElement>('#guests')!.value);
+      const set = form.querySelector<HTMLInputElement>('[name="set"]:checked')!;
+      const lines: [string, number][] = [[`${guests} × ${set.parentElement!.querySelector('.set__name')!.textContent}`, guests * Number(set.dataset.price)]];
+      for (const extra of form.querySelectorAll<HTMLInputElement>('[name="extra"]:checked')) {
+        lines.push([extra.nextElementSibling!.textContent ?? '', Number(extra.dataset.price) * ('each' in extra.dataset ? guests : 1)]);
+      }
+      const total = lines.reduce((sum, line) => sum + line[1], 0);
+      form.querySelector('[data-many]')!.textContent = String(guests);
+      form.querySelectorAll('[data-chair]').forEach((chair, index) => chair.toggleAttribute('data-taken', index < guests));
+      form.querySelector('[data-lines]')!.replaceChildren(
+        ...lines.map(([name, price]) => {
+          const row = document.createElement('div');
+          const [term, value] = [document.createElement('dt'), document.createElement('dd')];
+          term.textContent = name;
+          value.textContent = money(price);
+          row.append(term, value);
+          return row;
+        }),
+      );
+      form.querySelector('[data-total]')!.textContent = money(total);
+      form.querySelector('[data-one]')!.textContent = `That is ${money(Math.round(total / guests))} for each of you.`;
+    };
+    form.addEventListener('input', reckon);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    reckon();
+  }
+</script>

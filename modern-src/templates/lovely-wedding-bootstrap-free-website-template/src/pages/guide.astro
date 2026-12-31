@@ -1,0 +1,80 @@
+---
+/* The guide for guests: the way, the beds, the gifts with ticks that stay on the device, and questions. */
+import Layout from '../layouts/Layout.astro';
+import Shot from '../components/Shot.astro';
+import courtyard from '../assets/courtyard.jpg';
+import roses from '../assets/roses.jpg';
+import { beds, gifts, questions, site } from '../site.config';
+
+const buses = [['Station', '13:15', '13:45', ''], ['Station Hotel', '13:20', '13:50', ''], ['The Old Brewery', '13:35', '14:05', '01:30'], ['Station Hotel', '', '', '01:45'], ['Station', '', '', '01:50']];
+---
+
+<Layout title={`Guide for guests: ${site.name}`} description="How to get there, where to sleep, what to bring and what to wear." current="/guide.html">
+  <div class="wrap guide">
+    <h1>Guide for guests</h1>
+    <nav aria-label="On this page"><ul>{[['way', 'The way'], ['beds', 'Beds'], ['gifts', 'Gifts'], ['questions', 'Questions']].map(([id, text]) => <li><a class="link" href={`#${id}`}>{text}</a></li>)}</ul></nav>
+
+    <section class="guide__two" id="way" aria-labelledby="h-way">
+      <div>
+        <h2 id="h-way">The way</h2>
+        <p>Trains stop at Sample Station twice an hour. From there, take the green bus: it is ours for the day and it costs nothing.</p>
+        <table class="bus">
+          <caption>The green bus</caption>
+          <thead><tr><th scope="col">Stop</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Night</th></tr></thead>
+          <tbody>{buses.map(([stop, ...times]) => <tr><th scope="row">{stop}</th>{times.map((time) => <td>{time || <span class="sr-only">does not stop</span>}</td>)}</tr>)}</tbody>
+        </table>
+        <p>If you take the second bus you will miss the first song, and we will know.</p>
+      </div>
+      <Shot src={courtyard} alt="A brick courtyard with string lights at dusk" eager sizes="(min-width: 64rem) 36vw, 92vw" />
+    </section>
+
+    <section id="beds" aria-labelledby="h-beds">
+      <h2 id="h-beds">Beds</h2>
+      <dl class="beds">{beds.map((bed) => <div><dt>{bed.name}</dt><dd class="beds__far">{bed.far}</dd><dd>{bed.text}</dd></div>)}</dl>
+    </section>
+
+    <section class="guide__two guide__two--turn" id="gifts" aria-labelledby="h-gifts">
+      <Shot src={roses} alt="White roses in pink buckets at a flower stall" sizes="(min-width: 64rem) 36vw, 92vw" />
+      <div>
+        <h2 id="h-gifts">Gifts</h2>
+        <p>Come, that is enough. If your hands feel empty, tie your name to one of these.</p>
+        <ul class="gifts" data-gifts>
+          {gifts.map((gift) => <li><div><h3>{gift.name}</h3><p>{gift.text}</p></div><button type="button" aria-pressed="false" value={gift.id}><span>I bring it</span><span class="sr-only">: {gift.name}</span></button></li>)}
+        </ul>
+        <p class="note" role="status" data-gift-note>Nobody else sees your choice in this template. It stays on your device.</p>
+      </div>
+    </section>
+
+    <section id="questions" aria-labelledby="h-questions">
+      <h2 id="h-questions">Questions</h2>
+      <div class="ask">{questions.map((entry) => <details><summary>{entry.q}</summary><p>{entry.a}</p></details>)}</div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-gifts]');
+  const note = document.querySelector<HTMLElement>('[data-gift-note]');
+  if (list && note) {
+    const buttons = [...list.querySelectorAll('button')];
+    const chosen = () => buttons.filter((button) => button.ariaPressed === 'true');
+    try {
+      const saved: string[] = JSON.parse(localStorage.getItem('lovely-wedding-gifts') ?? '[]');
+      for (const button of buttons) button.ariaPressed = String(saved.includes(button.value));
+    } catch {
+      /* Nothing was saved, or storage is switched off: no gift is tied. */
+    }
+    list.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest('button');
+      if (!button) return;
+      button.ariaPressed = String(button.ariaPressed !== 'true');
+      const count = chosen().length;
+      note.textContent = count ? `You bring ${count === 1 ? 'one gift' : `${count} gifts`}. It is saved on this device only.` : 'You bring yourself. Perfect.';
+      try {
+        localStorage.setItem('lovely-wedding-gifts', JSON.stringify(chosen().map((entry) => entry.value)));
+      } catch {
+        /* The choice then lasts until the page is left. */
+      }
+    });
+  }
+</script>

@@ -1,0 +1,54 @@
+---
+/* The menu by season. The season is the palette, so the choice here and in the colour menu is the same one. */
+import { seasons, site } from '../site.config';
+
+const { full = false } = Astro.props;
+const Name = full ? 'h2' : 'h3';
+const names = Object.fromEntries(site.palettes.map((palette) => [palette.id, palette.name]));
+---
+
+<div class="season" data-season data-key={site.key}>
+  <div class="season__pick" role="group" aria-label="Season">
+    {seasons.map((season) => <button type="button" value={season.id} aria-pressed={String(season.id === site.palette)}>{names[season.id]}</button>)}
+  </div>
+  {
+    seasons.map((season) => (
+      <section aria-label={`${names[season.id]} menu`} data-menu={season.id}>
+        <p class="season__say">{season.say}</p>
+        <ul class="board">
+          {(full ? season.dishes : season.dishes.slice(0, 3)).map((dish) => (
+            <li>
+              <Name class="board__name">{dish.name}</Name>
+              <p class="board__price">{site.currency}{dish.price}</p>
+              <p>{dish.text}{full && dish.plants && <span class="board__plants">, no meat</span>}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  const root = document.documentElement;
+  for (const place of document.querySelectorAll<HTMLElement>('[data-season]')) {
+    const buttons = [...place.querySelectorAll('button')];
+    const show = () => {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === root.dataset.palette));
+      for (const menu of place.querySelectorAll<HTMLElement>('[data-menu]')) menu.hidden = menu.dataset.menu !== root.dataset.palette;
+    };
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        root.dataset.palette = button.value;
+        try {
+          localStorage.setItem(place.dataset.key ?? 'look', JSON.stringify({ palette: root.dataset.palette, theme: root.dataset.theme }));
+        } catch {
+          /* Storage can be switched off; the season then lasts until the page is left. */
+        }
+        document.dispatchEvent(new CustomEvent('lookchange'));
+      });
+    }
+    document.addEventListener('lookchange', show);
+    show();
+  }
+</script>

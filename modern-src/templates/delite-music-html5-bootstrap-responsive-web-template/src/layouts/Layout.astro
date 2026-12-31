@@ -1,0 +1,49 @@
+---
+/* The frame of every page: head, saved colours, header, footer. Five thin lines divide the parts. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top wrap">
+      <a class="top__name" href="/index.html">{site.name}<svg viewBox="0 0 30 40" width="22" height="30" aria-hidden="true"><ellipse cx="11" cy="31" rx="11" ry="8" transform="rotate(-20 11 31)" fill="var(--brand)"></ellipse><path d="M19.5 30V1h4v29z" fill="var(--brand)"></path></svg></a>
+      <nav aria-label="Main">
+        <ul>{site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="lines" aria-hidden="true"></div>
+      <div class="wrap foot__in">
+        <address>{site.address.map((line) => <span>{line}</span>)}</address>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a><a href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></p>
+        <div class="foot__small">
+          <p>Sample content. The school, its groups, prices and concerts are made up for this template.</p>
+          <p class="flex flex-wrap gap-x-5 gap-y-2 pt-2"><a class="link" href="/CREDITS.txt">Picture and font credits</a><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

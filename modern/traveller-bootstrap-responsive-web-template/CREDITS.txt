@@ -1,0 +1,44 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+bay.jpg
+  Author: https://profiles.wordpress.org/olgakuligina/
+  Source: https://wordpress.org/photos/photo/99769caa48/
+  Licence: CC0 1.0
+
+lagoon.jpg
+  Author: https://profiles.wordpress.org/dbrenes120994/
+  Source: https://wordpress.org/photos/photo/8896b0dc1f/
+  Licence: CC0 1.0
+
+dunes.jpg
+  Author: https://profiles.wordpress.org/anushila9/
+  Source: https://wordpress.org/photos/photo/3596a7eaf0/
+  Licence: CC0 1.0
+
+volcano.jpg
+  Author: https://profiles.wordpress.org/sserrano2005/
+  Source: https://wordpress.org/photos/photo/6556b067c9/
+  Licence: CC0 1.0
+
+glacier.jpg
+  Author: https://profiles.wordpress.org/dbrenes120994/
+  Source: https://wordpress.org/photos/photo/1326b0e602/
+  Licence: CC0 1.0
+
+canyon.jpg
+  Author: https://profiles.wordpress.org/jeffersonch/
+  Source: https://wordpress.org/photos/photo/5866b072f8/
+  Licence: CC0 1.0
+
+DRAWINGS
+The maps, their land and the courses are drawn by the code of this template and show no real place.
+Licence: MIT.
+
+FONTS
+Archivo, copyright 2020 The Archivo Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

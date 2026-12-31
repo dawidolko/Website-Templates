@@ -1,0 +1,40 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+keys.jpg
+  Author: https://profiles.wordpress.org/jenniferbourn/
+  Source: https://wordpress.org/photos/photo/488623ab1d/
+  Licence: CC0 1.0
+
+piano.jpg
+  Author: https://profiles.wordpress.org/leonnugraha/
+  Source: https://wordpress.org/photos/photo/1826309b9c/
+  Licence: CC0 1.0
+
+guitar.jpg
+  Author: https://profiles.wordpress.org/14501907/
+  Source: https://wordpress.org/photos/photo/796695b7fe/
+  Licence: CC0 1.0
+
+strum.jpg
+  Author: https://profiles.wordpress.org/pbonahora/
+  Source: https://wordpress.org/photos/photo/48463ef2fe/
+  Licence: CC0 1.0
+
+drums.jpg
+  Author: https://profiles.wordpress.org/diaz827/
+  Source: https://wordpress.org/photos/photo/6566a9f01d/
+  Licence: CC0 1.0
+
+DRAWINGS
+The instruments, the stave and the house were drawn for this template. The sound is made by the browser, no recording is used.
+Licence: MIT.
+
+FONTS
+Albert Sans, copyright 2021 The Albert Sans Project Authors.
+Unbounded, copyright 2022 The Unbounded Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

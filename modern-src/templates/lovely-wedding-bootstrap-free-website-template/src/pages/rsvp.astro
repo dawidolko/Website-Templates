@@ -1,0 +1,79 @@
+---
+/* The answer card: yes or no, and for a yes one row for every guest, up to six. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const food = ['Everything', 'No meat', 'No animals at all', 'No gluten', 'Small portion for a child'];
+---
+
+<Layout title={`Are you coming? ${site.name}`} description="The answer card for guests: who comes, what they eat and which song they want." current="/rsvp.html">
+  <div class="wrap card">
+    <h1>Are you coming?</h1>
+    <p class="lead">Please answer before the first of May, so that the soup is counted right.</p>
+    <DemoForm class="card__form" button="Send the answer" label="Answer card" done="The card is filled in well. This is a template, so nothing was sent and no soup was ordered.">
+      <fieldset class="yes" data-coming>
+        <legend>Your answer</legend>
+        <label><input type="radio" name="coming" value="yes" checked /><span>Yes, of course</span></label>
+        <label><input type="radio" name="coming" value="no" /><span>Sadly, no</span></label>
+      </fieldset>
+      <fieldset class="guests" data-guests>
+        <legend>Who sits at the table</legend>
+        <ol data-list></ol>
+        <template data-guest>
+          <li>
+            <Field id="name-N" label="Name" autocomplete="off" required data-missing="Write the name of this guest." />
+            <Field id="food-N" label="Eats" options={food} />
+            <button type="button" class="guests__drop" data-drop>Remove<span class="sr-only"> guest N</span></button>
+          </li>
+        </template>
+        <button type="button" class="btn btn--thin" data-add>Add a guest</button>
+        <p class="note" role="status" data-total></p>
+      </fieldset>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <Field id="email" label="Your email" type="email" autocomplete="email" required data-missing="Write your email, so we could answer." />
+        <Field id="song" label="A song that gets you up" />
+      </div>
+      <Field id="words" label="A few words for us" type="textarea" />
+    </DemoForm>
+  </div>
+</Layout>
+
+<script>
+  const guests = document.querySelector<HTMLFieldSetElement>('[data-guests]');
+  const list = guests?.querySelector<HTMLElement>('[data-list]');
+  const plan = guests?.querySelector<HTMLTemplateElement>('[data-guest]');
+  const add = guests?.querySelector<HTMLButtonElement>('[data-add]');
+  const total = guests?.querySelector<HTMLElement>('[data-total]');
+  if (guests && list && plan && add && total) {
+    let next = 1;
+    const count = () => {
+      const seats = list.children.length;
+      add.disabled = seats > 5;
+      for (const button of list.querySelectorAll<HTMLButtonElement>('[data-drop]')) button.hidden = seats === 1;
+      total.textContent = seats > 5 ? 'Six fit on one card. For more, send a second one.' : `${seats} ${seats === 1 ? 'place' : 'places'} at the table`;
+    };
+    const append = () => {
+      list.insertAdjacentHTML('beforeend', plan.innerHTML.replaceAll('-N', `-${next}`).replaceAll('guest N', `guest ${next}`));
+      next += 1;
+      count();
+    };
+    append();
+    add.addEventListener('click', () => {
+      append();
+      list.lastElementChild?.querySelector('input')?.focus();
+    });
+    list.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest('[data-drop]');
+      if (!button) return;
+      button.closest('li')?.remove();
+      count();
+      add.focus();
+    });
+    document.querySelector('[data-coming]')?.addEventListener('change', (event) => {
+      const no = (event.target as HTMLInputElement).value === 'no';
+      guests.hidden = guests.disabled = no;
+    });
+  }
+</script>

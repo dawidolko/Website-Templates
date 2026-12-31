@@ -1,0 +1,16 @@
+---
+/*
+ * Two threads that come from both sides of the page, tie a reef knot and leave it together. The
+ * second thread lies on top; three round windows then bring the first one back over it.
+ */
+const mirror = (path: string) => path.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${1200 - Number(x)} ${y}`);
+const one = 'M-2000 40L240 40C350 40 350 160 450 160C540 160 570 96 660 96C730 96 764 140 764 210C764 280 730 324 660 324C570 324 540 260 450 260C384 260 352 300 372 350C398 414 588 380 588 520';
+const two = mirror(one);
+---
+
+<svg class="knot" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><clipPath id="over"><circle cx="448" cy="160" r="36"></circle><circle cx="752" cy="160" r="36"></circle><circle cx="600" cy="297" r="36"></circle></clipPath></defs>
+  <g class="rope rope--one"><path d={one}></path><path d={one} class="ply"></path></g>
+  <g class="rope rope--two"><path d={two} class="gap"></path><path d={two}></path><path d={two} class="ply"></path></g>
+  <g class="rope rope--one" clip-path="url(#over)"><path d={one} class="gap"></path><path d={one}></path><path d={one} class="ply"></path></g>
+</svg>

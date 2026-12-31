@@ -1,0 +1,44 @@
+---
+/* Hiring the van: what it needs, what it brings and the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import Print from '../components/Print.astro';
+import { site } from '../site.config';
+import loaded from '../assets/loaded.jpg';
+
+const needs = [
+  ['Six metres of flat ground', 'Grass is fine in summer. Sand is not.'],
+  ['One socket, 16 amps', 'Or none: the generator is quiet, but it does hum.'],
+  ['Forty people or more', 'With fewer, come to a stop. It is cheaper and there is a bench.'],
+  ['Two hours before the first bite', 'We light the coal and tune the radio.'],
+];
+---
+
+<Layout title={`Hire the van: ${site.name}`} description="What the van needs, what it brings and a form to ask for a date." current="/hire.html">
+  <div class="hire">
+    <div class="wrap hire__in">
+      <h1>We park at yours</h1>
+      <Print src={loaded} alt="Chips with cheese sauce and spring onions" shape="disc" class="hire__pic" eager />
+    </div>
+  </div>
+  <div class="wrap grid gap-16 pt-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
+    <section aria-labelledby="needs">
+      <h2 id="needs">What we need from you</h2>
+      <dl class="needs">{needs.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+    <section aria-labelledby="ask">
+      <h2 id="ask">Ask for a date</h2>
+      <DemoForm class="mt-6" button="Ask for the van" label="Ask for a date" done="All the answers fit. This is a template, so nothing was sent and no van is on its way.">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <Field id="name" label="Name" autocomplete="name" required data-missing="Write your name." />
+          <Field id="email" label="Email" type="email" autocomplete="email" required data-missing="Write your email, so we could answer." />
+          <Field id="date" label="Date" type="date" required data-missing="Choose a date." />
+          <Field id="guests" label="How many people" type="number" min="40" max="400" inputmode="numeric" required hint="From 40 to 400." data-missing="Write a number, a rough one is fine." />
+        </div>
+        <Field id="kind" label="What is it for" options={['A birthday', 'A wedding', 'A day at work', 'A street party', 'Something else']} />
+        <Field id="place" label="Where would we stand" type="textarea" hint="A gate, a slope, a very low tree: tell us now." />
+      </DemoForm>
+    </section>
+  </div>
+</Layout>

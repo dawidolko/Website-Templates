@@ -1,0 +1,35 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+tree.jpg
+  Author: https://profiles.wordpress.org/anunez2005/
+  Source: https://wordpress.org/photos/photo/3216af9eaf/
+  Licence: CC0 1.0
+
+plate.jpg
+  Author: https://profiles.wordpress.org/14143647/
+  Source: https://wordpress.org/photos/photo/8206ae9dec/
+  Licence: CC0 1.0
+
+breakfast.jpg
+  Author: https://profiles.wordpress.org/keilynzamora/
+  Source: https://wordpress.org/photos/photo/5026b12463/
+  Licence: CC0 1.0
+
+autumn.jpg
+  Author: https://profiles.wordpress.org/atsuo0475watanabe/
+  Source: https://wordpress.org/photos/photo/8966b05a9d/
+  Licence: CC0 1.0
+
+DRAWINGS
+The tree, the leaves, the nests and the seasons were drawn for this template.
+Licence: MIT.
+
+FONTS
+Karla, copyright 2019 The Karla Project Authors.
+Londrina Solid, copyright 2011 The Londrina Solid Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

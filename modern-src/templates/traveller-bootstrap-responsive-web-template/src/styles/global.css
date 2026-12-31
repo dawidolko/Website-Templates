@@ -1,0 +1,145 @@
+/*
+ * The look of Traveller: an orienteering map. Yellow for open land, green for woods, brown contour
+ * lines, and one bright colour that belongs to the course and to everything you can press.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Archivo"; src: url("@fontsource-variable/archivo/files/archivo-latin-ext-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Archivo"; src: url("@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-course: var(--course);
+  --color-open: var(--open);
+  --color-wood: var(--wood);
+  --color-water: var(--water);
+  --color-contour: var(--contour);
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sign: "Archivo", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root { --focus: var(--ink); --field: var(--bg); }
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-stretch: 122%; font-weight: 780; line-height: 1.04; letter-spacing: -.025em; }
+  h1 { font-size: clamp(2.6rem, 1.8rem + 3.8vw, 5.6rem); line-height: .98; }
+  h2 { font-size: clamp(1.8rem, 1.45rem + 1.5vw, 2.9rem); }
+  h3 { font-size: 1.4rem; letter-spacing: -.015em; }
+  ::selection { background: var(--course); color: var(--bg); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 82rem); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.5rem; background: var(--brand); color: var(--on-brand); font-weight: 700; font-stretch: 110%; border-radius: 99rem; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .link { font-weight: 650; text-decoration: underline; text-decoration-color: var(--course); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+  .link:hover { text-decoration-thickness: 4px; }
+  .lead { font-size: clamp(1.3rem, 1.15rem + .8vw, 1.8rem); line-height: 1.4; }
+
+  .top { display: flex; align-items: center; gap: .25rem 1.25rem; min-height: 4.75rem; padding: .4rem max(1.25rem, 50% - 41rem); border-bottom: 2px solid var(--ink); }
+  .top__name { display: inline-flex; align-items: center; gap: .75rem; font-weight: 800; font-stretch: 122%; font-size: 1.35rem; letter-spacing: -.02em; margin-right: auto; min-height: 2.75rem; }
+  .top nav ul { display: flex; gap: .25rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; font-weight: 600; border-radius: 99rem; }
+  .top nav a:hover { background: var(--surface); }
+  .top nav a[aria-current] { box-shadow: inset 0 0 0 2.5px var(--course); }
+  .look__word { display: none; } .look__chips i { margin-right: -1px; }
+  @media (max-width: 47.99rem) { .top { flex-wrap: wrap; padding-bottom: .6rem; } .top nav { order: 3; width: 100%; } .top nav ul { justify-content: space-between; } .top nav a { padding: 0 .75rem; } .top nav li:first-child a { margin-left: -.35rem; } .top nav li:last-child a { margin-right: -.35rem; } }
+
+  .sheet { display: block; width: 100%; height: 100%; overflow: visible; }
+  .leg { transition: opacity .3s; } .leg--off { opacity: .16; }
+  .mark text { font-size: 34px; font-weight: 800; font-stretch: 100%; fill: var(--course); paint-order: stroke; stroke: var(--open); stroke-width: 6px; }
+  .planner { position: relative; display: grid; overflow: clip; border-bottom: 2px solid var(--ink); }
+  .planner > .sheet { height: clamp(19rem, 78vw, 34rem); }
+  .planner__card { background: var(--bg); padding: 2rem 1.25rem 2.5rem; display: grid; gap: 1.25rem; justify-items: start; }
+  .planner__card h1 { font-size: clamp(2.3rem, 1.7rem + 2.2vw, 3.6rem); }
+  .planner__trips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .planner__trips label, .notch { position: relative; display: inline-flex; }
+  .planner__trips input, .notch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .planner__trips span, .notch span { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 1rem; border: 2px solid var(--line); border-radius: 99rem; font-weight: 600; font-size: 1rem; }
+  .planner__trips input:hover + span, .notch input:hover + span { border-color: var(--ink); }
+  .planner__trips input:checked + span, .notch input:checked + span { border-color: var(--course); box-shadow: inset 0 0 0 1px var(--course); }
+  .planner__trips input:focus-visible + span, .notch input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .planner__days { width: 100%; display: grid; }
+  .planner__days label { font-size: 1.35rem; font-weight: 600; } .planner__days strong { font-size: 2.2rem; font-stretch: 122%; line-height: 1; color: var(--brand); }
+  .planner__days input { width: 100%; height: 2.75rem; accent-color: var(--course); }
+  .planner__sum { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; width: 100%; padding-block: .9rem; border-block: 2px solid var(--ink); }
+  .planner__sum strong { font-size: 1.35rem; font-stretch: 110%; }
+  @media (min-width: 64rem) {
+    .planner > .sheet { grid-area: 1 / 1; --card: calc(max(1.5rem, 50% - 41rem) + 33rem); width: calc(100% - var(--card) - 1.5rem); height: 100%; min-height: 46rem; margin-left: var(--card); }
+    .planner { grid-template-columns: minmax(0, 1fr); }
+    .planner__card { grid-area: 1 / 1; align-self: center; width: 31rem; margin: 2.5rem 0 2.5rem max(1.5rem, 50% - 41rem); padding: 2.25rem; border: 2px solid var(--ink); }
+  }
+
+  .trips__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 3rem; }
+  .trips__head fieldset { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .trips { display: grid; gap: 3.5rem 2.5rem; margin-top: 2.5rem; }
+  .trips li { display: grid; gap: 1.1rem; align-content: start; }
+  .trips img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .trips h3 { font-size: clamp(1.6rem, 1.4rem + .9vw, 2.2rem); }
+  .trips h3 a:hover { text-decoration: underline; text-decoration-color: var(--course); text-underline-offset: .15em; }
+  .trips__facts { font-weight: 700; margin: .4rem 0 .5rem; color: var(--brand); }
+  .trips li > div { max-width: 34rem; }
+  @media (min-width: 56rem) {
+    .trips { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .trips li { grid-column: span 2; } .trips li:nth-child(6n + 1), .trips li:nth-child(6n + 5) { grid-column: span 4; } .trips li:nth-child(6n + 3), .trips li:nth-child(6n + 4) { grid-column: span 3; }
+    .trips li:nth-child(6n + 1) img, .trips li:nth-child(6n + 2) img, .trips li:nth-child(6n + 5) img, .trips li:nth-child(6n) img { aspect-ratio: auto; height: 27rem; }
+    .trips:has([hidden]) li { grid-column: span 3; } .trips:has([hidden]) img { aspect-ratio: 3 / 2 !important; height: auto !important; }
+  }
+  .how { display: grid; gap: 1.5rem 5rem; padding-top: 7rem; }
+  .how div { display: grid; gap: 1.1rem; justify-items: start; font-size: 1.2rem; }
+  @media (min-width: 64rem) { .how { grid-template-columns: 1fr 1.15fr; } }
+
+  .trip__top { position: relative; border-bottom: 2px solid var(--ink); }
+  .trip__top img { width: 100%; height: clamp(20rem, 60vh, 38rem); object-fit: cover; object-position: center 62%; }
+  .trip__title { position: absolute; inset: auto auto -2px max(1.25rem, 50% - 41rem); max-width: calc(100% - 2.5rem); background: var(--bg); padding: 1.25rem 1.75rem .4rem 0; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); }
+  .trip__title::before { content: ""; position: absolute; inset: -2px 100% 0 auto; width: 50vw; background: var(--bg); border-top: 2px solid var(--ink); }
+  .trip__top { overflow-x: clip; }
+  .trip__say { display: grid; gap: 2rem 5rem; padding-top: 2.5rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; align-content: start; }
+  .facts dt { font-size: 1rem; color: var(--muted); } .facts dd { font-weight: 750; font-size: 1.25rem; font-stretch: 110%; line-height: 1.25; }
+  @media (min-width: 64rem) { .trip__say { grid-template-columns: 1.15fr 1fr; } }
+  .trip__body { display: grid; gap: 3rem 5rem; padding-top: 4rem; }
+  .trip__map { overflow: clip; border: 2px solid var(--ink); align-self: start; aspect-ratio: 10 / 7; }
+  @media (min-width: 64rem) { .trip__body { grid-template-columns: 1.25fr 1fr; } .trip__map { position: sticky; top: 1.5rem; } }
+  .legs { margin-top: 1.75rem; }
+  .legs li { position: relative; padding: 0 0 2rem 4.25rem; }
+  .legs li:not(:last-child)::before { content: ""; position: absolute; left: 1.3rem; top: 3.1rem; bottom: .15rem; width: 3px; background: var(--course); }
+  .legs__mark { position: absolute; left: 0; top: -.2rem; width: 2.8rem; height: 2.8rem; border: 3.5px solid var(--course); border-radius: 50%; display: grid; place-content: center; font-weight: 800; color: var(--brand); }
+  .legs li:last-child .legs__mark { box-shadow: inset 0 0 0 .2rem var(--bg), inset 0 0 0 .35rem var(--course); }
+  .legs__facts { font-weight: 650; margin-top: .3rem; } .legs__facts span { display: block; height: .5rem; margin-top: .35rem; background: var(--contour); }
+  .trip__end { display: grid; gap: 3rem 5rem; padding-top: 3rem; }
+  .pack { margin: 1.25rem 0 .75rem; } .pack label { display: flex; align-items: center; gap: .9rem; min-height: 3rem; border-top: 1px solid var(--line); }
+  .pack input { width: 1.35rem; height: 1.35rem; accent-color: var(--course); flex: none; } .pack label:has(:checked) { color: var(--muted); text-decoration: line-through; }
+  .next { display: grid; gap: 1.25rem; justify-items: start; align-content: center; background: var(--wood); color: var(--ink); padding: clamp(1.75rem, 4vw, 3.5rem); font-size: 1.15rem; }
+  @media (min-width: 64rem) { .trip__end { grid-template-columns: 1.1fr 1fr; } }
+
+  .page { padding-top: 3.5rem; }
+  .ways { display: grid; gap: 1.5rem 3rem; margin-top: 2.5rem; } .ways h2 { font-size: 1.5rem; } .ways section { border-top: .5rem solid var(--course); padding-top: 1rem; } .ways section:nth-child(1) { border-color: var(--open); } .ways section:nth-child(2) { border-color: var(--wood2); }
+  @media (min-width: 48rem) { .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .scroller { position: relative; overflow-x: auto; margin-top: 3rem; }
+  .tariff { width: 100%; min-width: 34rem; border-collapse: collapse; }
+  .tariff th, .tariff td { padding: .95rem 1rem .95rem 0; text-align: left; border-bottom: 1px solid var(--line); vertical-align: baseline; font-variant-numeric: tabular-nums; }
+  .tariff thead th { border-bottom: 2px solid var(--ink); } .tariff tbody + tbody tr:first-child > * { border-top: 2px solid var(--ink); }
+  .tariff tbody:first-of-type td { font-weight: 700; font-size: 1.15rem; } .tariff tbody th { font-weight: 550; } .tariff small { font-size: .95rem; color: var(--muted); margin-left: .75rem; white-space: nowrap; }
+  @media (max-width: 47.99rem) { .tariff tbody th { position: sticky; left: 0; max-width: 11rem; padding-right: 1rem; background: var(--bg); } .tariff small { display: block; margin: 0; } }
+  .yes { font-weight: 750; color: var(--brand); }
+  .contact { display: grid; gap: 3rem 4.5rem; } .contact__map { overflow: clip; border: 2px solid var(--ink); align-self: stretch; min-height: 22rem; } 
+  @media (min-width: 64rem) { .contact { grid-template-columns: 1.15fr 1fr; } }
+
+  .foot { margin-top: 7rem; border-top: 2px solid var(--ink); }
+  .foot__in { display: grid; gap: 2rem 4rem; padding-block: 2.75rem 3.5rem; }
+  .legend { display: grid; gap: .7rem; align-content: start; } .legend li { display: flex; align-items: center; gap: 1rem; }
+  .foot address { display: grid; gap: .25rem; justify-items: start; align-content: start; font-style: normal; }
+  @media (min-width: 64rem) { .foot__in { grid-template-columns: 1fr .8fr 1.3fr; } }
+}

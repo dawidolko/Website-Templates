@@ -1,0 +1,106 @@
+---
+/* Dishes seen from above, drawn around the point 0 0 with a radius of 100. Every one is a group, so a table can hold several. */
+const { art } = Astro.props;
+const turn = (count: number, start = 0) => Array.from({ length: count }, (_, index) => start + (index * 360) / count);
+const wheel = ['#5f9a3c', '#d8402f', '#7a4b86', '#f0c04a'];
+---
+
+{
+  art === 'soup' && (
+    <g>
+      <circle r="78" fill="#7c3f12" /><circle r="70" fill="#a55b1d" />
+      {turn(9, 12).map((angle, index) => <path d="M0-52q16 4 22 18" transform={`rotate(${angle}) scale(${0.7 + (index % 3) * 0.18})`} fill="none" stroke="#d99a4b" stroke-width="5" stroke-linecap="round" />)}
+      <g transform="rotate(-18)"><rect x="-50" y="-24" width="62" height="46" rx="16" fill="#c98635" /><path d="M-46-14q12-14 30-8t26 2q8 10 0 24t-26 12-28-4-2-26z" fill="#f6cf62" /></g>
+      <g transform="translate(26 26) rotate(28)"><rect x="-28" y="-20" width="56" height="42" rx="15" fill="#c98635" /><path d="M-24-10q14-10 26-6t22 4q4 12-2 20t-24 8-22-6z" fill="#f9d97b" /></g>
+      {[[-30, 34], [36, -28], [2, 48], [-8, -4], [46, 6]].map(([x, y]) => <circle cx={x} cy={y} r="3.4" fill="#4f8a2e" />)}
+    </g>
+  )
+}
+{
+  art === 'tomato' && (
+    <g>
+      {[[-34, -30, 30, '#e23b2c'], [22, -40, 26, '#f2a22b'], [48, 6, 24, '#d5301f'], [-46, 22, 25, '#f0c23e'], [2, 4, 32, '#e4452f'], [28, 46, 27, '#7f9c36'], [-14, 50, 22, '#d5301f']].map(([x, y, r, fill], index) => (
+        <g transform={`translate(${x} ${y}) rotate(${index * 40})`}>
+          <circle r={r} fill={fill} />
+          {turn(5).map((angle) => <ellipse cx="0" cy={-Number(r) * 0.55} rx={Number(r) * 0.17} ry={Number(r) * 0.26} transform={`rotate(${angle})`} fill="#fff" fill-opacity=".42" />)}
+          <circle r={Number(r) * 0.16} fill="#fff" fill-opacity=".35" />
+        </g>
+      ))}
+      {[[-6, -26, 20], [20, 20, 140], [-34, 0, 260]].map(([x, y, angle]) => <path d="M0 0q16-18 34 0q-18 18-34 0z" transform={`translate(${x} ${y}) rotate(${angle})`} fill="#2f7a35" />)}
+    </g>
+  )
+}
+{
+  art === 'radish' && (
+    <g>
+      {[[-26, 34, -42], [-4, 40, -14], [20, 36, 10], [40, 22, 36]].map(([x, y, angle]) => (
+        <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+          <path d="M-4-22q-20-30-8-56q12 20 12 40q2-26 18-40q4 34-12 56z" fill="#4c9a3f" />
+          <path d="M0-26c20 0 22 20 14 32q-8 12-12 34q-6-22-16-34c-9-13-6-32 14-32z" fill="#e23a66" /><path d="M-9 12q9 8 19-1q-6 12-9 29q-3-18-10-28z" fill="#fff" />
+        </g>
+      ))}
+      <rect x="-66" y="-44" width="40" height="30" rx="4" transform="rotate(-12)" fill="#ffe48a" /><rect x="-66" y="-44" width="40" height="9" rx="4" transform="rotate(-12)" fill="#fff3c4" />
+      {[[34, -50], [42, -44], [38, -58], [48, -54], [30, -42]].map(([x, y]) => <rect x={x} y={y} width="5" height="5" fill="#b9c3cc" />)}
+    </g>
+  )
+}
+{
+  art === 'steak' && (
+    <g>
+      <path d="M-62-6c-8-34 26-54 58-46s50 24 36 50s-32 18-50 28s-38-4-44-32z" fill="#6b2b1a" /><path d="M-54-8c-6-26 22-42 48-36s40 18 30 38s-28 14-42 22s-32-2-36-24z" fill="#8a3d24" />
+      {[-34, -16, 2].map((y) => <path d={`M-46 ${y + 14}L20 ${y - 12}`} stroke="#4d1b0f" stroke-width="6" stroke-linecap="round" />)}
+      {[[8, 38, 20], [22, 30, -30], [30, 48, 70], [44, 34, 10], [14, 54, -8], [48, 50, -48], [-6, 52, 36], [34, 18, 48]].map(([x, y, angle], index) => <rect x="-22" y="-5" width="44" height="10" rx="2" transform={`translate(${x} ${y}) rotate(${angle})`} fill={index % 2 ? '#f3bf4a' : '#e9a92f'} />)}
+      <circle cx="-46" cy="46" r="17" fill="#fff" /><circle cx="-46" cy="46" r="13" fill="#6d9b34" />
+    </g>
+  )
+}
+{
+  art === 'fish' && (
+    <g transform="rotate(-24)">
+      <path d="M-76 0q34-40 88-28q24 6 38 22l26-22q-6 28 0 54l-26-20q-14 18-40 22q-52 8-86-28z" fill="#6f8fa3" /><path d="M-76 0q34-30 88-22q24 4 38 18q-60 8-126 4z" fill="#8fb0c1" />
+      {[-34, -14, 6, 26].map((x) => <path d={`M${x}-16q10 16 0 34`} fill="none" stroke="#4e6b7c" stroke-width="4" stroke-linecap="round" />)}
+      <circle cx="-56" cy="-4" r="4.5" fill="#1d2b33" />
+      {[[-10, 36], [26, 34]].map(([x, y]) => <g transform={`translate(${x} ${y})`}><circle r="17" fill="#f5cf3a" /><circle r="13.5" fill="#fff6c2" />{turn(6).map((angle) => <path d="M0 0L-4.4-11.500h8.800z" transform={`rotate(${angle})`} fill="#f7db5c" />)}</g>)}
+      <path d="M-42 30q10-16 24-12M-46 40q12-8 24-4" fill="none" stroke="#3f8134" stroke-width="5" stroke-linecap="round" />
+    </g>
+  )
+}
+{
+  art === 'wheel' && (
+    <g>
+      <circle r="76" fill="#b9301f" />
+      {turn(20).map((angle, index) => <g transform={`rotate(${angle}) translate(0 -56)`}><circle r="17" fill={wheel[index % 4]} /><circle r="12" fill="#fff" fill-opacity=".34" /></g>)}
+      {turn(12, 9).map((angle, index) => <g transform={`rotate(${angle}) translate(0 -29)`}><circle r="15" fill={wheel[(index + 1) % 4]} /><circle r="10" fill="#fff" fill-opacity=".34" /></g>)}
+      <circle r="16" fill="#d8402f" /><circle r="10" fill="#fff" fill-opacity=".34" /><path d="M0 0q14-16 30 0q-16 16-30 0z" fill="#2f7a35" />
+    </g>
+  )
+}
+{
+  art === 'brulee' && (
+    <g>
+      <circle r="66" fill="#fff" /><circle r="58" fill="#e7a53a" />
+      {[[-20, -20, 20], [22, -10, 16], [-4, 24, 22], [30, 26, 10], [-36, 14, 9]].map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#a85a14" fill-opacity=".62" />)}
+      <path d="M-50-14L-12-2L4-34M-12-2L10 26L46 18M10 26L2 54" fill="none" stroke="#ffe2a0" stroke-width="4" stroke-linejoin="round" />
+      {[[52, -40], [64, -24], [44, -56]].map(([x, y]) => <circle cx={x} cy={y} r="9" fill="#d32a53" />)}
+    </g>
+  )
+}
+{
+  art === 'tart' && (
+    <g>
+      <circle r="72" fill="#b56a1f" /><circle r="64" fill="#e0a044" />
+      {turn(11).map((angle) => <path d="M-13-24q-8-30 12-36q22 8 14 38q-14 8-26-2z" transform={`rotate(${angle})`} fill="#f2c263" stroke="#a75c16" stroke-width="3" />)}
+      {turn(5, 20).map((angle) => <path d="M-8-4q0-18 9-20q11 4 8 20z" transform={`rotate(${angle})`} fill="#f7d27e" stroke="#a75c16" stroke-width="2.500" />)}
+      <ellipse cx="44" cy="44" rx="25" ry="17" transform="rotate(-30 44 44)" fill="#fffdf6" /><path d="M28 48q14-14 32-14" stroke="#e8dfc8" stroke-width="3" fill="none" />
+    </g>
+  )
+}
+{
+  art === 'mousse' && (
+    <g>
+      <circle r="62" fill="#fff" /><circle r="55" fill="#4a2413" /><path d="M0-42a42 42 0 1 1-40 30a30 30 0 1 1 40 26a16 16 0 1 1 6-20" fill="none" stroke="#6f3a20" stroke-width="10" stroke-linecap="round" />
+      {[[18, -30, 30], [30, -18, -20], [8, -22, 70], [26, -34, 100]].map(([x, y, angle]) => <rect x="-13" y="-4" width="26" height="8" rx="3" transform={`translate(${x} ${y}) rotate(${angle})`} fill="#2b120a" />)}
+      <circle cx="-24" cy="26" r="13" fill="#fffaf0" />
+    </g>
+  )
+}

@@ -1,0 +1,55 @@
+---
+/* The frame of every page: head, saved colours, header with the menu, footer with the hours. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/index.html" aria-current={current === '/index.html' ? 'page' : undefined}>{site.name}</a>
+      <nav aria-label="Main">
+        <ul>
+          {site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <div>
+          <p class="foot__name">{site.name}</p>
+          <p class="max-w-xs text-muted">Sample content. The bistro, its dishes and its prices are made up for this template.</p>
+        </div>
+        <dl>{site.hours.map(([day, open]) => <div><dt>{day}</dt><dd>{open}</dd></div>)}</dl>
+        <address>
+          {site.address.map((line) => <span>{line}</span>)}
+          <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
+          <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <p class="grid content-start gap-2"><a class="link" href="/CREDITS.txt">Picture and font credits</a><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

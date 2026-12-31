@@ -1,0 +1,30 @@
+---
+/* Lessons: the timetable with filters, the price of a month and what we expect of each other. */
+import Layout from '../layouts/Layout.astro';
+import Price from '../components/Price.svelte';
+import Shot from '../components/Shot.astro';
+import Timetable from '../components/Timetable.svelte';
+import keys from '../assets/keys.jpg';
+import { site } from '../site.config';
+
+const rules = [
+  ['Ten minutes a day', 'Not an hour on Sunday. Your hands forget faster than you think.'],
+  ['Ill means ill', 'Tell us before noon and we move the lesson. No forms.'],
+  ['No exams', 'Unless you want one. Some people do, and we have a stamp for that.'],
+  ['Parents wait outside', 'There is a sofa and a kettle. You will hear everything anyway.'],
+];
+---
+
+<Layout title={`Lessons and prices: ${site.name}`} description="All groups of the week for piano, guitar, violin and clarinet, and what a month costs." current="/lessons.html">
+  <div class="wrap page">
+    <h1>The week</h1>
+    <Timetable client:load />
+  </div>
+  <section class="cost" aria-labelledby="cost">
+    <div class="wrap"><h2 id="cost">What a month costs</h2><Price client:visible /></div>
+  </section>
+  <section class="wrap rules" aria-labelledby="rules">
+    <Shot src={keys} alt="Black and white piano keys seen from above" sizes="(min-width: 64rem) 40vw, 92vw" />
+    <div><h2 id="rules">What we agree on</h2><dl>{rules.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl></div>
+  </section>
+</Layout>

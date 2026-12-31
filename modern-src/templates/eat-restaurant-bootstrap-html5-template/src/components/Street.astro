@@ -1,0 +1,64 @@
+---
+/* The drawn street and the week. A chosen day drives the van to its stop. Without script the whole week is a list. */
+import { week } from '../site.config';
+---
+
+<section class="street" aria-labelledby="week" data-street>
+  <div class="wrap">
+    <h2 id="week">Where is the van?</h2>
+    <div class="days" role="group" aria-label="Day of the week">
+      {week.map((entry, index) => <button type="button" aria-pressed={String(index === 0)} data-place={entry.place}>{entry.day}</button>)}
+    </div>
+    <ul class="stops" aria-live="polite">
+      {
+        week.map((entry) => (
+          <li>
+            <p class="stops__day">{entry.day}</p>
+            <h3>{entry.stop}</h3>
+            <p>{entry.hours}. {entry.special}.</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="road" aria-hidden="true">
+    <svg class="town" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
+      <g fill="var(--pop)">
+        <path d="M0 110h190v190H0zM40 70h110v40H40z"></path><path d="M330 90l110-50 110 50v210H330z"></path><path d="M1160 60h220v240h-220z"></path><circle cx="1500" cy="170" r="66"></circle><path d="M1490 170h20v130h-20z"></path><circle cx="640" cy="196" r="54"></circle><path d="M632 196h16v104h-16z"></path>
+      </g>
+      <g fill="var(--print)" class="town__over">
+        <path d="M22 140h30v46H22zM72 140h30v46H72zM122 140h30v46h-30zM70 220h50v80H70zM88 78h16v24H88z"></path>
+        <path d="M344 108h192v14H344zM352 134h16v150h-16zM392 134h16v150h-16zM432 134h16v150h-16zM472 134h16v150h-16zM512 134h16v150h-16zM330 284h220v16H330z"></path>
+        <path d="M700 300q110-150 220 0h-26q-84-108-168 0zM700 210h220v12H700z"></path>
+        <path d="M960 300V150l60-40v40l60-40v40l60-40v190zM1104 60h22v70h-22z"></path>
+        <path d="M1140 150h260v44h-260zM1190 84h160v44h-160zM1200 220h34v80h-34zM1306 220h34v80h-34zM1253 220h34v80h-34z"></path>
+        <path d="M1420 250h160v12h-160zM1430 262h12v38h-12zM1558 262h12v38h-12z"></path>
+      </g>
+    </svg>
+    <svg class="van" viewBox="0 0 300 190" data-van>
+      <path d="M12 34q0-18 18-18h176q20 0 28 18l24 54q26 6 26 30v36H12z" fill="var(--bg)"></path>
+      <path d="M12 34q0-18 18-18h176q20 0 28 18l24 54q26 6 26 30v36H12z" fill="none" stroke="var(--ink)" stroke-width="6"></path>
+      <path d="M12 116h272v38H12z" fill="var(--print)"></path>
+      <path d="M34 52h132v50H34z" fill="var(--ink)"></path><path d="M184 44h28l24 50h-52z" fill="var(--print)" fill-opacity=".35" stroke="var(--ink)" stroke-width="4"></path>
+      <path d="M22 34h156l12 22H10z" fill="var(--pop)" stroke="var(--ink)" stroke-width="4"></path>
+      <path d="M44 84h112v18H44z" fill="var(--pop)"></path>
+      <g fill="var(--ink)"><circle cx="70" cy="156" r="27"></circle><circle cx="224" cy="156" r="27"></circle></g><g fill="var(--bg)"><circle cx="70" cy="156" r="11"></circle><circle cx="224" cy="156" r="11"></circle></g>
+    </svg>
+  </div>
+</section>
+
+<script>
+  const street = document.querySelector<HTMLElement>('[data-street]');
+  if (street) {
+    const buttons = [...street.querySelectorAll<HTMLButtonElement>('.days button')];
+    const stops = [...street.querySelectorAll<HTMLElement>('.stops li')];
+    const choose = (at: number) => {
+      buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === at)));
+      stops.forEach((stop, index) => (stop.hidden = index !== at));
+      street.style.setProperty('--at', buttons[at].dataset.place ?? '0');
+    };
+    buttons.forEach((button, index) => button.addEventListener('click', () => choose(index)));
+    const today = (new Date().getDay() + 6) % 7;
+    choose(today % buttons.length);
+  }
+</script>

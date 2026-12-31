@@ -1,0 +1,56 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped, scaled and turned to grey; the page prints them in two inks. The file burger-mask.webp is the
+outline of the burger in burger.jpg.
+
+burger.jpg
+  Author: https://profiles.wordpress.org/genesisoba/
+  Source: https://wordpress.org/photos/photo/9506b12271/
+  Licence: CC0 1.0
+
+chicken.jpg
+  Author: https://profiles.wordpress.org/genesisoba/
+  Source: https://wordpress.org/photos/photo/426b1226d4/
+  Licence: CC0 1.0
+
+tacos.jpg
+  Author: https://profiles.wordpress.org/13234268/
+  Source: https://wordpress.org/photos/photo/65365382d8/
+  Licence: CC0 1.0
+
+doughnuts.jpg
+  Author: https://profiles.wordpress.org/18691836/
+  Source: https://wordpress.org/photos/photo/806ad23468/
+  Licence: CC0 1.0
+
+ramen.jpg
+  Author: https://profiles.wordpress.org/genrodri04/
+  Source: https://wordpress.org/photos/photo/8276af4a65/
+  Licence: CC0 1.0
+
+skewers.jpg
+  Author: https://profiles.wordpress.org/faisalahammad/
+  Source: https://wordpress.org/photos/photo/89269bb7ac/
+  Licence: CC0 1.0
+
+cookies.jpg
+  Author: https://profiles.wordpress.org/jackson23m/
+  Source: https://wordpress.org/photos/photo/4266a1d3ea/
+  Licence: CC0 1.0
+
+loaded.jpg
+  Author: https://profiles.wordpress.org/9239930/
+  Source: https://wordpress.org/photos/photo/204688a873/
+  Licence: CC0 1.0
+
+DRAWINGS
+The van, the street, the tray and the poster shapes were drawn for this template.
+Licence: MIT.
+
+FONTS
+Big Shoulders, copyright 2019 The Big Shoulders Project Authors.
+Work Sans, copyright 2019 The Work Sans Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

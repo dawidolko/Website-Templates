@@ -1,0 +1,52 @@
+---
+/* The trial lesson: a form that also takes the tune from the start page, and how to find the school. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { instruments, people, site } from '../site.config';
+---
+
+<Layout title={`Try one lesson: ${site.name}`} description="Ask for a trial lesson, bring your tune and see where the door is." current="/contact.html">
+  <div class="wrap page trial">
+    <div>
+      <h1>Try one</h1>
+      <p class="lead">Half an hour, no charge, no talent required.</p>
+      <p class="brought" data-brought hidden>Your tune is in the bag: <span></span>. <a class="link" href="/index.html">Change it</a></p>
+      <DemoForm class="mt-8" button="Ask for a lesson" label="Trial lesson" done="All good. This is a template, so nothing was sent, but do go and hum something.">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <Field id="name" label="Name" autocomplete="name" required data-missing="Write your name." />
+          <Field id="email" label="Email" type="email" autocomplete="email" required data-missing="Write your email, so we could answer." />
+          <Field id="instrument" label="Instrument" options={['Not sure yet', ...instruments.map((entry) => entry.name)]} />
+          <Field id="who" label="Who will play" options={Object.values(people)} />
+        </div>
+        <Field id="song" label="A song you would love to play" />
+        <Field id="more" label="Anything we should know" type="textarea" hint="Left-handed, loud dog, old piano in the cellar." />
+      </DemoForm>
+    </div>
+    <aside class="door">
+      <h2>The round door</h2>
+      <svg viewBox="0 0 300 260" role="img" aria-label="Drawing of the school: a house with five windows on a line of the stave and a tall door">
+        <path d="M20 70L150 14l130 56v180H20z" fill="var(--ink)"></path>
+        <g fill="var(--piano)"><circle cx="66" cy="112" r="17"></circle><circle cx="122" cy="96" r="17"></circle><circle cx="178" cy="112" r="17"></circle><circle cx="234" cy="96" r="17"></circle><circle cx="78" cy="186" r="17"></circle></g>
+        <path d="M40 84h220M40 100h220M40 116h220" stroke="var(--piano)" stroke-width="2"></path>
+        <path d="M146 250v-66a32 32 0 0164 0v66z" fill="var(--guitar)"></path><circle cx="198" cy="212" r="5" fill="var(--ink)"></circle><path d="M0 250h300" stroke="var(--ink)" stroke-width="6"></path>
+      </svg>
+      <p>Ring twice. If you hear scales, just come in, nobody will hear the bell.</p>
+      <dl><div><dt>Open</dt><dd>Monday to Friday, 14:00 to 21:00</dd></div><div><dt>Tram</dt><dd>Lines 3 and 8, stop Stave Street</dd></div><div><dt>Steps</dt><dd>None at the side door, and a lift to the first floor</dd></div></dl>
+    </aside>
+  </div>
+</Layout>
+
+<script>
+  import { notes, read } from '../lib/tune';
+
+  const found = read(new URLSearchParams(location.search).get('tune'));
+  const line = document.querySelector<HTMLElement>('[data-brought]');
+  if (found && line) {
+    line.hidden = false;
+    line.querySelector('span')!.textContent = found.tune.map((place) => (place < 0 ? 'rest' : notes[place])).join(', ');
+    line.querySelector('a')!.search = location.search;
+    const select = document.querySelector<HTMLSelectElement>('#instrument');
+    if (select) select.selectedIndex = ['piano', 'guitar', 'violin', 'clarinet'].indexOf(found.what) + 1;
+  }
+</script>

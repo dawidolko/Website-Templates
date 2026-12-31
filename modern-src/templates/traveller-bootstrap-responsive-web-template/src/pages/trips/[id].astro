@@ -1,0 +1,79 @@
+---
+/* One trip: the photo, the map with the whole course, the days and a packing list that remembers itself. */
+import Layout from '../../layouts/Layout.astro';
+import Sheet from '../../components/Sheet.vue';
+import Shot from '../../components/Shot.astro';
+import { photo } from '../../lib/photos';
+import { site, trips } from '../../site.config';
+
+export const getStaticPaths = () => trips.map((trip, index) => ({ params: { id: trip.id }, props: { trip, other: trips[(index + 1) % trips.length] } }));
+const { trip, other } = Astro.props;
+const km = trip.days.reduce((sum, day) => sum + day.km, 0);
+const up = trip.days.reduce((sum, day) => sum + day.up, 0);
+const most = Math.max(...trips.flatMap((entry) => entry.days.map((day) => day.up)));
+const pack = ['Boots you have already walked in', 'A rain jacket that has seen rain', 'Two pairs of socks more than you think', 'A bottle for two litres', 'Sun cream, also in the clouds', 'The printed map'];
+---
+
+<Layout title={`${trip.name}: ${site.name}`} description={trip.text}>
+  <div class="trip__top">
+    <Shot src={photo(trip.photo)} alt={trip.alt} eager sizes="100vw" />
+    <div class="trip__title"><h1>{trip.name}</h1></div>
+  </div>
+  <div class="wrap">
+    <div class="trip__say">
+      <p class="lead">{trip.text}</p>
+      <dl class="facts"><div><dt>Days</dt><dd>{trip.days.length}</dd></div><div><dt>On foot</dt><dd>{km} km</dd></div><div><dt>Up</dt><dd>{up} m</dd></div><div><dt>When</dt><dd>{trip.months}</dd></div><div><dt>From</dt><dd>{site.currency}{trip.price * trip.days.length}</dd></div></dl>
+    </div>
+    <div class="trip__body">
+      <div class="trip__map"><Sheet trip={trip} days={trip.days.length} /></div>
+      <section aria-labelledby="days">
+        <h2 id="days">Day by day</h2>
+        <ol class="legs">
+          {
+            trip.days.map((day, index) => (
+              <li>
+                <span class="legs__mark" aria-hidden="true">{index + 1}</span>
+                <h3>{day.name}</h3>
+                <p>{day.text}</p>
+                <p class="legs__facts">{day.km} km, {day.up} m up<span aria-hidden="true" style={`width:${Math.max(4, (day.up / most) * 100)}%`} /></p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+    <div class="trip__end">
+      <section aria-labelledby="pack">
+        <h2 id="pack">In the bag</h2>
+        <ul class="pack" data-pack={`traveller-${trip.id}`}>{pack.map((thing, index) => <li><label><input type="checkbox" value={String(index)} />{thing}</label></li>)}</ul>
+        <p class="text-muted">Your ticks stay on this device.</p>
+      </section>
+      <div class="next">
+        <h2>Shall we?</h2>
+        <a class="btn" href={`/contact.html?trip=${trip.id}`}>Ask about dates</a>
+        <p>Or look at the next sheet: <a class="link" href={`/trips/${other.id}.html`}>{other.name}</a></p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-pack]');
+  if (list) {
+    const key = list.dataset.pack ?? '';
+    const boxes = [...list.querySelectorAll('input')];
+    try {
+      const packed: string[] = JSON.parse(localStorage.getItem(key) ?? '[]');
+      for (const box of boxes) box.checked = packed.includes(box.value);
+    } catch {
+      /* Nothing was saved, or storage is switched off: the list starts empty. */
+    }
+    list.addEventListener('change', () => {
+      try {
+        localStorage.setItem(key, JSON.stringify(boxes.filter((box) => box.checked).map((box) => box.value)));
+      } catch {
+        /* The ticks then last until the page is left. */
+      }
+    });
+  }
+</script>

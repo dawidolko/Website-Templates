@@ -1,8 +1,10 @@
 /*
  * Walks through what a visitor does in each new template: menus, filters, calendars and forms.
  * Usage: npm run flows -- [slug ...] [--shots folder]. Every step that fails is printed with its name.
+ * The walk of a new template goes into its own file, flows/<slug>.mjs: it exports walk, and alone = true
+ * when the template must also work after a double click on index.html.
  */
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
@@ -252,6 +254,12 @@ const flows = {
   },
 };
 const alone = ['coffee-shop-free-html5-template', 'moon-free-bootstrap-coming-soon-template', 'startbootstrap-clean-blog-1.0.2', 'html5-responsive-coming-soon-page', 'light-coming-soon-html-responsive-template', 'indus-free-coming-soon-bootstrap-responsive-template', 'mentor-free-html5-bootstrap-coming-soon-template', 'next-responsive-coming-soon-bootstrap-template', 'thin-green-line'];
+for (const file of readdirSync(join(root, 'modern-src', 'tools', 'flows'))) {
+  const slug = file.replace('.mjs', '');
+  const module = await import(`./flows/${file}`);
+  flows[slug] = module.walk;
+  if (module.alone) alone.push(slug);
+}
 
 for (const slug of Object.keys(flows).filter((name) => !wanted.length || wanted.includes(name))) {
   const context = await browser.newContext({ deviceScaleFactor: 2, reducedMotion: 'reduce', colorScheme: 'light' });

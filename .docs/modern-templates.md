@@ -27,7 +27,7 @@ All commands run in `modern-src`. Node 22.23.4 or newer.
 6. Pictures: only with a licence that allows passing them on (CC0 and similar), otherwise a drawing in SVG. Author, source and licence go to `public/CREDITS.txt`. Astro writes them as AVIF or WebP. No recognisable people as clients or staff.
 7. Fonts: open licences only, from Fontsource packages. The build copies the licence to `licenses/`.
 8. `npm run build -- <slug>`, then `npm run review -- <slug> --shots <folder>` and look at the pictures.
-9. Add the walk through the working parts to `tools/flows.mjs` and run `npm run flows -- <slug>`.
+9. Add the walk through the working parts as `tools/flows/<slug>.mjs` and run `npm run flows -- <slug>`.
 10. Add `modern` with `name`, `stack` and `text` to the row in `_data/templates.json`, then `npm run preview -- <slug>`, `npm run readme` and `npm run check`.
 11. Add the start page to `sitemap.xml`, a line to `CHANGELOG.md` and tick the batch in [TODO.md](TODO.md).
 
@@ -43,7 +43,7 @@ Write links from the root (`/menu.html`, `/CREDITS.txt`). The build turns them i
 
 ## When it is good enough
 
-- `npm run review`: axe finds nothing in WCAG 2.2 AA in every palette and theme at 390 and 1440 px, nothing scrolls sideways at 320 px, the console is clean, no request leaves the site.
+- `npm run review`: axe finds nothing in WCAG 2.2 AA in every palette and theme at 390 and 1440 px, nothing scrolls sideways and no text is cut off at 320 px, the console is clean, no request leaves the site.
 - `npm run flows`: every step passes.
 - `npm run check`: every row and address works, the folder is under 3 MB, no em dash in visible text.
 - Somebody has looked at every page at 390, 768, 1024 and 1440 px in each palette, light and dark.

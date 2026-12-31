@@ -1,0 +1,35 @@
+---
+/* The hut in the crown: the picture at the top of the start page. All colours come from the season. */
+import { crown, leaves } from '../lib/leaves';
+
+const back = [[1010, 250, 420, 230, 19, 5], [1300, 330, 240, 190, 13, 9], [700, 360, 210, 150, 12, 21]];
+const front = [[1330, 640, 260, 150, 13, 31], [640, 690, 250, 120, 13, 44], [1010, 90, 230, 90, 12, 8]];
+const lamps = [[752, 470], [812, 494], [874, 506], [936, 508], [998, 500], [1060, 484], [1122, 462]];
+---
+
+<svg class="scene" viewBox="420 0 1100 860" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="scene">
+  <title id="scene">A wooden hut with a balcony and lit windows in the crown of a large tree</title>
+  {back.map((shape, index) => <path d={crown(...(shape as [number, number, number, number, number, number]))} fill={`var(--leaf${index === 0 ? 2 : 1})`} />)}
+  <path d={leaves(1010, 250, 400, 210, 70, 3)} fill="var(--leaf1)"></path>
+  <path d="M905 860c26-110 34-190 20-300l-70-128 26-14 66 96 10-150h46l4 160 74-116 26 16-76 144c-10 104 4 190 34 292z" fill="var(--bark)"></path>
+  <path d="M958 860c10-120 12-220 2-340h22c4 130 12 220 32 340z" fill="var(--bark2)"></path>
+  <path d="M700 446l-110 26 4 16 112-24zM1180 440l130-40 6 18-128 40z" fill="var(--bark)"></path>
+  <g>
+    <path d="M782 236h330v210H782z" fill="var(--wood)"></path>
+    {Array.from({ length: 11 }, (_, index) => <path d={`M${812 + index * 30} 236v210`} stroke="var(--wood2)" stroke-width="3" />)}
+    <path d="M744 252L946 118l208 134-14 20L946 146 758 272z" fill="var(--bark2)"></path><path d="M782 246L946 140l166 106z" fill="var(--wood2)"></path>
+    <circle cx="946" cy="204" r="20" fill="var(--light)" stroke="var(--bark2)" stroke-width="7"></circle>
+    <path d="M826 292h78v82h-78zM990 292h78v82h-78z" fill="var(--light)" stroke="var(--bark2)" stroke-width="8"></path>
+    <path d="M865 292v82M826 333h78M1029 292v82M990 333h78" stroke="var(--bark2)" stroke-width="5"></path>
+    <path d="M922 304h50v142h-50z" fill="var(--bark2)"></path><circle cx="961" cy="378" r="4" fill="var(--light)"></circle>
+    <path d="M1066 180v-62h30v84z" fill="var(--bark2)"></path>
+  </g>
+  <path d="M700 446h492v22H700z" fill="var(--wood2)"></path><path d="M722 468l70 74 12-10-52-64zM1170 468l-70 74-12-10 52-64z" fill="var(--bark2)"></path>
+  <g stroke="var(--wood)" stroke-width="7">{Array.from({ length: 17 }, (_, index) => <path d={`M${708 + index * 29.7} 388v60`} />)}<path d="M700 388h222M972 388h220" stroke-width="10"></path></g>
+  <g stroke="var(--wood)" stroke-width="6" fill="none"><path d="M1130 468c-6 130 10 250 0 400M1172 468c6 130-10 250 0 400"></path>{Array.from({ length: 12 }, (_, index) => <path d={`M1130 ${500 + index * 32}h42`} />)}</g>
+  <path d="M706 452Q946 566 1186 446" fill="none" stroke="var(--bark2)" stroke-width="3"></path>
+  {lamps.map(([x, y]) => <g><circle cx={x} cy={y + 14} r="17" fill="var(--light)" fill-opacity=".3" /><circle cx={x} cy={y + 14} r="9" fill="var(--light)" /></g>)}
+  {front.map((shape, index) => <path d={crown(...(shape as [number, number, number, number, number, number]))} fill={`var(--leaf${index === 2 ? 3 : 3})`} />)}
+  <path d={leaves(1330, 640, 240, 130, 34, 12)} fill="var(--leaf2)"></path><path d={leaves(640, 690, 230, 100, 30, 14)} fill="var(--leaf2)"></path><path d={leaves(1010, 90, 200, 70, 22, 18)} fill="var(--leaf2)"></path>
+  <path d={crown(1480, 780, 210, 150, 12, 61)} fill="var(--leaf4)"></path><path d={crown(470, 800, 200, 120, 12, 67)} fill="var(--leaf4)"></path>
+</svg>

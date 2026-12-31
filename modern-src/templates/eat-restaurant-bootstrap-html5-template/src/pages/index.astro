@@ -1,0 +1,55 @@
+---
+/* The start page: the poster, the week of the van, three kinds of food and the people behind it. */
+import Layout from '../layouts/Layout.astro';
+import Print from '../components/Print.astro';
+import Street from '../components/Street.astro';
+import { site } from '../site.config';
+import burger from '../assets/burger.jpg';
+import mask from '../assets/burger-mask.webp?inline';
+import doughnuts from '../assets/doughnuts.jpg';
+import skewers from '../assets/skewers.jpg';
+import tacos from '../assets/tacos.jpg';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="poster">
+    <h1>Eat <span class="sr-only">: street food from one van</span></h1>
+    <Print src={burger} mask={mask} alt="A burger with cheese, onions and lettuce, printed in one ink" class="poster__food" eager sizes="(min-width: 64rem) 52vw, 96vw" />
+    <div class="poster__text">
+      <p>One van, six stops, eight things to eat. All of them fit in one hand.</p>
+      <p class="flex flex-wrap gap-3"><a class="btn" href="#week">Find the van</a><a class="btn btn--line" href="/food.html">See the food</a></p>
+    </div>
+  </div>
+
+  <Street />
+
+  <section class="wrap sheets" aria-labelledby="counter">
+    <h2 id="counter">On the counter</h2>
+    <article class="sheet sheet--one">
+      <Print src={skewers} alt="Rows of skewers on a grill" shape="none" />
+      <h3><a href="/food.html#street">Street classics</a></h3>
+      <p>Buns, chips and things on sticks. The recipes are short, the queue is not.</p>
+    </article>
+    <article class="sheet sheet--two">
+      <Print src={tacos} alt="Three tacos with cabbage and lime" shape="block" />
+      <h3><a href="/food.html#far">From far away</a></h3>
+      <p>What we ate on holiday and could not forget. We asked how it is made.</p>
+    </article>
+    <article class="sheet sheet--three">
+      <Print src={doughnuts} alt="Six doughnuts in a box" shape="dots" />
+      <h3><a href="/food.html#sweet">Something sweet</a></h3>
+      <p>Fried in the morning, gone by four. Nobody has ever asked for a fork.</p>
+    </article>
+  </section>
+
+  <section class="who">
+    <div class="wrap who__in">
+      <h2>Two cooks and a clutch that sticks</h2>
+      <div>
+        <p>We printed the first menu on a borrowed press with the only two inks left in the drawer. The menu changed. The inks stayed.</p>
+        <p>Everything is cooked in the van, in front of you, on four square metres. If you want to know what is in it, lean over and ask.</p>
+        <a class="btn" href="/hire.html">Hire the van</a>
+      </div>
+    </div>
+  </section>
+</Layout>

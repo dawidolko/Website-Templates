@@ -1,0 +1,32 @@
+---
+/* The whole menu of each season and what is always there. */
+import Layout from '../layouts/Layout.astro';
+import Season from '../components/Season.astro';
+import Shot from '../components/Shot.astro';
+import { site } from '../site.config';
+import autumn from '../assets/autumn.jpg';
+
+const always = [
+  ['Spring water', 'free'],
+  ['Birch juice', `${site.currency}4`],
+  ['Cloudy apple juice', `${site.currency}4`],
+  ['Cider from the next hill', `${site.currency}5`],
+  ['Herb tea, one pot', `${site.currency}6`],
+  ['Coffee over the fire', `${site.currency}3`],
+];
+---
+
+<Layout title={`Menu: ${site.name}`} description="Three seasonal menus, drinks, and what the kitchen can change for you." current="/menu.html">
+  <div class="wrap page">
+    <h1>The menu turns with the leaves</h1>
+    <div class="page__two">
+      <Season full />
+      <aside class="cellar">
+        <h2>Always up here</h2>
+        <dl>{always.map(([name, price]) => <div><dt>{name}</dt><dd>{price}</dd></div>)}</dl>
+        <Shot src={autumn} alt="A red maple between darker trees" sizes="(min-width: 64rem) 24rem, 92vw" />
+        <p>The kitchen can leave out nuts, milk or gluten when it knows a day ahead. Write it in the form for your nest.</p>
+      </aside>
+    </div>
+  </div>
+</Layout>

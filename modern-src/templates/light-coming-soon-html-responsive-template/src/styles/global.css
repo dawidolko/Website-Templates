@@ -44,7 +44,7 @@
   .look__chips i { border-radius: 50%; margin-left: -.4rem; }
   @media (max-width: 47.99rem) { .top { background: var(--wall); border-bottom: 3px solid var(--metal); } .top__row { padding-bottom: .3rem; } .hang { margin-top: 1.5rem !important; } .room { --lamp-end: 18.5rem !important; } .top nav { order: 3; width: 100%; justify-content: space-between; gap: 0 .75rem; } .look__word { display: none; } }
 
-  .room { --lamp-end: 15.9rem; --mouth: 5.5rem; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; min-height: min(62rem, 100svh); background: var(--wall); color: var(--on-wall); --focus: var(--on-wall); transition: background .25s; text-align: center; }
+  .room { --lamp-end: 15.9rem; --mouth: 5.5rem; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-height: min(62rem, 100svh); background: var(--wall); color: var(--on-wall); --focus: var(--on-wall); transition: background .25s; text-align: center; }
   .room__cone { position: absolute; z-index: -1; left: 50%; top: var(--lamp-end); bottom: 0; width: 260rem; transform: translateX(-50%); background: var(--glow); clip-path: polygon(calc(50% - var(--mouth)) 0, calc(50% + var(--mouth)) 0, 100% 100%, 0 100%); transition: opacity .12s; }
   [data-theme="dark"] .room__cone { opacity: 0; }
   .hang { position: relative; justify-self: center; width: 14.4rem; height: 18.2rem; margin-top: -1.1rem; }
@@ -64,6 +64,7 @@
   .room__more { max-width: 31rem; margin: .25rem 0 1.75rem; }
   .shelf { position: relative; }
   .shelf__lamps { display: flex; justify-content: center; align-items: flex-end; gap: clamp(.5rem, 5vw, 5.5rem); padding-inline: 1rem; }
+  @media (max-width: 23rem) { .shelf__lamps { gap: .2rem; padding-inline: .25rem; } }
   .lamp { position: relative; display: block; width: clamp(3.4rem, 7vw, 6.4rem); aspect-ratio: var(--w) / var(--h); }
   .lamp svg { position: relative; display: block; width: 100%; }
   .lamp path { fill: var(--metal); }

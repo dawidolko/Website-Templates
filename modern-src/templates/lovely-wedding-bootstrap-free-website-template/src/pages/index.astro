@@ -1,0 +1,104 @@
+---
+/* The start page: the knot, the day along the twisted line, the story told twice and pictures on a string. */
+import Knot from '../components/Knot.astro';
+import Layout from '../layouts/Layout.astro';
+import Shot from '../components/Shot.astro';
+import Twist from '../components/Twist.astro';
+import courtyard from '../assets/courtyard.jpg';
+import garden from '../assets/garden.jpg';
+import jar from '../assets/jar.jpg';
+import lights from '../assets/lights.jpg';
+import roses from '../assets/roses.jpg';
+import table from '../assets/table.jpg';
+import pane from '../assets/window.jpg';
+import type { ImageMetadata } from 'astro';
+import { couple, day, programme, site, story } from '../site.config';
+
+const pictures: [ImageMetadata, string, string][] = [
+  [garden, 'A white bench with flowers on a lawn under an olive tree', 'The tree'],
+  [jar, 'White flowers in a jam jar with a strip of lace', 'Aunt makes these'],
+  [table, 'A long table laid with glasses and plates', 'Three soups fit here'],
+  [roses, 'White roses in pink buckets at a flower stall', 'We bought all of them'],
+  [courtyard, 'A brick courtyard with string lights at dusk', 'The yard at nine'],
+  [pane, 'A garden seen through an old window', 'From the staircase'],
+  [lights, 'A large tree covered in hanging lights at night', 'After ten'],
+];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="tie">
+    <h1><span class="text-one">{couple.one}</span> <span class="sr-only">and</span> <span class="text-two">{couple.two}</span></h1>
+    <Knot />
+    <p class="tie__when"><strong>{day.text}</strong><span data-count data-day={day.iso}>We start at two in the afternoon.</span></p>
+    <p class="tie__where"><strong>{day.place}</strong><span>{day.town}, in the yard behind the chimney</span></p>
+  </section>
+
+  <section class="wrap day" aria-labelledby="day">
+    <h2 class="sr-only" id="day">The day, hour by hour</h2>
+    <Twist />
+    <ol>
+      {
+        programme.map((entry) => (
+          <li class:list={[entry.knot && 'day__knot']}>
+            <time datetime={entry.time}>{entry.time}</time>
+            <h3>{entry.title}</h3>
+            <p>{entry.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+  <div class="wrap day__act">
+    <a class="btn" href="/rsvp.html">Tell us you are coming</a>
+    <button class="btn btn--thin" type="button" data-calendar data-start={`${day.iso}T${day.start}`} data-title={`${site.name}: the wedding`} data-place={`${day.place}, ${day.town}`}>Put it in my calendar</button>
+  </div>
+
+  <section class="twice" aria-labelledby="twice">
+    <div class="wrap">
+      <h2 id="twice">One story, told twice</h2>
+      <table class="tale">
+        <thead><tr><th scope="col" class="sr-only">When</th><th scope="col" class="text-one">{couple.one}</th><th scope="col" class="text-two">{couple.two}</th></tr></thead>
+        <tbody>
+          {story.map((part) => <tr><th scope="row">{part.when}</th><td data-who={couple.one}>{part.one}</td><td data-who={couple.two}>{part.two}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hang" aria-labelledby="hang">
+    <h2 class="wrap" id="hang">Already hanging in the kitchen</h2>
+    <div class="hang__line" role="region" aria-label="Pictures on a string" tabindex="0">
+      <ul>
+        <li class="hang__string" aria-hidden="true"></li>
+        {pictures.map(([src, alt, note], index) => <li class="photo" style={`--tilt:${[-2, 1.5, -1, 2.5, -1.8, 1.2, -2.4][index]}deg`}><figure><Shot src={src} alt={alt} sizes="22rem" /><figcaption>{note}</figcaption></figure></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap road" aria-labelledby="road">
+    <h2 id="road">Beds, buses and what to wear</h2>
+    <p>It is all in the guide: the timetable of the green bus, three places to sleep, the gift list and the answer to the question about the children.</p>
+    <a class="btn btn--thin" href="/guide.html">Open the guide</a>
+  </section>
+</Layout>
+
+<script>
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  if (count) {
+    const today = new Date();
+    const days = Math.round((Date.parse(count.dataset.day ?? '') - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 864e5);
+    if (days > 1) count.textContent = `${days} days from today, at two`;
+    else if (days >= 0) count.textContent = days ? 'Tomorrow at two' : 'Today at two. Run!';
+  }
+
+  document.querySelector<HTMLElement>('[data-calendar]')?.addEventListener('click', (event) => {
+    const { start = '', title = '', place = '' } = (event.currentTarget as HTMLElement).dataset;
+    const stamp = (text: string) => `${text.replace(/[-:]/g, '')}00`;
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lovely Wedding template//EN', 'BEGIN:VEVENT', `UID:${stamp(start)}@example.com`, `DTSTAMP:${stamp(start)}Z`, `DTSTART:${stamp(start)}`, 'DURATION:PT11H30M', `SUMMARY:${title}`, `LOCATION:${place.replace(/,/g, '\\,')}`, 'END:VEVENT', 'END:VCALENDAR'];
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+    link.download = 'wedding.ics';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+</script>

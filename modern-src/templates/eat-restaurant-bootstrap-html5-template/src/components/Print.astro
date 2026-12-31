@@ -1,0 +1,23 @@
+---
+/* A photo printed with one ink over a flat shape in the other ink, a little out of register. */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** A picture as a data address whose transparent parts take no ink: for food cut out of its background. */
+  mask?: string;
+  shape?: 'disc' | 'dots' | 'block' | 'none';
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { src, alt, mask, shape = 'none', sizes = '(min-width: 64rem) 34vw, 92vw', eager = false, class: className } = Astro.props;
+const outline = mask && `-webkit-mask-image:url(${mask});mask-image:url(${mask})`;
+---
+
+<div class:list={['print', `print--${shape}`, className]}>
+  <span class="print__shape" aria-hidden="true"></span>
+  <span class="print__ink" style={outline}><Picture {src} {alt} {sizes} widths={[400, 800, 1200]} width={1200} formats={['avif']} fallbackFormat="webp" quality={46} loading={eager ? 'eager' : 'lazy'} pictureAttributes={{ class: 'contents' }} /></span>
+</div>
