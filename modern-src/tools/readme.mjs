@@ -1,21 +1,14 @@
 /*
- * Writes the list of templates in README.md from _data/templates.json. Usage: node tools/readme.mjs
- * With --check it changes nothing and fails when the list in the file is out of date.
+ * Writes two parts of README.md from _data/templates.json: the new versions near the top and the
+ * full list below. Usage: node tools/readme.mjs. With --check it changes nothing and fails when
+ * the file is out of date.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { categories, covered, newFor, planned, renewed, templates } from './list.mjs';
+import { root } from './server.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const live = 'https://templateswebsite.dawidolko.pl';
-const start = '<!-- templates:start -->';
-const end = '<!-- templates:end -->';
-
-const { categories, templates } = JSON.parse(readFileSync(join(root, '_data', 'templates.json'), 'utf8'));
-const modern = templates.filter((template) => template.modern);
-/* Near-duplicates have the same family and share one new version. */
-const shared = (template) => template.family && modern.find((other) => other.family === template.family);
-const covered = templates.filter((template) => template.modern || shared(template));
 const oldLink = ({ slug }) => `${live}/${slug}/`;
 const newLink = ({ slug }) => `${live}/modern/${slug}/`;
 const picture = ({ slug }) => `assets/modern/${slug}.webp`;
@@ -28,43 +21,47 @@ ${template.modern.text}<br>
 <a href="${newLink(template)}">New version</a> | <a href="${oldLink(template)}">Old version</a> | <a href="${source(template)}">Source</a>
 </td>`;
 
-const pairs = Array.from({ length: Math.ceil(modern.length / 2) }, (_, index) => modern.slice(index * 2, index * 2 + 2));
-const row = (template) =>
-  template.modern
-    ? `| ${String(template.n).padStart(2, '0')} | **${template.name}**<br>${template.slug} | [open the old one](${oldLink(template)}) | [open the new one](${newLink(template)}) | ${template.modern.stack} | <a href="${newLink(template)}"><img src="${picture(template)}" alt="" width="160"></a> |`
-    : `| ${String(template.n).padStart(2, '0')} | **${template.name}**<br>${template.slug} | [open the old one](${oldLink(template)}) | ${shared(template) ? `[${shared(template).modern.name}](${newLink(shared(template))}), shared with ${shared(template).name} | ${shared(template).modern.stack}` : 'planned |'} | |`;
+const pairs = Array.from({ length: Math.ceil(renewed.length / 2) }, (_, index) => renewed.slice(index * 2, index * 2 + 2));
+const row = (template) => {
+  const fresh = newFor(template);
+  const first = `| ${String(template.n).padStart(2, '0')} | **${template.name}**<br>${template.slug} | [open the old one](${oldLink(template)}) |`;
+  if (!fresh) return `${first} planned | | |`;
+  return `${first} [open the new one](${newLink(fresh)})${fresh === template ? '' : `<br>shared with ${fresh.name}`} | ${fresh.modern.stack} | <a href="${newLink(fresh)}"><img src="${picture(fresh)}" alt="" width="160"></a> |`;
+};
 
-const rank = (template) => (template.modern ? 0 : shared(template) ? 1 : 2);
-
-const list = [
-  start,
-  '',
-  `The old templates stay as they were made. Next to them grows a second set: the same kinds of site, designed again and written with Astro, Tailwind CSS 4 and TypeScript. There are ${modern.length} new versions so far, and because near-duplicates share one, they stand for ${covered.length} of the ${templates.length} old templates. Both are live, so open the two and take the one you like.`,
-  '',
-  '### New versions',
-  '',
-  '<table>',
-  ...pairs.map((pair) => `<tr>\n${pair.map(card).join('\n')}\n</tr>`),
-  '</table>',
-  '',
-  ...categories.flatMap(({ id, name }) => {
-    const inside = templates.filter((template) => template.category === id).sort((a, b) => rank(a) - rank(b) || a.n - b.n);
-    return [`### ${name}`, '', '| No. | Template | Old version | New version | Built with | Preview |', '| --- | --- | --- | --- | --- | --- |', ...inside.map(row), ''];
-  }),
-  end,
-].join('\n');
+const parts = {
+  new: [
+    `**${renewed.length} of ${planned} new versions are ready.** They stand for ${covered} of the ${templates.length} old templates, because templates of the same kind share one.`,
+    '',
+    '<table>',
+    ...pairs.map((pair) => `<tr>\n${pair.map(card).join('\n')}\n</tr>`),
+    '</table>',
+  ],
+  templates: [
+    'The old templates stay as they were made. Where the new version is ready, both are live, so open the two and take the one you like.',
+    '',
+    ...categories.flatMap(({ id, name }) => {
+      const inside = templates.filter((template) => template.category === id).sort((a, b) => Boolean(newFor(b)) - Boolean(newFor(a)) || a.n - b.n);
+      return [`### ${name}`, '', '| No. | Template | Old version | New version | Built with | Preview |', '| --- | --- | --- | --- | --- | --- |', ...inside.map(row), ''];
+    }),
+  ],
+};
 
 const file = join(root, 'README.md');
 const text = readFileSync(file, 'utf8');
-if (!text.includes(start) || !text.includes(end)) throw new Error(`README.md needs the marks ${start} and ${end}.`);
-const next = text.slice(0, text.indexOf(start)) + list + text.slice(text.indexOf(end) + end.length);
+let next = text;
+for (const [name, lines] of Object.entries(parts)) {
+  const [start, end] = [`<!-- ${name}:start -->`, `<!-- ${name}:end -->`];
+  if (!next.includes(start) || !next.includes(end)) throw new Error(`README.md needs the marks ${start} and ${end}.`);
+  next = `${next.slice(0, next.indexOf(start))}${[start, '', ...lines].join('\n').trimEnd()}\n\n${next.slice(next.indexOf(end))}`;
+}
 if (process.argv.includes('--check')) {
   if (next !== text) {
-    console.error('The list in README.md is out of date. Run: npm run readme');
+    console.error('The lists in README.md are out of date. Run: npm run readme');
     process.exit(1);
   }
-  console.log('The list in README.md is up to date');
+  console.log('The lists in README.md are up to date');
 } else {
   writeFileSync(file, next);
-  console.log(`README.md: ${templates.length} templates, ${modern.length} with a new version`);
+  console.log(`README.md: ${templates.length} templates, ${renewed.length} of ${planned} new versions`);
 }

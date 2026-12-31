@@ -6,10 +6,10 @@ How a new version of an old template is made, checked and listed. The old folder
 
 | Path | What |
 | --- | --- |
-| `_data/templates.json` | The list: number, slug, name, category, `family` (near-duplicates that can share one new version) and `modern` where a new version exists. README and the home page are made from it. In the README an old template without `modern` links to the new version of its family. |
+| `_data/templates.json` | The list: number, slug, name, category, `family` (near-duplicates that can share one new version) and `modern` where a new version exists. README and the home page are made from it. An old template without `modern` links to the new version of its family. The line that says how many are ready is counted from this file, too. |
 | `modern-src/starter/` | What every new template starts from: palettes, colour menu, form with validation, field, base styles. |
 | `modern-src/templates/<slug>/` | The source of one template. The slug is the folder name of the old one. |
-| `modern-src/tools/` | Build, checks, pictures and the list in the README. |
+| `modern-src/tools/` | Build, checks, pictures and the two lists in the README. `list.mjs` holds the counts and the family rule. |
 | `modern/<slug>/` | The built result, committed. GitHub Pages serves it as it is, and it also works when copied alone. |
 | `assets/modern/<slug>.webp` | The preview for the README and the home page. |
 

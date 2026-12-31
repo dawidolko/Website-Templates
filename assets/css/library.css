@@ -2,8 +2,9 @@
 .library { width: min(70rem, 100vw - 2.5rem); margin-left: 50%; transform: translateX(-50%); font-size: 1rem; }
 .library [hidden] { display: none !important; }
 .library ul { list-style: none; margin: 0; padding: 0; }
-.library h3.library__title { color: #fff; font-size: 1.75rem; line-height: 1.2; margin: 2.5rem 0 1rem; }
-.library__intro { max-width: 42rem; margin: 0; }
+.library__intro { max-width: 42rem; margin: 0 0 1.5rem; }
+.library__ready { max-width: 46rem; margin: 0 0 1.75rem; }
+.library__ready strong { color: #fff; font-size: 1.5rem; }
 .library a { text-decoration: underline; text-underline-offset: .2em; }
 .library a:focus-visible, .library input:focus-visible, .library select:focus-visible { outline: 3px solid #ffcc00; outline-offset: 3px; }
 .library__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
