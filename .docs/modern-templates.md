@@ -39,7 +39,7 @@ A template without islands also opens by a double click, as long as no script mo
 
 ## Links and addresses
 
-Write links from the root (`/menu.html`, `/CREDITS.txt`). The build turns them into relative ones in HTML and CSS. Links made in script or inside an island are written relative by hand (`orders.html`). No output folder or file may start with an underscore: Jekyll would leave it out.
+Write links from the root (`/menu.html`, `/CREDITS.txt`). The build turns them into relative ones in HTML and CSS. Links made in script or inside an island are written relative by hand (`orders.html`). No output folder or file may start with an underscore: Jekyll would leave it out. The script of a page called `[home].astro` and a shared file of Vue would get such a name; `astro.config.mjs` of Park City and of B-School shows the cure.
 
 ## When it is good enough
 
