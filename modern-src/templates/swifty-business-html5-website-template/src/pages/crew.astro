@@ -1,0 +1,20 @@
+---
+/* The crew as labels on boxes, and how a moving day goes, hour by hour. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const hours = [
+  { at: '08:00', text: 'We ring. One of us walks through all rooms with you and asks about the vase.' },
+  { at: '08:20', text: 'Blankets, straps, sledges. Beds come apart, screws go into bags.' },
+  { at: '10:30', text: 'The big things are in the van. Coffee, if there is some.' },
+  { at: '11:00', text: 'Boxes, plants, bicycles, and the last look into the cellar.' },
+  { at: '12:15', text: 'We drive. You go ahead with the cat and the keys.' },
+  { at: '15:00', text: 'Everything stands in the room that is written on it. The bed is made up, or could be.' },
+];
+---
+
+<Layout title="Crew: Swifty" description="Who comes to carry your things, what each of them is good at, and how a moving day goes." current="/crew.html">
+  <section class="wrap head"><h1>Six people who never say “it is only a small box”</h1></section>
+  <section class="wrap crew"><ul>{site.crew.map((person) => <li><h2>{person.name}</h2><p class="crew__role">{person.role}</p><p>{person.text}</p></li>)}</ul></section>
+  <section class="paper"><div class="wrap part split"><h2>How the day goes</h2><ol class="hours">{hours.map((hour) => <li><time>{hour.at}</time><span>{hour.text}</span></li>)}</ol></div></section>
+</Layout>

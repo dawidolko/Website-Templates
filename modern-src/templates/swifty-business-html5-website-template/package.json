@@ -1,0 +1,19 @@
+{
+  "name": "swifty-business-html5-website-template-modern",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/barlow-condensed": "^6.0.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.0"
+  }
+}
