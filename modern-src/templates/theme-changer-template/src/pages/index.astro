@@ -1,0 +1,80 @@
+---
+/* The sample book: the fan, six ways a sheet lies, the spine of a book and an envelope with samples. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { inksFor } from '../lib/colour';
+import { sheets, site } from '../site.config';
+
+const middle = (sheets.length - 1) / 2;
+---
+
+<Layout title={site.title} description={site.description}>
+  <section class="hero" id="fan" aria-labelledby="title">
+    <div class="hero__words">
+      <h1 id="title">Pull out a sheet. This page is printed on it.</h1>
+      <p>Fifteen papers, dyed in the pulp and not on top. The ink follows by itself, so that you can always read what it says.</p>
+    </div>
+    <fieldset class="fan"><legend class="sr-only">Choose a sheet</legend>
+      {sheets.map((sheet, index) => (
+        <label class="blade" style={`--turn:${index - middle};background:${sheet.hex};color:${inksFor(sheet.hex).ink}`}><input type="radio" name="sheet" value={sheet.hex} /><span>{sheet.name}</span></label>
+      ))}
+      <i class="fan__rivet" aria-hidden="true"></i>
+    </fieldset>
+    <div class="chosen">
+      <h2><span data-say="name">Salt</span></h2>
+      <dl aria-live="polite"><div><dt>Colour</dt><dd data-say="hex"></dd></div><div><dt>Ink on it</dt><dd data-say="ink"></dd></div><div><dt>Second ink</dt><dd data-say="second"></dd></div></dl>
+      <p class="chosen__do"><button type="button" class="btn" data-put>Put it in the envelope</button><button type="button" class="btn btn--line" data-keep>Keep this sheet</button></p>
+      <p class="chosen__own"><label for="own">Or bring your own colour</label><input type="color" id="own" value="#e6ebef" /></p>
+    </div>
+  </section>
+
+  <section class="lies" id="lie" aria-labelledby="lie-title">
+    <div class="lies__head"><h2 id="lie-title">Six ways to lie on a table</h2><p>A sheet is thinner than a hair and still has a shadow. Lift it, move the lamp, choose one and take its CSS home.</p></div>
+    <div class="lies__set">
+      <div class="lies__sheets">
+        {site.lies.map((lie, index) => (
+          <label class={`lie lie--${lie.id}`}><input type="radio" name="lie" value={lie.id} checked={index === 0} /><span class="leaf"><b>{lie.name}</b><small>{lie.text}</small></span></label>
+        ))}
+      </div>
+      <div class="lies__hand">
+        <div><label for="high">How high it lies <b data-high>18 px</b></label><input type="range" id="high" min="2" max="60" value="18" /></div>
+        <div class="lies__lamp"><label for="light">Where the lamp is</label><input type="range" id="light" min="0" max="355" step="5" value="65" /><span class="lamp" data-lamp aria-hidden="true"><i></i></span></div>
+        <div class="code"><pre tabindex="0" aria-label="CSS of the chosen shadow"><code data-code></code></pre><button type="button" class="btn" data-copy>Copy the CSS</button></div>
+      </div>
+    </div>
+    <style is:inline data-shadow-style></style>
+  </section>
+
+  <section class="spine" id="spine" aria-labelledby="spine-title">
+    <div class="spine__words"><h2 id="spine-title">How thick will the book be?</h2>
+      <form data-book aria-label="Your book">
+        <div><label for="pages"><span data-pages>240 pages</span></label><input type="range" id="pages" name="pages" min="16" max="800" step="8" value="240" /></div>
+        <fieldset><legend>Paper</legend>{site.weights.map((weight, index) => <label><input type="radio" name="grams" value={weight.grams} checked={index === 2} /><span>{weight.name}, {weight.grams} g</span></label>)}</fieldset>
+        <fieldset><legend>Size</legend>{site.formats.map(([name], index) => <label><input type="radio" name="format" value={index} checked={index === 1} /><span>{name}</span></label>)}</fieldset>
+      </form>
+    </div>
+    <div class="spine__book">
+      <div class="volume" data-block aria-hidden="true"><i class="volume__side"></i><i class="volume__cover">Recto</i></div>
+      <dl aria-live="polite"><div><dt>Spine</dt><dd data-say="spine"></dd></div><div><dt>Weight without cover</dt><dd data-say="weight"></dd></div></dl>
+      <p><span data-say="paper"></span> <span data-say="bind"></span></p>
+      <p class="spine__note">The spine is drawn in millimetres. On most screens it is close to its real width.</p>
+    </div>
+  </section>
+
+  <section class="samples" id="samples" aria-labelledby="samples-title">
+    <div class="samples__post"><h2 id="samples-title">Up to five sheets in one envelope</h2><div class="envelope" aria-hidden="true"><div class="envelope__in" data-envelope></div><i class="envelope__front"></i></div><p data-say="packed" role="status"></p></div>
+    <DemoForm button="Send me the envelope" label="Ask for samples" done="The envelope would be on its way. This is a template, so nothing was sent.">
+      <Field id="which" label="Sheets" required data-missing="Put at least one sheet in the envelope, or write its name." />
+      <Field id="use" label="What will you make?" options={['A book', 'Invitations', 'Packaging', 'Aeroplanes']} />
+      <Field id="name" label="Name" required autocomplete="name" data-missing="Write a name for the envelope." />
+      <Field id="street" label="Address" type="textarea" rows="3" required autocomplete="street-address" data-missing="Write where the envelope should go." />
+    </DemoForm>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/shadows';
+  import '../lib/fan';
+  import '../lib/spine';
+</script>

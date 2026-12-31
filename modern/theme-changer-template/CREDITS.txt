@@ -1,0 +1,13 @@
+PICTURES
+None. The sheets and their shadows are made with CSS.
+Licence: MIT.
+
+FONTS
+Familjen Grotesk
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+The paper mill, its sheets and its prices are made up. The contrast figures are worked out in your browser.
