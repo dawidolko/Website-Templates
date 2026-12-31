@@ -1,0 +1,10 @@
+PICTURES
+None. The chairs are drawn in code for this template. Licence: MIT.
+
+FONTS
+Hepta Slab, copyright 2018 The Hepta Slab Project Authors.
+Public Sans, copyright 2015 The Public Sans Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

@@ -1,0 +1,59 @@
+---
+/* The coming soon page: the sentence that finds a mentor, all chairs, the hour, prices and the letter. */
+import Chair from '../components/Chair.astro';
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Sentence from '../components/Sentence.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description}>
+  <Sentence />
+
+  <section class="wrap section" id="people">
+    <div class="intro">
+      <h2>The website is not finished. The people are.</h2>
+      <p>Until the new pages are ready, this one page does the work. Eight people keep a chair free for you. They are not coaches, they have simply been where you are.</p>
+    </div>
+    <ul class="people">
+      {site.mentors.map((mentor) => (
+        <li>
+          <Chair kind={mentor.chair} />
+          <div><h3>{mentor.name}</h3><p>{mentor.did}</p></div>
+          <p class="people__when">{mentor.times.map((time) => site.gaps.time.options[time]).join(', ')}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="paper" id="hour">
+    <div class="wrap section hour">
+      <div class="hour__side">
+        <h2>Sixty minutes, drawn to scale</h2>
+        <dl>{site.prices.map((item) => <div><dt>{item.name}</dt><dd>{item.price}</dd></div>)}</dl>
+      </div>
+      <ol class="hour__scale">
+        {site.hour.map((part) => <li style={`--m:${part.minutes}`}><p class="hour__minutes">{part.minutes}<span class="sr-only"> minutes</span></p><div><h3>{part.name}</h3><p>{part.text}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section write" id="write">
+    <div>
+      <h2>Your letter is half written</h2>
+      <p class="mt-5 max-w-md">It starts with your sentence from the top of the page. Change what you like.</p>
+      <p class="mt-8">Rather speak? Weekdays from ten to four:<br /><a class="write__phone" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></p>
+      <p class="mt-4"><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <DemoForm button="Send the letter" label="Letter to a mentor" done="The letter is complete. This is a template, so it was not sent.">
+      <Field id="letter" label="Letter" type="textarea" required data-missing="Write a sentence or two." rows="6" />
+      <Field id="who" label="Your name" required autocomplete="name" data-missing="Write the name we should use." />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for the answer." />
+    </DemoForm>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/match';
+</script>

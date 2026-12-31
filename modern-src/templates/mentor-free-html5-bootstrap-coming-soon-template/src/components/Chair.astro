@@ -1,0 +1,17 @@
+---
+/* A chair in thick lines, one for every mentor. The floor is at the bottom edge of the drawing. */
+const chairs: Record<string, { seat: string; line: string }> = {
+  yours: { seat: 'M30 74h58v12H30z', line: 'M30 14v122M88 86v50M30 30h0M30 74h58v12H30' },
+  kitchen: { seat: 'M32 72h58l6 13H32z', line: 'M92 85v51M36 85l-4 51M84 72 88 8M52 72 48 8M44 8h48M50 28h37M51 48h36' },
+  stool: { seat: 'M30 44h60v13H30z', line: 'M38 57 26 136M82 57l12 79M33 92h54M29 116h62' },
+  folding: { seat: 'M28 76h56v10H28z', line: 'M92 10 40 136M30 86l58 50M88 10h10M86 26l-8 26M28 76h56' },
+  office: { seat: 'M30 74h58v14H30zM80 16h14v44H80z', line: 'M87 60v14M59 88v28M59 116l-28 12M59 116l28 12M59 116v14M31 132h0M87 132h0M59 134h0' },
+  rocking: { seat: 'M30 70h54l4 12H32z', line: 'M84 70 98 8M38 82l-4 40M82 82l6 38M12 116q48 34 98-2M34 50h54M38 50v20M96 20l-20-4' },
+  camp: { seat: 'M24 60q34 24 62 0v14q-30 22-62 0z', line: 'M22 60h12M80 60h14M30 64l52 72M82 64 28 136M86 60V14M86 14q-10 30-12 46' },
+  arm: { seat: 'M26 72h64v24H26z', line: 'M26 60v62h64M20 52h16v44M90 122V20q0-10-12-10h-6v62M30 122v14M86 122v14M26 96h64' },
+  bench: { seat: 'M8 72h104v11H8zM8 34h104v11H8z', line: 'M22 83v53M98 83v53M98 72V20M22 72V20' },
+};
+const { kind = 'yours', class: className } = Astro.props;
+---
+
+<svg class:list={['chair', className]} viewBox="0 0 120 140" aria-hidden="true" data-chair={kind}><path class="chair__seat" d={chairs[kind].seat}></path><path class="chair__line" d={chairs[kind].line}></path></svg>
