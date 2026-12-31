@@ -24,7 +24,7 @@
   {"n": 2, "slug": "above-educational-bootstrap-responsive-template", "name": "Above", "category": "education", "family": "course-school", "modern": {"name": "Above", "stack": "Astro + Svelte", "text": "Evening courses for web people, with a headline you pull into shape and take home as CSS."}},
   {"n": 3, "slug": "add-life-health-fitness-free-bootstrap-html5-template", "name": "Add Life", "category": "fitness", "family": "gym", "modern": {"name": "Add Life", "stack": "Astro", "text": "A gym with a barbell you load yourself, the first twelve weeks, a class planner and a price that follows it."}},
   {"n": 4, "slug": "aerosky-real-estate-html-responsive-website-template", "name": "Aerosky", "category": "property", "family": "property-builder"},
-  {"n": 5, "slug": "agile-agency-free-bootstrap-web-template", "name": "Agile Agency", "category": "business", "family": "agency-one-page"},
+  {"n": 5, "slug": "agile-agency-free-bootstrap-web-template", "name": "Agile Agency", "category": "business", "family": "agency-one-page", "modern": {"name": "Agile Acrobats", "stack": "Astro", "text": "An agency for acrobats: pull the ceiling down and see who still fits into your room, then put an evening together."}},
   {"n": 6, "slug": "amaze-photography-bootstrap-html5-template", "name": "Amaze Photography", "category": "photo", "family": "photo-one-page"},
   {"n": 7, "slug": "aroma-beauty-and-spa-responsive-bootstrap-template", "name": "Aroma", "category": "fitness", "family": "salon", "modern": {"name": "Aroma", "stack": "Astro", "text": "A small spa where you blend three oils on the water and put your own hour together on a dial."}},
   {"n": 8, "slug": "avenger-multi-purpose-responsive-html5-bootstrap-template", "name": "Avenger", "category": "business", "family": "agency-one-page"},
@@ -82,7 +82,7 @@
   {"n": 60, "slug": "relax-interior-free-bootstrap-responsive-website-template", "name": "Relax Interior", "category": "property", "family": "interior"},
   {"n": 61, "slug": "retro-free-consulting-responsive-html5-website-template", "name": "Retro", "category": "business", "family": "firm-pages", "modern": {"name": "Retro Radio Repair", "stack": "Astro", "text": "A repair shop as a radio: its stations are the services, with noise between them, a fault finder and a look at your repair ticket."}},
   {"n": 62, "slug": "rider-free-multi-purpose-bootstrap-template", "name": "Rider", "category": "business", "family": "firm-pages"},
-  {"n": 63, "slug": "rocket-business-bootstrap-free-responsive-web-theme", "name": "Rocket", "category": "business", "family": "studio-one-page"},
+  {"n": 63, "slug": "rocket-business-bootstrap-free-responsive-web-theme", "name": "Rocket", "category": "business", "family": "studio-one-page", "modern": {"name": "Rocket Fireworks", "stack": "Astro", "text": "Write twelve minutes of fireworks as a score, watch them, and read the price, the noise and how much empty ground they need."}},
   {"n": 64, "slug": "simply-bootstrap-coming-soon-template", "name": "Simply", "category": "soon", "family": "soon-back"},
   {"n": 65, "slug": "speed-hosting-bootstrap-free-html5-template", "name": "Speed Hosting", "category": "hosting", "family": "hosting"},
   {"n": 66, "slug": "styleinn-bootstrap-interior-design-website-template", "name": "StyleInn", "category": "property", "family": "interior"},
@@ -113,7 +113,7 @@
   {"n": 91, "slug": "businessr-corporate-bootstrap-responsive-web-template", "name": "Businessr", "category": "business"},
   {"n": 92, "slug": "car-care-auto-mobile-html5-bootstrap-web-template", "name": "Car Care", "category": "cars", "family": "car-service", "modern": {"name": "Car Care Ramp Two", "stack": "Astro", "text": "A garage with a car on a ramp: choose jobs, see time and price, look up ten warning lights and book a free slot."}},
   {"n": 93, "slug": "car-repair-html5-bootstrap-template", "name": "Car Repair", "category": "cars", "family": "car-service"},
-  {"n": 94, "slug": "car-zone-automobile-bootstrap-responsive-web-template", "name": "Car Zone", "category": "cars"},
+  {"n": 94, "slug": "car-zone-automobile-bootstrap-responsive-web-template", "name": "Car Zone", "category": "cars", "modern": {"name": "Car Zone Sharing", "stack": "Astro", "text": "Car sharing seen from above: say who comes along and what you carry, and the car that fits pulls out of its bay with its price."}},
   {"n": 95, "slug": "city-square-bootstrap-responsive-web-template", "name": "City Square", "category": "business", "family": "one-page-scroll"},
   {"n": 96, "slug": "clouds-html5-multipurpose-landing-page-template", "name": "Clouds", "category": "app", "family": "app-landing"},
   {"n": 97, "slug": "coming-soon-responsive-theme-jack", "name": "Jack", "category": "soon", "family": "soon-countdown"},
@@ -168,10 +168,10 @@
   {"n": 146, "slug": "school-educational-html5-template", "name": "School", "category": "education"},
   {"n": 147, "slug": "simple-sidebar", "name": "Simple Sidebar", "category": "layout"},
   {"n": 148, "slug": "sinorca", "name": "Sinorca", "category": "layout", "family": "css-layouts"},
-  {"n": 149, "slug": "skytouch-onepage-bootstrap-responsive-web-template", "name": "SkyTouch", "category": "business", "family": "one-page-scroll"},
+  {"n": 149, "slug": "skytouch-onepage-bootstrap-responsive-web-template", "name": "SkyTouch", "category": "business", "family": "one-page-scroll", "modern": {"name": "SkyTouch Climbers", "stack": "Astro", "text": "The page is a tower of 38 floors: a climber comes down with you and leaves clean windows behind. With ropes, days and price for a building of your own."}},
   {"n": 150, "slug": "smart-interior-designs-html5-bootstrap-web-template", "name": "Smart Interior", "category": "property", "family": "interior"},
   {"n": 151, "slug": "smartapp-free-html5-landing-page", "name": "SmartApp", "category": "app", "family": "app-landing"},
-  {"n": 152, "slug": "startbootstrap-agency-1.0.2", "name": "Agency", "category": "business"},
+  {"n": 152, "slug": "startbootstrap-agency-1.0.2", "name": "Agency", "category": "business", "modern": {"name": "Agency of Nine Languages", "stack": "Astro", "text": "Translators for whom it rains cats, chairs and wheelbarrows, with buttons that grow in Greek and a word count for your own text."}},
   {"n": 153, "slug": "startbootstrap-clean-blog-1.0.2", "name": "Clean Blog", "category": "blog", "modern": {"name": "Margin Notes", "stack": "Astro", "text": "A blog about mending things, with an archive that searches, reading progress in the margin and drawings."}},
   {"n": 154, "slug": "startbootstrap-freelancer-1.0.2", "name": "Freelancer", "category": "portfolio", "modern": {"name": "Freely Signs", "stack": "Astro", "text": "A sign writer with the whole year on the wall: say what you need, and the planner finds the first free days and holds them."}},
   {"n": 155, "slug": "startbootstrap-grayscale-1.0.3", "name": "Grayscale", "category": "layout", "family": "scroll-story"},
@@ -189,6 +189,6 @@
   {"n": 167, "slug": "viver-free-html5-bootstrap-coming-soon-template", "name": "Viver", "category": "soon", "family": "soon-services"},
   {"n": 168, "slug": "webtrends-free-bootstrap-responsive-web-template", "name": "WebTrends", "category": "business", "family": "one-page-scroll"},
   {"n": 169, "slug": "zenlike", "name": "Zenlike", "category": "blog", "family": "classic-blog"},
-  {"n": 170, "slug": "reveal", "name": "Reveal", "category": "business"}
+  {"n": 170, "slug": "reveal", "name": "Reveal", "category": "business", "modern": {"name": "Reveal Old Walls", "stack": "Astro", "text": "Restorers whose first picture is a wall you can scrape: five older coats lie under the white paint, down to the garlands of 1891."}}
  ]
 }

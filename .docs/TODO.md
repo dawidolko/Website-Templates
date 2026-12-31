@@ -2,7 +2,7 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 42 are done, 26 are left.
+170 old templates come down to 68 new ones. 48 are done, 20 are left.
 
 ## Batch 1: done
 
@@ -97,16 +97,16 @@ The largest families: 29 old templates become six. Covers 29 old templates.
 - [x] Frames (27), Team (69), TechKing (71), Vibe (81)
 - [x] Car Care (92), Car Repair (93)
 
-## Batch 10: companies, second part
+## Batch 10: companies, second part, done
 
 Each with a trade of its own, so that they do not look alike. Covers 16 old templates.
 
-- [ ] Agile Agency (5), Avenger (8), Sample Site (142)
-- [ ] Creative (17), Grand (36), Rocket (63), Trendy (79), Unique (163)
-- [ ] City Square (95), DarkTouch (104), Green Corp (117), SkyTouch (149), WebTrends (168)
-- [ ] Agency (152)
-- [ ] Reveal (170)
-- [ ] Car Zone (94)
+- [x] Agile Agency (5), Avenger (8), Sample Site (142)
+- [x] Creative (17), Grand (36), Rocket (63), Trendy (79), Unique (163)
+- [x] City Square (95), DarkTouch (104), Green Corp (117), SkyTouch (149), WebTrends (168)
+- [x] Agency (152)
+- [x] Reveal (170)
+- [x] Car Zone (94)
 
 ## Batch 11: small and old ones
 

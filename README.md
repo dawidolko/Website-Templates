@@ -14,7 +14,7 @@ A second set is growing next to them in `modern/`: the same kinds of site, desig
 
 <!-- new:start -->
 
-**42 of 68 new versions are ready.** They stand for 113 of the 170 old templates, because templates of the same kind share one.
+**48 of 68 new versions are ready.** They stand for 129 of the 170 old templates, because templates of the same kind share one.
 
 <table>
 <tr>
@@ -39,186 +39,200 @@ A gym with a barbell you load yourself, the first twelve weeks, a class planner 
 <a href="https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/add-life-health-fitness-free-bootstrap-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/add-life-health-fitness-free-bootstrap-html5-template">Source</a>
 </td>
 <td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/agile-agency-free-bootstrap-web-template/"><img src="assets/modern/agile-agency-free-bootstrap-web-template.webp" alt="Start page of Agile Acrobats" width="100%"></a><br>
+<b>Agile Acrobats</b> (Astro)<br>
+An agency for acrobats: pull the ceiling down and see who still fits into your room, then put an evening together.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/agile-agency-free-bootstrap-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/agile-agency-free-bootstrap-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/agile-agency-free-bootstrap-web-template">Source</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/"><img src="assets/modern/aroma-beauty-and-spa-responsive-bootstrap-template.webp" alt="Start page of Aroma" width="100%"></a><br>
 <b>Aroma</b> (Astro)<br>
 A small spa where you blend three oils on the water and put your own hour together on a dial.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/aroma-beauty-and-spa-responsive-bootstrap-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/aroma-beauty-and-spa-responsive-bootstrap-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/b-school-free-education-html5-website-template/"><img src="assets/modern/b-school-free-education-html5-website-template.webp" alt="Start page of B-School" width="100%"></a><br>
 <b>B-School</b> (Astro + Vue)<br>
 A small college whose courses are books on one long shelf, with a pile and a week for your term.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/b-school-free-education-html5-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/b-school-free-education-html5-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/b-school-free-education-html5-website-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/bestro-restaurant-bootstrap-html5-template/"><img src="assets/modern/bestro-restaurant-bootstrap-html5-template.webp" alt="Start page of Bestro" width="100%"></a><br>
 <b>Bestro</b> (Astro)<br>
 A family bistro where you lay your own dinner on the table and see the bill add up.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/bestro-restaurant-bootstrap-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/bestro-restaurant-bootstrap-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/bestro-restaurant-bootstrap-html5-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/cloud-hosting-free-bootstrap-responsive-website-template/"><img src="assets/modern/cloud-hosting-free-bootstrap-responsive-website-template.webp" alt="Start page of Cloud House" width="100%"></a><br>
 <b>Cloud House</b> (Astro)<br>
 A hosting page as a boarding house cut open: visitors and luggage decide which room turns its lamp on.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/cloud-hosting-free-bootstrap-responsive-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/cloud-hosting-free-bootstrap-responsive-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/cloud-hosting-free-bootstrap-responsive-website-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/coffee-shop-free-html5-template/"><img src="assets/modern/coffee-shop-free-html5-template.webp" alt="Start page of Second Crack" width="100%"></a><br>
 <b>Second Crack</b> (Astro)<br>
 A coffee bar with a drink explorer, a menu with filters and a grind guide.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/coffee-shop-free-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/coffee-shop-free-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/coffee-shop-free-html5-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/delite-music-html5-bootstrap-responsive-web-template/"><img src="assets/modern/delite-music-html5-bootstrap-responsive-web-template.webp" alt="Start page of Delite" width="100%"></a><br>
 <b>Delite</b> (Astro + Svelte)<br>
 A music school with a stave you can play in four sounds, a timetable and the price of a month.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/delite-music-html5-bootstrap-responsive-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/delite-music-html5-bootstrap-responsive-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/delite-music-html5-bootstrap-responsive-web-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/eat-restaurant-bootstrap-html5-template/"><img src="assets/modern/eat-restaurant-bootstrap-html5-template.webp" alt="Start page of Eat" width="100%"></a><br>
 <b>Eat</b> (Astro)<br>
 A street food van in two inks: the street of each day, a tray to fill and a form to hire the van.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/eat-restaurant-bootstrap-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/eat-restaurant-bootstrap-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/eat-restaurant-bootstrap-html5-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/foodz-mobile-app-bootstrap-landing-page/"><img src="assets/modern/foodz-mobile-app-bootstrap-landing-page.webp" alt="Start page of Last Egg" width="100%"></a><br>
 <b>Last Egg</b> (Astro)<br>
 An app page built like a fridge: take food off the shelves and the note on the door says what to cook from it.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/foodz-mobile-app-bootstrap-landing-page/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/foodz-mobile-app-bootstrap-landing-page/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/foodz-mobile-app-bootstrap-landing-page">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/frames-corporate-bootstrap-free-html5-template/"><img src="assets/modern/frames-corporate-bootstrap-free-html5-template.webp" alt="Start page of Frames Workshop" width="100%"></a><br>
 <b>Frames Workshop</b> (Astro)<br>
 A picture framer in one page: put your own picture into six frames, see it on the wall in its real size, and get the price.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/frames-corporate-bootstrap-free-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/frames-corporate-bootstrap-free-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/frames-corporate-bootstrap-free-html5-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-admin-template-dream/"><img src="assets/modern/free-bootstrap-admin-template-dream.webp" alt="Start page of Dream Night Trains" width="100%"></a><br>
 <b>Dream Night Trains</b> (Astro + Svelte)<br>
 A control room for sleeper trains: a graph of the line finds two trains on one track, beds are changed by click and the wake-ups follow every delay.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-admin-template-dream/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/free-bootstrap-admin-template-dream/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/free-bootstrap-admin-template-dream">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-restaurant-website-treehut/"><img src="assets/modern/free-bootstrap-template-restaurant-website-treehut.webp" alt="Start page of Treehut" width="100%"></a><br>
 <b>Treehut</b> (Astro)<br>
 A restaurant in a tree. The page climbs down from the crown to the roots, and the season changes the menu.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-restaurant-website-treehut/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/free-bootstrap-template-restaurant-website-treehut/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/free-bootstrap-template-restaurant-website-treehut">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/"><img src="assets/modern/free-bootstrap-template-rockline-business.webp" alt="Start page of Rockline Dry Stone" width="100%"></a><br>
 <b>Rockline Dry Stone</b> (Astro)<br>
 One page for a builder of dry stone walls: put five missing stones back, cut a wall open, and work out tonnes, days and price for your own.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/free-bootstrap-template-rockline-business/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/free-bootstrap-template-rockline-business">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/free-portfolio-html5-responsive-website-sam/"><img src="assets/modern/free-portfolio-html5-responsive-website-sam.webp" alt="Start page of Sam Arden" width="100%"></a><br>
 <b>Sam Arden</b> (Astro)<br>
 A designer whose skills are the tools of a pocket knife: fold out what you need, and the work and the one-page CV follow.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/free-portfolio-html5-responsive-website-sam/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/free-portfolio-html5-responsive-website-sam/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/free-portfolio-html5-responsive-website-sam">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/"><img src="assets/modern/getdoctor-free-bootstrap-responsive-website-template.webp" alt="Start page of GetDoctor" width="100%"></a><br>
 <b>GetDoctor</b> (Astro + React)<br>
 A clinic found by the line on the floor: six departments, doctors, a floor plan and an appointment form.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/getdoctor-free-bootstrap-responsive-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/getdoctor-free-bootstrap-responsive-website-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/"><img src="assets/modern/golden-hotel-free-html5-bootstrap-web-template.webp" alt="Start page of Golden Hotel" width="100%"></a><br>
 <b>Golden Hotel</b> (Astro + Vue)<br>
 A seaside hotel that moves through the day, four rooms and a booking calendar.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/golden-hotel-free-html5-bootstrap-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/golden-hotel-free-html5-bootstrap-web-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/"><img src="assets/modern/html5-responsive-coming-soon-page.webp" alt="Start page of Tile Street Baths" width="100%"></a><br>
 <b>Tile Street Baths</b> (Astro)<br>
 A coming soon page for a public pool: the countdown is laid in tiles, with a lane plan for the week and a check how far you can stand.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/html5-responsive-coming-soon-page/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/html5-responsive-coming-soon-page">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/iam-html5-responsive-portfolio-resume-template/"><img src="assets/modern/iam-html5-responsive-portfolio-resume-template.webp" alt="Start page of I am Ida" width="100%"></a><br>
 <b>I am Ida</b> (Astro)<br>
 A developer of till software whose CV is a receipt, as long as the time you have, with a real barcode and a check against your advert.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/iam-html5-responsive-portfolio-resume-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/iam-html5-responsive-portfolio-resume-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/iam-html5-responsive-portfolio-resume-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/"><img src="assets/modern/indus-free-coming-soon-bootstrap-responsive-template.webp" alt="Start page of Indus Street Bridge" width="100%"></a><br>
 <b>Indus Street Bridge</b> (Astro)<br>
 A launch page where every day hangs one piece of a bridge, with a ferry timetable that knows the time and a name plate to order.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/indus-free-coming-soon-bootstrap-responsive-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/indus-free-coming-soon-bootstrap-responsive-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/john-bootstrap-one-page-html5-free-resume-template/"><img src="assets/modern/john-bootstrap-one-page-html5-free-resume-template.webp" alt="Start page of John Quill" width="100%"></a><br>
 <b>John Quill</b> (Astro)<br>
 A stage designer with a theatre on the page: change the play and the light, pick your seat, and print the CV as a programme.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/john-bootstrap-one-page-html5-free-resume-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/john-bootstrap-one-page-html5-free-resume-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/john-bootstrap-one-page-html5-free-resume-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/"><img src="assets/modern/light-coming-soon-html-responsive-template.webp" alt="Start page of Halden Lamps" width="100%"></a><br>
 <b>Halden Lamps</b> (Astro)<br>
 A back soon page with a lamp on a pull cord that switches light and dark, what is open in the meantime and help for a broken lamp.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/light-coming-soon-html-responsive-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/light-coming-soon-html-responsive-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/lovely-wedding-bootstrap-free-website-template/"><img src="assets/modern/lovely-wedding-bootstrap-free-website-template.webp" alt="Start page of Mira and Oskar" width="100%"></a><br>
 <b>Mira and Oskar</b> (Astro)<br>
 A wedding page of two threads that tie a knot, with the programme, a guide for guests and an answer card.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/lovely-wedding-bootstrap-free-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/lovely-wedding-bootstrap-free-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/lovely-wedding-bootstrap-free-website-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/"><img src="assets/modern/mentor-free-html5-bootstrap-coming-soon-template.webp" alt="Start page of The Second Chair" width="100%"></a><br>
 <b>The Second Chair</b> (Astro)<br>
 A coming soon page for a service that already works: the headline is a sentence with gaps that finds the right mentor.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/mentor-free-html5-bootstrap-coming-soon-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/mentor-free-html5-bootstrap-coming-soon-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/mobile-app-landing-page-html5-template/"><img src="assets/modern/mobile-app-landing-page-html5-template.webp" alt="Start page of Shady Side" width="100%"></a><br>
 <b>Shady Side</b> (Astro)<br>
 An app page with a real sun: move it over the day and the shadows, the map in the phone and the way through town follow.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/mobile-app-landing-page-html5-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/mobile-app-landing-page-html5-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/mobile-app-landing-page-html5-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/"><img src="assets/modern/moon-free-bootstrap-coming-soon-template.webp" alt="Start page of Moon Hill" width="100%"></a><br>
 <b>Moon Hill</b> (Astro)<br>
 A coming soon page that counts down to a real full moon, with an almanac of every night until then.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/moon-free-bootstrap-coming-soon-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/moon-free-bootstrap-coming-soon-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/moon-free-bootstrap-coming-soon-template">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/next-responsive-coming-soon-bootstrap-template/"><img src="assets/modern/next-responsive-coming-soon-bootstrap-template.webp" alt="Start page of Next Post" width="100%"></a><br>
 <b>Next Post</b> (Astro)<br>
 A newsletter page where the form is an envelope, the subject is a stamp from the sheet and the postmark knows the next posting day.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/next-responsive-coming-soon-bootstrap-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/next-responsive-coming-soon-bootstrap-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/next-responsive-coming-soon-bootstrap-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/"><img src="assets/modern/retro-free-consulting-responsive-html5-website-template.webp" alt="Start page of Retro Radio Repair" width="100%"></a><br>
 <b>Retro Radio Repair</b> (Astro)<br>
 A repair shop as a radio: its stations are the services, with noise between them, a fault finder and a look at your repair ticket.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/retro-free-consulting-responsive-html5-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/retro-free-consulting-responsive-html5-website-template">Source</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/"><img src="assets/modern/rocket-business-bootstrap-free-responsive-web-theme.webp" alt="Start page of Rocket Fireworks" width="100%"></a><br>
+<b>Rocket Fireworks</b> (Astro)<br>
+Write twelve minutes of fireworks as a score, watch them, and read the price, the noise and how much empty ground they need.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/rocket-business-bootstrap-free-responsive-web-theme/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/rocket-business-bootstrap-free-responsive-web-theme">Source</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/"><img src="assets/modern/swifty-business-html5-website-template.webp" alt="Start page of Swifty Removals" width="100%"></a><br>
@@ -249,66 +263,94 @@ A garage with a car on a ramp: choose jobs, see time and price, look up ten warn
 <a href="https://templateswebsite.dawidolko.pl/modern/car-care-auto-mobile-html5-bootstrap-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/car-care-auto-mobile-html5-bootstrap-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/car-care-auto-mobile-html5-bootstrap-web-template">Source</a>
 </td>
 <td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/car-zone-automobile-bootstrap-responsive-web-template/"><img src="assets/modern/car-zone-automobile-bootstrap-responsive-web-template.webp" alt="Start page of Car Zone Sharing" width="100%"></a><br>
+<b>Car Zone Sharing</b> (Astro)<br>
+Car sharing seen from above: say who comes along and what you carry, and the car that fits pulls out of its bay with its price.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/car-zone-automobile-bootstrap-responsive-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/car-zone-automobile-bootstrap-responsive-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/car-zone-automobile-bootstrap-responsive-web-template">Source</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/fiber-hosting-bootstrap-website-template/"><img src="assets/modern/fiber-hosting-bootstrap-website-template.webp" alt="Start page of Fiber Twelve" width="100%"></a><br>
 <b>Fiber Twelve</b> (Astro)<br>
 A hosting site around a cable with twelve threads to twelve cities and the real time of light, with a plan finder and a help search.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/fiber-hosting-bootstrap-website-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/fiber-hosting-bootstrap-website-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/fiber-hosting-bootstrap-website-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/medplus-medical/"><img src="assets/modern/medplus-medical.webp" alt="Start page of MedPlus" width="100%"></a><br>
 <b>MedPlus</b> (Astro)<br>
 A family practice with a lit pharmacy cross, a plan that adds up your people and hours in lights.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/medplus-medical/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/medplus-medical/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/medplus-medical">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/ninja-business-consulting-html-responsive-web-template/"><img src="assets/modern/ninja-business-consulting-html-responsive-web-template.webp" alt="Start page of Ninja Acoustics" width="100%"></a><br>
 <b>Ninja Acoustics</b> (Astro)<br>
 Consultants for quiet offices: your sentence as it is heard at 2, 5, 9 and 14 metres, a plan of who can follow, and claps to listen to.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/ninja-business-consulting-html-responsive-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/ninja-business-consulting-html-responsive-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/ninja-business-consulting-html-responsive-web-template">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/sb-admin-2/"><img src="assets/modern/sb-admin-2.webp" alt="Start page of Stockroom" width="100%"></a><br>
 <b>Stockroom</b> (Astro + Svelte)<br>
 A working panel for a small shop: orders, a packing bench, shelves, customers and reports.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/sb-admin-2/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/sb-admin-2/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/sb-admin-2">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/sb-admin/"><img src="assets/modern/sb-admin.webp" alt="Start page of Small Boat Admin" width="100%"></a><br>
 <b>Small Boat Admin</b> (Astro + Svelte)<br>
 A harbour desk with a chart to scale and a working tide: it knows which boat will touch the ground tonight and which berth fits it.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/sb-admin/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/sb-admin/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/sb-admin">Source</a>
 </td>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/"><img src="assets/modern/skytouch-onepage-bootstrap-responsive-web-template.webp" alt="Start page of SkyTouch Climbers" width="100%"></a><br>
+<b>SkyTouch Climbers</b> (Astro)<br>
+The page is a tower of 38 floors: a climber comes down with you and leaves clean windows behind. With ropes, days and price for a building of your own.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/skytouch-onepage-bootstrap-responsive-web-template/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/skytouch-onepage-bootstrap-responsive-web-template">Source</a>
+</td>
 </tr>
 <tr>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-agency-1.0.2/"><img src="assets/modern/startbootstrap-agency-1.0.2.webp" alt="Start page of Agency of Nine Languages" width="100%"></a><br>
+<b>Agency of Nine Languages</b> (Astro)<br>
+Translators for whom it rains cats, chairs and wheelbarrows, with buttons that grow in Greek and a word count for your own text.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-agency-1.0.2/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/startbootstrap-agency-1.0.2/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/startbootstrap-agency-1.0.2">Source</a>
+</td>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/"><img src="assets/modern/startbootstrap-clean-blog-1.0.2.webp" alt="Start page of Margin Notes" width="100%"></a><br>
 <b>Margin Notes</b> (Astro)<br>
 A blog about mending things, with an archive that searches, reading progress in the margin and drawings.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/startbootstrap-clean-blog-1.0.2/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/startbootstrap-clean-blog-1.0.2">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-freelancer-1.0.2/"><img src="assets/modern/startbootstrap-freelancer-1.0.2.webp" alt="Start page of Freely Signs" width="100%"></a><br>
 <b>Freely Signs</b> (Astro)<br>
 A sign writer with the whole year on the wall: say what you need, and the planner finds the first free days and holds them.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-freelancer-1.0.2/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/startbootstrap-freelancer-1.0.2/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/startbootstrap-freelancer-1.0.2">Source</a>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/stylish-portfolio/"><img src="assets/modern/stylish-portfolio.webp" alt="Start page of Stina Lish" width="100%"></a><br>
 <b>Stina Lish</b> (Astro)<br>
 A potter who lets you shape the pot: pull the clay, read how much it holds, choose a glaze and order it.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/stylish-portfolio/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/stylish-portfolio/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/stylish-portfolio">Source</a>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/"><img src="assets/modern/thin-green-line.webp" alt="Start page of Thin Green Line" width="100%"></a><br>
 <b>Thin Green Line</b> (Astro)<br>
 A walking blog where every walk is a piece of one green line, with photos under it, a line that follows the reading and an archive with filters.<br>
 <a href="https://templateswebsite.dawidolko.pl/modern/thin-green-line/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/thin-green-line/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/thin-green-line">Source</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://templateswebsite.dawidolko.pl/modern/reveal/"><img src="assets/modern/reveal.webp" alt="Start page of Reveal Old Walls" width="100%"></a><br>
+<b>Reveal Old Walls</b> (Astro)<br>
+Restorers whose first picture is a wall you can scrape: five older coats lie under the white paint, down to the garlands of 1891.<br>
+<a href="https://templateswebsite.dawidolko.pl/modern/reveal/">New version</a> | <a href="https://templateswebsite.dawidolko.pl/reveal/">Old version</a> | <a href="https://github.com/dawidolko/Website-Templates/tree/master/modern-src/templates/reveal">Source</a>
 </td>
 </tr>
 </table>
@@ -431,7 +473,7 @@ The old templates stay as they were made. Where the new version is ready, both a
 | --- | --- | --- | --- | --- | --- |
 | 92 | **Car Care**<br>car-care-auto-mobile-html5-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/car-care-auto-mobile-html5-bootstrap-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/car-care-auto-mobile-html5-bootstrap-web-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/car-care-auto-mobile-html5-bootstrap-web-template/"><img src="assets/modern/car-care-auto-mobile-html5-bootstrap-web-template.webp" alt="" width="160"></a> |
 | 93 | **Car Repair**<br>car-repair-html5-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/car-repair-html5-bootstrap-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/car-care-auto-mobile-html5-bootstrap-web-template/)<br>shared with Car Care | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/car-care-auto-mobile-html5-bootstrap-web-template/"><img src="assets/modern/car-care-auto-mobile-html5-bootstrap-web-template.webp" alt="" width="160"></a> |
-| 94 | **Car Zone**<br>car-zone-automobile-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/car-zone-automobile-bootstrap-responsive-web-template/) | planned | | |
+| 94 | **Car Zone**<br>car-zone-automobile-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/car-zone-automobile-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/car-zone-automobile-bootstrap-responsive-web-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/car-zone-automobile-bootstrap-responsive-web-template/"><img src="assets/modern/car-zone-automobile-bootstrap-responsive-web-template.webp" alt="" width="160"></a> |
 
 ### Shops
 
@@ -500,9 +542,12 @@ The old templates stay as they were made. Where the new version is ready, both a
 
 | No. | Template | Old version | New version | Built with | Preview |
 | --- | --- | --- | --- | --- | --- |
+| 05 | **Agile Agency**<br>agile-agency-free-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/agile-agency-free-bootstrap-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/agile-agency-free-bootstrap-web-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/agile-agency-free-bootstrap-web-template/"><img src="assets/modern/agile-agency-free-bootstrap-web-template.webp" alt="" width="160"></a> |
+| 08 | **Avenger**<br>avenger-multi-purpose-responsive-html5-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/avenger-multi-purpose-responsive-html5-bootstrap-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/agile-agency-free-bootstrap-web-template/)<br>shared with Agile Agency | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/agile-agency-free-bootstrap-web-template/"><img src="assets/modern/agile-agency-free-bootstrap-web-template.webp" alt="" width="160"></a> |
 | 10 | **Basic**<br>basic-free-html5-template-for-multi-purpose | [open the old one](https://templateswebsite.dawidolko.pl/basic-free-html5-template-for-multi-purpose/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/)<br>shared with Swifty | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/"><img src="assets/modern/swifty-business-html5-website-template.webp" alt="" width="160"></a> |
 | 13 | **Businessline**<br>businessline-corporate-portfolio-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/businessline-corporate-portfolio-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/)<br>shared with Rockline | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/"><img src="assets/modern/free-bootstrap-template-rockline-business.webp" alt="" width="160"></a> |
 | 16 | **Creative Bee**<br>creative-bee-corporate-free-html5-web-template | [open the old one](https://templateswebsite.dawidolko.pl/creative-bee-corporate-free-html5-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/)<br>shared with Swifty | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/"><img src="assets/modern/swifty-business-html5-website-template.webp" alt="" width="160"></a> |
+| 17 | **Creative**<br>creative-free-responsive-html5-business-template | [open the old one](https://templateswebsite.dawidolko.pl/creative-free-responsive-html5-business-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/)<br>shared with Rocket | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/"><img src="assets/modern/rocket-business-bootstrap-free-responsive-web-theme.webp" alt="" width="160"></a> |
 | 18 | **Delight**<br>delight-multi-purpose-free-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/delight-multi-purpose-free-html5-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/)<br>shared with Swifty | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/"><img src="assets/modern/swifty-business-html5-website-template.webp" alt="" width="160"></a> |
 | 21 | **Elegant**<br>elegant-free-multi-purpose-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/elegant-free-multi-purpose-bootstrap-responsive-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/)<br>shared with Rockline | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/"><img src="assets/modern/free-bootstrap-template-rockline-business.webp" alt="" width="160"></a> |
 | 22 | **Enlive**<br>enlive-corporate-free-html5-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/enlive-corporate-free-html5-bootstrap-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/)<br>shared with Rockline | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/"><img src="assets/modern/free-bootstrap-template-rockline-business.webp" alt="" width="160"></a> |
@@ -510,9 +555,11 @@ The old templates stay as they were made. Where the new version is ready, both a
 | 27 | **Frames**<br>frames-corporate-bootstrap-free-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/frames-corporate-bootstrap-free-html5-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/frames-corporate-bootstrap-free-html5-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/frames-corporate-bootstrap-free-html5-template/"><img src="assets/modern/frames-corporate-bootstrap-free-html5-template.webp" alt="" width="160"></a> |
 | 31 | **Rockline**<br>free-bootstrap-template-rockline-business | [open the old one](https://templateswebsite.dawidolko.pl/free-bootstrap-template-rockline-business/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/"><img src="assets/modern/free-bootstrap-template-rockline-business.webp" alt="" width="160"></a> |
 | 32 | **Ladder**<br>free-bootstrap-template-for-multi-purpose-ladder | [open the old one](https://templateswebsite.dawidolko.pl/free-bootstrap-template-for-multi-purpose-ladder/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/)<br>shared with Swifty | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/"><img src="assets/modern/swifty-business-html5-website-template.webp" alt="" width="160"></a> |
+| 36 | **Grand**<br>grand-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/grand-free-bootstrap-responsive-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/)<br>shared with Rocket | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/"><img src="assets/modern/rocket-business-bootstrap-free-responsive-web-theme.webp" alt="" width="160"></a> |
 | 55 | **Moto**<br>moto-business-html5-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/moto-business-html5-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/ninja-business-consulting-html-responsive-web-template/)<br>shared with Ninja | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/ninja-business-consulting-html-responsive-web-template/"><img src="assets/modern/ninja-business-consulting-html-responsive-web-template.webp" alt="" width="160"></a> |
 | 61 | **Retro**<br>retro-free-consulting-responsive-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/retro-free-consulting-responsive-html5-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/"><img src="assets/modern/retro-free-consulting-responsive-html5-website-template.webp" alt="" width="160"></a> |
 | 62 | **Rider**<br>rider-free-multi-purpose-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/rider-free-multi-purpose-bootstrap-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/)<br>shared with Retro | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/"><img src="assets/modern/retro-free-consulting-responsive-html5-website-template.webp" alt="" width="160"></a> |
+| 63 | **Rocket**<br>rocket-business-bootstrap-free-responsive-web-theme | [open the old one](https://templateswebsite.dawidolko.pl/rocket-business-bootstrap-free-responsive-web-theme/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/"><img src="assets/modern/rocket-business-bootstrap-free-responsive-web-theme.webp" alt="" width="160"></a> |
 | 67 | **Swifty**<br>swifty-business-html5-website-template | [open the old one](https://templateswebsite.dawidolko.pl/swifty-business-html5-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/"><img src="assets/modern/swifty-business-html5-website-template.webp" alt="" width="160"></a> |
 | 68 | **Target**<br>target-multipurpose-free-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/target-multipurpose-free-bootstrap-responsive-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/)<br>shared with Swifty | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/"><img src="assets/modern/swifty-business-html5-website-template.webp" alt="" width="160"></a> |
 | 69 | **Team**<br>team-business-flat-bootstrap-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/team-business-flat-bootstrap-html5-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/frames-corporate-bootstrap-free-html5-template/)<br>shared with Frames | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/frames-corporate-bootstrap-free-html5-template/"><img src="assets/modern/frames-corporate-bootstrap-free-html5-template.webp" alt="" width="160"></a> |
@@ -520,31 +567,26 @@ The old templates stay as they were made. Where the new version is ready, both a
 | 72 | **Techro**<br>techro | [open the old one](https://templateswebsite.dawidolko.pl/techro/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/)<br>shared with Retro | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/"><img src="assets/modern/retro-free-consulting-responsive-html5-website-template.webp" alt="" width="160"></a> |
 | 74 | **Themer**<br>themer-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/themer-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/)<br>shared with Rockline | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/"><img src="assets/modern/free-bootstrap-template-rockline-business.webp" alt="" width="160"></a> |
 | 75 | **Times**<br>times-corporate-portfolio-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/times-corporate-portfolio-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/)<br>shared with Rockline | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/"><img src="assets/modern/free-bootstrap-template-rockline-business.webp" alt="" width="160"></a> |
+| 79 | **Trendy**<br>trendy-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/trendy-free-bootstrap-responsive-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/)<br>shared with Rocket | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/"><img src="assets/modern/rocket-business-bootstrap-free-responsive-web-theme.webp" alt="" width="160"></a> |
 | 81 | **Vibe**<br>vibe-free-html5-template-for-corporate-website | [open the old one](https://templateswebsite.dawidolko.pl/vibe-free-html5-template-for-corporate-website/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/frames-corporate-bootstrap-free-html5-template/)<br>shared with Frames | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/frames-corporate-bootstrap-free-html5-template/"><img src="assets/modern/frames-corporate-bootstrap-free-html5-template.webp" alt="" width="160"></a> |
 | 82 | **Vibrant**<br>vibrant-corporate-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/vibrant-corporate-bootstrap-responsive-website-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/)<br>shared with Rockline | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/"><img src="assets/modern/free-bootstrap-template-rockline-business.webp" alt="" width="160"></a> |
 | 88 | **Atlanta**<br>atlanta-free-business-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/atlanta-free-business-bootstrap-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/)<br>shared with Retro | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/"><img src="assets/modern/retro-free-consulting-responsive-html5-website-template.webp" alt="" width="160"></a> |
+| 95 | **City Square**<br>city-square-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/city-square-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/)<br>shared with SkyTouch | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/"><img src="assets/modern/skytouch-onepage-bootstrap-responsive-web-template.webp" alt="" width="160"></a> |
+| 104 | **DarkTouch**<br>darktouch-corporate-portfolio-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/darktouch-corporate-portfolio-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/)<br>shared with SkyTouch | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/"><img src="assets/modern/skytouch-onepage-bootstrap-responsive-web-template.webp" alt="" width="160"></a> |
+| 117 | **Green Corp**<br>green-corp-flat-free-responsive-mobile-website | [open the old one](https://templateswebsite.dawidolko.pl/green-corp-flat-free-responsive-mobile-website/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/)<br>shared with SkyTouch | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/"><img src="assets/modern/skytouch-onepage-bootstrap-responsive-web-template.webp" alt="" width="160"></a> |
 | 126 | **Kavin**<br>kavin-corporate-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/kavin-corporate-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/)<br>shared with Swifty | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/swifty-business-html5-website-template/"><img src="assets/modern/swifty-business-html5-website-template.webp" alt="" width="160"></a> |
 | 134 | **Ninja**<br>ninja-business-consulting-html-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/ninja-business-consulting-html-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/ninja-business-consulting-html-responsive-web-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/ninja-business-consulting-html-responsive-web-template/"><img src="assets/modern/ninja-business-consulting-html-responsive-web-template.webp" alt="" width="160"></a> |
+| 142 | **Sample Site**<br>sample_site | [open the old one](https://templateswebsite.dawidolko.pl/sample_site/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/agile-agency-free-bootstrap-web-template/)<br>shared with Agile Agency | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/agile-agency-free-bootstrap-web-template/"><img src="assets/modern/agile-agency-free-bootstrap-web-template.webp" alt="" width="160"></a> |
+| 149 | **SkyTouch**<br>skytouch-onepage-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/skytouch-onepage-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/"><img src="assets/modern/skytouch-onepage-bootstrap-responsive-web-template.webp" alt="" width="160"></a> |
+| 152 | **Agency**<br>startbootstrap-agency-1.0.2 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-agency-1.0.2/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/startbootstrap-agency-1.0.2/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/startbootstrap-agency-1.0.2/"><img src="assets/modern/startbootstrap-agency-1.0.2.webp" alt="" width="160"></a> |
+| 163 | **Unique**<br>unique-free-responsive-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/unique-free-responsive-html5-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/)<br>shared with Rocket | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/rocket-business-bootstrap-free-responsive-web-theme/"><img src="assets/modern/rocket-business-bootstrap-free-responsive-web-theme.webp" alt="" width="160"></a> |
 | 165 | **vOne**<br>vone-free-business-html5-responsive-website | [open the old one](https://templateswebsite.dawidolko.pl/vone-free-business-html5-responsive-website/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/)<br>shared with Retro | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/"><img src="assets/modern/retro-free-consulting-responsive-html5-website-template.webp" alt="" width="160"></a> |
 | 166 | **vTeam**<br>vteam-a-corporate-multipurpose-free-bootstrap-responsive-template | [open the old one](https://templateswebsite.dawidolko.pl/vteam-a-corporate-multipurpose-free-bootstrap-responsive-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/)<br>shared with Retro | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/retro-free-consulting-responsive-html5-website-template/"><img src="assets/modern/retro-free-consulting-responsive-html5-website-template.webp" alt="" width="160"></a> |
-| 05 | **Agile Agency**<br>agile-agency-free-bootstrap-web-template | [open the old one](https://templateswebsite.dawidolko.pl/agile-agency-free-bootstrap-web-template/) | planned | | |
-| 08 | **Avenger**<br>avenger-multi-purpose-responsive-html5-bootstrap-template | [open the old one](https://templateswebsite.dawidolko.pl/avenger-multi-purpose-responsive-html5-bootstrap-template/) | planned | | |
-| 17 | **Creative**<br>creative-free-responsive-html5-business-template | [open the old one](https://templateswebsite.dawidolko.pl/creative-free-responsive-html5-business-template/) | planned | | |
-| 36 | **Grand**<br>grand-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/grand-free-bootstrap-responsive-website-template/) | planned | | |
+| 168 | **WebTrends**<br>webtrends-free-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/webtrends-free-bootstrap-responsive-web-template/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/)<br>shared with SkyTouch | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/skytouch-onepage-bootstrap-responsive-web-template/"><img src="assets/modern/skytouch-onepage-bootstrap-responsive-web-template.webp" alt="" width="160"></a> |
+| 170 | **Reveal**<br>reveal | [open the old one](https://templateswebsite.dawidolko.pl/reveal/) | [open the new one](https://templateswebsite.dawidolko.pl/modern/reveal/) | Astro | <a href="https://templateswebsite.dawidolko.pl/modern/reveal/"><img src="assets/modern/reveal.webp" alt="" width="160"></a> |
 | 51 | **Midway**<br>midway-free-html5-website-template-for-multi-purpose | [open the old one](https://templateswebsite.dawidolko.pl/midway-free-html5-website-template-for-multi-purpose/) | planned | | |
-| 63 | **Rocket**<br>rocket-business-bootstrap-free-responsive-web-theme | [open the old one](https://templateswebsite.dawidolko.pl/rocket-business-bootstrap-free-responsive-web-theme/) | planned | | |
-| 79 | **Trendy**<br>trendy-free-bootstrap-responsive-website-template | [open the old one](https://templateswebsite.dawidolko.pl/trendy-free-bootstrap-responsive-website-template/) | planned | | |
 | 91 | **Businessr**<br>businessr-corporate-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/businessr-corporate-bootstrap-responsive-web-template/) | planned | | |
-| 95 | **City Square**<br>city-square-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/city-square-bootstrap-responsive-web-template/) | planned | | |
-| 104 | **DarkTouch**<br>darktouch-corporate-portfolio-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/darktouch-corporate-portfolio-bootstrap-responsive-web-template/) | planned | | |
 | 107 | **Droll**<br>droll | [open the old one](https://templateswebsite.dawidolko.pl/droll/) | planned | | |
-| 117 | **Green Corp**<br>green-corp-flat-free-responsive-mobile-website | [open the old one](https://templateswebsite.dawidolko.pl/green-corp-flat-free-responsive-mobile-website/) | planned | | |
-| 142 | **Sample Site**<br>sample_site | [open the old one](https://templateswebsite.dawidolko.pl/sample_site/) | planned | | |
-| 149 | **SkyTouch**<br>skytouch-onepage-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/skytouch-onepage-bootstrap-responsive-web-template/) | planned | | |
-| 152 | **Agency**<br>startbootstrap-agency-1.0.2 | [open the old one](https://templateswebsite.dawidolko.pl/startbootstrap-agency-1.0.2/) | planned | | |
-| 163 | **Unique**<br>unique-free-responsive-html5-template | [open the old one](https://templateswebsite.dawidolko.pl/unique-free-responsive-html5-template/) | planned | | |
-| 168 | **WebTrends**<br>webtrends-free-bootstrap-responsive-web-template | [open the old one](https://templateswebsite.dawidolko.pl/webtrends-free-bootstrap-responsive-web-template/) | planned | | |
-| 170 | **Reveal**<br>reveal | [open the old one](https://templateswebsite.dawidolko.pl/reveal/) | planned | | |
 
 ### App pages
 
