@@ -1,0 +1,29 @@
+---
+/* The frame of every page: head, saved colours, header with the menu, footer. */
+import '../styles/global.css';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

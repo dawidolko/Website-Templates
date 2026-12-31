@@ -1,0 +1,30 @@
+---
+/* Eighteen plants and one sign for each drawer, drawn in a square of 100. */
+interface Props { id: string; class?: string }
+const { id, class: className } = Astro.props;
+const stem = 'stroke="#3d7a2e" stroke-width="4" fill="none" stroke-linecap="round"';
+const petals = (count: number, make: (angle: number) => string) => Array.from({ length: count }, (_, i) => make((360 / count) * i)).join('');
+const art: Record<string, string> = {
+  pea: `<path fill="#4f9a3a" d="M8 34q30-20 62 2 20 14 24 34-26 8-52-6Q18 54 8 34z"/><path fill="#8fd06a" d="M16 36q26-10 50 6 14 10 20 24-20 2-40-10-20-8-30-20z"/><circle cx="33" cy="43" r="8" fill="#5cab3f"/><circle cx="50" cy="50" r="9" fill="#5cab3f"/><circle cx="67" cy="59" r="8" fill="#5cab3f"/><path ${stem} d="M8 34Q4 26 8 18M8 26q8-2 10-8"/>`,
+  'french-bean': `<path fill="none" stroke="#4f9a3a" stroke-width="9" stroke-linecap="round" d="M34 18q-14 34 4 66M52 16q-6 38 14 66M70 18q2 30 18 50"/><path ${stem} d="M34 18q18-12 36 0"/>`,
+  'broad-bean': `<path fill="#6aa84f" d="M22 14q16-6 22 12l22 46q4 16-10 18-10 0-16-14L20 32q-4-12 2-18z"/><ellipse cx="33" cy="34" rx="7" ry="9" fill="#bfe09a" transform="rotate(-25 33 34)"/><ellipse cx="43" cy="54" rx="7" ry="9" fill="#bfe09a" transform="rotate(-25 43 54)"/><ellipse cx="53" cy="74" rx="7" ry="9" fill="#bfe09a" transform="rotate(-25 53 74)"/><ellipse cx="78" cy="52" rx="10" ry="14" fill="#a8703c" transform="rotate(20 78 52)"/><path stroke="#5b3818" stroke-width="3" d="M74 42l8-3"/>`,
+  carrot: `<path ${stem} d="M50 34V8M50 34Q36 24 34 10M50 34q14-10 16-24M50 26q-6-8-6-16M50 26q6-8 6-16"/><path fill="#ee7a1f" d="M34 34q16-8 32 0 4 26-16 62Q30 60 34 34z"/><path stroke="#b9540c" stroke-width="2.5" d="M36 46h12M50 58h13M40 70h9"/>`,
+  beetroot: `<path stroke="#a3195b" stroke-width="4" fill="none" d="M50 44V20M46 44Q36 30 28 26M54 44q10-14 18-18"/><path fill="#4f9a3a" d="M50 26q-14-12 0-24 14 12 0 24zM32 32Q12 32 12 14q20-2 20 18zM68 32q20 0 20-18-20-2-20 18z"/><path fill="#a3195b" d="M50 40q30 0 30 24 0 18-26 26l-4 10-4-10q-26-8-26-26 0-24 30-24z"/><path stroke="#d65a93" stroke-width="3" fill="none" d="M30 60q2-10 12-12"/>`,
+  radish: `<path fill="#5cab3f" d="M48 38Q22 30 26 4q22 6 24 26 6-20 26-24 0 26-24 32z"/><path fill="#e0325f" d="M50 36q24 0 24 22 0 18-20 24l-4 16-4-16q-20-6-20-24 0-22 24-22z"/><path fill="#fff" d="M36 74q14 8 28 0-4 6-10 8l-4 16-4-16q-6-2-10-8z"/>`,
+  lettuce: `<path fill="#4f9a3a" d="M50 92Q8 92 8 56q0-14 14-14 0-18 16-18 4-12 12-12t12 12q16 0 16 18 14 0 14 14 0 36-42 36z"/><path fill="#7cc255" d="M50 86Q22 84 22 58q0-10 12-10 2-16 16-16t16 16q12 0 12 10 0 26-28 28z"/><path fill="#b9e38a" d="M50 80Q36 76 36 62q0-12 14-14 14 2 14 14 0 14-14 18z"/>`,
+  spinach: `<path fill="#2f7d32" d="M50 92V60Q22 62 18 34 34 32 44 44 34 20 50 4q16 16 6 40 10-12 26-10-4 28-32 26v32z"/><path stroke="#8fd06a" stroke-width="2.5" fill="none" d="M50 90V18M50 58L28 42M50 58l22-16"/>`,
+  kale: `<path fill="#3a6b4e" d="M46 96V66q-14 6-20-4-12-2-8-14-10-8 0-16-2-12 12-12 4-14 18-10 12-8 20 4 14-2 14 12 12 8 2 18 4 14-10 16-6 10-20 6v30z"/><path stroke="#a9d3a8" stroke-width="3" fill="none" d="M50 94V22M50 58L30 44M50 58l20-14M50 40l-12-12M50 40l12-12"/>`,
+  tomato: `<circle cx="50" cy="58" r="34" fill="#e23b2e"/><path fill="#fff" opacity=".45" d="M26 50q4-14 16-18-6 8-8 20z"/><path fill="#3d7a2e" d="M50 34l-20-8 12-2-4-14 12 10 12-10-4 14 12 2z"/>`,
+  pepper: `<path fill="#e8a80c" d="M50 28q10-8 22-2 16 10 8 38-6 26-16 28-8 2-14-6-6 8-14 6-10-2-16-28-8-28 8-38 12-6 22 2z"/><path stroke="#b37a00" stroke-width="3" fill="none" d="M50 32q-4 24 0 50"/><path fill="#3d7a2e" d="M36 28q14-10 28 0l-10 4-2-20q-6-4-2-8l8 2v20z"/>`,
+  courgette: `<path fill="#2f7d32" d="M84 18q10 10-2 24L42 82Q26 96 14 86T18 58l40-40q14-12 26 0z"/><path stroke="#7cc255" stroke-width="4" stroke-dasharray="7 6" d="M28 76l46-46M22 68l44-44"/><path fill="#8a9a3a" d="M78 12l12-8 8 8-8 12z"/>`,
+  basil: `<path ${stem} d="M50 96V30"/><path fill="#4f9a3a" d="M50 74Q22 76 14 54q24-8 36 20zM50 74q28 2 36-20-24-8-36 20z"/><path fill="#6fbf4b" d="M50 50Q28 50 24 32q20-6 26 18zM50 50q22 0 26-18-20-6-26 18zM50 34q-14-14 0-30 14 16 0 30z"/>`,
+  dill: `<path ${stem} d="M50 98V44M50 44L22 24M50 44L36 16M50 44V10M50 44l14-28M50 44l28-20M50 74q-14-2-18-14M50 80q14-2 18-14"/><g fill="#e3b505"><circle cx="21" cy="22" r="7"/><circle cx="35" cy="14" r="7"/><circle cx="50" cy="9" r="7"/><circle cx="65" cy="14" r="7"/><circle cx="79" cy="22" r="7"/><circle cx="43" cy="22" r="5"/><circle cx="58" cy="22" r="5"/></g>`,
+  parsley: `<path ${stem} d="M50 98V50M50 74L30 56M50 74l20-18"/><path fill="#3f8f36" d="M50 54q-12 2-14-8-12-4-6-14-2-10 8-12 2-10 12-8 10-2 12 8 10 2 8 12 6 10-6 14-2 10-14 8zM28 62q-10 4-14-4-8-6-2-14 2-10 12-6 10 0 10 10 4 10-6 14zM72 62q10 4 14-4 8-6 2-14-2-10-12-6-10 0-10 10-4 10 6 14z"/>`,
+  sunflower: `<path ${stem} d="M50 98V58"/><path fill="#4f9a3a" d="M50 86q-22 2-28-14 20-4 28 14z"/><g transform="translate(50 38)">${petals(14, (a) => `<ellipse cy="-26" rx="6" ry="13" fill="#f6b31b" transform="rotate(${a.toFixed(0)})"/>`)}<circle r="17" fill="#6b3e1a"/><circle r="9" fill="#8a5628"/></g>`,
+  nasturtium: `<path ${stem} d="M50 96Q56 74 50 50M52 80q-14 0-20-8"/><circle cx="26" cy="68" r="14" fill="#4f9a3a"/><path stroke="#b9e38a" stroke-width="2" d="M26 68l-10-6M26 68l10-7M26 68v12M26 68l-8 9M26 68l9 8"/><g transform="translate(52 36)">${petals(5, (a) => `<path d="M0 0Q-20-14-10-28 0-36 10-28 20-14 0 0z" fill="#ee5a24" transform="rotate(${a})"/>`)}<circle r="6" fill="#ffd33d"/></g>`,
+  cornflower: `<path ${stem} d="M50 98V52M50 80q12-4 16-16"/><g transform="translate(50 34)">${petals(9, (a) => `<path d="M0 0L-9-26l6 4 3-9 3 9 6-4z" fill="#2f5fd0" transform="rotate(${a})"/>`)}<circle r="8" fill="#5b2a86"/></g><path fill="#4f9a3a" d="M42 52q8-8 16 0l-3 10H45z"/>`,
+};
+const signs: Record<string, string> = { beans: 'pea', roots: 'carrot', leaves: 'lettuce', fruit: 'tomato', herbs: 'basil', flowers: 'sunflower' };
+---
+
+<svg viewBox="0 0 100 100" class={className} aria-hidden="true" set:html={art[signs[id] ?? id]} />
