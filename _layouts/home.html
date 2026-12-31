@@ -1,0 +1,188 @@
+{%- comment -%} The home page: the gallery. Kinds stand on the left, every kind has its new versions as cards and the other old templates as rows. Everything is counted and listed from _data/templates.json. {%- endcomment -%}
+{%- assign entry = site.data.pages["index.html"] -%}
+{%- assign page_url = "/" | absolute_url -%}
+{%- assign og_image = "/assets/og-image.png" | absolute_url -%}
+{%- assign rows = site.data.templates.templates -%}
+{%- assign kinds = site.data.templates.categories -%}
+{%- assign renewed = rows | where_exp: "item", "item.modern" -%}
+{%- assign families = rows | map: "family" | compact | uniq -%}
+{%- assign single = rows | where_exp: "item", "item.family == nil" -%}
+{%- assign planned = families.size | plus: single.size -%}
+{%- assign repository = "https://github.com/dawidolko/Website-Templates" -%}
+<!doctype html>
+<html lang="{{ entry.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>{{ entry.title | escape }}</title>
+    <meta name="description" content="{{ entry.description | escape }}">
+    <link rel="canonical" href="{{ page_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:title" content="{{ entry.title | escape }}">
+    <meta property="og:description" content="{{ entry.description | escape }}">
+    <meta property="og:url" content="{{ page_url }}">
+    <meta property="og:image" content="{{ og_image }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Six of the website templates side by side: portfolios, an interior design page and a photo page">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ entry.title | escape }}">
+    <meta name="twitter:description" content="{{ entry.description | escape }}">
+    <meta name="twitter:image" content="{{ og_image }}">
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ page_url | jsonify }},"description":{{ entry.description | jsonify }},"inLanguage":"en","author":{"@type":"Person","name":"Dawid Olko","jobTitle":"Fullstack / AI Developer","url":"https://dawidolko.pl/"}}
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/site/opensans-regular.woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/support.css">
+    <link rel="stylesheet" href="/assets/css/home.css?v={{ site.github.build_revision }}">
+    <link rel="icon" type="image/png" href="{{ site.favicon | relative_url }}">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/a11y/a11y-panel.js" data-accent="#4a7a0c" defer></script>
+    <script src="/pwa.js" defer></script>
+    <script src="/support/support-button.js" defer></script>
+    <script src="/assets/js/home.js?v={{ site.github.build_revision }}" defer></script>
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <a class="skip" href="#gallery">Skip to the templates</a>
+    <header class="top">
+      <div class="wide top__in">
+        <a class="top__name" href="/"><img src="/icon-192.png" alt="" width="32" height="32">Website Templates</a>
+        <nav aria-label="Page">
+          <a href="#gallery">Gallery</a>
+          <a href="#use">How to use one</a>
+          <a href="{{ repository }}">GitHub</a>
+          <a href="#sk-support-lead">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="wide intro">
+        <h1>{{ rows.size }} website templates, free to open and edit</h1>
+        <div class="intro__side">
+          <p>The old ones are plain HTML and Bootstrap. {% if renewed.size < planned %}{{ renewed.size }} of {{ planned }} new versions are ready next to them{% else %}{{ renewed.size }} new versions stand next to them{% endif %}: designed again, with light and dark, three palettes and a layout that fits a phone.</p>
+          <p class="intro__go"><a class="go" href="#gallery">Browse the gallery</a> <a class="plain" href="{{ repository }}/archive/refs/heads/master.zip">Download all as ZIP</a></p>
+        </div>
+      </div>
+
+      <div class="wide shelf" id="gallery" data-gallery>
+        <nav class="kinds" aria-label="Kinds of templates">
+          <ul>
+            <li><a href="#gallery" data-kind="" aria-current="true">All kinds <span>{{ rows.size }}</span></a></li>
+            {%- for kind in kinds %}
+            {%- assign own = rows | where: "category", kind.id %}
+            <li><a href="#{{ kind.id }}" data-kind="{{ kind.id }}">{{ kind.name }} <span>{{ own.size }}</span></a></li>
+            {%- endfor %}
+          </ul>
+        </nav>
+
+        <div class="shelf__main">
+          <form class="find" data-filter hidden>
+            <label class="find__words"><span>Search</span> <input type="search" name="words" placeholder="Hotel, blog, admin" autocomplete="off"></label>
+            <label class="find__kind"><span>Kind</span>
+              <select name="kind">
+                <option value="">All kinds</option>
+                {%- for kind in kinds %}
+                <option value="{{ kind.id }}">{{ kind.name }}</option>
+                {%- endfor %}
+              </select>
+            </label>
+            <label class="find__new"><input type="checkbox" name="new"> New versions only</label>
+            <p class="find__count" role="status" data-count></p>
+          </form>
+
+          {%- for kind in kinds %}
+          {%- assign own = rows | where: "category", kind.id -%}
+          {%- assign cards = own | where_exp: "item", "item.modern" -%}
+          {%- assign others = own | where_exp: "item", "item.modern == nil" %}
+          <section class="kind" id="{{ kind.id }}" aria-labelledby="{{ kind.id }}-name" data-group>
+            <h2 id="{{ kind.id }}-name">{{ kind.name }}</h2>
+            {%- if cards.size > 0 %}
+            <ul class="cards" data-list>
+              {%- for item in cards %}
+              <li data-row data-new data-words="{{ item.modern.name | append: ' ' | append: item.name | append: ' ' | append: item.slug | append: ' ' | append: item.modern.stack | append: ' ' | append: item.modern.text | append: ' ' | append: kind.name | downcase | escape }}">
+                <a class="cards__shot" href="/modern/{{ item.slug }}/" tabindex="-1" aria-hidden="true"><img src="/assets/modern/{{ item.slug }}.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+                <h3>{{ item.modern.name }}</h3>
+                <p class="cards__text">{{ item.modern.text }}</p>
+                <p class="cards__links"><a class="go" href="/modern/{{ item.slug }}/">Open<span class="sr"> {{ item.modern.name }}</span></a> <a class="plain" href="/{{ item.slug }}/">Old version<span class="sr">: {{ item.name }}</span></a> <a class="plain" href="{{ repository }}/tree/master/modern-src/templates/{{ item.slug }}">Source<span class="sr"> of {{ item.modern.name }}</span></a></p>
+              </li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            {%- if others.size > 0 %}
+            <div data-list data-old>
+              <h3 class="rows__name">{% if cards.size > 0 %}More old templates{% else %}Old templates{% endif %}</h3>
+              <ul class="rows">
+                {%- for item in others %}
+                {%- assign fresh = nil -%}
+                {%- if item.family -%}{%- assign fresh = renewed | where: "family", item.family | first -%}{%- endif %}
+                <li data-row data-words="{{ item.name | append: ' ' | append: item.slug | append: ' ' | append: fresh.modern.name | append: ' ' | append: kind.name | downcase | escape }}">
+                  <a href="/{{ item.slug }}/">{{ item.name }}</a>
+                  {%- if fresh %}
+                  <span>New: <a href="/modern/{{ fresh.slug }}/">{{ fresh.modern.name }}</a></span>
+                  {%- else %}
+                  <span>New version planned</span>
+                  {%- endif %}
+                </li>
+                {%- endfor %}
+              </ul>
+            </div>
+            {%- endif %}
+          </section>
+          {%- endfor %}
+          <p class="none" data-none hidden>No template fits. Try a shorter word or choose all kinds.</p>
+        </div>
+      </div>
+
+      <section class="wide use" id="use" aria-labelledby="use-name">
+        <h2 id="use-name">How to use a template</h2>
+        <div class="use__pair">
+          <div>
+            <h3>An old one</h3>
+            <p>Every folder is a whole site with its own styles, scripts and pictures. Copy the one you want, change the texts and publish it. There is nothing to install.</p>
+            <pre tabindex="0"><code>git clone {{ repository }}.git
+cd Website-Templates/&lt;template&gt;
+open index.html</code></pre>
+          </div>
+          <div>
+            <h3>A new one</h3>
+            <p>Copy its folder from <code>modern/</code> to any static host. To change texts, colours or pages, work in the source; they are all in <code>src/site.config.ts</code>.</p>
+            <pre tabindex="0"><code>cd Website-Templates/modern-src
+npm install
+npm run dev --workspace templates/&lt;template&gt;
+npm run build -- &lt;template&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wide foot__in">
+        <section class="sk-support" aria-labelledby="sk-support-lead">
+          <p class="sk-support__lead" id="sk-support-lead">Like it? Support development</p>
+          <div class="sk-support__actions">
+            <a class="sk-btn" href="https://github.com/sponsors/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub Sponsors</span><svg class="sk-heart" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 1-3.433 2.414 7.152 7.152 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z"/></svg><span class="sk-sr">(opens in a new tab)</span></a>
+            <a class="sk-btn" href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg><span>Buy Coffee</span><span class="sk-sr">(opens in a new tab)</span></a>
+            <button type="button" class="sk-btn sk-install" data-pwa-install aria-controls="sk-support-hint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Install app</span></button>
+          </div>
+          <p class="sk-hint" id="sk-support-hint" data-pwa-hint hidden>On iPhone or iPad, tap Share, then Add to Home Screen.</p>
+        </section>
+        <div class="foot__about">
+          <p><a href="{{ repository }}/blob/master/LICENSE">MIT licence</a>. The old templates keep the credits of their authors. The collection is kept by Dawid Olko, Fullstack / AI Developer.</p>
+          <ul>
+            <li><a href="https://dawidolko.pl">Website</a></li>
+            <li><a href="https://olkodawid.dawidolko.pl">Portfolio</a></li>
+            <li><a href="https://cv.dawidolko.pl">CV</a></li>
+            <li><a href="https://www.linkedin.com/in/dawidolko/">LinkedIn</a></li>
+            <li><a href="https://github.com/dawidolko">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
