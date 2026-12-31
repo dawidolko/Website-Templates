@@ -1,6 +1,4 @@
 {%- assign entry = site.data.pages[page.path] -%}
-{%- assign home = false -%}
-{%- if page.url == "/" -%}{%- assign home = true -%}{%- endif -%}
 {%- if entry -%}
   {%- assign meta_title = entry.title -%}
   {%- assign meta_description = entry.description -%}
@@ -50,11 +48,7 @@
     <meta name="twitter:image" content="{{ og_image }}">
     {%- if entry %}
     <script type="application/ld+json">
-      {%- if home %}
-      {"@context":"https://schema.org","@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ page_url | jsonify }},"description":{{ meta_description | jsonify }},"inLanguage":"en","author":{"@type":"Person","name":"Dawid Olko","jobTitle":"Fullstack / AI Developer","url":"https://dawidolko.pl/"}}
-      {%- else %}
       {"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":{{ entry.title | jsonify }},"description":{{ meta_description | jsonify }},"url":{{ page_url | jsonify }},"inLanguage":{{ entry.lang | default: "en" | jsonify }},"isPartOf":{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ "/" | absolute_url | jsonify }}},"author":{"@type":"Person","name":"Dawid Olko","url":"https://dawidolko.pl/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ site.title | jsonify }},"item":{{ "/" | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ entry.label | jsonify }},"item":{{ page_url | jsonify }}}]}]}
-      {%- endif %}
     </script>
     {%- endif %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
@@ -66,10 +60,6 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script src="/pwa.js" defer></script>
     <script src="/support/support-button.js" defer></script>
-    {%- if home %}
-    <link rel="stylesheet" href="/assets/css/library.css">
-    <script src="/assets/js/library.js" defer></script>
-    {%- endif %}
     {% include head-custom.html %}
   </head>
   <body>
@@ -92,11 +82,8 @@
 
       <section>
         <div id="title">
-          {% if home %}<h1>{{ site.title | default: site.github.repository_name }}</h1>{% else %}<p class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title | default: site.github.repository_name }}</a></p>{% endif %}
+          <p class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title | default: site.github.repository_name }}</a></p>
           <p>{{ site.description | default: site.github.project_tagline }}</p>
-          {%- if home %}
-          <p><a href="#new-versions">See the new versions</a> or <a href="#the-templates">the full list</a></p>
-          {%- endif %}
           <hr>
           <span class="credits left">Project maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a></span>
           <span class="credits right">Hosted on GitHub Pages &mdash; Theme by <a href="https://twitter.com/dawidolko">dawidolko</a></span>
@@ -104,19 +91,7 @@
 
         {% if entry.h1 %}<h1>{{ entry.h1 | escape }}</h1>{% endif %}
         {%- assign body = body | replace: "<hh", "<h" | replace: "</hh", "</h" | replace: "<pre", '<pre tabindex="0"' -%}
-        {%- assign before = body | split: "<!-- templates:start -->" -%}
-        {%- if home and before.size > 1 -%}
-        {%- assign after = before[1] | split: "<!-- templates:end -->" %}
-        {%- assign top = before[0] | split: "<!-- new:start -->" -%}
-        {%- assign rest = top[1] | split: "<!-- new:end -->" %}
-        {{ top[0] }}
-        {% include library-new.html %}
-        {{ rest[1] }}
-        {% include library.html %}
-        {{ after[1] | replace: "<table", '<table tabindex="0"' }}
-        {%- else %}
         {{ body | replace: "<table", '<table tabindex="0"' }}
-        {%- endif %}
 
       </section>
       <footer class="site-foot">

@@ -11,6 +11,7 @@ How a new version of an old template is made, checked and listed. The old folder
 | `modern-src/templates/<slug>/` | The source of one template. The slug is the folder name of the old one. |
 | `modern-src/tools/` | Build, checks, pictures and the two lists in the README. `list.mjs` holds the counts and the family rule. |
 | `modern/<slug>/` | The built result, committed. GitHub Pages serves it as it is, and it also works when copied alone. |
+| `_layouts/home.html`, `assets/css/home.css`, `assets/js/home.js` | The home page. It counts and lists everything from `_data/templates.json`; a new version appears there by itself. |
 | `assets/modern/<slug>.webp` | The preview for the README and the home page. |
 
 Jekyll leaves out `modern-src` (see `exclude` in `_config.yml`) and copies `modern` unchanged. No GitHub Actions are needed.

@@ -18,7 +18,8 @@ The old templates get new versions next to them. The first sixty-two are ready, 
 - Homes: a builder whose house grows with a crane along a slider, a street of doors that open on a plan with moving sun, homes on a town map by the minutes on foot to a park, an interior studio that takes things out of the room, a fan of 24 paints for the wall, and a school that is its own yard with a day in ten hops.
 - The new versions stand near the top of the home page and the README, with a line that says how many are ready.
 - An old template that is a near-duplicate of another one links to the new version they share, in the README and on the home page.
-- The list of templates is sorted by kind and shows the old and the new link in one row. On the home page it can be searched and filtered.
+- The list of templates is sorted by kind and shows the old and the new link in one row.
+- The home page is a gallery now instead of the README on a page: the kinds stand on the left, each kind shows its new versions with a picture and the other old templates below, and one search covers them all. A kind has its own address, such as `/#food`.
 - The old templates are unchanged and keep their addresses.
 - The sources of the new versions are in `modern-src`, one folder each, with colours and texts in one file. The recipe for the next ones is in `.docs/modern-templates.md`.
 
