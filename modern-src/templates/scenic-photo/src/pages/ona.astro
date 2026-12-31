@@ -1,0 +1,23 @@
+---
+/* About the photographer and how a sheet is read. */
+import { getImage } from 'astro:assets';
+import dog from '../assets/dog.jpg';
+import Layout from '../layouts/Layout.astro';
+import { cross, ring } from '../lib/pen';
+import { site } from '../site.config';
+const picture = await getImage({ src: dog, width: 1400, format: 'avif', quality: 52 });
+const signs = [
+  { d: ring(0), text: 'Keep. It gets a small print and a week on the wall.' },
+  { d: cross(1), text: 'Out. Nice, but I know why I took it, and it was not a good reason.' },
+  { d: 'M40 150L220 40M220 40L150 48M220 40L196 104', text: 'Look here. Usually at a corner, usually at a bin.' },
+  { d: 'M30 40V170H270M90 20V130M90 40H250V130', text: 'Crop. I try to do it with my feet, but there was a river.' },
+];
+---
+
+<Layout title={`Ona: ${site.name}`} description="Who Ona Scenic is, what she has shown, and what her pencil marks mean." current="/ona.html">
+  <div class="wrap part two" style="padding-top:.5rem">
+    <div class="grid gap-5"><h1>One roll a month</h1><p class="lead">I work with a camera that has no screen. I see what I did three weeks later, when it can no longer be helped. It has made me slow, which is the point.</p><p class="lead">The sheet is honest. It shows how often I tried, where I stood first, and that the dog was not planned.</p><dl class="cv" style="margin-top:1.5rem">{site.cv.map(([when, what]) => <div><dt>{when}</dt><dd>{what}</dd></div>)}</dl></div>
+    <figure class="grid gap-3"><img src={picture.src} alt="A dog sitting on the shore looking at the lake" width={picture.attributes.width} height={picture.attributes.height} /><figcaption>Not mine. Frame sixteen.</figcaption></figure>
+  </div>
+  <section class="wrap part" style="padding-top:0"><h2 style="margin-bottom:2rem">How to read my pencil</h2><ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">{signs.map((sign) => <li class="grid gap-4"><svg viewBox="-10 -10 320 220" aria-hidden="true" fill="none" stroke="var(--brand)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" style="max-width:12rem"><path d={sign.d} /></svg><p>{sign.text}</p></li>)}</ul></section>
+</Layout>
