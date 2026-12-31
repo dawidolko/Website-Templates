@@ -1,0 +1,53 @@
+---
+/* The frame of every page: head, saved colours, header on a plank, footer between the roots. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { crown } from '../lib/leaves';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/index.html">{site.name}</a>
+      <nav aria-label="Main">
+        <ul>{site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <svg class="foot__bush" viewBox="0 0 1600 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        {[90, 420, 760, 1090, 1450].map((x, index) => <path d={crown(x, 150, 230, 92 + (index % 3) * 18, 15, 70 + index)} fill={`var(--leaf${3 + (index % 2)})`} />)}
+        <path d="M0 132h1600v20H0z" fill="var(--leaf4)"></path>
+      </svg>
+      <div class="foot__in">
+        <div class="wrap">
+          <p><strong>{site.name}</strong><br />{site.address.join(', ')}</p>
+          <p><a class="link" href={`mailto:${site.email}`}>{site.email}</a><br /><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></p>
+          <p>Sample content. The tree, the dishes and the prices are made up for this template.</p>
+          <p><a class="link" href="/CREDITS.txt">Picture and font credits</a><br /><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+---
+/* The nests on a drawn tree, the form for one of them. The drawing and the form share the same radio buttons. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { crown, leaves } from '../lib/leaves';
+import { nests, site } from '../site.config';
+---
+
+<Layout title={`Nests: ${site.name}`} description="Five places to sit, from the roots to fourteen metres up, and a form for your evening." current="/nests.html">
+  <div class="wrap page">
+    <h1>Choose a nest</h1>
+    <DemoForm class="perch" button="Ask for this nest" label="Choose a nest" done="All the answers fit. This is a template, so no nest was booked and nothing was sent.">
+      <fieldset class="tree">
+        <legend class="sr-only">Nest</legend>
+        <svg viewBox="0 0 540 540" aria-hidden="true">
+          <path d={crown(270, 180, 250, 165, 19, 11)} fill="var(--leaf2)"></path><path d={leaves(270, 180, 235, 150, 60, 5)} fill="var(--leaf1)"></path>
+          <path d="M226 540c22-120 26-190 14-268l-92-60 10-16 88 42 6-108h34l8 120 104-72 12 16-104 96c-8 80 6 150 34 250z" fill="var(--bark)"></path>
+          <path d="M150 540q60-10 86-60l70 4q24 46 84 56z" fill="var(--bark2)"></path>
+          <path d={crown(70, 545, 110, 46, 10, 5)} fill="var(--leaf3)"></path><path d={crown(480, 545, 110, 52, 10, 6)} fill="var(--leaf3)"></path>
+          {nests.map((nest) => <path d={`M${nest.x - 62} ${nest.y + 26}h124v11H${nest.x - 62}z`} fill="var(--wood2)" />)}
+        </svg>
+        {
+          nests.map((nest, index) => (
+            <label style={`left:${nest.x / 5.4}%;top:${nest.y / 5.4}%`}>
+              <input type="radio" name="nest" value={nest.id} checked={index === 0} data-text={nest.text} data-seats={nest.seats} />
+              <span>{nest.name}<small>{nest.height ? `${nest.height} m` : 'ground'}</small></span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <div class="perch__side">
+        <p class="perch__say" role="status" data-say>{nests[0].text} Up to {nests[0].seats} people.</p>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <Field id="name" label="Name" autocomplete="name" required data-missing="Write a name for the nest." />
+          <Field id="email" label="Email" type="email" autocomplete="email" required data-missing="Write your email, so we could answer." />
+          <Field id="day" label="Day" type="date" required data-missing="Choose a day." />
+          <Field id="people" label="How many of you" type="number" min="1" max={String(nests[0].seats)} value="2" inputmode="numeric" required data-missing="Tell us how many." />
+        </div>
+        <Field id="meal" label="Which meal" options={site.meals.map((meal) => meal.name)} />
+        <Field id="wish" label="What should the kitchen know" type="textarea" rows="3" />
+      </div>
+    </DemoForm>
+  </div>
+</Layout>
+
+<script>
+  const tree = document.querySelector<HTMLElement>('.tree');
+  const people = document.querySelector<HTMLInputElement>('#people');
+  if (tree && people) {
+    const show = () => {
+      const nest = tree.querySelector<HTMLInputElement>('input:checked')!;
+      document.querySelector('[data-say]')!.textContent = `${nest.dataset.text} Up to ${nest.dataset.seats} people.`;
+      people.max = nest.dataset.seats ?? '';
+      if (people.getAttribute('aria-invalid') === 'true') people.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    };
+    const wanted = new URLSearchParams(location.search).get('nest');
+    for (const input of tree.querySelectorAll<HTMLInputElement>('input')) if (input.value === wanted) input.checked = true;
+    tree.addEventListener('change', show);
+    show();
+    const now = new Date();
+    document.querySelector<HTMLInputElement>('#day')!.min = new Date(now.getTime() - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  }
+</script>
