@@ -1,0 +1,27 @@
+---
+/* A small sea for the log, drawn from the force of the entry, with the thing that was seen between the waves. */
+import { picture } from '../lib/water';
+interface Props { force: number; seed: number; thing?: string }
+const { force, seed, thing } = Astro.props;
+
+const many = (list: number[][], draw: (place: number[]) => string) => list.map(draw).join('');
+/* `back` stands behind the waves in front, `sky` stays on top of everything. */
+const things: Record<string, { back?: string; sky?: string }> = {
+  seals: { back: '<g transform="translate(0 -9)"><path d="M78 84q6-22 28-24 14-8 34-2 22-4 32 10 10 6 12 16z"/><path d="M98 62q-2-16 8-20 8-1 8 6 0 4-3 6 10 4 26 4l8-5 2 7q-20 10-49 2z"/><path d="M150 62q14-1 18-10 1-8 8-7 7 2 5 9-4 14-18 16-10 0-13-8z"/><path class="line" stroke-width="3" d="M112 56l12-11"/></g>' },
+  dinghy: { back: '<g transform="translate(0 -16)"><path d="M96 72h62q-4 12-14 12h-34q-10 0-14-12z"/><path class="blank" stroke-width="2" d="M126 68V24q22 16 24 44z"/><path d="M122 68V30q-16 18-20 38z"/><path class="line" stroke-width="2.5" d="M124 74V20"/></g>' },
+  ferry: { back: '<path d="M66 62h124l-10 26H80z"/><path class="blank" stroke-width="2" d="M88 48h76v14H88z"/><path d="M100 36h48v12h-48zM132 22h12v14h-12z"/><path class="line" stroke-width="3" d="M98 55h8M114 55h8M130 55h8M146 55h8"/><path class="line" stroke-width="2" d="M136 18q-14-10-30-4-18 4-30-4"/>' },
+  spray: { sky: `${many([[70, 14], [104, 22], [150, 10], [186, 26], [88, 34], [168, 38], [128, 32]], ([x, y]) => `<path class="line" stroke-width="1.6" d="M${x} ${y}l26 6"/>`)}<path class="line" stroke-width="2.4" d="M116 16q6-7 10 0 6-7 11-1"/>` },
+  bench: { sky: '<path d="M40 110q60-22 180-16v16z"/><path d="M92 62h72v7H92zM92 74h72v6H92zM98 80h6v18h-6zM152 80h6v18h-6z"/><path class="line" stroke-width="2.5" d="M112 60l-26 42M144 60l28 40"/><path d="M80 98h10v8H80zM168 96h10v8h-10z"/>' },
+  porpoises: { back: many([[72, 66], [98, 60], [126, 67], [154, 61], [182, 68]], ([x, y]) => `<path d="M${x - 14} ${y + 12}q4-14 14-14l4-8q5 3 6 10 6 3 7 12z"/>`) },
+  island: { back: '<path d="M80 46q14-3 22-14 6-8 12-3l10-9q6-4 10 3l10 14q12 4 28 9z"/><path class="line" stroke-width="1.8" d="M88 51h76M94 55h64M102 59h48M110 63h36M116 67h24M122 71h12"/>' },
+  kites: { sky: many([[82, 20, 100, 66], [136, 10, 142, 70], [182, 30, 176, 68]], ([x, y, a, b]) => `<path class="line" stroke-width="1" d="M${x} ${y + 6}L${a} ${b}"/><path d="M${x - 14} ${y + 8}q10-18 26-8-8 0-13 5z"/><circle cx="${a}" cy="${b}" r="2.4"/>`) },
+  vane: { sky: '<g transform="rotate(28 134 36)"><path class="line" stroke-width="2.5" d="M134 14v44M112 40h44"/><path d="M112 40l9-5v10zM156 34v12l-8-6zM118 20q8 4 14 1 4-8 12-6l-3 4q8 2 6 9-14 6-22 1-6-2-7-9z"/></g><path d="M78 20l14 4-3 9-14-4zM184 14l12 7-5 8-12-7zM176 50l13-3 2 9-13 3z"/>' },
+  storm: { sky: many([[52, 8], [84, 20], [122, 6], [160, 18], [196, 8], [64, 34], [108, 38], [148, 34], [186, 40], [92, 52], [134, 56], [172, 58]], ([x, y]) => `<path class="line" stroke-width="1.8" d="M${x} ${y}l34 9"/>`) },
+};
+const seen = thing ? things[thing] : undefined;
+---
+
+<svg class="water" viewBox="0 0 260 110" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  {picture(force, seed).map((layer, index) => <>{index === 2 && seen?.back && <g class="water__thing" set:html={seen.back} />}<path class="water__cover" d={layer.cover}></path><path class="water__cut" d={layer.cut}></path></>)}
+  {seen?.sky && <g class="water__thing" set:html={seen.sky} />}
+</svg>

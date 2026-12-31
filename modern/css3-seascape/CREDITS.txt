@@ -1,0 +1,14 @@
+PICTURES
+None. The sea is drawn line by line in code for this template.
+Licence: MIT.
+
+FONTS
+Gloock
+Schibsted Grotesk
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+The watch house, its log and its rules are made up. The numbers of the wind scale are those of the Beaufort scale.

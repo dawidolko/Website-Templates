@@ -1,0 +1,54 @@
+---
+/* The log: every entry with the sea of that hour. The filter is CSS only for the kind, script for the force. */
+import Layout from '../layouts/Layout.astro';
+import Water from '../components/Water.astro';
+import { log } from '../lib/log';
+import { scale } from '../lib/scale';
+
+const kinds = ['Weather', 'Boats', 'Animals', 'House'];
+---
+
+<Layout title="Log of the watch | Watch House" description="What the watch saw from the window, with the force of the wind and a filter." current="/log.html">
+  <div class="logbook wrap">
+    <div class="logbook__head"><h1>What we saw</h1>
+      <form data-filter aria-label="Filter the log">
+        <div class="logbook__force"><label for="least">Wind of at least force <b data-least>0</b></label><input type="range" id="least" min="0" max="10" value="0" /></div>
+        <fieldset>{[['', 'Everything'], ...kinds.map((kind) => [kind, kind])].map(([value, label]) => <label><input type="radio" name="kind" value={value} checked={!value} /><span>{label}</span></label>)}</fieldset>
+        <p role="status" data-count>{log.length} entries</p>
+      </form>
+    </div>
+    <ol>{log.map((entry, index) => (
+      <li data-force={entry.force} data-kind={entry.kind}>
+        <Water force={entry.force} seed={index * 3 + 1} thing={entry.thing} />
+        <div class="logbook__when"><h2>{entry.date}</h2><p>{entry.watch}, {entry.kind.toLowerCase()}</p></div>
+        <p class="logbook__force-number"><b>{entry.force}</b><span>{scale[entry.force].name}{entry.from && ` from the ${entry.from}`}</span></p>
+        <p class="logbook__text">{entry.text}</p>
+      </li>
+    ))}</ol>
+    <p class="logbook__none" data-none hidden>Nothing like that this month. <button type="button" data-all>Show everything</button></p>
+  </div>
+</Layout>
+
+<script>
+  /* The filter of the log. */
+  const form = document.querySelector<HTMLFormElement>('[data-filter]')!;
+  const least = document.querySelector<HTMLInputElement>('#least')!;
+  const entries = [...document.querySelectorAll<HTMLElement>('[data-force]')];
+  const show = () => {
+    const kind = new FormData(form).get('kind');
+    let count = 0;
+    for (const entry of entries) {
+      entry.hidden = Number(entry.dataset.force) < Number(least.value) || Boolean(kind && entry.dataset.kind !== kind);
+      if (!entry.hidden) count += 1;
+    }
+    document.querySelector('[data-least]')!.textContent = least.value;
+    document.querySelector('[data-count]')!.textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = count > 0;
+  };
+  form.addEventListener('input', show);
+  document.querySelector('[data-all]')!.addEventListener('click', () => {
+    form.reset();
+    show();
+    least.focus();
+  });
+</script>
