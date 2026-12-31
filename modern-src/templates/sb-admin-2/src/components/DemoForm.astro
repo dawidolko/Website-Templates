@@ -1,0 +1,68 @@
+---
+/*
+ * A form that checks its fields and then says plainly that nothing was sent. To make it real,
+ * set `action` in the props and remove `event.preventDefault()` for valid forms below.
+ */
+interface Props {
+  button: string;
+  done: string;
+  class?: string;
+  label: string;
+}
+const { button, done, label, class: className } = Astro.props;
+---
+
+<form class:list={['form', className]} novalidate data-demo-form aria-label={label}>
+  <slot />
+  <div class="form__end">
+    <button type="submit" class="btn">{button}</button>
+    <p class="form__note">This is a template: the form checks your answers and sends nothing.</p>
+  </div>
+  <p class="form__done" role="status" tabindex="-1" data-done={done}></p>
+</form>
+
+<script>
+  const message = (field: HTMLInputElement) => {
+    const { validity } = field;
+    if (validity.valueMissing) return field.type === 'checkbox' ? 'Tick this box to go on.' : field.dataset.missing || 'Fill in this field.';
+    if (validity.typeMismatch) return 'Write a full address, for example name@example.com.';
+    if (validity.rangeUnderflow || validity.rangeOverflow) return `Choose a value from ${field.min} to ${field.max}.`;
+    if (validity.tooShort) return `Write at least ${field.minLength} characters.`;
+    if (validity.patternMismatch) return field.dataset.pattern || 'Check the format of this field.';
+    return validity.valid ? '' : field.validationMessage;
+  };
+
+  const check = (field: HTMLInputElement) => {
+    const text = message(field);
+    const note = document.getElementById(`${field.id}-error`);
+    if (note) note.textContent = text;
+    field.setAttribute('aria-invalid', String(Boolean(text)));
+    return !text;
+  };
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-demo-form]')) {
+    const fields = () => [...form.querySelectorAll<HTMLInputElement>('input[id], select[id], textarea[id]')];
+    /* A message that comes or goes moves the button, so nothing is checked while the button is pressed. */
+    let pressed = false;
+    form.addEventListener('pointerdown', (event) => (pressed = Boolean((event.target as HTMLElement).closest('button'))));
+    addEventListener('pointerup', () => (pressed = false));
+    form.addEventListener('focusout', (event) => {
+      const field = event.target as HTMLInputElement;
+      if (!pressed && field.id && (field.value || field.getAttribute('aria-invalid') === 'true')) check(field);
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const wrong = fields().filter((field) => !check(field));
+      const done = form.querySelector<HTMLElement>('.form__done');
+      if (!done) return;
+      done.textContent = '';
+      if (wrong.length) {
+        wrong[0].focus();
+        return;
+      }
+      done.textContent = done.dataset.done ?? '';
+      done.focus();
+      form.dispatchEvent(new CustomEvent('demo-sent', { bubbles: true }));
+    });
+  }
+</script>

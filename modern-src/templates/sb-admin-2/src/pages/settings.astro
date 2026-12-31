@@ -1,0 +1,41 @@
+---
+/* A longer form: details of the shop, rules for the shelves, notices. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Reset from '../components/Reset.svelte';
+import Layout from '../layouts/Layout.astro';
+
+const notices = [
+  ['mail-low', 'A bin falls below its minimum', true],
+  ['mail-late', 'An order should leave today and is not packed at noon', true],
+  ['mail-week', 'The week in numbers, on Monday morning', false],
+];
+---
+
+<Layout title="Settings" current="/settings.html">
+  <div class="lead"><h1>Settings</h1></div>
+  <DemoForm button="Check the settings" label="Settings" done="Every field is right. This is a template, so nothing was saved." class="settings">
+    <fieldset>
+      <legend>The shop</legend>
+      <div class="settings__in">
+        <Field id="shop" label="Name on the parcel" value="Stockroom Sample Shop" required />
+        <Field id="mail" label="Email for orders" type="email" value="orders@example.com" required />
+        <Field id="phone" label="Phone" type="tel" pattern="[0-9 +]{7,}" data-pattern="Use digits, spaces and a plus sign, at least seven of them." />
+        <Field id="zone" label="Country of the shop" options={['Ireland', 'Poland', 'Spain', 'Germany']} />
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Leaving the house</legend>
+      <div class="settings__in">
+        <Field id="courier" label="The courier comes at" type="time" value="16:00" required />
+        <Field id="days" label="Days to pack an order" type="number" min="1" max="10" value="2" required hint="From 1 to 10" />
+        <Field id="slip" label="Text on the packing slip" type="textarea" class="col-span-full" maxlength="300" />
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Write to me when</legend>
+      <div class="settings__in">{notices.map(([id, text, on]) => <label class="switch"><input type="checkbox" role="switch" name={String(id)} checked={Boolean(on)} /><span>{text}</span></label>)}</div>
+    </fieldset>
+  </DemoForm>
+  <section class="pane" aria-labelledby="reset"><div class="pane__top"><h2 id="reset">Sample data</h2></div><Reset client:load /></section>
+</Layout>

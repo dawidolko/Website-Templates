@@ -1,0 +1,37 @@
+---
+/* One labelled field with its hint and its place for an error message. */
+interface Props {
+  id: string;
+  label: string;
+  type?: string;
+  options?: string[];
+  hint?: string;
+  required?: boolean;
+  class?: string;
+  [attribute: string]: unknown;
+}
+const { id, label, type = 'text', options, hint, required = false, class: className, ...rest } = Astro.props;
+const described = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
+const shared = { id, name: id, required, 'aria-describedby': described, ...rest };
+---
+
+<div class:list={['field', className]}>
+  <label for={id}>{label}{!required && <span class="field__optional"> (optional)</span>}</label>
+  {
+    options ? (
+      <span class="field__select">
+        <select {...shared}>
+          {options.map((option) => (
+            <option value={option}>{option}</option>
+          ))}
+        </select>
+      </span>
+    ) : type === 'textarea' ? (
+      <textarea rows="5" {...shared} />
+    ) : (
+      <input type={type} {...shared} />
+    )
+  }
+  {hint && <p class="field__hint" id={`${id}-hint`}>{hint}</p>}
+  <p class="field__error" id={`${id}-error`} aria-live="polite"></p>
+</div>

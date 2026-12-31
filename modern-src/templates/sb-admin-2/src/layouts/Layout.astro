@@ -1,0 +1,78 @@
+---
+/* The frame of every page: head, saved colours, the menu as a rack upright, the bar with the search. */
+import '../styles/global.css';
+import Command from '../components/Command.svelte';
+import Icon from '../components/Icon.astro';
+import LookSwitch from '../components/LookSwitch.astro';
+import Toasts from '../components/Toasts.svelte';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  current?: string;
+  bare?: boolean;
+}
+const { title, current, bare = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${title}: ${site.name}`}</title>
+    <meta name="description" content={site.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body class:list={[bare ? 'bare' : 'app']}>
+    <a class="skip" href="#main">Skip to content</a>
+    {
+      bare ? (
+        <main id="main" tabindex="-1"><slot /></main>
+      ) : (
+        <Fragment>
+          <header class="bar">
+            <button type="button" class="iconbtn bar__menu" aria-expanded="false" aria-controls="side" data-menu><Icon name="menu" size={24} /><span class="sr-only">Menu</span></button>
+            <a class="bar__name" href="/index.html">{site.name}</a>
+            <button type="button" class="bar__search" data-search aria-haspopup="dialog" aria-label="Search" aria-keyshortcuts="Control+K"><Icon name="search" /><span>Search</span></button>
+            <p class="bar__note">Sample data</p>
+            <LookSwitch />
+          </header>
+          <nav class="side" id="side" aria-label="Main">
+            {site.menu.map((part) => (
+              <Fragment>
+                <h2>{part.title}</h2>
+                <ul>{part.links.map((link) => <li><a href={link.href} aria-current={link.href === current ? 'page' : undefined}><Icon name={link.icon} />{link.label}</a></li>)}</ul>
+              </Fragment>
+            ))}
+          </nav>
+          <main id="main" tabindex="-1"><slot /></main>
+          <footer class="foot"><p>The shop, its customers and its orders are made up. Changes stay in this tab.</p><p><a class="link" href="/CREDITS.txt">Credits</a> <a class="link" href={site.credit.href}>{site.credit.text}</a></p></footer>
+          <Command client:load />
+          <Toasts client:load />
+        </Fragment>
+      )
+    }
+  </body>
+</html>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu]');
+  const side = document.getElementById('side');
+  if (button && side) {
+    const main = [...document.querySelectorAll<HTMLElement>('main, .foot')];
+    const set = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      document.body.toggleAttribute('data-menu-open', open);
+      for (const part of main) part.inert = open;
+    };
+    button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.body.hasAttribute('data-menu-open')) { set(false); button.focus(); }
+    });
+    matchMedia('(min-width: 64rem)').addEventListener('change', () => set(false));
+  }
+</script>

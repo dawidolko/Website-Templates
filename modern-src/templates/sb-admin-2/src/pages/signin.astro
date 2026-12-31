@@ -1,0 +1,31 @@
+---
+/* The sign-in page, outside the frame of the panel. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import LookSwitch from '../components/LookSwitch.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const boxes = [[0, 2, 60, 46], [64, 2, 34, 30], [120, 1, 70, 54], [196, 2, 40, 38], [10, 1, 44, 40], [250, 1, 64, 30], [330, 2, 52, 56], [388, 2, 40, 26], [320, 0, 90, 58], [12, 0, 90, 50], [170, 0, 60, 34], [236, 0, 44, 44], [340, 1, 48, 44]];
+---
+
+<Layout title="Sign in" bare>
+  <div class="gate">
+    <div class="gate__art" aria-hidden="true">
+      <svg viewBox="0 0 460 420" preserveAspectRatio="xMidYMax slice">
+        {boxes.map(([x, row, w, h], index) => <g transform={`translate(${16 + x} ${112 + (2 - row) * 130 - h})`}><path d={`M0 0h${w}v${h}H0Z`} fill={index % 3 === 0 ? 'var(--on-side)' : 'color-mix(in srgb, var(--on-side) 62%, var(--side))'}></path><path d={`M${w / 2 - 4} 0h8v${h / 3}h-8Z`} fill="var(--accent)"></path></g>)}
+        {[112, 242, 372].map((y) => <path d={`M0 ${y}h460v12H0Z`} fill="var(--accent)"></path>)}
+        {[0, 222, 444].map((x) => <g><path d={`M${x} 0h16v420h-16Z`} fill="var(--hole)"></path>{Array.from({ length: 14 }, (_, hole) => <circle cx={x + 8} cy={16 + hole * 30} r="3" fill="var(--on-side)"></circle>)}</g>)}
+      </svg>
+    </div>
+    <div class="gate__in">
+      <div class="gate__top"><p class="gate__name">{site.name}</p><LookSwitch /></div>
+      <h1>Sign in</h1>
+      <DemoForm button="Sign in" label="Sign in" done="Both fields are filled in. This is a template, so nobody was signed in.">
+        <Field id="email" label="Email" type="email" required autocomplete="username" />
+        <Field id="password" label="Password" type="password" required minlength="8" autocomplete="current-password" hint="Eight characters or more. Do not type a real password here." />
+      </DemoForm>
+      <p><a class="link" href="/index.html">Go to the panel without signing in</a></p>
+    </div>
+  </div>
+</Layout>
