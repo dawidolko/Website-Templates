@@ -1,0 +1,132 @@
+# What is left
+
+New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
+
+170 old templates come down to 68 new ones. 6 are done, 62 are left.
+
+## Batch 1: done
+
+- [x] Coffee Shop, Golden Hotel, SB Admin 2, GetDoctor, Clean Blog, Moon
+- [ ] Decide whether SB Admin 2 1.0.5 links to the new version of SB Admin 2 (it is the same template in an earlier release)
+
+## Batch 2: food and travel
+
+Menus, tables to book, days of a trip, an invitation. Covers 8 old templates.
+
+- [ ] Bestro (12)
+- [ ] Eat (20)
+- [ ] TreeHut (30)
+- [ ] Traveller (77)
+- [ ] Lovely Wedding (47), The Best Wedding (73), Wedding Bells (84)
+- [ ] Delite Music (19)
+
+## Batch 3: body and health
+
+Class timetable, treatment list, ward finder, courses. Covers 12 old templates.
+
+- [ ] Add Life (3), Fit Healthy (24), Fitness Zone (25)
+- [ ] Aroma (7), Beauty Salon (11)
+- [ ] Touch Hospital (76), vCare (164)
+- [ ] MedPlus (130)
+- [ ] B-School (9), Victory (83)
+- [ ] Above (2), Learn (128)
+
+## Batch 4: homes
+
+Search with a map drawn in SVG, floor plans, before and after. Covers 11 old templates.
+
+- [ ] Aerosky (4), Icon (40), Real Estate Builders (59)
+- [ ] My Home (29)
+- [ ] Park City (58)
+- [ ] Ideal Interior (41), Relax Interior (60), StyleInn (66), Smart Interior (150)
+- [ ] Interio (124)
+- [ ] School (146)
+
+## Batch 5: people and pictures
+
+Portfolios and CVs, with a print version. Covers 12 old templates.
+
+- [ ] Sam (33), Me (49)
+- [ ] John (44), Johndoe (45), Wow (85)
+- [ ] Iam (39)
+- [ ] Three Column Portfolio (1), My Portfolio Two (133), Portfolio Item (139)
+- [ ] Stylish Portfolio 1.0.2 (158), Stylish Portfolio (161)
+- [ ] Freelancer (154)
+
+## Batch 6: photography
+
+Galleries by keyboard, a story on scroll, the one shop. Covers 12 old templates.
+
+- [ ] Amaze Photography (6), iClick (122)
+- [ ] HTML5 Portfolio (121), Photo Art (136), Photo Style Two (137), Scenic Photo (145)
+- [ ] Street Life (159)
+- [ ] Full Slider (111), Half Slider (120)
+- [ ] One Page Wonder (135), Grayscale (155)
+- [ ] Funky Cool Blue (112)
+
+## Batch 7: coming soon
+
+Five short pages, so one larger blog fits in. Covers 28 old templates.
+
+- [ ] Matrix Soon (37), Orange (57), Trendset (78), Vento (80), Ace (86), Jack (97), Endure (108)
+- [ ] Light (46), Simply (64), Tech City (70), Stylish Soon (160)
+- [ ] Indus (42), Blazer (89), Grandure (115)
+- [ ] Mentor (50), Alive (87), Viver (167)
+- [ ] Next (56), Glips (114)
+- [ ] Dreamy (105), Drifting (106), Grass Stains (116), Greenery (118), Lazydays (127), Metropolis (131), Missunderstood (132), Thin Green Line (162), Zenlike (169)
+
+## Batch 8: panels and apps
+
+Two dashboards with other jobs than the stockroom. Covers 17 old templates.
+
+- [ ] Dream (28), Hybrid (38), Insight (43), Matrix Admin (48)
+- [ ] SB Admin (144), SB Admin 1.0.2 (156)
+- [ ] Mobile App (52), Brand (90), Clouds (96), Line (129), SmartApp (151)
+- [ ] Foodz (26), Mobile App One Page (53)
+- [ ] Cloud Hosting (14), Speed Hosting (65), iData Hosting (123)
+- [ ] Fiber Hosting (110)
+
+## Batch 9: companies, first part
+
+The largest families: 29 old templates become six. Covers 29 old templates.
+
+- [ ] Basic (10), Creative Bee (16), Delight (18), Everest (23), Ladder (32), Swifty (67), Target (68), Kavin (126)
+- [ ] Businessline (13), Elegant (21), Enlive (22), Rockline (31), Themer (74), Times (75), Vibrant (82)
+- [ ] Retro (61), Rider (62), Techro (72), Atlanta (88), vOne (165), vTeam (166)
+- [ ] Moto (55), Ninja (134)
+- [ ] Frames (27), Team (69), TechKing (71), Vibe (81)
+- [ ] Car Care (92), Car Repair (93)
+
+## Batch 10: companies, second part
+
+Each with a trade of its own, so that they do not look alike. Covers 16 old templates.
+
+- [ ] Agile Agency (5), Avenger (8), Sample Site (142)
+- [ ] Creative (17), Grand (36), Rocket (63), Trendy (79), Unique (163)
+- [ ] City Square (95), DarkTouch (104), Green Corp (117), SkyTouch (149), WebTrends (168)
+- [ ] Agency (152)
+- [ ] Reveal (170)
+- [ ] Car Zone (94)
+
+## Batch 11: small and old ones
+
+Layout studies become working examples of grid and container queries. Covers 15 old templates.
+
+- [ ] Businessr (91)
+- [ ] Midway (51)
+- [ ] Droll (107)
+- [ ] Extent (109), Gunmetal (119), Internet Portal (125), Relic (141)
+- [ ] Gila (113), Plain (138), Prosimii (140), Sinorca (148)
+- [ ] CSS3 Black and White (98), CSS3 Photo Two (101), CSS3 Seascape Two (102), CSS3 Seascape (103)
+
+## Batch 12: the last two
+
+Shadows, theme changer, sidebar layouts. Covers 3 old templates.
+
+- [ ] CSS3 Drop Shadows (99), Theme Changer (100)
+- [ ] Simple Sidebar (147)
+
+## Also open
+
+- [ ] Texts of the new templates are in English only. Decide whether they need a second language.
+- [ ] A type check (`astro check`) is not part of the tools yet; it needs one more package.

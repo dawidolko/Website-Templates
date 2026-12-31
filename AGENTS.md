@@ -6,6 +6,24 @@
 
 The steps in full, with what they need, are under Getting Started in [README.md](README.md).
 
+The new versions of the templates have their own workspace in `modern-src`; the recipe is in [.docs/modern-templates.md](.docs/modern-templates.md).
+
+```bash
+cd modern-src
+npm install
+npm run new -- <slug>       # start a new version from the starter
+npm run build -- <slug>     # write modern/<slug>
+npm run review -- <slug>    # axe, 320 px, console, outside requests
+npm run flows -- <slug>     # walk through menus, filters and forms
+npm run preview -- <slug>   # picture for the README and the home page
+npm run readme              # write the list in README.md
+npm run check               # rows, addresses, size, dashes
+```
+
+- The old template folders are not edited: they are other people's work and keep their credits.
+- The list in `README.md` between the marks `templates:start` and `templates:end` is written by a tool. Change `_data/templates.json` instead.
+- `modern/` is built. Change `modern-src/` and build again.
+
 <!-- standard:start -->
 ## Shared rules
 
