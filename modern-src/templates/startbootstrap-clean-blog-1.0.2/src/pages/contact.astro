@@ -1,0 +1,28 @@
+---
+/* A letter to the author; the form checks the fields and sends nothing. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Stroke from '../components/Stroke.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Write to me: ${site.name}`} description="A form for questions about broken things." current="/contact.html">
+  <div class="row pt-8 lg:pt-14">
+    <div>
+      <h1>{site.contact.title}</h1>
+      <div style="--stroke:23rem"><Stroke /></div>
+      <p class="mt-6 max-w-xl text-xl">{site.contact.text}</p>
+    </div>
+    <p class="hand self-end">Or by plain email: <a class="link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+  </div>
+  <div class="row mt-12">
+    <DemoForm button="Send the letter" label="Letter to the author" done="Your letter is complete. This is a template, so it stays here and nothing was sent." class="max-w-2xl sm:grid-cols-2 [&>.form\_\_done]:col-span-full [&>.form\_\_end]:col-span-full">
+      <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write your email, so I could answer." />
+      <Field id="thing" label="What broke?" required class="col-span-full" data-missing="Name the thing that broke." />
+      <Field id="message" label="What happened?" type="textarea" required minlength="20" class="col-span-full" hint="At least twenty characters. The sound it made is a good start." data-missing="Write what happened." />
+    </DemoForm>
+    <p class="hand max-lg:hidden">I answer on Sundays, usually with a question.</p>
+  </div>
+</Layout>

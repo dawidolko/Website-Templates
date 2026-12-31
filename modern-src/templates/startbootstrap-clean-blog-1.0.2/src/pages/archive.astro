@@ -1,0 +1,79 @@
+---
+/* All notes with a search field and tags. The words of every note are part of the search. */
+import Stroke from '../components/Stroke.astro';
+import Layout from '../layouts/Layout.astro';
+import { address, minutes, posts, when } from '../lib/posts';
+import { site } from '../site.config';
+
+const all = await posts();
+const tags = [...new Set(all.flatMap((post) => post.data.tags))].sort();
+const plain = (text = '') => text.replace(/<[^>]+>|[#*_`>]/g, ' ').replace(/\s+/g, ' ').toLowerCase();
+---
+
+<Layout title={`All notes: ${site.name}`} description="Every note with a search and tags." current="/archive.html">
+  <div data-archive>
+    <div class="row pb-10 pt-8 lg:pt-14">
+      <div>
+        <h1>All notes</h1>
+        <div style="--stroke:21rem"><Stroke /></div>
+        <form class="mt-9 grid max-w-2xl gap-6" role="search" aria-label="Notes">
+          <div class="field"><label for="words">Search in the notes</label><input id="words" name="words" type="search" autocomplete="off" /></div>
+          <fieldset>
+            <legend class="mb-2 font-semibold">About</legend>
+            <div class="flex flex-wrap gap-2">{['everything', ...tags].map((tag, index) => <label class="tag" id={tag}><input type="radio" name="tag" value={tag} checked={index === 0} />{tag}</label>)}</div>
+          </fieldset>
+        </form>
+      </div>
+      <p class="hand self-end" role="status" data-count>{all.length} notes so far</p>
+    </div>
+    <ul>
+      {
+        all.map((post) => (
+          <li class="row border-t border-line py-6" data-tags={post.data.tags.join(' ')} data-words={plain(`${post.data.title} ${post.data.summary} ${post.body}`)}>
+            <div>
+              <h2><a class="title" href={address(post)}>{post.data.title}</a></h2>
+              <p class="mt-1.5 text-muted"><time datetime={post.data.date.toISOString().slice(0, 10)}>{when(post.data.date)}</time>, {minutes(post)} min to read, about {post.data.tags.join(' and ')}</p>
+            </div>
+            <p class="hand self-center">{post.data.time}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="row" data-none hidden>
+      <div><p class="text-2xl">Nothing here has those words.</p><button type="button" class="btn mt-5" data-reset>Show all notes</button></div>
+      <p class="hand">Perhaps nobody broke one yet.</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const archive = document.querySelector<HTMLElement>('[data-archive]');
+  const form = archive?.querySelector('form');
+  if (archive && form) {
+    const rows = [...archive.querySelectorAll<HTMLElement>('[data-words]')];
+    const none = archive.querySelector<HTMLElement>('[data-none]')!;
+    const apply = () => {
+      const values = new FormData(form);
+      const words = String(values.get('words')).toLowerCase().split(/\s+/).filter(Boolean);
+      const tag = String(values.get('tag'));
+      let shown = 0;
+      for (const row of rows) {
+        row.hidden = !(words.every((word) => row.dataset.words!.includes(word)) && (tag === 'everything' || row.dataset.tags!.split(' ').includes(tag)));
+        if (!row.hidden) shown += 1;
+      }
+      none.hidden = shown > 0;
+      archive.querySelector('[data-count]')!.textContent = shown === rows.length ? `${shown} notes so far` : shown === 1 ? '1 note found' : `${shown} notes found`;
+    };
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    archive.querySelector('[data-reset]')?.addEventListener('click', () => {
+      form.reset();
+      apply();
+      form.querySelector('input')?.focus();
+    });
+    const tag = decodeURIComponent(location.hash.slice(1));
+    const radio = form.querySelector<HTMLInputElement>(`input[name="tag"][value="${CSS.escape(tag)}"]`);
+    if (radio) radio.checked = true;
+    apply();
+  }
+</script>
