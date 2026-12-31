@@ -1,0 +1,27 @@
+---
+/*
+ * A small car on a two-post ramp, one unit is a centimetre. Everything in .lifted moves with --up.
+ * Parts with data-part light up when their job is chosen, a click on them chooses it.
+ */
+const wheel = (x: number) => `<g transform="translate(${x} -31)"><g data-part="tyres"><circle class="tyre" r="31"/></g><g data-part="brakes"><circle class="disc" r="19"/></g><path class="spokes" d="M0-17V17M-16-5L16 5M-10 14L10-14"/><circle class="hub" r="5"/></g>`;
+const spring = (x: number) => `<g data-part="shocks"><path class="spring" d="M${x} -104v10l-9 4 18 6-18 6 18 6-18 6 9 4v10"/></g>`;
+---
+
+<svg class="ramp" viewBox="-60 -372 560 400" role="img" aria-label="A car on a ramp, seen from the side. Every job in the list beside it lights up its part.">
+  <path class="ramp__post" d="M196 0V-286h44V0z" /><path class="ramp__rail" d="M211-278V-8M225-278V-8" /><path class="ramp__foot" d="M160 0l14-14h88l14 14z" />
+  <g class="helper"><path class="boot" d="M92 0H74v-9h18zM118 0h-18v-9h18z" /><path class="suit" d="M76-8l3-92c0-8 6-14 14-14h16c8 0 13 6 13 14l-4 92h-14l-6-54-8 54z" /><path class="arm" d="M116-104l20-26-6-24" /><circle class="skin" cx="100" cy="-128" r="12" /><path class="cap" d="M87-129c-2-12 5-18 14-18 8 0 13 5 13 12l11 4z" /><path class="lamp" d="M126-152l10-3 3 9-10 3z" /></g>
+  <g class="lifted">
+    <path class="ramp__arm" d="M190-52h56v26h-56zM96-24h248v8H96zM100-30h20v8h-20zM320-30h20v8h-20z" />
+    <g data-part="exhaust"><path class="pipe" d="M112-34h66q14 0 20 4h120q10 0 16-2h70" /><path class="muffler" d="M304-44h70v18h-70zM196-40h40v14h-40z" /></g>
+    <path class="body" d="M10-40c-6-26-6-44 6-52 22-14 50-20 82-24 24-24 52-44 92-48 60-6 114-4 146 6 22 8 44 34 58 58 20 4 34 12 36 28 2 14 0 24-4 32h-40a40 40 0 00-80 0H130a40 40 0 00-80 0z" />
+    <path class="pane" d="M118-116c20-20 42-34 74-36h18v36zM222-152c40-2 76-2 102 6 16 8 28 20 38 34l-140-4z" />
+    <path class="seam" d="M216-152v104M134-112v34q0 26 20 28h130q20-6 22-34M232-98h18M60-104l58-12" />
+    <g data-part="wipers"><path class="blade" d="M106-118l34-24" /></g>
+    <g data-part="lights"><path class="bulb" d="M12-90c8-6 18-9 30-11l-6 17-26 4z" /></g><path class="rear" d="M414-100c10 3 18 8 20 16l-20 2z" />
+    <g data-part="battery"><path class="box" d="M44-94h30v20H44zM49-98h6v4h-6zM63-98h6v4h-6z" /></g>
+    <g data-part="belt"><path class="belt" d="M108-92a6 6 0 0112 0l5 22a6 6 0 01-6 7h-10a6 6 0 01-6-7z" /></g>
+    <g data-part="oil"><path class="sump" d="M62-50h52l-8 24H70zM84-26h10v5H84z" /></g>
+    {[90, 366].map((x) => <Fragment set:html={spring(x) + wheel(x)} />)}
+    <path class="bump" d="M6-46h38v10H10zM410-46h26l-4 10h-22z" />
+  </g>
+</svg>
