@@ -1,0 +1,11 @@
+PICTURES
+None from outside. Everything that falls from the sky is drawn in code for this template. Licence: MIT.
+
+FONTS
+Alegreya, copyright 2011 The Alegreya Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The agency, its people and its prices are made up. The sayings and the words on the buttons are real.
