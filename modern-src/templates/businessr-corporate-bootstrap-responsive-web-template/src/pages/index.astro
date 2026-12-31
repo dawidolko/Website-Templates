@@ -1,0 +1,128 @@
+---
+/* The whole workshop on one page: the cutting table, boxes to scale, the company as a net, board and the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Net from '../components/Net.astro';
+import Wave from '../components/Wave.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const sizes = [
+  { name: 'l', label: 'Length', min: 60, max: 1200, value: 340 },
+  { name: 'w', label: 'Width', min: 40, max: 700, value: 230 },
+  { name: 'h', label: 'Height', min: 30, max: 800, value: 130 },
+];
+const slant = 0.36;
+const drawn = site.things.map((thing) => {
+  const [l, w, h] = thing.size;
+  const d = w * slant;
+  return { ...thing, wide: l + d, high: h + d, front: `M0 ${d}h${l}v${h}h${-l}z`, lid: `M0 ${d}l${d} ${-d}h${l}l${-d} ${d}z`, side: `M${l} ${d}l${d} ${-d}v${h}l${-d} ${d}z`, tape: `M${l * 0.46 + d / 2} 0h${l * 0.08}l${-d / 1} ${d}v${Math.min(h * 0.22, 60)}h${-l * 0.08}v${-Math.min(h * 0.22, 60)}z` };
+});
+const all = drawn.reduce((sum, thing) => sum + thing.wide, 0);
+---
+
+<Layout title={site.title} description={site.description}>
+  <section class="bench" id="cut" aria-labelledby="cut-title">
+    <div class="bench__words">
+      <h1 id="cut-title" tabindex="-1">Say what goes in. We cut the box.</h1>
+    </div>
+    <div class="stage" data-stage>
+      <Net />
+      <p class="stage__scale">One square is 5 cm</p>
+    </div>
+    <div class="stage__fold">
+      <button type="button" class="btn" data-fold>Fold it</button>
+      <label for="fold" class="sr-only">How far the box is folded, in percent</label>
+      <input type="range" id="fold" min="0" max="100" value="0" />
+    </div>
+    <form class="slip" data-cut aria-label="Size of the box">
+      <fieldset class="picks">
+        <legend>What goes in?</legend>
+        {site.things.map((thing) => <label><input type="radio" name="thing" value={thing.id} checked={thing.id === 'boots'} /><span>{thing.name}</span></label>)}
+      </fieldset>
+      <fieldset class="sizes">
+        <legend>Or your own size, inside, in mm</legend>
+        {sizes.map((size) => (
+          <div>
+            <label for={`size-${size.name}`}>{size.label}</label>
+            <input type="range" data-for={size.name} min={size.min} max={size.max} step="5" value={size.value} aria-label={`${size.label}, slider`} />
+            <input type="number" id={`size-${size.name}`} name={size.name} min={size.min} max={size.max} value={size.value} inputmode="numeric" />
+          </div>
+        ))}
+        <div>
+          <label for="size-kg">Weight, kg</label>
+          <input type="range" data-for="kg" min="0.1" max="40" step="0.1" value="1.8" aria-label="Weight, slider" class="kg" />
+          <input type="number" id="size-kg" name="kg" min="0.1" max="40" step="0.1" value="1.8" inputmode="decimal" />
+        </div>
+      </fieldset>
+      <fieldset class="picks picks--board">
+        <legend>Board</legend>
+        <label><input type="radio" name="board" value="auto" checked /><span>You choose</span></label>
+        {site.boards.map((board) => <label><input type="radio" name="board" value={board.id} /><span>{board.id}</span></label>)}
+      </fieldset>
+      <dl class="sums" aria-live="polite">
+        <div><dt>Flat sheet</dt><dd><span data-say="sheet"></span></dd></div>
+        <div><dt>Board</dt><dd data-say="board"></dd></div>
+        <div><dt>Courier counts</dt><dd data-say="post"></dd></div>
+      </dl>
+      <p class="slip__why" data-say="why"></p>
+      <table class="price">
+        <caption>Sample price for one box, if you order</caption>
+        <thead><tr>{['1', '25', '100', '500'].map((pieces) => <th scope="col">{pieces}</th>)}</tr></thead>
+        <tbody><tr>{['1', '25', '100', '500'].map((pieces) => <td data-say={`p${pieces}`}></td>)}</tr></tbody>
+      </table>
+      <a class="btn btn--wide" href="#ask">Ask for a sample of this one</a>
+    </form>
+  </section>
+
+  <section class="shelf wrap" id="shelf" aria-labelledby="shelf-title">
+    <div class="shelf__head"><h2 id="shelf-title">Seven boxes, all to the same scale</h2><p>These are what people ask for most, and one tuba. Press a box to put it on the cutting table.</p></div>
+    <ul class="row" style={`--all:${Math.round(all)}`}>
+      {drawn.map((thing) => (
+        <li style={`--wide:${Math.round(thing.wide)}`}>
+          <button type="button" data-load={thing.id}>
+            <svg viewBox={`-4 -4 ${thing.wide + 8} ${thing.high + 8}`} aria-hidden="true"><path class="row__lid" d={thing.lid}></path><path class="row__side" d={thing.side}></path><path class="row__front" d={thing.front}></path><path class="row__tape" d={thing.tape}></path></svg>
+            <span><b>{thing.name}</b><small>{thing.size.join(' × ')}</small></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <div class="cross">
+      {site.sides.map((side) => (
+        <div class={`cross__side cross__side--${side.id}`}>
+          {side.id === 'front' ? <h2 id="about-title">{side.title}</h2> : <h3>{side.title}</h3>}
+          <p>{side.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="board wrap" id="board" aria-labelledby="board-title">
+    <h2 id="board-title">Cardboard is mostly a wave</h2>
+    <ul>
+      {site.boards.map((board) => (
+        <li>
+          <Wave mm={board.mm} waves={board.waves} double={board.id === 'BC'} />
+          <h3>{board.name}</h3><p class="board__mm">{board.mm} mm thick, for up to {board.upTo > 40 ? 40 : board.upTo} kg</p><p>{board.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ask" id="ask" aria-labelledby="ask-title">
+    <div class="ask__words"><h2 id="ask-title">First one box. Then we talk.</h2><p>We cut a single sample of <strong data-say="size"></strong> and post it flat. You fold it, put your thing in and tell us what is wrong with it.</p></div>
+    <DemoForm button="Ask for the sample" label="Ask for a sample" done="Your sample would be on the cutting table now. This is a template, so nothing was sent.">
+      <Field id="size" label="Size and board" required data-missing="Write the size, or choose one on the cutting table." hint="Taken from the cutting table above. You can change it." />
+      <Field id="name" label="Your name" required autocomplete="name" data-missing="Write a name for the label." />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our answer." />
+      <Field id="note" label="What is it, and how does it break?" type="textarea" rows="3" maxlength="400" />
+    </DemoForm>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/table';
+</script>

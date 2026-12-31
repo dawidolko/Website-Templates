@@ -1,0 +1,14 @@
+PICTURES
+None. The boxes, the nets and the cutting mat are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Big Shoulders
+Chivo
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+The workshop, its prices and its orders are made up. The box measurements follow the usual rules for a slotted carton.
