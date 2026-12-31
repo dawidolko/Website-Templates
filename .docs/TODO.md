@@ -2,7 +2,7 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 24 are done, 44 are left.
+170 old templates come down to 68 new ones. 30 are done, 38 are left.
 
 ## Batch 1: done
 
@@ -20,16 +20,16 @@ Menus, tables to book, days of a trip, an invitation. Covers 8 old templates.
 - [x] Lovely Wedding (47), The Best Wedding (73), Wedding Bells (84)
 - [x] Delite Music (19)
 
-## Batch 3: body and health
+## Batch 3: body and health, done
 
 Class timetable, treatment list, ward finder, courses. Covers 12 old templates.
 
-- [ ] Add Life (3), Fit Healthy (24), Fitness Zone (25)
-- [ ] Aroma (7), Beauty Salon (11)
-- [ ] Touch Hospital (76), vCare (164)
-- [ ] MedPlus (130)
-- [ ] B-School (9), Victory (83)
-- [ ] Above (2), Learn (128)
+- [x] Add Life (3), Fit Healthy (24), Fitness Zone (25)
+- [x] Aroma (7), Beauty Salon (11)
+- [x] Touch Hospital (76), vCare (164)
+- [x] MedPlus (130)
+- [x] B-School (9), Victory (83)
+- [x] Above (2), Learn (128)
 
 ## Batch 4: homes
 

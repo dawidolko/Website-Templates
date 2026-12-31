@@ -35,7 +35,7 @@ All commands run in `modern-src`. Node 22.23.4 or newer.
 
 Astro, Tailwind CSS 4 and TypeScript for every template. An island only where the page keeps a state that plain script would make hard to read: a booking calendar, an appointment in steps, a dashboard. React, Vue and Svelte are all used, one per template.
 
-A template without islands also opens by a double click. A template with islands needs a server, because browsers do not load script modules from `file://`. Say so where it matters.
+A template without islands also opens by a double click, as long as no script module is shared by several pages: a shared one becomes a file of its own. Such a template, like every one with islands, needs a server, because browsers do not load script modules from `file://`. Say so where it matters; `alone = true` in the walk checks the double click.
 
 ## Links and addresses
 
