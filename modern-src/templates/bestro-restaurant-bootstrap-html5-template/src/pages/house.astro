@@ -1,0 +1,48 @@
+---
+/* About the house: how it works, who does what, and pictures that open. */
+import Gallery from '../components/Gallery.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+import chocolate from '../assets/chocolate.jpg';
+import corner from '../assets/corner.jpg';
+import gratin from '../assets/gratin.jpg';
+import lamp from '../assets/lamp.jpg';
+import room from '../assets/room.jpg';
+import steak from '../assets/steak.jpg';
+import sweets from '../assets/sweets.jpg';
+
+const shots = [
+  { src: corner, alt: 'The corner table by the tall windows', class: 'row-span-2' },
+  { src: steak, alt: 'Steak with potatoes', class: 'col-span-2' },
+  { src: lamp, alt: 'A black lamp with a golden inside', class: 'row-span-2' },
+  { src: gratin, alt: 'A gratin on the green table', class: '' },
+  { src: room, alt: 'The long room with the tile floor', class: 'col-span-2' },
+  { src: chocolate, alt: 'Chocolate cake with orange cream', class: '' },
+  { src: sweets, alt: 'Three desserts and a coffee', class: 'col-span-2' },
+];
+const people = [
+  ['At the stove', 'Two cooks and a third on Fridays. They write the menu on the back of the market bill.'],
+  ['In the room', 'Four people who remember what you ordered last time and will not mention it.'],
+  ['In the cellar', 'Jam, gherkins, cider and one very patient cheese.'],
+];
+const questions = [
+  ['Can I come with a dog?', 'Yes, to the tables by the door. Water comes before the menu.'],
+  ['Is there a step at the entrance?', 'One, with a ramp beside it. The toilet on the ground floor has a wide door and rails.'],
+  ['Do you have high chairs?', 'Three. Tell us when you book and one will be waiting.'],
+  ['May I pay separately?', 'Of course. Say it when you order, it saves everybody arithmetic.'],
+];
+---
+
+<Layout title={`The house: ${site.name}`} description="How the bistro works, who is behind it, pictures of the room and answers to common questions." current="/house.html">
+  <div class="wrap pt-12 lg:pt-16">
+    <h1>The house</h1>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+      <p class="lead">The checked cloth came with the building. We washed it, put a plate on it and found that nothing more was needed.</p>
+      <dl class="who">{people.map(([where, text]) => <div><dt>{where}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
+    <h2 class="mt-20 mb-8">Look around</h2>
+    <Gallery shots={shots} />
+    <h2 class="mt-20 mb-6">People ask us</h2>
+    <div class="ask">{questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+  </div>
+</Layout>

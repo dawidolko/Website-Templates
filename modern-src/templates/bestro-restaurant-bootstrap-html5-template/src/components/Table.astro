@@ -1,0 +1,51 @@
+---
+/* The table from above. A chosen dish shows the group with its id; the form next to it does the choosing. */
+import Dish from './Dish.astro';
+import { courses } from '../site.config';
+
+const places = { starter: [232, 220, 0.98], main: [470, 420, 1.62], sweet: [760, 226, 0.92] } as Record<string, number[]>;
+const [starters, mains, sweets, glasses] = courses;
+---
+
+<svg class="table" viewBox="0 0 960 720" role="img" aria-labelledby="table-title">
+  <title id="table-title">A table from above with the dishes you choose</title>
+  <g transform="translate(150 470) rotate(-9)">
+    <rect x="-82" y="-150" width="150" height="320" rx="3" fill="var(--bg)" stroke="var(--line)" stroke-width="2"></rect>
+    <path d="M-60-150v320M46-150v320" stroke="var(--check)" stroke-width="7" stroke-opacity=".55"></path>
+    <path d="M-26-120v66q0 22 14 26v170q0 12 10 12t10-12V-28q14-4 14-26v-66h-9v58h-9v-58h-10v58h-10v-58z" fill="#c9ced4" stroke="#8d969f" stroke-width="2"></path>
+  </g>
+  <g transform="translate(730 480) rotate(5)">
+    <path d="M-12-150q34 40 26 176H0v118q0 12-9 12t-9-12v-294z" fill="#d6dade" stroke="#8d969f" stroke-width="2"></path>
+    <path d="M62-150c22 0 30 24 28 46s-14 32-20 36v212q0 12-9 12t-9-12V-68c-8-4-18-14-20-36s8-46 30-46z" fill="#d6dade" stroke="#8d969f" stroke-width="2"></path>
+  </g>
+  {
+    [starters, mains, sweets].map((course) => {
+      const [x, y, scale] = places[course.id];
+      return (
+        <g transform={`translate(${x} ${y}) scale(${scale})`}>
+          <circle r="112" cy="7" fill="#000" fill-opacity=".16" />
+          <circle r="110" fill="#fff" stroke="#d9dee2" stroke-width="2" />
+          <circle r="84" fill="#f7f8f8" stroke="#e3e7ea" stroke-width="2" />
+          <circle r="101" fill="none" stroke="var(--check)" stroke-width="3" />
+          {course.dishes
+            .filter((dish) => dish.art)
+            .map((dish, index) => (
+              <g data-dish={dish.id} class:list={['dish', { 'dish--on': index === 0 }]}>
+                <Dish art={dish.art} />
+              </g>
+            ))}
+        </g>
+      );
+    })
+  }
+  <g transform="translate(496 118)">
+    <circle r="62" cy="6" fill="#000" fill-opacity=".16"></circle><circle r="60" fill="#fff" fill-opacity=".62" stroke="#fff" stroke-width="4"></circle>
+    {glasses.dishes.map((dish, index) => <circle r="47" data-dish={dish.id} class:list={['dish', { 'dish--on': index === 0 }]} fill={dish.art} />)}
+    <path d="M-34-22a42 42 0 0 1 30-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".8"></path>
+  </g>
+  <g transform="translate(870 420)">
+    <ellipse rx="52" ry="38" cy="5" fill="#000" fill-opacity=".14"></ellipse>
+    <ellipse rx="50" ry="36" fill="#c07a2c"></ellipse><ellipse rx="42" ry="28" fill="#f3d79b"></ellipse>
+    {[[-18, -6, 5], [6, 8, 7], [20, -8, 4], [-4, -14, 4], [-22, 10, 4]].map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#e2b768" />)}
+  </g>
+</svg>

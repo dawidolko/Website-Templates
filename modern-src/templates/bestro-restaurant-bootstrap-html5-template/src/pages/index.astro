@@ -1,0 +1,67 @@
+---
+/* The start page: the table you lay yourself, the day of the bistro, the room and what is on this month. */
+import Layout from '../layouts/Layout.astro';
+import Order from '../components/Order.astro';
+import Shot from '../components/Shot.astro';
+import Table from '../components/Table.astro';
+import { site } from '../site.config';
+import room from '../assets/room.jpg';
+import gratin from '../assets/gratin.jpg';
+
+const [first, last] = [8, 23];
+const share = (hour: number) => ((hour - first) / (last - first)) * 100;
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="cloth">
+    <div class="wrap cloth__in">
+      <Table />
+      <Order />
+    </div>
+  </div>
+
+  <section class="wrap pt-20 lg:pt-28" aria-labelledby="day">
+    <h2 id="day">A day in four sittings</h2>
+    <ol class="day">
+      {
+        site.day.map((part) => (
+          <li style={`--from:${share(part.from)}%;--to:${share(part.to)}%`}>
+            <h3>{part.name}</h3>
+            <p class="day__time">{part.from}:00 to {part.to}:00</p>
+            <p>{part.text}</p>
+            <span class="day__bar" aria-hidden="true" />
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap room" aria-labelledby="room">
+    <Shot src={room} alt="A long row of tables on a patterned tile floor" class="room__wide" sizes="(min-width: 64rem) 46vw, 92vw" />
+    <div class="room__text">
+      <h2 id="room">Forty chairs, one stove</h2>
+      <p>Bestro is small on purpose. The person who fries your trout can see whether you like it. The floor is older than the menu, and the menu changes when the market does.</p>
+      <p>There is no music at lunch. At night there is, but never louder than your table.</p>
+      <a class="link" href="/house.html">See the house</a>
+    </div>
+    <Shot src={gratin} alt="A baked dish with a brown crust on a green table" class="room__small" sizes="(min-width: 64rem) 20vw, 60vw" />
+  </section>
+
+  <section class="band">
+    <div class="wrap band__in">
+      <h2>On the board this month</h2>
+      <ul>
+        {
+          site.events.map((event) => (
+            <li>
+              <p class="band__day">{event.day}</p>
+              <h3>{event.name}</h3>
+              <p>{event.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--paper" href="/parties.html">Plan a party of your own</a>
+    </div>
+  </section>
+</Layout>

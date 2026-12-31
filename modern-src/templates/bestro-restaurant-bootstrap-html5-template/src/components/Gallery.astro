@@ -1,0 +1,63 @@
+---
+/* Pictures of the shop that open in a dialog; arrows and swipes are plain buttons. */
+import { getImage } from 'astro:assets';
+import Shot from './Shot.astro';
+
+const { shots } = Astro.props;
+const large = await Promise.all(shots.map(async (shot) => (await getImage({ src: shot.src, width: 960, format: 'avif', quality: 52 })).src));
+---
+
+<ul class="shots grid grid-flow-dense auto-rows-[11rem] grid-cols-2 gap-4 lg:auto-rows-[15rem] lg:grid-cols-4" data-gallery>
+  {
+    shots.map((shot, index) => (
+      <li class={shot.class}>
+        <button type="button" data-src={large[index]} data-alt={shot.alt} aria-label={`Enlarge: ${shot.alt}`}>
+          <Shot src={shot.src} alt="" sizes="(min-width: 64rem) 25vw, 46vw" />
+        </button>
+      </li>
+    ))
+  }
+</ul>
+<dialog class="viewer" aria-label="Picture" data-viewer>
+  <img alt="" />
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+    <p class="px-2" data-caption aria-live="polite"></p>
+    <div class="flex gap-2">
+      <button type="button" class="btn btn--line" data-step="-1">Back</button>
+      <button type="button" class="btn btn--line" data-step="1">Next</button>
+      <button type="button" class="btn" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const gallery = document.querySelector('[data-gallery]');
+  const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]');
+  if (gallery && viewer) {
+    const buttons = [...gallery.querySelectorAll('button')];
+    const picture = viewer.querySelector('img')!;
+    let at = 0;
+    const show = (index: number) => {
+      at = (index + buttons.length) % buttons.length;
+      picture.src = buttons[at].dataset.src ?? '';
+      picture.alt = buttons[at].dataset.alt ?? '';
+      viewer.querySelector('[data-caption]')!.textContent = `${buttons[at].dataset.alt} (${at + 1} of ${buttons.length})`;
+    };
+    buttons.forEach((button, index) =>
+      button.addEventListener('click', () => {
+        show(index);
+        viewer.showModal();
+      }),
+    );
+    viewer.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target === viewer || target.hasAttribute('data-close')) viewer.close();
+      if (target.dataset.step) show(at + Number(target.dataset.step));
+    });
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') show(at + 1);
+      if (event.key === 'ArrowLeft') show(at - 1);
+    });
+    viewer.addEventListener('close', () => buttons[at].focus());
+  }
+</script>

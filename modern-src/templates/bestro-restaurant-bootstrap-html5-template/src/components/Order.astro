@@ -1,0 +1,44 @@
+---
+/* The slip on the table: one dish for each course. It adds up the prices and shows the dishes on the plates. */
+import { courses, site } from '../site.config';
+---
+
+<form class="slip" data-order data-currency={site.currency}>
+  <h1>Lay your own table</h1>
+  <p class="slip__lead">Choose what lands on the plates. The bill keeps up with you.</p>
+  {
+    courses.map((course) => (
+      <fieldset>
+        <legend>{course.name}</legend>
+        <div class="slip__choice">
+          {course.dishes
+            .filter((dish) => dish.art)
+            .map((dish, index) => (
+              <label>
+                <input type="radio" name={course.id} value={dish.id} data-price={dish.price} checked={index === 0} />
+                <span>{dish.name}</span>
+              </label>
+            ))}
+        </div>
+      </fieldset>
+    ))
+  }
+  <p class="slip__sum"><span>Dinner for one</span><output data-sum></output></p>
+  <a class="btn" href="/book.html" data-book>Book this table</a>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-order]');
+  if (form) {
+    const link = form.querySelector<HTMLAnchorElement>('[data-book]')!;
+    const lay = () => {
+      const chosen = [...form.querySelectorAll<HTMLInputElement>('input:checked')];
+      for (const dish of document.querySelectorAll<SVGElement>('[data-dish]')) dish.classList.toggle('dish--on', chosen.some((input) => input.value === dish.dataset.dish));
+      const sum = chosen.reduce((total, input) => total + Number(input.dataset.price), 0);
+      form.querySelector('[data-sum]')!.textContent = `${form.dataset.currency}${sum}`;
+      link.href = `book.html?dishes=${chosen.map((input) => input.value).join(',')}`;
+    };
+    form.addEventListener('change', lay);
+    lay();
+  }
+</script>

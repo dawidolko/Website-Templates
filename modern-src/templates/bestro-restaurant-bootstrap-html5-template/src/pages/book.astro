@@ -1,0 +1,61 @@
+---
+/* The table form with the hours, the way here and the dishes chosen on the start page. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { courses, site } from '../site.config';
+
+const names = Object.fromEntries(courses.flatMap((course) => course.dishes.map((dish) => [dish.id, dish.name])));
+---
+
+<Layout title={`Book a table: ${site.name}`} description="A form for a table, the opening hours and a drawn map." current="/book.html">
+  <div class="wrap grid gap-14 pt-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20 lg:pt-16">
+    <div>
+      <h1>Book a table</h1>
+      <p class="chosen" data-chosen={JSON.stringify(names)} hidden></p>
+      <DemoForm class="mt-8" button="Ask for the table" label="Book a table" done="All the answers fit. This is a template, so no table was booked and nothing was sent.">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <Field id="name" label="Name" autocomplete="name" required data-missing="Write the name for the table." />
+          <Field id="email" label="Email" type="email" autocomplete="email" required data-missing="Write your email, so we could answer." />
+          <Field id="day" label="Day" type="date" required hint="Not Mondays." data-missing="Choose a day." />
+          <Field id="time" label="Time" options={['12:00', '12:30', '13:00', '13:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00']} required />
+          <Field id="people" label="How many of you" type="number" min="1" max="40" value="2" inputmode="numeric" required data-missing="Tell us how many chairs." />
+          <Field id="seat" label="Where" options={['Anywhere', 'By the window', 'By the door, with a dog', 'In the back room']} />
+        </div>
+        <Field id="wish" label="Anything we should know" type="textarea" hint="Allergies, a birthday, a pram." />
+      </DemoForm>
+    </div>
+    <div>
+      <h2>Find us</h2>
+      <svg class="mt-5 h-auto w-full" viewBox="0 0 520 380" role="img" aria-labelledby="way">
+        <title id="way">Drawn map: the bistro stands on the north side of Sample Square, two streets from the market hall</title>
+        <rect width="520" height="380" fill="var(--surface)"></rect>
+        <path d="M0 96h520M0 300h520M118 0v380M404 0v380" stroke="var(--bg)" stroke-width="30"></path>
+        <path d="M150 122h230v154H150z" fill="var(--check)" fill-opacity=".22"></path>
+        <path d="M150 122h230v154H150zM188 122v154M227 122v154M265 122v154M303 122v154M342 122v154M150 160h230M150 199h230M150 237h230" fill="none" stroke="var(--check)" stroke-width="2"></path>
+        <path d="M14 14h76v60H14zM144 14h66v60h-66zM330 14h50v60h-50zM430 14h76v60h-76zM14 126h76v150H14zM430 126h76v150h-76zM14 326h76v40H14zM144 326h236v40H144zM430 326h76v40h-76z" fill="var(--line)"></path>
+        <path d="M262 74c-34-31-46-49-46-70h92c0 21-12 39-46 70z" transform="translate(6 30) scale(.98)" fill="var(--brand)"></path>
+        <text x="268" y="58" text-anchor="middle" class="font-sign" font-size="21" fill="var(--on-brand)">Bestro</text>
+        <text x="265" y="206" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="6">Sample Square</text>
+        <text x="262" y="352" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Market hall</text>
+      </svg>
+      <dl class="hours">{site.hours.map(([day, open]) => <div><dt>{day}</dt><dd>{open}</dd></div>)}</dl>
+      <p class="mt-6">{site.address.join(', ')}<br />Or call <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const place = document.querySelector<HTMLElement>('[data-chosen]');
+  const names: Record<string, string> = JSON.parse(place?.dataset.chosen ?? '{}');
+  const dishes = (new URLSearchParams(location.search).get('dishes') ?? '').split(',').filter((id) => id in names).map((id) => names[id].toLowerCase());
+  if (place && dishes.length) {
+    place.textContent = `On your table: ${dishes.join(', ')}. We keep it in mind.`;
+    place.hidden = false;
+  }
+  const day = document.querySelector<HTMLInputElement>('#day');
+  if (day) {
+    const today = new Date();
+    day.min = new Date(today.getTime() - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  }
+</script>
