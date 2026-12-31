@@ -1,0 +1,69 @@
+/*
+ * The look of Three Rolls: a painted wall, a rail and paper hanging from it. The patterns make the colour;
+ * the page itself stays one plaster tone with fat slanted letters from a shop sign of the seventies.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Shrikhand"; src: url("@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Urbanist"; src: url("@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+@theme inline { --color-*: initial; --color-bg: var(--bg); --color-ink: var(--ink); --font-sans: "Urbanist", "Segoe UI", sans-serif; --font-head: "Shrikhand", "Cooper Black", serif; }
+
+@layer base {
+  body { font-family: var(--font-sans); font-weight: 500; font-size: 1.125rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1; }
+  h1 { font-size: clamp(2.7rem, 1.5rem + 4.8vw, 6rem); } h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.6rem); } h3 { font-size: 1.6rem; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 4rem); }
+  .part { padding-block: clamp(3rem, 7vw, 6rem); }
+  .btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .5rem 1.6rem; background: var(--brand); color: var(--on-brand); font-weight: 700; } .btn:hover, .link:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .link { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+  .piece { display: block; width: 100%; height: 100%; max-width: none; }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: .8rem; } .top__name { font-family: var(--font-head); font-size: 1.6rem; margin-right: auto; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .top nav { display: flex; gap: 1.75rem; } .top nav a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; } .top nav a:hover { text-decoration: underline; text-underline-offset: .3em; } .top nav a[aria-current] { font-weight: 800; box-shadow: inset 0 -4px var(--brand); }
+  @media (max-width: 43.99rem) { .top nav { order: 3; flex-basis: 100%; } }
+
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; padding-block: .5rem 1.75rem; } .intro h1 { max-width: 11em; }
+  .kinds { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; } .kinds button { min-height: 2.75rem; font-weight: 700; font-size: 1.2rem; border-bottom: 4px solid transparent; } .kinds button:hover { border-color: var(--line); } .kinds [aria-pressed="true"] { border-color: var(--brand); }
+  .rail { position: relative; } .rail::before { content: ""; position: absolute; inset: 0 clamp(.3rem, 1.5vw, 1.5rem) auto; height: 1.1rem; background: var(--rail); border-radius: 1rem; z-index: 3; box-shadow: 0 .5rem .9rem -.4rem rgb(0 0 0 / .45); }
+  .rail__in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(.6rem, 4vw, 4.5rem); padding-top: .55rem; }
+  .column { display: grid; min-width: 0; align-content: start; }
+  .roll__clip { overflow: hidden; padding: 0 .9rem 1.6rem; margin-inline: -.9rem; }
+  .strip { position: relative; filter: drop-shadow(0 .15rem .25rem rgb(0 0 0 / .3)); } .column:nth-child(1) .strip { height: clamp(17rem, 58vh, 36rem); } .column:nth-child(2) .strip { height: clamp(21rem, 72vh, 45rem); } .column:nth-child(3) .strip { height: clamp(14rem, 47vh, 29rem); }
+  .strip__curl { position: absolute; inset: auto -.35rem -.9rem; height: 2.1rem; background: linear-gradient(#fff 26%, #e9e5dd 26% 70%, #c9c2b6 70%); border-radius: .35rem / 1.05rem; }
+  .strip a { position: absolute; inset: 0; } .strip a:focus-visible { outline-offset: -8px; outline-color: #fff; box-shadow: inset 0 0 0 5px #111; }
+  .tag { padding-block: .4rem 1rem; display: grid; gap: .1rem; } .tag strong { font-family: var(--font-head); font-weight: 400; font-size: clamp(1rem, .6rem + 1.5vw, 1.9rem); line-height: 1.05; } .tag a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .column > button { justify-self: start; } @media (max-width: 43.99rem) { .tag p { display: none; } .column > button { font-size: .95rem; line-height: 1.15; text-align: left; } .tag { padding-bottom: .2rem; } }
+
+  .book { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); } @media (min-width: 60rem) { .book { grid-template-columns: repeat(3, 1fr); } }
+  .book a { display: grid; position: relative; } .book__piece { aspect-ratio: 1; overflow: hidden; } @media (min-width: 60rem) { .book li:nth-child(3n + 2) { transform: translateY(-14%); } } @media (max-width: 59.99rem) { .book .book__piece { aspect-ratio: 1.5; } }
+  .book__name { position: absolute; left: 0; bottom: 0; background: var(--surface); padding: .7rem 1.1rem .6rem; } .book__name strong { font-family: var(--font-head); font-weight: 400; font-size: 1.35rem; display: block; line-height: 1.1; } .book a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; } .book a:focus-visible { outline-offset: -8px; outline-color: #fff; box-shadow: inset 0 0 0 5px #111; z-index: 1; }
+
+  .try { display: grid; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding-block: .5rem clamp(2.5rem, 6vw, 5rem); align-items: start; } @media (min-width: 62rem) { .try { grid-template-columns: minmax(0, 1fr) 24rem; } }
+  .room { width: 100%; display: block; background: var(--surface); max-height: calc(100svh - 7rem); } .room text { font-size: 14px; }
+  .try__side { display: grid; gap: 1.25rem; } .try__side h1 { font-size: clamp(2.6rem, 2rem + 2vw, 4rem); }
+  .choice { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; min-width: 0; } .choice legend { font-weight: 700; margin-bottom: .4rem; float: left; grid-column: 1 / -1; } .choice label { position: relative; display: grid; gap: .3rem; font-size: 1rem; align-content: start; } .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+  .choice i { display: grid; grid-template-columns: 2fr 1fr 1fr; height: 3.4rem; border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--line); } .choice i b:first-child { grid-row: span 2; } .choice :checked ~ i { box-shadow: 0 0 0 4px var(--ink); } .choice :checked ~ span { font-weight: 800; } .choice label:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: 5px; }
+  .choice--words label > span { min-height: 2.75rem; display: grid; place-items: center; border: 2px solid var(--ink); padding: .2rem .4rem; } .choice--words :checked ~ span { background: var(--ink); color: var(--bg); }
+  .dial { display: grid; grid-template-columns: 1fr auto; align-items: baseline; } .dial label { font-weight: 700; } .dial output { font-weight: 800; } .dial input { grid-column: 1 / -1; width: 100%; height: 2.4rem; margin: 0; accent-color: var(--brand); }
+  .answer strong { font-family: var(--font-head); font-weight: 400; font-size: 2.6rem; line-height: 1; display: block; margin-bottom: .4rem; }
+  .do { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+  .two { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); } @media (min-width: 60rem) { .two { grid-template-columns: 1fr 1fr; } } .text { display: grid; gap: 1rem; font-size: 1.25rem; align-content: start; }
+
+  .life { display: grid; grid-template-columns: clamp(3.5rem, 24vw, 22rem) minmax(0, 1fr); background: var(--surface); } .life__edge { overflow: hidden; } .life__text { padding: clamp(1.25rem, 5vw, 4.5rem); display: grid; gap: 2rem; }
+  .life h2 { font-size: 1.9rem; margin-bottom: .8rem; } .life li + li { margin-top: .9rem; } .life strong { font-weight: 800; }
+  .form { --field: var(--surface); --field-line: var(--ink); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; padding-block: 2.5rem 3rem; font-size: 1rem; } .foot address { font-style: normal; display: grid; } .foot a { text-decoration: underline; text-underline-offset: .2em; } .foot > p { max-width: 24rem; } .foot__links { display: flex; gap: 1.5rem; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :root { --bg: #fff !important; --surface: #fff !important; --ink: #000 !important; }
+  .top, .foot, .noprint, .skip { display: none !important; } .wrap { padding: 0 !important; max-width: none; } .part { padding: 0; }
+  .life { grid-template-columns: 32mm 1fr; min-height: 0; height: 268mm; font-size: 12pt; line-height: 1.45; } .life__text { padding: 0 0 0 10mm; gap: 7mm; align-content: start; } .life h2 { font-size: 18pt; margin-bottom: 2mm; } .life li + li { margin-top: 2mm; } .try { grid-template-columns: 1fr; } .room { max-height: 120mm; }
+}

@@ -1,0 +1,14 @@
+PICTURES
+None. The nine patterns and the room are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Shrikhand, copyright 2015 Jonny Pinhorn.
+Urbanist, copyright 2021 The Urbanist Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+Ada Kolm, her clients and her prices are made up. The number of rolls is calculated for real rolls of 53 cm by 10.05 m.

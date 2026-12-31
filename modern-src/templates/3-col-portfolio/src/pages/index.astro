@@ -1,0 +1,53 @@
+---
+/* The rail with three rolls, and the sample book with all nine papers. */
+import Paper from '../components/Paper.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const start = ['Plants', 'Animals', 'Shapes'];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section aria-labelledby="title">
+    <div class="intro wrap">
+      <h1 id="title">Pull one down</h1>
+      <div>
+        <p>Wallpaper by Ada Kolm. Nine patterns, always three on the rail.</p>
+        <p class="kinds" role="group" aria-label="Hang up">{site.kinds.map((kind) => <button type="button" data-kind={kind} aria-pressed="false">{kind}</button>)}</p>
+      </div>
+    </div>
+    <div class="rail"><div class="rail__in wrap">
+      {[0, 1, 2].map((column) => (
+        <div class="column" data-column>
+          <div>
+            {site.papers.filter((paper) => paper.column === column).map((paper) => (
+              <div data-roll={paper.kind} hidden={paper.kind !== start[column]}>
+                <div class="roll__clip"><div class="strip" data-strip>
+                  <Paper paper={paper} id={`roll-${paper.id}`} size={paper.repeat * 5.2} />
+                  <span class="strip__curl" aria-hidden="true"></span>
+                  <a href={`/patterns/${paper.id}.html`} aria-label={`Try ${paper.name} on a wall`}></a>
+                </div></div>
+                <div class="tag"><strong>{paper.name}</strong><p>{paper.text}</p></div>
+              </div>
+            ))}
+          </div>
+          <button type="button" class="link" data-next aria-label={`Next roll in column ${column + 1}`}>Next roll</button>
+        </div>
+      ))}
+    </div></div>
+  </section>
+  <section class="wrap part" aria-labelledby="book">
+    <div class="two" style="margin-bottom:clamp(4rem,8vw,8rem)"><h2 id="book">The sample book</h2><p class="text">Every paper comes in three colourways and prints in runs of sixty rolls. Open one to see it on a wall of your size and count the rolls.</p></div>
+    <ul class="book">
+      {site.papers.map((paper) => (
+        <li><a href={`/patterns/${paper.id}.html`}>
+          <span class="book__piece"><Paper paper={paper} id={`book-${paper.id}`} size={paper.repeat * 4.4} way={paper.year % 2 ? 1 : 2} /></span>
+          <span class="book__name"><strong>{paper.name}</strong>{paper.kind}, {paper.year}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/rail';
+</script>

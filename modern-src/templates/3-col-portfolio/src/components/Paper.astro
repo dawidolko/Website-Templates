@@ -1,0 +1,13 @@
+---
+/* A piece of one paper. `size` is the height of the repeat on the screen in pixels. */
+import { around, tiles } from '../lib/patterns';
+import type { Paper } from '../site.config';
+interface Props { paper: Paper; size: number; id: string; way?: number; class?: string }
+const { paper, size, id, way = 0, class: className } = Astro.props;
+const tile = tiles[paper.id]!;
+---
+
+<svg class:list={['piece', className]} aria-hidden="true" style={paper.ways[way]!.colors.map((color, index) => `--p${index}:${color}`).join(';')}>
+  <defs><pattern id={id} width={tile.width} height={tile.height} patternUnits="userSpaceOnUse" patternTransform={`scale(${(size / tile.height).toFixed(3)})`}><rect width={tile.width} height={tile.height} style="fill:var(--p0)"></rect><g id={`${id}-tile`} set:html={tile.draw}></g>{around.map(([x, y]) => <use href={`#${id}-tile`} x={x * tile.width} y={y * tile.height}></use>)}</pattern></defs>
+  <rect width="100%" height="100%" fill={`url(#${id})`}></rect>
+</svg>

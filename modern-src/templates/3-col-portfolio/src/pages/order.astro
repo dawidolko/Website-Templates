@@ -1,0 +1,32 @@
+---
+/* The order: paper, colourway and rolls come from the wall in the address. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const papers = site.papers.map((paper) => ({ id: paper.id, name: paper.name, ways: paper.ways.map((way) => way.name) }));
+---
+
+<Layout title={`Order: ${site.name}`} description="Order rolls or ask for a sample of any paper." current="/order.html">
+  <div class="wrap two" style="padding-block:.5rem clamp(3rem,7vw,6rem)" data-papers={JSON.stringify(papers)}>
+    <div class="text"><h1>Rolls or a sample</h1><p>A sample is a piece of 53 by 60 centimetres. Hang it up for a week, look at it in the morning and when the lamp is on, then decide.</p><p>€{site.price} a roll. All rolls of one order come from one run, so the colours match.</p></div>
+    <DemoForm button="Send the order" label="Order wallpaper" done="Ada would cut your paper now. This is a template, so nothing was ordered.">
+      <Field id="paper" label="Paper" required options={papers.map((paper) => paper.name)} />
+      <Field id="way" label="Colourway" required options={papers[0]!.ways} />
+      <Field id="rolls" label="Rolls" type="number" min="0" max="60" value="0" required hint="0 means only a sample. A run has sixty." />
+      <Field id="email" label="Your email" type="email" required autocomplete="email" data-missing="Ada confirms every order by email." />
+    </DemoForm>
+  </div>
+</Layout>
+
+<script>
+  const papers: { id: string; name: string; ways: string[] }[] = JSON.parse(document.querySelector<HTMLElement>('[data-papers]')!.dataset.papers!);
+  const [paper, way] = [document.querySelector<HTMLSelectElement>('#paper')!, document.querySelector<HTMLSelectElement>('#way')!];
+  const fill = () => way.replaceChildren(...papers.find((one) => one.name === paper.value)!.ways.map((name) => new Option(name, name)));
+  const asked = new URLSearchParams(location.search);
+  paper.value = (papers.find((one) => one.id === asked.get('paper')) ?? papers[0]!).name;
+  fill();
+  way.selectedIndex = Math.min(2, Math.max(0, Number(asked.get('way')) || 0));
+  document.querySelector<HTMLInputElement>('#rolls')!.value = String(Math.min(60, Math.max(0, Number(asked.get('rolls')) || 0)));
+  paper.addEventListener('change', fill);
+</script>

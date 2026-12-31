@@ -1,0 +1,26 @@
+---
+/* The CV on a sheet with a strip of paper down its left side. Prints on one A4. */
+import Paper from '../components/Paper.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const { cv } = site;
+---
+
+<Layout title={`Ada Kolm, CV: ${site.name}`} description="The CV of a wallpaper designer, with a strip of her paper down the side. Prints on one sheet." current="/ada.html">
+  <div class="wrap" style="padding-block:.5rem clamp(3rem,7vw,6rem)">
+    <div class="intro noprint"><h1>The person with the paste</h1><button type="button" class="btn" data-print>Print the CV</button></div>
+    <div class="life">
+      <div class="life__edge"><Paper paper={site.papers[3]!} id="edge" size={250} way={2} /></div>
+      <div class="life__text">
+        <div><p style="font-family:var(--font-head);font-size:clamp(2.4rem,1.4rem + 4vw,4.6rem);line-height:1">Ada Kolm</p><p>{cv.lead} {site.address.slice(1).join(', ')}, {site.email}</p></div>
+        <section><h2>Work</h2><ul>{cv.work.map((job) => <li><strong>{job.title}</strong>, {job.from} to {job.to}<br />{job.text}</li>)}</ul></section>
+        <section><h2>School</h2><ul>{cv.school.map((item) => <li><strong>{item.title}</strong>, {item.from} to {item.to}<br />{item.text}</li>)}</ul></section>
+        <div class="two"><section><h2>Can do</h2><ul style="list-style:none">{cv.skills.map((skill) => <li style="margin-top:.2rem">{skill}</li>)}</ul></section><section><h2>Papers and shows</h2><ul>{cv.shown.map((show) => <li style="margin-top:.2rem">{show}</li>)}<li style="margin-top:.2rem">{site.papers.map((paper) => paper.name).join(', ')}</li></ul></section></div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.querySelector('[data-print]')!.addEventListener('click', () => print());
+</script>
