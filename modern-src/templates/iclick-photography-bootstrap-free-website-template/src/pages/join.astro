@@ -1,0 +1,36 @@
+---
+/* Keep a chair. The first evening can come with the address. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const name = (date: string, title: string) => `${new Date(`${date}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}: ${title}`;
+const nights = site.evenings.map((evening) => ({ ...evening, label: name(evening.date, evening.title) }));
+---
+
+<Layout title={`Join: ${site.name}`} description="Keep a chair for one evening or for all six." current="/join.html">
+  <div class="wrap part two two--wide" style="padding-top:clamp(1rem,3vw,2.5rem)">
+    <div class="grid gap-6">
+      <h1>Keep a chair</h1>
+      <DemoForm button="Keep it for me" label="Keep a chair" done="Your answers are complete. On a real site a chair in room 4 would now have your name on it.">
+        <Field id="which" label="Which evenings" options={['All six', ...nights.map((night) => night.label)]} required data-nights={JSON.stringify(Object.fromEntries(nights.map((night) => [night.date, night.label])))} />
+        <Field id="name" label="Name" autocomplete="name" required />
+        <Field id="email" label="Email" type="email" autocomplete="email" required />
+        <Field id="camera" label="Your camera" hint="A phone counts, too. Then we use an app with rings." />
+        <Field id="mistake" label="A picture that went wrong" type="textarea" hint="Tell us what you wanted and what you got." />
+      </DemoForm>
+    </div>
+    <div class="card grid gap-5">
+      <h2>What you pay</h2>
+      <dl class="rows"><div><dt>One evening</dt><dd>€{site.price / 6 + 5}</dd></div><div><dt>All six</dt><dd>€{site.price}</dd></div><div><dt>Paper and ink</dt><dd>included</dd></div><div><dt>Tripod for the evening</dt><dd>lent</dd></div></dl>
+      <p>If you miss a Tuesday, sit in on the same evening of the next course.</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const field = document.querySelector<HTMLSelectElement>('#which')!;
+  const from = new URLSearchParams(location.search).get('from');
+  const label = from && (JSON.parse(field.dataset.nights!) as Record<string, string>)[from];
+  if (label) field.value = label;
+</script>
