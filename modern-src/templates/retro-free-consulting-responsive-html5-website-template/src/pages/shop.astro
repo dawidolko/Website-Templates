@@ -1,0 +1,27 @@
+---
+/* The shop: hours, people, and the form for bringing something in. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="The shop: Retro radio repair" description="Opening hours, the two people behind the bench, and a form to tell us what you will bring." current="/shop.html">
+  <section class="wrap part"><h1>Ring the bell, we are at the back</h1>
+    <div class="two shop"><div><h2>Open</h2><table>{site.hours.map(([day, hours]) => <tr><th scope="row">{day}</th><td>{hours}</td></tr>)}</table><p>{site.address.slice(1).join(', ')}. Tram 4 stops at the door. If the radio is too heavy, ring us, we come out with a trolley.</p></div>
+    <div>{site.people.map((person) => <div class="person"><h2>{person.name}</h2><p>{person.text}</p></div>)}</div></div></section>
+  <section class="plain" id="bring"><div class="wrap part two"><div><h2>Bring it in</h2><p class="lead">Tell us before, then there is room on the shelf and coffee in the pot.</p></div>
+    <DemoForm button="Tell the shop" label="Bring something in" done="There would be a place on the shelf now. This is a template, so nothing was sent.">
+      <Field id="what" label="What is it?" required placeholder="Radio, record player, a name on the front" data-missing="A few words are enough." />
+      <Field id="fault" label="What does it do?" type="textarea" required data-missing="Tell us what you hear, or do not hear." data-faults={JSON.stringify(site.faults.map((fault) => fault.ask))} />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We answer by email, so we need one." />
+    </DemoForm></div></section>
+</Layout>
+
+<script>
+  /* The fault chosen on the other page comes along as a number. */
+  const field = document.querySelector<HTMLTextAreaElement>('#fault')!;
+  const index = new URLSearchParams(location.search).get('fault');
+  const fault = index === null ? undefined : (JSON.parse(field.dataset.faults!) as string[])[Number(index)];
+  if (fault) field.value = `${fault}.`;
+</script>

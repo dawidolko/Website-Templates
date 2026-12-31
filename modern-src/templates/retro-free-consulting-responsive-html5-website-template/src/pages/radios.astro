@@ -1,0 +1,12 @@
+---
+/* Restored radios for sale. The sold one stays on show. */
+import Layout from '../layouts/Layout.astro';
+import Radio from '../components/Radio.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="Radios for sale: Retro radio repair" description="Restored valve radios and portables, with their year, their voice and their price." current="/radios.html">
+  <section class="wrap part sale"><h1>They all have a voice of their own</h1><p class="lead">Come and listen before you buy. Bring a song you know well.</p>
+    <ul class="radios">{site.radios.map((radio) => <li><Radio {...radio} /><h2>{radio.name}, {radio.year}</h2><p>{radio.text}</p><p class="price">{radio.price ? `€${radio.price}` : 'Sold'}</p></li>)}</ul></section>
+  <section class="plain"><div class="wrap part two"><h2>What you get with it</h2><ul class="plus"><li>A sheet with every part that we changed</li><li>Two years in which we repair it for nothing</li><li>A new cord with an earth, if the radio is made for one</li><li>Advice on where to put the aerial. Usually behind the curtain</li></ul></div></section>
+</Layout>

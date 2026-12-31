@@ -1,0 +1,18 @@
+---
+/* The fault finder: choose what the radio does, read the tag that we would tie to it. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="What is wrong with it? Retro radio repair" description="Choose what your radio does and read what it probably is, what it costs and whether you should unplug it now." current="/faults.html">
+  <section class="wrap part faults">
+    <div><h1>What does it do?</h1>
+      <fieldset data-faults={JSON.stringify(site.faults)}><legend class="sr-only">Choose one</legend>{site.faults.map((fault, index) => <label><input type="radio" name="fault" value={index} checked={index === 2} /><span>{fault.ask}</span></label>)}</fieldset></div>
+    <div class="tag" role="status" data-tag><p class="tag__stop" data-stop>Unplug it now</p><p>It is probably</p><h2 data-cause></h2><p data-text></p><p class="price" data-price></p><p><a class="btn" href="/shop.html#bring" data-bring>Bring it in</a></p></div>
+  </section>
+  <section class="plain"><div class="wrap part two"><h2>Please leave the back on</h2><div class="text"><p>Inside a valve radio there are 250 volts and more, and some parts keep them for a while after you have pulled the plug. Looking through the holes is fine. Reaching in is our job.</p><p>If it has stood in the attic for years, do not try whether it still works. Old parts take the first minute badly. Bring it silent, and we wake it slowly.</p></div></div></section>
+</Layout>
+
+<script>
+  import '../lib/faults';
+</script>

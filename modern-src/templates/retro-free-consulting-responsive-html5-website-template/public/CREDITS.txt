@@ -1,0 +1,12 @@
+PICTURES AND SOUND
+None from outside. The wallpaper and the radios are drawn in code, the noise and the notes of the radio
+are made in the browser. Licence: MIT.
+
+FONTS
+Jost, copyright 2020 The Jost Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+The shop, its people, the radios, the tickets and the prices are made up.
