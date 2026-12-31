@@ -1,0 +1,32 @@
+---
+/* One page, one dive: the surface, nine stops, a colour of your own, and the sea bed with the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Dive from '../components/Dive.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description}>
+  <div class="surface">
+    <div class="wrap surface__in"><h1>Red is the first to leave</h1><p class="lead">I am Kaja Grey and I photograph under water. Come down with me, it is only scrolling. Move your light over the pictures to see what is really there.</p></div>
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62c90-44 180-44 270-10s170 40 270 4 190-52 290-10 160 42 260 6 200-46 350 8v62H0z" /></svg>
+  </div>
+  <Dive />
+  <section class="bed" id="bottom" aria-labelledby="bottom-title">
+    <div class="wrap bed__in">
+      <div class="grid gap-5"><h2 id="bottom-title">The bottom</h2><p class="lead">Forty metres. That is as far as I go, and as long as this page is. Come up slowly, with a stop at five.</p><p class="lead">I sell prints, I take pictures of ships that do not float any more, and on Sundays I teach six people at a time to breathe out and press the button.</p><p><a class="btn" href="#main">Come up</a></p></div>
+      <div class="card"><DemoForm button="Send a note" label="Write to Kaja" done="Everything is filled in. On a real site your note would now be on its way up.">
+        <Field id="about" label="What is it about" options={['A print', 'Pictures under water', 'The Sunday course']} required />
+        <Field id="name" label="Name" autocomplete="name" required />
+        <Field id="email" label="Email" type="email" autocomplete="email" required />
+        <Field id="note" label="Your note" type="textarea" required />
+      </DemoForm></div>
+    </div>
+    <footer class="foot wrap">
+      <address>{site.address.map((line) => <span>{line}</span>)}<a href={`mailto:${site.email}`}>{site.email}</a></address>
+      <p>Sample content. Kaja is made up and the photos were not taken by her. The colours are calculated from rounded values for three kinds of water. Do not plan a dive with this page.</p>
+      <p class="foot__links"><a href="/CREDITS.txt">Credits</a><a href={site.credit.href}>{site.credit.text}</a></p>
+    </footer>
+  </section>
+</Layout>

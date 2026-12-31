@@ -1,0 +1,67 @@
+---
+/* The colour menu: one radio per palette and a light or dark choice. The choice stays on the device. */
+import { site } from '../site.config';
+
+const { id = 'look' } = Astro.props;
+---
+
+<div class="look">
+  <button type="button" class="look__open" popovertarget={id} aria-label="Colours and theme">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="9" cy="9.5" r="6"></circle><circle cx="15" cy="14.5" r="6"></circle>
+    </svg>
+    <span class="look__word">Colours</span>
+  </button>
+  <div id={id} popover class="look__panel" data-look data-key={site.key}>
+    <fieldset>
+      <legend>Water</legend>
+      {
+        site.palettes.map((palette) => (
+          <label>
+            <input type="radio" name={`${id}-palette`} value={palette.id} checked={palette.id === site.palette} />
+            <span class="look__chips" aria-hidden="true">
+              {site.swatch.map((token) => (
+                <i style={`background:${palette.light[token]}`} />
+              ))}
+            </span>
+            <span>{palette.name}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <fieldset>
+      <legend>Theme</legend>
+      <label><input type="radio" name={`${id}-theme`} value="light" checked /> <span>Day dive</span></label>
+      <label><input type="radio" name={`${id}-theme`} value="dark" /> <span>Night dive</span></label>
+    </fieldset>
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-look]')) {
+    const radios = [...panel.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    const isTheme = (radio: HTMLInputElement) => radio.name.endsWith('-theme');
+    const show = () => {
+      for (const radio of radios) {
+        radio.checked = radio.value === (isTheme(radio) ? root.dataset.theme : root.dataset.palette);
+      }
+    };
+    panel.addEventListener('change', (event) => {
+      const radio = event.target as HTMLInputElement;
+      root.dataset[isTheme(radio) ? 'theme' : 'palette'] = radio.value;
+      try {
+        localStorage.setItem(
+          panel.dataset.key ?? 'look',
+          JSON.stringify({ palette: root.dataset.palette, theme: root.dataset.theme }),
+        );
+      } catch {
+        /* Storage can be switched off; the choice then lasts until the page is left. */
+      }
+      document.dispatchEvent(new CustomEvent('lookchange'));
+    });
+    panel.addEventListener('beforetoggle', show);
+    show();
+  }
+</script>

@@ -1,0 +1,61 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+The view at each depth is made in the browser with a colour matrix.
+
+starfish.jpg
+  Author: https://wordpress.org/photos/author/andresper07/
+  Source: https://wordpress.org/photos/photo/1806b145ce/
+  Licence: CC0 1.0
+
+anemone.jpg
+  Author: https://wordpress.org/photos/author/gvillalobos13/
+  Source: https://wordpress.org/photos/photo/4976afdb8e/
+  Licence: CC0 1.0
+
+discus.jpg
+  Author: https://wordpress.org/photos/author/mvargas10874/
+  Source: https://wordpress.org/photos/photo/706b04d708/
+  Licence: CC0 1.0
+
+wrasse.jpg
+  Author: https://wordpress.org/photos/author/nicolaskankrini/
+  Source: https://wordpress.org/photos/photo/266a70f7a4/
+  Licence: CC0 1.0
+
+sponge.jpg
+  Author: https://wordpress.org/photos/author/faisalahammad/
+  Source: https://wordpress.org/photos/photo/777695c9af/
+  Licence: CC0 1.0
+
+turtle.jpg
+  Author: https://wordpress.org/photos/author/roblesloaiza/
+  Source: https://wordpress.org/photos/photo/91769fad07/
+  Licence: CC0 1.0
+
+rings.jpg
+  Author: https://wordpress.org/photos/author/digitalchild/
+  Source: https://wordpress.org/photos/photo/32965c1c08/
+  Licence: CC0 1.0
+
+car.jpg
+  Author: https://wordpress.org/photos/author/digitalchild/
+  Source: https://wordpress.org/photos/photo/20965c316d/
+  Licence: CC0 1.0
+
+shark.jpg
+  Author: https://wordpress.org/photos/author/dionysous/
+  Source: https://wordpress.org/photos/photo/94565a5181/
+  Licence: CC0 1.0
+
+FONTS
+Alumni Sans, copyright 2018 The Alumni Sans Project Authors.
+Kumbh Sans, copyright 2020 The Kumbh Sans Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+Kaja Grey and the dive are made up, some of the photos were taken in aquariums. The loss of light per metre is
+rounded for three kinds of water (src/site.config.ts) and only good enough for a picture.
