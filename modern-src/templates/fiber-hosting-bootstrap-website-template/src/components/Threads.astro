@@ -1,0 +1,7 @@
+---
+/* So many of the twelve threads, as short lines beside each other. */
+interface Props { count: number }
+const { count } = Astro.props;
+---
+
+<span class="strands" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <i style={index < count ? `background:var(--t${index + 1})` : undefined}></i>)}</span>

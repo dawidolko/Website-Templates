@@ -1,0 +1,38 @@
+---
+/* The network: the cable cut across, the way of a page in milliseconds, and the works that are planned. */
+import Layout from '../layouts/Layout.astro';
+import { back, far } from '../lib/light';
+import { site } from '../site.config';
+
+const names = ['blue', 'orange', 'green', 'brown', 'slate', 'white', 'red', 'black', 'yellow', 'violet', 'rose', 'aqua'];
+const dots = names.map((_, index) => {
+  const ring = index < 9 ? { count: 9, radius: 108, at: index } : { count: 3, radius: 42, at: index - 9 };
+  const turn = (ring.at / ring.count) * Math.PI * 2 - Math.PI / 2;
+  return [200 + Math.cos(turn) * ring.radius, 200 + Math.sin(turn) * ring.radius];
+});
+const date = (value: string) => new Date(`${value}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+
+<Layout title="Network: Fiber Twelve" description="What is inside the cable, which thread goes where, how long light needs for it and when we work on it." current="/network.html">
+  <section class="wrap page two">
+    <div><h1>Twelve threads, each like a hair</h1><p class="lead">Every thread in our cable has a colour, so that two people in a wet hole at night can agree on which is which. The order comes from the standard TIA-598, so the next crew knows it too.</p></div>
+    <svg class="cut" viewBox="0 0 400 400" role="img" aria-label="The cable cut across: a sheath, a layer of yarn and twelve coloured threads">
+      <circle cx="200" cy="200" r="194" fill="var(--sheath)"></circle><circle cx="200" cy="200" r="166" fill="var(--yarn)"></circle><circle cx="200" cy="200" r="152" fill="var(--surface)"></circle>
+      {dots.map(([x, y], index) => <g><circle cx={x} cy={y} r="31" fill={`var(--t${index + 1})`} stroke="var(--ink)" stroke-width="2"></circle><circle cx={x} cy={y} r="8" fill="#fff" stroke="#10202c" stroke-width="2"></circle></g>)}
+    </svg>
+  </section>
+  <section class="band"><div class="wrap part">
+    <h2>Which one goes where</h2>
+    <div class="wide" tabindex="0" role="region" aria-label="Threads and cities"><table class="routes">
+      <thead><tr><th scope="col">Thread</th><th scope="col">City</th><th scope="col">Shortest way</th><th scope="col">There and back, at best</th></tr></thead>
+      <tbody>{site.cities.map((city, index) => { const km = far(site.home.at, city.at); return (
+        <tr><th scope="row"><i style={`background:var(--t${index + 1})`}></i>{names[index]}</th><td>{city.name}</td><td>{Math.round(km).toLocaleString('en-GB')} km</td><td><span class="routes__bar"><i style={`width:${(back(km) / 160) * 100}%;background:var(--t${index + 1})`}></i></span>{back(km) < 10 ? back(km).toFixed(1) : Math.round(back(km))} ms</td></tr>
+      ); })}</tbody>
+    </table></div>
+    <p class="after">Distances over the globe from {site.home.name}, light in glass at 204,000 km in a second. The threads themselves are sample content.</p>
+  </div></section>
+  <section class="wrap part two" aria-labelledby="works">
+    <div><h2 id="works">When we work on it</h2><p>We tell you a week before, and never start on a Friday.</p></div>
+    <ol class="works">{site.works.map((work) => <li style={work.thread ? `--t:var(--t${work.thread})` : undefined}><time datetime={work.date}>{date(work.date)}</time><h3>{work.title}</h3><p>{work.text}</p></li>)}</ol>
+  </section>
+</Layout>

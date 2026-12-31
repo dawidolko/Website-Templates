@@ -1,0 +1,33 @@
+---
+/* Help: questions with a search, the desk with its hours, and a letter. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const groups = [...new Set(site.questions.map((question) => question.group))];
+---
+
+<Layout title="Help: Fiber Twelve" description="Answers about moving, speed, mail, money and trouble, with a search. And a desk with real people." current="/help.html">
+  <section class="wrap page" aria-labelledby="help">
+    <h1 id="help">What is wrong?</h1>
+    <div class="ask"><label for="words">One word is enough: slow, spam, 500, leave</label><input id="words" type="search" autocomplete="off" /><p role="status" data-count></p></div>
+    <div class="chips" role="group" aria-label="Subject"><button type="button" aria-pressed="true" data-group="">All</button>{groups.map((group) => <button type="button" aria-pressed="false" data-group={group}>{group}</button>)}</div>
+    <div class="answers">
+      {site.questions.map((question, index) => <details data-question={question.group} style={`--t:var(--t${index + 1})`}><summary><h2>{question.q}</h2></summary><p>{question.a}</p></details>)}
+      <p class="none" data-none hidden>Nothing about that here. <a class="link" href="/help.html#desk">Ask the desk</a>, and the next person will find an answer.</p>
+    </div>
+  </section>
+  <section class="band" id="desk"><div class="wrap part two">
+    <div><h2 data-desk={JSON.stringify(site.desk)}>The desk is open from {site.desk.from} to {site.desk.to}</h2><p>Call <a class="link" href={`tel:${site.desk.phone.replaceAll(' ', '')}`}>{site.desk.phone}</a>. At night the same number wakes whoever is on duty, so please use it when a site is down and write when it is not.</p></div>
+    <DemoForm button="Send the question" label="Ask the desk" done="Somebody would answer today. This is a template, so nothing was sent.">
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our answer." />
+      <Field id="site" label="Which site is it?" autocomplete="off" />
+      <Field id="what" label="What happens?" type="textarea" required minlength="10" data-missing="Write what you see, even if it is only a number." />
+    </DemoForm>
+  </div></section>
+</Layout>
+
+<script>
+  import '../lib/help';
+</script>
