@@ -1,0 +1,80 @@
+---
+/* The countdown: four lanes seen from above, one for each unit, with the numbers laid in tiles. */
+import { site } from '../site.config';
+
+const units = ['days', 'hours', 'minutes', 'seconds'];
+---
+
+<div class="pool" data-pool data-opening={JSON.stringify(site.opening)}>
+  <ul class="pool__blocks" aria-hidden="true">
+    {units.map((unit, index) => <li><b>{index + 1}</b><span>{unit}</span></li>)}
+  </ul>
+  <canvas class="pool__water" aria-hidden="true" data-water></canvas>
+  <p class="sr-only" role="timer" data-spoken>The baths open on 1 June.</p>
+</div>
+
+<script>
+  import { createPool } from '../lib/pool';
+
+  const holder = document.querySelector<HTMLElement>('[data-pool]')!;
+  const canvas = holder.querySelector<HTMLCanvasElement>('[data-water]')!;
+  const spoken = holder.querySelector<HTMLElement>('[data-spoken]')!;
+  const { month, day, hour, year } = JSON.parse(holder.dataset.opening!);
+  const now = new Date();
+  let opening = new Date(year ?? now.getFullYear(), month - 1, day, hour);
+  if (!year && opening < now) opening = new Date(now.getFullYear() + 1, month - 1, day, hour);
+
+  const left = () => {
+    const seconds = Math.max(0, (opening.getTime() - Date.now()) / 1000);
+    const parts = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, Math.floor(seconds) % 60];
+    return { lanes: parts.map((part, index) => (index ? String(part).padStart(2, '0') : String(part))), length: seconds ? 1 - (seconds % 60) / 60 : 1 };
+  };
+  const speak = () => {
+    const { lanes } = left();
+    spoken.textContent = `The baths open in ${lanes[0]} days, ${Number(lanes[1])} hours and ${Number(lanes[2])} minutes.`;
+  };
+  speak();
+  setInterval(speak, 60000);
+
+  const pool = createPool(canvas, left);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const clock = () => performance.now() / 1000;
+  let visible = true;
+  let last = 0;
+  const frame = () => {
+    if (!visible || calm.matches) return;
+    if (clock() - last > 1 / 32) {
+      last = clock();
+      pool.draw(last);
+    }
+    requestAnimationFrame(frame);
+  };
+  new IntersectionObserver(([entry]) => {
+    const was = visible;
+    visible = entry.isIntersecting;
+    if (visible && !was) frame();
+  }).observe(canvas);
+  setInterval(() => calm.matches && pool.draw(0, true), 1000);
+  calm.addEventListener('change', frame);
+  new ResizeObserver(() => {
+    pool.size();
+    pool.draw(clock(), calm.matches);
+  }).observe(canvas);
+  document.addEventListener('lookchange', () => {
+    pool.colour();
+    pool.draw(clock(), calm.matches);
+  });
+
+  let from = { x: 0, y: 0 };
+  const touch = (event: PointerEvent, always: boolean) => {
+    const box = canvas.getBoundingClientRect();
+    const [x, y] = [event.clientX - box.left, event.clientY - box.top];
+    if (!always && Math.hypot(x - from.x, y - from.y) < 70) return;
+    from = { x, y };
+    pool.ring(x, y, clock());
+  };
+  canvas.addEventListener('pointermove', (event) => touch(event, false));
+  canvas.addEventListener('pointerdown', (event) => touch(event, true));
+  pool.draw(0, calm.matches);
+  frame();
+</script>

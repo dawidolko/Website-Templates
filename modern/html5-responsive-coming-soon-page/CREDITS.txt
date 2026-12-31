@@ -1,0 +1,10 @@
+PICTURES
+None. The pool, the swimmer and the section through the pool are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Anybody, copyright 2020 The Anybody Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

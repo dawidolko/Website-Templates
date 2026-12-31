@@ -1,0 +1,59 @@
+---
+/* The coming soon page: the pool with the countdown, the lane plan, the depth, three pools and the letter. */
+import DemoForm from '../components/DemoForm.astro';
+import Depth from '../components/Depth.astro';
+import Field from '../components/Field.astro';
+import Lanes from '../components/Lanes.astro';
+import Pool from '../components/Pool.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description}>
+  <div class="wrap hero">
+    <h1>{site.hero.title}</h1>
+    <div>
+      <p class="text-lg">{site.hero.text}</p>
+      <a class="btn mt-5" href="#letter">Tell me when it opens</a>
+    </div>
+  </div>
+  <Pool />
+
+  <section class="wrap section" id="lanes">
+    <div class="split">
+      <h2>Which hour is yours?</h2>
+      <p class="text-lg">The plan for the first weeks. Choose a day and what you come for, and the lanes that suit you stay in colour.</p>
+    </div>
+    <Lanes />
+  </section>
+
+  <section class="band" id="depth">
+    <div class="wrap section">
+      <div class="split">
+        <h2>How far can you stand?</h2>
+        <p class="text-lg">The floor of the long pool falls slowly, then all at once. The wall says so too, in blue tiles.</p>
+      </div>
+      <Depth />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="sr-only">Three pools</h2>
+    <dl class="waters">
+      {site.water.map((item) => <div><dt>{item.name}</dt><dd class="waters__warm">{item.warm}</dd><dd>{item.text}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="letter" id="letter">
+    <div class="wrap section letter__row">
+      <div>
+        <h2>One letter, then the doors</h2>
+        <p class="mt-5 max-w-md text-lg">We write when the date is certain and once more on the morning itself. Bring a towel, we have the rest.</p>
+      </div>
+      <DemoForm button="Put me on the list" label="News about the opening" done="The address looks right. This is a template, so it was not saved and nobody will write.">
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for the letter." />
+        <Field id="reason" label="I would come to" options={site.uses.map((use) => use.name)} />
+      </DemoForm>
+    </div>
+  </section>
+</Layout>

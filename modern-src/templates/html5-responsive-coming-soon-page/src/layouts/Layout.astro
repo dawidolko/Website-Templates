@@ -1,0 +1,47 @@
+---
+/* The frame of the page: head, saved colours, the header on the pool deck and the footer. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss, withText } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const uses = site.uses.map((use) => use.id);
+const palettes = site.palettes.map((palette) => ({ ...palette, light: withText(palette.light, uses), dark: withText(palette.dark, uses) }));
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap top">
+      <a class="top__name" href="/index.html">{site.name}</a>
+      <nav aria-label="Main">{site.nav.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot__row">
+        <p class="foot__name">{site.name}</p>
+        <address>{site.address.map((line) => <span>{line}</span>)}<a href={`mailto:${site.email}`}>{site.email}</a></address>
+        <div>
+          <p>Sample content. The baths, their hours and their depths are made up for this template.</p>
+          <p class="mt-3"><a href="/CREDITS.txt">Credits</a> <a class="ml-5" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
