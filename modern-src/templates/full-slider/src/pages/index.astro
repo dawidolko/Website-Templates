@@ -1,0 +1,21 @@
+---
+/* The start page: the projector, why slides fade, and what we do about it. */
+import Projector from '../components/Projector.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const drawings = [
+  '<rect x="24" y="30" width="72" height="72" rx="5"/><rect x="38" y="48" width="44" height="32"/><path d="M92 14l18 18M84 22l18 18M100 6l18 18" />',
+  '<rect x="24" y="30" width="72" height="72" rx="5"/><rect x="38" y="48" width="44" height="32"/><path d="M60 4v14M28 12l8 12M92 12l-8 12" />',
+  '<circle cx="46" cy="52" r="30"/><circle cx="74" cy="52" r="30"/><circle cx="60" cy="76" r="30"/>',
+  '<circle cx="60" cy="58" r="46"/><circle cx="60" cy="58" r="14"/><path d="M60 12v20M100 35l-17 10M100 81L83 71M60 104V84M20 81l17-10M20 35l17 10" />',
+];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <Projector />
+  <section class="wrap part">
+    <h2 style="margin-bottom:clamp(2rem,4vw,3.5rem)">What happens to one slide</h2>
+    <ol class="steps">{site.steps.map((step, i) => <li><svg viewBox="0 0 120 112" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" set:html={drawings[i]} /><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+    <p class="flex flex-wrap gap-x-7 gap-y-2" style="margin-top:3rem"><a class="btn" href="/cost.html">Count your trays</a><a class="link" href="/send.html">How to pack them</a></p>
+  </section>
+</Layout>
