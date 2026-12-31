@@ -1,0 +1,33 @@
+---
+/* Before and after on one picture with a handle between them. Without a script both stand side by side in one drawing. */
+import { bedroom, bedroomNew, hall, hallNew, living, paint, view } from '../lib/things';
+
+interface Props { id: string; name: string }
+const { id, name } = Astro.props;
+const scenes: Record<string, [string, string]> = {
+  living: [paint(living.slice(0, 1)) + view + paint(living.slice(1)), view + paint(living, living.filter((thing) => thing.keep).map((thing) => thing.id))],
+  bedroom: [paint(bedroom.slice(0, 2)) + paint(bedroom.slice(2)), paint(bedroom, ['bed', 'night']) + bedroomNew],
+  hall: [paint(hall), hallNew],
+};
+const [before, after] = scenes[id];
+const shell = '<path class="room__floor" d="M0 540h1200v180H0z"/><path class="room__line" d="M0 528h1200v12H0z"/>';
+---
+
+<div class="halves" style="--cut:50%" data-halves>
+  <svg class="room" viewBox="0 0 1200 720" role="img" aria-label={`${name} after`}><path class="room__wall room__wall--new" d="M0 0h1200v540H0z" /><g set:html={shell + after} /></svg>
+  <svg class="room halves__top" viewBox="0 0 1200 720" role="img" aria-label={`${name} before`}><path class="room__wall" d="M0 0h1200v540H0z" /><g set:html={shell + before} /></svg>
+  <span class="halves__bar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l-7 7 7 7zM15 5l7 7-7 7z" /></svg></span>
+  <input type="range" min="0" max="100" value="50" aria-label={`${name}: how much of before is shown`} />
+</div>
+
+<script>
+  for (const halves of document.querySelectorAll<HTMLElement>('[data-halves]')) {
+    const range = halves.querySelector('input')!;
+    const show = () => {
+      halves.style.setProperty('--cut', `${range.value}%`);
+      range.setAttribute('aria-valuetext', `${range.value}% before`);
+    };
+    range.addEventListener('input', show);
+    show();
+  }
+</script>

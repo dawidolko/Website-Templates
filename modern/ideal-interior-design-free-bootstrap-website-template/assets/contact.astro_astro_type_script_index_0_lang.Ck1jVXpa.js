@@ -1,0 +1,1 @@
+import{n as e}from"./site.config.CSV9jGEx.js";var t=new URLSearchParams(location.search).get(`rooms`);t&&(document.querySelector(`#rooms`).value=t.slice(0,160),document.querySelector(`#way`).value=e[t.split(`,`).length>2?2:1].name);

@@ -1,0 +1,40 @@
+---
+/* Contact: a short form next to an empty room. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { living, paint, view } from '../lib/things';
+import { site, ways } from '../site.config';
+---
+
+<Layout title="Contact | Ideal Interior" description="Send a few words about your room. Please do not tidy up first." current="/contact.html">
+  <div class="wrap page talk">
+    <div>
+      <h1>Please do not tidy up first</h1>
+      <DemoForm button="Send it" done="All filled in. In a real studio somebody with a van would answer. Here nothing left your device." label="Write to the studio">
+        <div class="talk__two">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+          <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+          <Field id="way" label="How much of us?" options={ways.map((way) => way.name)} required />
+          <Field id="floor" label="Which floor?" options={['Ground floor', 'First or second', 'Higher, with a lift', 'Higher, without one']} required />
+        </div>
+        <Field id="rooms" label="Which rooms?" required data-missing="Name at least one room." />
+        <Field id="never" label="What may never leave?" type="textarea" hint="Write it down now, then nobody can talk you into it. We neither." />
+      </DemoForm>
+    </div>
+    <div class="talk__side">
+      <svg class="room" viewBox="180 0 700 720" role="img" aria-label="A room with a window, a lamp and a cat on the window sill"><path class="room__wall room__wall--new" d="M0 0h1200v540H0z" /><path class="room__floor" d="M0 540h1200v180H0z" /><path class="room__line" d="M0 528h1200v12H0z" /><g set:html={view + paint(living, ['floorlamp', 'cat'])} /></svg>
+      <p>{site.address.join(', ')}. The shop window is empty on purpose. Come in, Tuesday to Friday, 10:00 to 18:00.</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { ways } from '../site.config';
+
+  const rooms = new URLSearchParams(location.search).get('rooms');
+  if (rooms) {
+    document.querySelector<HTMLInputElement>('#rooms')!.value = rooms.slice(0, 160);
+    document.querySelector<HTMLSelectElement>('#way')!.value = ways[rooms.split(',').length > 2 ? 2 : 1].name;
+  }
+</script>

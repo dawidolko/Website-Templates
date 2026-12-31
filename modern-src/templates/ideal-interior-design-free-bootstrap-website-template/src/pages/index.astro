@@ -1,0 +1,21 @@
+---
+/* The start page: the room to empty, one before and after, and where the things go. */
+import Halves from '../components/Halves.astro';
+import Room from '../components/Room.vue';
+import Layout from '../layouts/Layout.astro';
+import { leaves, site, work } from '../site.config';
+
+const shown = work[1];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <Room client:load />
+  <section class="wrap part show">
+    <div class="show__text"><h2>{shown.name}</h2><p>{shown.text}</p><p class="show__sum">{shown.before} things, now {shown.after}</p><p><a class="link" href="/work.html">Two more rooms</a></p></div>
+    <Halves id={shown.id} name={shown.name} />
+  </section>
+  <section class="wrap part goes">
+    <h2>Where it all goes</h2>
+    <dl>{leaves.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  </section>
+</Layout>
