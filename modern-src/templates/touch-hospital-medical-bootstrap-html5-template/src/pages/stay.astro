@@ -1,0 +1,17 @@
+---
+/* Staying in hospital: the packing list and what a day on a ward looks like. */
+import Pack from '../components/Pack';
+import Layout from '../layouts/Layout.astro';
+import { day } from '../site.config';
+---
+
+<Layout title="Staying here: a packing list and a day | Touch Hospital" description="A packing list that remembers what is in the bag, and an ordinary day on a ward from half past six to ten." current="/stay.html">
+  <div class="wrap page">
+    <h1>Pack a bag</h1>
+    <Pack client:load />
+  </div>
+  <section class="wrap daily">
+    <h2>An ordinary day</h2>
+    <ol>{day.map(([time, name, text]) => <li><span class="daily__time">{time}</span><h3>{name}</h3><p>{text}</p></li>)}</ol>
+  </section>
+</Layout>

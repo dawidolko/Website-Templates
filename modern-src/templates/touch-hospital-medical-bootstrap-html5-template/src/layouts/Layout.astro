@@ -1,0 +1,58 @@
+---
+/* The frame of every page: head, saved colours, header, the emergency line and the footer. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { floors, sign, site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/index.html" aria-current={current === '/index.html' ? 'page' : undefined}>
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="var(--accent)" stroke="var(--ink)" stroke-width="3.5"></circle><path d="M20 10l7 8H13zM20 30l-7-8h14z" fill="var(--on-accent)"></path></svg>
+        {site.name}
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          {site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <p class="foot__help">In an emergency, call the emergency number of your country. This is a template, nobody answers here.</p>
+        <ul class="foot__floors">{floors.map((floor) => <li><a href={`/wards.html#${floor.id}`}><b>{sign(floor.level)}</b> {floor.name}</a></li>)}</ul>
+        <address>
+          {site.address.map((line) => <span>{line}</span>)}
+          <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}100`}>{site.phone} 100</a>
+          <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <div class="foot__small">
+          <p>Sample content. The hospital, its wards and its hours are made up.</p>
+          <p><a class="link" href="/CREDITS.txt">Font credits</a><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

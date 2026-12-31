@@ -1,0 +1,18 @@
+---
+/* Visiting: a plain yes or no for a ward and an hour, and the few rules of the house. */
+import Visit from '../components/Visit';
+import Layout from '../layouts/Layout.astro';
+
+const rules = [
+  ['Hands first', 'There is a bottle at every door. Use it going in and going out.'],
+  ['Sit on the chair', 'The bed belongs to the patient, also the free corner at the end.'],
+  ['When the doctors come', 'Step out for ten minutes. If the patient wants you to stay, they only have to say so.'],
+  ['Short is fine', 'Twenty minutes are a proper visit. People who sleep a lot heal well.'],
+];
+---
+
+<Layout title="Can I visit now? | Touch Hospital" description="Choose the ward, the day and the time, and read a plain yes or no with the reason." current="/visiting.html">
+  <div class="wrap page"><h1>Can I visit?</h1></div>
+  <Visit client:load />
+  <section class="wrap rules"><h2>In the room</h2><dl>{rules.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
+</Layout>

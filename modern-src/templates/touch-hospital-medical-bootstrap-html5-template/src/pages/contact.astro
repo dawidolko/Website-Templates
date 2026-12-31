@@ -1,0 +1,38 @@
+---
+/* Contact: a form for questions that can wait, the ways to the door and help on the way in. */
+import Beast from '../components/Beast.astro';
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { floors, site } from '../site.config';
+
+const ways = [
+  ['By bus', 'Lines 4 and 11 stop at the door. The driver knows it as “the hill”.'],
+  ['By car', 'Behind the building. The first hour is free, later you pay at the frog.'],
+  ['On foot or on wheels', 'The ramp is on the left of the steps. All lifts talk and have raised numbers.'],
+  ['With a dog', 'Guide dogs everywhere. Other dogs wait on the roof with a relative.'],
+];
+---
+
+<Layout title="Contact and the way in | Touch Hospital" description="Write to the desk, find the ward's number and see how to get here by bus, by car and on wheels." current="/contact.html">
+  <div class="wrap page write">
+    <div>
+      <h1>Ask the desk</h1>
+      <p class="write__lead">For questions that can wait until tomorrow. Please do not write about symptoms here.</p>
+      <DemoForm button="Send the question" done="Everything is filled in. In a real hospital the desk would have it now. Here nothing left your device." label="Ask the desk">
+        <div class="write__two">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+          <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+        </div>
+        <Field id="ward" label="Which floor is it about?" options={['I do not know', ...floors.map((floor) => floor.name)]} />
+        <Field id="question" label="Question" type="textarea" required minlength="10" data-missing="Write a question." />
+      </DemoForm>
+    </div>
+    <div class="ways">
+      <h2>Getting here</h2>
+      <p class="ways__address">{site.address.join(', ')}</p>
+      <dl>{ways.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+      <div class="ways__frog floor" style={`--l:${floors[6].light};--d:${floors[6].deep}`}><Beast id="frog" /><p>The doors open at 6:00. At night ring the bell under the lamp.</p></div>
+    </div>
+  </div>
+</Layout>

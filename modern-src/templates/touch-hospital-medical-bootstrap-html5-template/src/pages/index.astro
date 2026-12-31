@@ -1,0 +1,42 @@
+---
+/* The start page: the lift, the visiting hours of today and the questions people ask at the desk. */
+import Beast from '../components/Beast.astro';
+import Lift from '../components/Lift';
+import Layout from '../layouts/Layout.astro';
+import { clock, desk, floors, sign, site } from '../site.config';
+
+const wards = floors.filter((floor) => ![6, 0, -1].includes(floor.level));
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <Lift client:load />
+
+  <section class="wrap hours">
+    <h2>Who may be visited when</h2>
+    <div class="hours__scale" aria-hidden="true"><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span></div>
+    <ul>
+      {wards.map((floor) => (
+        <li class="floor" style={`--l:${floor.light};--d:${floor.deep}`}>
+          <a href={`/visiting.html?ward=${floor.id}`}>
+            <span class="hours__name"><b>{sign(floor.level)}</b> {floor.name}</span>
+            <span class="hours__line"><span style={`--from:${(floor.visit[0][0] - 8) / 12};--to:${(floor.visit[0][1] - 8) / 12}`}>{clock(floor.visit[0][0])} to {clock(floor.visit[0][1])}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="hours__note">These are the weekday hours. <a class="link" href="/visiting.html">Weekends, children and colds</a></p>
+  </section>
+
+  <section class="desk floor" style={`--l:${floors[6].light};--d:${floors[6].deep}`}>
+    <div class="wrap desk__in">
+      <div><h2>Asked at the frog</h2><Beast id="frog" /></div>
+      <dl>{desk.map(([question, reply]) => <div><dt>{question}</dt><dd>{reply}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wrap bag">
+    <h2>Staying a few nights?</h2>
+    <p>We have a list for your bag. It ticks itself off while you pack, and there is a line for the good pillow.</p>
+    <a class="btn" href="/stay.html">Pack with the list</a>
+  </section>
+</Layout>

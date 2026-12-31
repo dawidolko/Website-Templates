@@ -1,0 +1,58 @@
+---
+/* All floors from the roof to the basement, one band of colour each, with a search and two filters. */
+import Beast from '../components/Beast.astro';
+import Layout from '../layouts/Layout.astro';
+import { clock, floors, sign, site } from '../site.config';
+---
+
+<Layout title="Wards, floor by floor | Touch Hospital" description="Eight floors with their wards, phone numbers and visiting hours, from the roof garden to the laboratory." current="/wards.html">
+  <div class="wrap page">
+    <h1>Top to bottom</h1>
+    <form class="seek" data-seek>
+      <div class="field"><label for="word">Look for a ward or a word</label><input id="word" name="word" type="search" autocomplete="off" placeholder="hip, blood, coffee" /></div>
+      <label class="tick"><input type="checkbox" name="open" /> Open for guests now</label>
+      <label class="tick"><input type="checkbox" name="children" /> Children may come</label>
+      <p class="seek__count" role="status" data-count>{floors.length} floors</p>
+    </form>
+  </div>
+  <ul class="house">
+    {floors.map((floor) => (
+      <li class="floor" id={floor.id} style={`--l:${floor.light};--d:${floor.deep}`} data-floor={floor.id} data-words={`${floor.name} ${floor.animal} ${floor.words}`.toLowerCase()} data-children={String(floor.children)} data-hours={JSON.stringify(floor.visit)}>
+        <div class="wrap house__in">
+          <p class="house__level">{sign(floor.level)}</p>
+          <Beast id={floor.id} />
+          <div class="house__text"><h2>{floor.name}</h2><p>{floor.text}</p></div>
+          <dl>
+            <div><dt>Weekdays</dt><dd>{clock(floor.visit[0][0])} to {clock(floor.visit[0][1])}</dd></div>
+            <div><dt>Weekend</dt><dd>{clock(floor.visit[1][0])} to {clock(floor.visit[1][1])}</dd></div>
+            <div><dt>Phone</dt><dd><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}${floor.line}`}>{site.phone} {floor.line}</a></dd></div>
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="wrap house__none" data-none hidden>No floor fits. Ask at the desk on the ground floor, they have heard stranger questions.</p>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-seek]')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-floor]')];
+  const show = () => {
+    const data = new FormData(form);
+    const word = String(data.get('word') ?? '').trim().toLowerCase();
+    const now = new Date();
+    const hour = now.getHours() + now.getMinutes() / 60;
+    const kind = now.getDay() % 6 === 0 ? 1 : 0;
+    let count = 0;
+    for (const item of items) {
+      const [from, to] = JSON.parse(item.dataset.hours!)[kind];
+      const fits = (!word || item.dataset.words!.split(' ').some((part) => part.startsWith(word))) && (!data.has('open') || (hour >= from && hour < to)) && (!data.has('children') || item.dataset.children === 'true');
+      item.hidden = !fits;
+      if (fits) count += 1;
+    }
+    document.querySelector('[data-count]')!.textContent = count === 1 ? '1 floor' : `${count} floors`;
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = count > 0;
+  };
+  form.addEventListener('input', show);
+  form.addEventListener('submit', (event) => event.preventDefault());
+</script>
