@@ -1,0 +1,182 @@
+---
+/*
+ * Make a print: lay things on the coated paper, move them, choose minutes and bath, put it in the
+ * sun, and the paper turns blue around them. Works by hand and by arrow keys.
+ */
+import { site } from '../site.config';
+const names = Object.fromEntries(site.things.map((thing) => [thing.id, thing]));
+---
+
+<div class="make__desk"><div class="desk">
+  <svg class="paper" viewBox="0 0 300 400" role="group" aria-label="The paper with the things on it" data-paper data-start={JSON.stringify(site.start)} data-names={JSON.stringify(names)}>
+    <rect width="300" height="400" fill="#fbfaf4" />
+    <use href="#coat" width="300" height="400" fill="#cbd284" data-coat />
+    <g data-things></g>
+  </svg>
+</div></div>
+<div class="make__tools card">
+  <div data-lay>
+    <h2 class="sr-only">Things to lay on the paper</h2>
+    <div class="shelf">{site.things.map((thing) => <button type="button" data-add={thing.id}><svg viewBox="-110 -115 220 230" style={`color:${thing.id === 'doily' ? 'var(--line)' : thing.id === 'specs' ? 'var(--ink)' : thing.color}`} aria-hidden="true"><use href={`#t-${thing.id}`} x="-110" y="-115" width="220" height="230" /></svg>{thing.name}</button>)}</div>
+  </div>
+  <div class="held" role="group" aria-label="The thing you hold" data-held><button type="button" data-do="left" aria-label="Turn left">↺</button><button type="button" data-do="right" aria-label="Turn right">↻</button><button type="button" data-do="less" aria-label="Smaller">−</button><button type="button" data-do="more" aria-label="Bigger">+</button><button type="button" data-do="away">Take off</button><span data-holding class="font-semibold"></span></div>
+  <label class="dial"><span><b data-minutes>8 minutes</b> in the sun, <span data-says>a deep blue</span></span><input type="range" min="1" max="24" value="8" data-sun aria-label="Minutes in the sun" /></label>
+  <fieldset class="baths"><legend>Wash it in</legend>{site.baths.map((bath, i) => <label><input type="radio" name="bath" value={bath.id} checked={!i} data-deep={bath.deep} data-pale={bath.pale} /><span>{bath.name}<small class="text-base font-normal">{bath.text}</small></span></label>)}</fieldset>
+  <div class="end"><button type="button" class="btn btn--pop" data-expose>Put it in the sun</button><select aria-label="Size" data-size>{site.sizes.map((size) => <option value={size.id} data-price={size.price} selected={size.id === 'm'}>{size.name}, €{size.price}</option>)}</select><button type="button" class="btn" data-buy>Into the basket</button></div>
+  <p class="sr-only" role="status" data-state></p>
+</div>
+
+<script>
+  type Laid = [string, number, number, number, number];
+  const NS = 'http://www.w3.org/2000/svg';
+  const paper = document.querySelector<SVGSVGElement>('[data-paper]')!;
+  const layer = paper.querySelector<SVGGElement>('[data-things]')!;
+  const names = JSON.parse(paper.dataset.names!) as Record<string, { name: string; color: string }>;
+  const one = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  let things = JSON.parse(paper.dataset.start!) as Laid[];
+  let held = -1;
+  let printed = false;
+
+  const mix = (a: string, b: string, share: number) => `#${[1, 3, 5].map((at) => Math.round(parseInt(a.slice(at, at + 2), 16) * (1 - share) + parseInt(b.slice(at, at + 2), 16) * share).toString(16).padStart(2, '0')).join('')}`;
+  /* More sun, more blue. Too much, and the light creeps under the things as well. */
+  const colors = () => {
+    const minutes = Number(one<HTMLInputElement>('[data-sun]').value);
+    const bath = document.querySelector<HTMLInputElement>('[name=bath]:checked')!;
+    const deep = 1 - Math.exp(-minutes / 3.6);
+    const creep = Math.max(0, minutes - 11) / 26;
+    return { blue: mix(bath.dataset.pale!, bath.dataset.deep!, deep), white: mix(bath.dataset.pale!, bath.dataset.deep!, creep * 0.62) };
+  };
+
+  const place = (node: SVGGElement, [, x, y, turn, size]: Laid) => node.setAttribute('transform', `translate(${x} ${y}) rotate(${turn}) scale(${size})`);
+  const holdText = () => {
+    const laid = things[held];
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-do]')) button.disabled = printed || !laid;
+    one('[data-holding]').textContent = printed ? 'Washed and dry' : laid ? names[laid[0]]!.name : 'Touch a thing to hold it';
+    [...layer.children].forEach((node, i) => node.classList.toggle('is-held', i === held && !printed));
+  };
+  const draw = () => {
+    layer.replaceChildren(
+      ...things.map((laid, i) => {
+        const node = document.createElementNS(NS, 'g');
+        node.dataset.item = String(i);
+        node.style.color = printed ? '' : names[laid[0]]!.color;
+        node.setAttribute('role', 'button');
+        node.setAttribute('aria-label', `${names[laid[0]]!.name}, move with the arrow keys`);
+        node.setAttribute('tabindex', printed ? '-1' : '0');
+        if (printed) node.setAttribute('aria-disabled', 'true');
+        const halo = document.createElementNS(NS, 'rect');
+        for (const [key, value] of Object.entries({ x: -92, y: -118, width: 184, height: 236, rx: 16, class: 'halo', 'pointer-events': 'all' })) halo.setAttribute(key, String(value));
+        const use = document.createElementNS(NS, 'use');
+        for (const [key, value] of Object.entries({ href: `#t-${laid[0]}`, x: -110, y: -115, width: 220, height: 230 })) use.setAttribute(key, String(value));
+        node.append(halo, use);
+        place(node, laid);
+        return node;
+      }),
+    );
+    holdText();
+  };
+  const paint = () => {
+    const { blue, white } = colors();
+    const minutes = Number(one<HTMLInputElement>('[data-sun]').value);
+    paper.classList.toggle('is-print', printed);
+    paper.querySelector<SVGElement>('[data-coat]')!.style.fill = printed ? blue : '#cbd284';
+    layer.style.color = printed ? white : '';
+    one('[data-minutes]').textContent = `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+    one('[data-says]').textContent = minutes < 3 ? 'hardly blue' : minutes < 6 ? 'a light blue' : minutes < 13 ? 'a deep blue' : 'the light creeps under';
+    one('[data-expose]').textContent = printed ? 'Lay a new one' : 'Put it in the sun';
+    one<HTMLButtonElement>('[data-buy]').disabled = !printed;
+  };
+  const hold = (index: number, focus = false) => {
+    held = index;
+    holdText();
+    if (focus) (layer.children[index] as SVGGElement | undefined)?.focus();
+  };
+  const move = (dx: number, dy: number) => {
+    const laid = things[held];
+    if (!laid || printed) return;
+    laid[1] = Math.round(Math.max(20, Math.min(280, laid[1] + dx)));
+    laid[2] = Math.round(Math.max(20, Math.min(380, laid[2] + dy)));
+    place(layer.children[held] as SVGGElement, laid);
+  };
+
+  let from: { x: number; y: number } | undefined;
+  const scale = () => 300 / paper.getBoundingClientRect().width;
+  paper.addEventListener('pointerdown', (event) => {
+    const node = (event.target as Element).closest<SVGGElement>('[data-item]');
+    if (printed) return;
+    if (!node) return hold(-1);
+    hold(Number(node.dataset.item));
+    from = { x: event.clientX, y: event.clientY };
+    paper.setPointerCapture(event.pointerId);
+  });
+  paper.addEventListener('pointermove', (event) => {
+    if (!from) return;
+    move((event.clientX - from.x) * scale(), (event.clientY - from.y) * scale());
+    from = { x: event.clientX, y: event.clientY };
+  });
+  for (const name of ['pointerup', 'pointercancel'] as const) paper.addEventListener(name, () => (from = undefined));
+  layer.addEventListener('focusin', (event) => {
+    const node = (event.target as Element).closest<SVGGElement>('[data-item]');
+    if (node && !printed) hold(Number(node.dataset.item));
+  });
+  layer.addEventListener('keydown', (event) => {
+    const step = event.shiftKey ? 20 : 5;
+    const way = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[event.key];
+    if (!way) return;
+    event.preventDefault();
+    move(way[0]!, way[1]!);
+  });
+  document.querySelector('[data-held]')!.addEventListener('click', (event) => {
+    const what = (event.target as HTMLElement).closest<HTMLElement>('[data-do]')?.dataset.do;
+    const laid = things[held];
+    if (!what || !laid) return;
+    if (what === 'left') laid[3] -= 15;
+    if (what === 'right') laid[3] += 15;
+    if (what === 'less') laid[4] = Math.max(0.5, Math.round((laid[4] - 0.15) * 100) / 100);
+    if (what === 'more') laid[4] = Math.min(2, Math.round((laid[4] + 0.15) * 100) / 100);
+    if (what === 'away') {
+      things.splice(held, 1);
+      held = -1;
+      draw();
+      one('[data-add]').focus();
+      return;
+    }
+    place(layer.children[held] as SVGGElement, laid);
+  });
+  document.querySelector('.shelf')!.addEventListener('click', (event) => {
+    const id = (event.target as HTMLElement).closest<HTMLElement>('[data-add]')?.dataset.add;
+    if (!id || things.length > 11) return;
+    if (printed) {
+      printed = false;
+      things = [];
+    }
+    things.push([id, 150 + ((things.length * 47) % 90) - 45, 200 + ((things.length * 71) % 130) - 65, ((things.length * 53) % 70) - 35, 1]);
+    held = things.length - 1;
+    draw();
+    paint();
+    one('[data-state]').textContent = `${names[id]!.name} is on the paper`;
+  });
+  one('[data-expose]').addEventListener('click', () => {
+    if (!printed && !things.length) {
+      one('[data-state]').textContent = 'Lay something on the paper first';
+      return;
+    }
+    printed = !printed;
+    held = -1;
+    if (!printed) things = [];
+    draw();
+    paint();
+    one('[data-state]').textContent = printed ? 'The print is ready' : 'A new sheet';
+  });
+  for (const field of document.querySelectorAll('[data-sun], [name=bath]')) field.addEventListener('input', paint);
+  one('[data-buy]').addEventListener('click', () => {
+    const size = one<HTMLSelectElement>('[data-size]').selectedOptions[0]!;
+    const { blue, white } = colors();
+    const list = [...new Set(things.map(([id]) => names[id]!.name.toLowerCase()))];
+    const text = list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0]!;
+    const art = JSON.stringify({ things, blue, white });
+    document.dispatchEvent(new CustomEvent('basket', { detail: { add: { key: `own-${art}-${size.value}`, name: `Your ${text}`, size: size.textContent!.split(', €')[0], price: Number(size.dataset.price), count: 1, art } } }));
+  });
+  draw();
+  paint();
+</script>

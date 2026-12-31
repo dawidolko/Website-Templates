@@ -1,0 +1,6 @@
+---
+/* The things and the coat of paint, once per page, to be used by address. */
+import { coat, drawings } from '../lib/things';
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" set:html={`${Object.entries(drawings).map(([id, svg]) => `<symbol id="t-${id}" viewBox="-110 -115 220 230" overflow="visible" fill="currentColor">${svg}</symbol>`).join('')}<symbol id="coat" viewBox="0 0 300 400"><path d="${coat}"/></symbol>`} />

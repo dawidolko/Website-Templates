@@ -1,0 +1,24 @@
+---
+/* The start page: the terrace where you make a print, and three that are ready. */
+import Maker from '../components/Maker.astro';
+import Print from '../components/Print.astro';
+import Stripes from '../components/Stripes.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const ready = site.prints.filter((print) => ['feathers', 'table', 'wish', 'haircut'].includes(print.id));
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="make" aria-label="Make a print">
+    <div class="wrap make__in">
+      <Stripes />
+      <div class="make__say"><h1>Leave it in the sun</h1><p class="lead">Coated paper, a few things from the garden or the drawer, eight minutes of sun. What was covered stays white. The rest goes blue.</p></div>
+      <Maker />
+    </div>
+  </section>
+  <section class="part line-clip" style="background:var(--surface)">
+    <div class="wrap"><div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3" style="margin-bottom:clamp(2rem,4vw,3.5rem)"><h2>Dry already</h2><a class="link" href="/prints.html">All {site.prints.length} ready prints</a></div>
+      <ul class="hang">{ready.map((print, i) => <li style={`--tilt:${[-1.5, 1, -0.6, 1.8][i]}deg`}><i class="peg" aria-hidden="true"></i><i class="peg" aria-hidden="true"></i><Print {...print} label={`Print: ${print.name}`} /><h3>{print.name}</h3><p>{print.text}</p></li>)}</ul>
+    </div>
+  </section>
+</Layout>

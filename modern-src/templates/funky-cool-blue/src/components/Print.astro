@@ -1,0 +1,12 @@
+---
+/* A finished print: blue where the sun came, white where something lay. */
+import type { Laid } from '../site.config';
+interface Props { things: Laid[]; blue: string; white: string; label?: string }
+const { things, blue, white, label } = Astro.props;
+---
+
+<svg class="print" viewBox="0 0 300 400" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <rect width="300" height="400" fill="#fbfaf4" />
+  <use href="#coat" width="300" height="400" fill={blue} />
+  <g style={`color:${white}`}>{things.map(([thing, x, y, turn, size]) => <use href={`#t-${thing}`} x="-110" y="-115" width="220" height="230" transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`} />)}</g>
+</svg>

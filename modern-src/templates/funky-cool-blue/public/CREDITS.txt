@@ -1,0 +1,14 @@
+PICTURES
+None. Every fern, key and feather is drawn in code (src/lib/things.ts).
+Licence: MIT.
+
+FONTS
+Modak, copyright 2014 Ek Type.
+Outfit, copyright 2021 The Outfit Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+The shop, its prints and its prices are made up. Nothing can be bought here.

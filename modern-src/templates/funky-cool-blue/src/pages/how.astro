@@ -1,0 +1,21 @@
+---
+/* How a sun print is made, in four sheets. */
+import Print from '../components/Print.astro';
+import Stripes from '../components/Stripes.astro';
+import Layout from '../layouts/Layout.astro';
+import { site, type Laid } from '../site.config';
+const things: Laid[] = [['fern', 120, 210, -12, 1.55], ['scissors', 222, 250, 18, 0.9]];
+const steps = [
+  { title: 'Brush', text: 'Two iron salts and water go on the paper with a wide brush, by the light of a weak bulb. The paper is yellow-green now and looks like nothing.', blue: '#cbd284', white: '#cbd284' },
+  { title: 'Lay', text: 'Things that lie flat give sharp edges. Things that do not, like a dandelion, give a soft one. Both are right.', blue: '#cbd284', white: '#4c6b3c' },
+  { title: 'Wait', text: 'Eight minutes at noon in June, forty on a grey day in November. The paper goes blue, then grey, then you get nervous. That is the moment.', blue: '#5c7486', white: '#cbd284' },
+  { title: 'Wash', text: 'Cold water, until it runs clear. The yellow leaves, the white appears, and overnight the blue gets as deep as it will ever be.', blue: '#0b2f8c', white: '#e6f0fa' },
+];
+---
+
+<Layout title={`How it works: ${site.name}`} description="Brush, lay, wait, wash: how a sun print is made and how to look after it." current="/how.html">
+  <div class="wrap grid gap-5" style="padding-block:1rem 0"><h1>Iron, sun, water</h1><p class="lead">The process is older than film and needs no camera. Architects used it to copy plans, which is why a plan is still called a blueprint.</p></div>
+  <Stripes />
+  <div class="wrap part"><ol class="how">{steps.map((step) => <li><Print things={things} blue={step.blue} white={step.white} /><div class="grid gap-4"><h2>{step.title}</h2><p class="lead">{step.text}</p></div></li>)}</ol></div>
+  <section style="background:var(--surface)"><div class="wrap part grid gap-6"><h2>At home</h2><p class="lead">Do not hang a blue print in full sun: it fades. Put it in a drawer for a night and the blue comes back. No other picture in your house can do that.</p><p><a class="btn" href="/index.html">Make one</a></p></div></section>
+</Layout>
