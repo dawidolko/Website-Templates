@@ -1,0 +1,1 @@
+import{t}from"./site.config.D6AJE_wt.js";var e=(new URLSearchParams(location.search).get(`for`)??``).split(`,`).filter(Boolean),n=document.querySelector(`#course`);e.length>1&&(n.value=`More than one`),e.length===1&&(n.value=t.find(t=>t.id===e[0])?.name??n.value);

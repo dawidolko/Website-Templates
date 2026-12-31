@@ -1,0 +1,41 @@
+---
+/* The four courses week by week. The pace changes length and price on the whole page. */
+import Layout from '../layouts/Layout.astro';
+import { voice } from '../lib/color';
+import { courses, paces, site } from '../site.config';
+---
+
+<Layout title="Four courses, week by week | Above" description="Web development, interface design, interaction and user research: what happens in which week, how long it takes and when it starts." current="/courses.html">
+  <div class="wrap page">
+    <h1>Week by week</h1>
+    <form class="pace" data-pace><fieldset><legend>I have time on</legend>{paces.map((pace, index) => <label class="pick"><input type="radio" name="pace" value={pace.id} checked={!index} /><span>{pace.name}</span></label>)}</fieldset><p role="status" data-say>{paces[0].name}, {paces[0].text}</p></form>
+  </div>
+  {courses.map((course) => (
+    <section class="wrap course" id={course.id}>
+      <div class="course__head">
+        <h2 style={voice(course.voice)}>{course.name}</h2>
+        <p>{course.text}</p>
+        <dl>
+          <div><dt>Length</dt><dd><span data-weeks={course.weeks}>{course.weeks}</span> weeks</dd></div>
+          <div><dt>Price</dt><dd>{site.currency}<span data-price={course.price}>{course.price}</span></dd></div>
+          <div><dt>Starts</dt><dd>{course.start}</dd></div>
+          <div><dt>Bring</dt><dd>{course.needs}</dd></div>
+        </dl>
+        <a class="btn" href={`/contact.html?for=${course.id}`}>Keep a chair for me</a>
+      </div>
+      <ol class="course__plan">{course.plan.map(([weeks, name, text], index) => <li><details open={index === 0}><summary><span class="course__when">{weeks}</span><span class="course__name">{name}</span></summary><p>{text}</p></details></li>)}</ol>
+    </section>
+  ))}
+</Layout>
+
+<script>
+  import { paces } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('[data-pace]')!;
+  form.addEventListener('change', () => {
+    const pace = paces.find((entry) => entry.id === new FormData(form).get('pace'))!;
+    document.querySelector('[data-say]')!.textContent = `${pace.name}, ${pace.text}`;
+    for (const place of document.querySelectorAll<HTMLElement>('[data-weeks]')) place.textContent = String(Math.round(Number(place.dataset.weeks) * pace.length));
+    for (const place of document.querySelectorAll<HTMLElement>('[data-price]')) place.textContent = String(Math.round((Number(place.dataset.price) * pace.factor) / 10) * 10);
+  });
+</script>

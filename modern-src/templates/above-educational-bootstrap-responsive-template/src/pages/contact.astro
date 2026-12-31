@@ -1,0 +1,39 @@
+---
+/* Contact: a form that knows which course you came from, and the stairs. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { courses, paces, site } from '../site.config';
+---
+
+<Layout title="Say hello | Above" description="Ask for a chair in a course or for an evening to look around." current="/contact.html">
+  <div class="wrap page hello">
+    <div>
+      <h1>Come up</h1>
+      <DemoForm button="Send it" done="Everything is filled in. In a real school a chair would be yours now. Here nothing left your device." label="Ask for a chair">
+        <div class="hello__two">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+          <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+          <Field id="course" label="Course" options={['Just looking', ...courses.map((course) => course.name), 'More than one']} required />
+          <Field id="pace" label="Time" options={paces.map((pace) => pace.name)} required />
+        </div>
+        <Field id="made" label="What did you make last?" type="textarea" hint="A page, a cake, a mess. It helps us to put the groups together." />
+      </DemoForm>
+    </div>
+    <div class="stairs">
+      <ol aria-hidden="true">{[4, 3, 2, 1, 0].map((floor) => <li style={`--n:${floor}`}>{floor === 4 ? 'Above' : ''}</li>)}</ol>
+      <h2>Four floors up</h2>
+      <p>{site.address.join(', ')}. There is a lift, it is behind the blue door and it is slow. The room is step-free and so are the toilets.</p>
+      <p>The kettle is on from 17:30, Monday to Thursday.</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { courses } from '../site.config';
+
+  const wanted = (new URLSearchParams(location.search).get('for') ?? '').split(',').filter(Boolean);
+  const course = document.querySelector<HTMLSelectElement>('#course')!;
+  if (wanted.length > 1) course.value = 'More than one';
+  if (wanted.length === 1) course.value = courses.find((entry) => entry.id === wanted[0])?.name ?? course.value;
+</script>

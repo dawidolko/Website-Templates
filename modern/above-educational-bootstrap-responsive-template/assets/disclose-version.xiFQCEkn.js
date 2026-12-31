@@ -1,0 +1,1 @@
+import{C as e}from"./client.BL2m-UGI.js";e(),typeof window<`u`&&((globalThis.__svelte??={}).v??=new Set).add(`5`);
