@@ -2,23 +2,23 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 12 are done, 56 are left.
+170 old templates come down to 68 new ones. 18 are done, 50 are left.
 
 ## Batch 1: done
 
 - [x] Coffee Shop, Golden Hotel, SB Admin 2, GetDoctor, Clean Blog, Moon
 - [x] SB Admin 2 1.0.5 links to the new version of SB Admin 2 in the README, like every template of one `family`
 
-## Batch 2: food and travel
+## Batch 2: food and travel, done
 
 Menus, tables to book, days of a trip, an invitation. Covers 8 old templates.
 
-- [ ] Bestro (12)
-- [ ] Eat (20)
-- [ ] TreeHut (30)
-- [ ] Traveller (77)
-- [ ] Lovely Wedding (47), The Best Wedding (73), Wedding Bells (84)
-- [ ] Delite Music (19)
+- [x] Bestro (12)
+- [x] Eat (20)
+- [x] TreeHut (30)
+- [x] Traveller (77)
+- [x] Lovely Wedding (47), The Best Wedding (73), Wedding Bells (84)
+- [x] Delite Music (19)
 
 ## Batch 3: body and health
 
