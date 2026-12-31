@@ -1,0 +1,128 @@
+---
+/*
+ * The lit cross behind the start page. A script draws its dots: words run along the arm and the
+ * people of the plan stand above and below. The button stops the movement.
+ */
+---
+
+<div class="sign" data-sign>
+  <i class="sign__across" aria-hidden="true"></i>
+  <i class="sign__down" aria-hidden="true"></i>
+  <p class="sign__plain">Health adds up</p>
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<script>
+  import { columns, figures } from '../lib/dots';
+  import { load, type Count } from '../lib/sum';
+  import { state } from '../lib/open';
+  import { most, people } from '../site.config';
+
+  const sign = document.querySelector<HTMLElement>('[data-sign]')!;
+  const canvas = sign.querySelector('canvas')!;
+  const pen = canvas.getContext('2d')!;
+  const stop = document.querySelector<HTMLButtonElement>('[data-stop]');
+  const half = 8;
+  const now = state(new Date());
+  const text = columns(`${now.text}  +  Health adds up  +  Blood tests until 10:00  +  `);
+  const unlit = document.createElement('canvas');
+  let count: Count = load();
+  let shift = 0;
+  let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = true;
+  let pitch = 12;
+  let across = 0;
+  let down = 0;
+  let middle = 0;
+  let led = '';
+
+  const dot = (to: CanvasRenderingContext2D, x: number, y: number, size: number) => {
+    to.moveTo(canvas.clientWidth / 2 + x * pitch + size, middle + y * pitch);
+    to.arc(canvas.clientWidth / 2 + x * pitch, middle + y * pitch, size, 0, 7);
+  };
+
+  const paint = () => {
+    const width = canvas.width;
+    pen.setTransform(1, 0, 0, 1, 0, 0);
+    pen.clearRect(0, 0, width, canvas.height);
+    pen.drawImage(unlit, 0, 0);
+    const scale = width / canvas.clientWidth;
+    pen.setTransform(scale, 0, 0, scale, 0, 0);
+    pen.fillStyle = led;
+    const word = columns(now.open ? 'Open' : across > 38 ? 'Closed' : 'Shut').slice(0, -1);
+    pen.beginPath();
+    for (let x = -across; x <= across; x += 1) {
+      const column = still ? word[Math.floor((x + word.length) / 2)] ?? 0 : text[Math.floor((x + across + shift) / 2) % text.length];
+      for (let bit = 0; bit < 7; bit += 1) if (column & (1 << bit)) { dot(pen, x, bit * 2 - 7, pitch * 0.36); dot(pen, x, bit * 2 - 6, pitch * 0.36); }
+    }
+    const crowd = people.flatMap((person) => Array.from({ length: count[person.id] }, () => person.id)).slice(0, most);
+    const gap = Math.max(0, Math.round((down - half - 9) / 2));
+    crowd.forEach((id, index) => {
+      const top = index < 3;
+      const inRow = Math.min(3, top ? crowd.length : crowd.length - 3);
+      const left = (index % 3) * 6 - Math.floor((inRow * 6 - 3) / 2);
+      const row = top ? -half - gap - 9 : half + 1 + gap;
+      for (const [x, y] of figures[id]) dot(pen, left + x, row + y, pitch * 0.36);
+    });
+    pen.fill();
+  };
+
+  const measure = () => {
+    const box = canvas.getBoundingClientRect();
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = unlit.width = Math.round(box.width * scale);
+    canvas.height = unlit.height = Math.round(box.height * scale);
+    const wide = document.querySelector<HTMLElement>('.cross__arm')!;
+    const arm = (wide.offsetHeight ? wide : sign.querySelector<HTMLElement>('.sign__across')!).getBoundingClientRect();
+    pitch = arm.height / (half * 2 + 1.6);
+    middle = arm.top - box.top + arm.height / 2;
+    across = Math.ceil(box.width / 2 / pitch);
+    down = Math.ceil(Math.max(middle, box.height - middle) / pitch);
+    const style = getComputedStyle(sign);
+    led = style.getPropertyValue('--led');
+    const other = unlit.getContext('2d')!;
+    other.setTransform(scale, 0, 0, scale, 0, 0);
+    other.clearRect(0, 0, box.width, box.height);
+    other.fillStyle = style.getPropertyValue('--off');
+    other.beginPath();
+    for (let x = -across; x <= across; x += 1) for (let y = -half; y <= half; y += 1) dot(other, x, y, pitch * 0.32);
+    for (let x = -half; x <= half; x += 1) for (let y = -down; y <= down; y += 1) if (Math.abs(y) > half) dot(other, x, y, pitch * 0.32);
+    other.fill();
+    paint();
+  };
+
+  let last = 0;
+  const run = (time: number) => {
+    if (!still && seen) {
+      if (time - last > 45) {
+        last = time;
+        shift += 1;
+        paint();
+      }
+      requestAnimationFrame(run);
+    }
+  };
+  const label = () => {
+    if (stop) stop.textContent = still ? 'Let the sign run' : 'Stop the sign';
+  };
+  stop?.addEventListener('click', () => {
+    still = !still;
+    label();
+    paint();
+    requestAnimationFrame(run);
+  });
+  new IntersectionObserver(([entry]) => {
+    const was = seen;
+    seen = entry.isIntersecting;
+    if (seen && !was) requestAnimationFrame(run);
+  }).observe(sign);
+  new ResizeObserver(measure).observe(canvas);
+  document.addEventListener('lookchange', measure);
+  document.addEventListener('peoplechange', (event) => {
+    count = (event as CustomEvent<Count>).detail;
+    measure();
+  });
+  sign.classList.add('sign--on');
+  label();
+  requestAnimationFrame(run);
+</script>

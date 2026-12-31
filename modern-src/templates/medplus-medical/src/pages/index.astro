@@ -1,0 +1,60 @@
+---
+/* The start page: the lit cross with four corners, then the services as one long sum. */
+import People from '../components/People.astro';
+import Sign from '../components/Sign.astro';
+import Layout from '../layouts/Layout.astro';
+import { services, site } from '../site.config';
+import { first, total, words } from '../lib/sum';
+
+const steps = [
+  ['Choose an hour', 'By phone or with the form. You talk to a person who can see the whole day.'],
+  ['Come in', 'There is a hook for your coat and a chair next to it. We are rarely more than ten minutes late, and we say so when we are.'],
+  ['Take it home', 'Everything we said is on one page, in words. The next date is on it too.'],
+];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="cross">
+    <div class="cross__a"><h1>Health adds up</h1></div>
+    <i class="cross__arm" aria-hidden="true"></i>
+    <Sign />
+    <div class="cross__b">
+      <p class="now" data-now>Monday to Saturday</p>
+      <p>Family doctors, a children’s doctor, nurses and a small laboratory on one floor.</p>
+      <p class="cross__do"><a class="btn" href="/visit.html">Ask for a visit</a><button type="button" class="link" data-stop hidden>Stop the sign</button></p>
+    </div>
+    <div class="cross__c"><h2>Who is in your family?</h2><People /></div>
+    <div class="cross__d">
+      <p class="cross__sum"><output data-total>{site.currency}{total(first)}</output> a month</p>
+      <p data-words>{words(first)}</p>
+      <a class="btn" href="/plan.html">See what is in it</a>
+    </div>
+  </section>
+
+  <section class="wrap long">
+    <h2 class="sr-only">What we do</h2>
+    <p class="long__sum">
+      {services.map((item, index) => <>{index > 0 && <span class="long__plus" aria-hidden="true">+</span>} <a href={`/services.html#${item.id}`}>{item.name.replace(/^A visit (with|by|at) (a |the )?/, '').replace(/^./, (letter) => letter.toUpperCase())}</a> </>)}
+    </p>
+    <a class="btn" href="/services.html">All services with prices</a>
+  </section>
+
+  <section class="wrap steps">
+    <h2>A visit, added up</h2>
+    <ol>{steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
+  </section>
+</Layout>
+
+<script>
+  import { site } from '../site.config';
+  import { state } from '../lib/open';
+  import { total, words, type Count } from '../lib/sum';
+
+  document.querySelector('[data-now]')!.textContent = state(new Date()).text;
+  document.querySelector<HTMLElement>('[data-stop]')!.hidden = false;
+  document.addEventListener('peoplechange', (event) => {
+    const count = (event as CustomEvent<Count>).detail;
+    document.querySelector('[data-total]')!.textContent = site.currency + total(count);
+    document.querySelector('[data-words]')!.textContent = words(count);
+  });
+</script>

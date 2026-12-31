@@ -1,0 +1,78 @@
+---
+/* Hours as rows of lights (one light is half an hour), Sunday duty, the form and the way here. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { services, site, week } from '../site.config';
+import { clock } from '../lib/open';
+
+const slots = Array.from({ length: 24 }, (_, index) => 7 + index / 2);
+---
+
+<Layout title="Hours and visits | MedPlus" description="When the door is open, who is on duty on the next Sundays, and a form to ask for a visit." current="/visit.html">
+  <div class="band"><div class="wrap"><h1 data-now>Hours</h1></div></div>
+  <div class="wrap when">
+    <section>
+      <h2>This week</h2>
+      <ul class="lights">
+        {week.map((day, index) => (
+          <li data-day={index}>
+            <span class="lights__day">{day.name}</span>
+            <span class="lights__row" aria-hidden="true">{slots.map((slot) => <i class={day.open && slot >= day.open[0] && slot < day.open[1] ? 'on' : undefined} />)}</span>
+            <span class="lights__time">{day.open ? `${clock(day.open[0])} to ${clock(day.open[1])}` : 'closed'}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="duty">
+      <h2>On duty on Sunday</h2>
+      <p>By phone, from 10:00 to 12:00.</p>
+      <ol data-duty><li>The family doctor and the nurse take turns.</li></ol>
+    </section>
+  </div>
+  <section class="wrap ask" id="ask">
+    <div>
+      <h2>Ask for a visit</h2>
+      <DemoForm button="Ask for this visit" done="Everything is filled in. In a real practice somebody would call you back now. Here nothing left your device." label="Ask for a visit">
+        <Field id="reason" label="What is it about?" options={[...services.map((item) => item.name), 'The family plan']} required />
+        <div class="ask__two">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+          <Field id="phone" label="Phone" type="tel" required autocomplete="tel" data-missing="We call back, so we need a number." />
+          <Field id="day" label="Day" type="date" required data-missing="Choose a day." />
+          <Field id="part" label="Part of the day" options={['Morning', 'Noon', 'Afternoon']} required />
+        </div>
+        <Field id="note" label="Anything we should know" type="textarea" hint="Stairs, a wheelchair, fear of needles. Please no symptoms, we ask about those in the room." />
+      </DemoForm>
+    </div>
+    <div class="way">
+      <h2>The way here</h2>
+      <p>{site.address.join(', ')}. Look for the cross with the lights, it hangs above the bakery.</p>
+      <ul class="plus"><li>Bus 7 stops across the road</li><li>Two parking spaces for wheelchairs by the door</li><li>A lift to the first floor</li><li>Prams stay warm in the hall</li></ul>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { services } from '../site.config';
+  import { state } from '../lib/open';
+
+  const now = new Date();
+  document.querySelector('[data-now]')!.textContent = state(now).text.replace('Closed. We open', 'Opens');
+  document.querySelector<HTMLElement>(`[data-day="${(now.getDay() + 6) % 7}"]`)!.dataset.today = '';
+
+  const duty = ['Family doctor', 'Nurse', 'Children’s doctor'];
+  document.querySelector('[data-duty]')!.replaceChildren(
+    ...Array.from({ length: 4 }, (_, index) => {
+      const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((7 - now.getDay()) % 7) + index * 7);
+      const item = document.createElement('li');
+      item.innerHTML = `<b>${day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</b> <span>${duty[Math.floor(day.getTime() / 6048e5) % 3]}</span>`;
+      return item;
+    }),
+  );
+
+  const wanted = new URLSearchParams(location.search).get('for');
+  const reason = document.querySelector<HTMLSelectElement>('#reason')!;
+  if (wanted) reason.value = wanted === 'plan' ? 'The family plan' : (services.find((item) => item.id === wanted)?.name ?? reason.value);
+  const day = document.querySelector<HTMLInputElement>('#day')!;
+  day.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+</script>

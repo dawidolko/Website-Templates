@@ -1,0 +1,11 @@
+DRAWINGS
+The lit cross, its letters and its figures were drawn for this template. There are no photos in it.
+Licence: MIT.
+
+FONTS
+Geologica, copyright 2020 The Geologisk Project Authors.
+Doto, copyright 2024 The Doto Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

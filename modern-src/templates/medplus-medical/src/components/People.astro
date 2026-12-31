@@ -1,0 +1,48 @@
+---
+/* The people of a family with a minus and a plus each. Every place on a page keeps the same numbers. */
+import { most, people, site } from '../site.config';
+import { first } from '../lib/sum';
+---
+
+<div class="people" data-people role="group" aria-label="Who belongs to your family">
+  {
+    people.map((person) => (
+      <div class="people__one" data-kind={person.id}>
+        <p><strong>{person.many === person.one ? 'Over 65' : person.many.replace(/^./, (letter) => letter.toUpperCase())}</strong> <span>{site.currency}{person.price}, {person.text}</span></p>
+        <button type="button" data-by="-1" aria-label={`One ${person.one} less`}>&minus;</button>
+        <output>{first[person.id]}</output>
+        <button type="button" data-by="1" aria-label={`One ${person.one} more`}>+</button>
+      </div>
+    ))
+  }
+  <p class="people__full" role="status" data-full data-text={`More than ${most} of you? Call us, we like full waiting rooms.`}></p>
+</div>
+
+<script>
+  import { most } from '../site.config';
+  import { heads, load, save } from '../lib/sum';
+
+  const place = document.querySelector<HTMLElement>('[data-people]')!;
+  const count = load();
+  const show = () => {
+    const all = heads(count);
+    for (const row of place.querySelectorAll<HTMLElement>('[data-kind]')) {
+      const kind = row.dataset.kind!;
+      row.querySelector('output')!.textContent = String(count[kind]);
+      row.querySelector<HTMLButtonElement>('[data-by="-1"]')!.disabled = !count[kind];
+      row.querySelector<HTMLButtonElement>('[data-by="1"]')!.disabled = all >= most;
+    }
+    const full = place.querySelector<HTMLElement>('[data-full]')!;
+    full.textContent = all >= most ? full.dataset.text! : '';
+    document.dispatchEvent(new CustomEvent('peoplechange', { detail: { ...count } }));
+  };
+  place.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-by]');
+    if (!button) return;
+    count[button.closest<HTMLElement>('[data-kind]')!.dataset.kind!] += Number(button.dataset.by);
+    save(count);
+    show();
+  });
+  addEventListener('DOMContentLoaded', show);
+  if (document.readyState !== 'loading') setTimeout(show);
+</script>
