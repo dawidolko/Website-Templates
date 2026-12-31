@@ -1,0 +1,24 @@
+---
+/* The CV with the year at the bottom, so that whoever prints it also sees the free days. */
+import Planner from '../components/Planner.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Lou Freely, CV: ${site.name}`} description="Who Lou Freely is, the rules of a working day, and a CV that prints with the year planner on it." current="/lou.html">
+  <div class="wrap" style="padding-bottom:clamp(3rem,7vw,6rem)">
+    <div class="headline"><h1>The hand with the brush</h1><button type="button" class="btn" data-print>Print the CV</button></div>
+    <div class="cv">
+      <div><p class="cv__name">Lou Freely</p><p class="text">{site.cv.lead}</p><p>{site.address.slice(1).join(', ')}, {site.email}</p></div>
+      <section><h2>Work</h2><ul>{site.cv.work.map((job) => <li><strong>{job.title}</strong>, {job.years}<br />{job.text}</li>)}</ul></section>
+      <section><h2>Can do</h2><ul>{site.cv.can.map((item) => <li style="margin-top:.2rem">{item}</li>)}</ul></section>
+      <section><h2>House rules</h2><ul>{site.cv.rules.map((item) => <li style="margin-top:.2rem">{item}</li>)}</ul></section>
+      <section><h2>What it costs</h2><ul>{site.kinds.filter((kind) => kind.bookable).map((kind) => <li style="margin-top:.2rem">{kind.name}: {kind.days} {kind.days === 1 ? 'day' : 'days'}, €{kind.price.toLocaleString('en-GB')}</li>)}</ul></section>
+      <section><h2>Booked in {site.year}</h2><Planner print /></section>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.querySelector('[data-print]')!.addEventListener('click', () => print());
+</script>

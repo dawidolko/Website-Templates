@@ -1,0 +1,83 @@
+/*
+ * The look of John Quill: a painted theatre in two flat colours and a playbill set in one fat face,
+ * every line as wide as the paper. Straight edges, no shadows except the ones the lamps make.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Ultra"; src: url("@fontsource/ultra/files/ultra-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gantari"; src: url("@fontsource-variable/gantari/files/gantari-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+@theme inline { --color-*: initial; --color-bg: var(--bg); --color-ink: var(--ink); --font-sans: "Gantari", "Segoe UI", sans-serif; --font-head: "Ultra", "Rockwell Extra Bold", serif; }
+
+@layer base {
+  :root { --heads: #0b1613; } [data-palette="blue"] { --heads: #0a122c; } [data-palette="powder"] { --heads: #2b1220; }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1; }
+  h1 { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.6rem); } h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3.2rem); } h3 { font-size: 1.4rem; line-height: 1.15; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 4rem); }
+  .part { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+  .btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .5rem 1.5rem; background: var(--brand); color: var(--on-brand); font-weight: 700; } .btn:hover, .link:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .link { font-weight: 700; text-decoration: underline; text-underline-offset: .22em; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .btn:focus-visible { outline-color: var(--ink); }
+
+  .top { background: var(--house); color: var(--on-house); } .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: .6rem; }
+  .top :focus-visible, .house :focus-visible { outline-color: var(--trim); } [data-palette="powder"] :is(.top, .house) :focus-visible { outline-color: var(--on-house); }
+  .top__name { font-family: var(--font-head); font-size: 1.35rem; margin-right: auto; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .top nav { display: flex; gap: clamp(1rem, 3vw, 1.9rem); } .top nav a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; } .top nav a:hover { text-decoration: underline; text-underline-offset: .3em; } .top nav a[aria-current] { box-shadow: inset 0 -4px var(--trim); }
+  @media (max-width: 47.99rem) { .top nav { order: 3; flex-basis: 100%; } }
+
+  .house { background: var(--house); color: var(--on-house); }
+  .house__in { display: grid; gap: 1.5rem clamp(1.25rem, 3vw, 3rem); align-items: start; padding-block: .75rem 2.25rem; }
+  .bill { container-type: inline-size; background: var(--paper); color: #16211e; padding: 1.4rem 1.4rem 1.6rem; display: grid; gap: .9rem; }
+  .bill h1 { display: grid; line-height: .92; } .bill h1 span { white-space: nowrap; } .bill h1 span:nth-child(1) { font-size: 30.5cqi; } .bill h1 span:nth-child(2) { font-size: 32cqi; } .bill h1 span:nth-child(3) { font-size: 10.9cqi; margin-top: .3em; color: #a92a22; } [data-palette="blue"] .bill h1 span:nth-child(3) { color: #22459f; } [data-palette="powder"] .bill h1 span:nth-child(3) { color: #7a1c48; }
+  .bill__rule { border-block: 2px solid; height: 7px; }
+  .bill__now strong { display: block; font-family: var(--font-head); font-weight: 400; font-size: clamp(1.35rem, 10cqi, 2rem); line-height: 1.02; margin-bottom: .35rem; } .bill__now { min-height: 12.5rem; }
+  .bill a { font-weight: 700; text-decoration: underline; text-underline-offset: .22em; } .bill a:focus-visible { outline-color: #16211e; }
+  .stage { display: block; width: 100%; height: auto; }
+  @media (min-width: 62rem) { .house__in { grid-template-columns: minmax(17rem, 23rem) minmax(0, 1fr); } .house .stage { max-height: calc(100svh - 11rem); min-height: 30rem; } }
+  @media (max-width: 61.99rem) { .house__in > div:last-child { order: -1; } .house .stage { width: calc(100% + 2.2rem); max-width: none; margin-inline: -1.1rem; } .bill__now { min-height: 0; } }
+
+  .set { visibility: hidden; } .set[data-on] { visibility: visible; }
+  .flat { transform: translate(calc(var(--seat, 0) * var(--depth) * -26px), calc(var(--up, 0) * var(--depth) * -13px)); transition: transform .5s cubic-bezier(.2, .7, .3, 1); }
+  .heads [data-near] { transform: translate(calc(var(--seat, 0) * var(--near) * 30px), calc(var(--up, 0) * var(--near) * 60px)); transition: transform .5s; }
+  .gel { fill: transparent; mix-blend-mode: multiply; transition: fill .6s; } [data-light="dusk"] .gel { fill: #ffbe9a; } [data-light="night"] .gel { fill: #4a63b4; }
+  .spot { opacity: 0; mix-blend-mode: soft-light; transition: opacity .6s; } [data-light="night"] .spot { opacity: .85; } .beam { opacity: .12; transition: opacity .6s; } [data-light="dusk"] .beam { opacity: .35; } [data-light="night"] .beam { opacity: .8; }
+  .drape { transition: transform .6s cubic-bezier(.5, 0, .3, 1); transform: scaleX(1); } .drape--right { transform-origin: 1020px 0; } .drape--left { transform-origin: -20px 0; } [data-closed] .drape { transform: scaleX(3.45); }
+
+  .desk { display: grid; gap: .75rem 2.5rem; margin-top: 1rem; } @media (min-width: 48rem) { .desk { grid-template-columns: 1fr 1fr; } .desk__plays { grid-column: 1 / -1; } }
+  .desk fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; min-width: 0; } .desk legend { float: left; font-weight: 700; margin-right: .75rem; } @media (max-width: 47.99rem) { .desk legend { width: 100%; } }
+  .desk label { position: relative; } .desk input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+  .desk fieldset span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .25rem 1rem; border: 2px solid var(--on-house); font-weight: 600; } .desk fieldset label:hover span { text-decoration: underline; text-underline-offset: .25em; }
+  .desk :checked + span { background: var(--on-house); color: var(--house2); } [data-palette="powder"][data-theme="light"] .desk :checked + span { color: #fff; } .desk :focus-visible + span { outline: 3px solid var(--trim); outline-offset: 3px; } [data-palette="powder"] .desk :focus-visible + span { outline-color: var(--on-house); }
+  .seat { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: baseline; } .seat label { font-weight: 700; } .seat input { grid-column: 1 / -1; width: 100%; height: 2.25rem; margin: 0; accent-color: var(--on-house); }
+
+  .programme { display: grid; gap: 0; } .programme li { display: grid; gap: .5rem 2.5rem; padding-block: 1.5rem; border-top: 2px solid var(--ink); } .programme li > div { display: grid; gap: .4rem; align-content: start; max-width: 40rem; }
+  .programme h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); } @media (min-width: 60rem) { .programme li { grid-template-columns: 1fr 1fr; } }
+  .lead { font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); max-width: 38rem; margin-top: 1.25rem; }
+
+  .play { display: grid; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2rem, 5vw, 4rem); border-top: 6px double var(--ink); align-items: start; }
+  .play .stage { background: var(--house); } .play__text { display: grid; gap: 1rem; } .play h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.8rem); }
+  @media (min-width: 62rem) { .play { grid-template-columns: 1.25fr 1fr; } .play:nth-child(even) { grid-template-columns: 1fr 1.25fr; } .play:nth-child(even) .play__box { order: 2; } }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.25rem; } .facts dt { font-weight: 700; }
+  .plan { width: 100%; max-width: 22rem; } .plan text { font-size: 15px; fill: var(--ink); } .plan path { stroke: var(--ink); fill: none; }
+
+  .cvtop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .fold { display: grid; background: var(--surface); } .fold > div { padding: clamp(1.4rem, 4vw, 3.5rem); display: grid; gap: 1.75rem; align-content: start; } @media (min-width: 62rem) { .fold { grid-template-columns: 1fr 1fr; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) 50%, transparent calc(50% + 1px)), var(--surface); } }
+  .fold__name { font-family: var(--font-head); font-size: clamp(2.8rem, 1.6rem + 4vw, 5rem); line-height: .95; margin-bottom: .18em; } .fold h2 { font-size: 1.7rem; border-bottom: 2px solid; padding-bottom: .4rem; margin-bottom: .9rem; }
+  .acts li + li { margin-top: 1.1rem; } .acts strong { font-weight: 700; } .cast div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: .35rem; border-bottom: 2px dotted var(--muted); } .cast dt { font-weight: 600; } .plainlist li { padding-block: .15rem; }
+
+  .two { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); } @media (min-width: 60rem) { .two { grid-template-columns: 1fr 1.1fr; } } .sizes { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+  .form { --field: var(--bg); --field-line: var(--ink); }
+  .foot { background: var(--house2); color: var(--on-house); } .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; padding-block: 2.5rem 3rem; } .foot address { font-style: normal; display: grid; } .foot a { text-decoration: underline; text-underline-offset: .2em; } .foot p { max-width: 24rem; } .foot__links { display: flex; gap: 1.5rem; } .foot :focus-visible { outline-color: var(--on-house); }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  :root { --bg: #fff !important; --surface: #fff !important; --ink: #000 !important; --muted: #444 !important; }
+  .top, .foot, .cvtop, .skip { display: none !important; } .part { padding: 0; } .wrap { max-width: none; padding: 0; }
+  .fold { grid-template-columns: 1fr 1fr; font-size: 9.5pt; line-height: 1.4; background: none; } .fold > div { padding: 0 10mm; gap: 5mm; } .fold h2 { font-size: 13pt; margin-bottom: 2mm; } .fold__name { font-size: 40pt; }
+}

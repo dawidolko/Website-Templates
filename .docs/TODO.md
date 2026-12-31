@@ -2,7 +2,7 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 36 are done, 32 are left.
+170 old templates come down to 68 new ones. 42 are done, 26 are left.
 
 ## Batch 1: done
 
@@ -42,16 +42,16 @@ Search with a map drawn in SVG, floor plans, before and after. Covers 11 old tem
 - [ ] Interio (124)
 - [ ] School (146)
 
-## Batch 5: people and pictures
+## Batch 5: people and pictures, done
 
 Portfolios and CVs, with a print version. Covers 12 old templates.
 
-- [ ] Sam (33), Me (49)
-- [ ] John (44), Johndoe (45), Wow (85)
-- [ ] Iam (39)
-- [ ] Three Column Portfolio (1), My Portfolio Two (133), Portfolio Item (139)
-- [ ] Stylish Portfolio 1.0.2 (158), Stylish Portfolio (161)
-- [ ] Freelancer (154)
+- [x] Sam (33), Me (49)
+- [x] John (44), Johndoe (45), Wow (85)
+- [x] Iam (39)
+- [x] Three Column Portfolio (1), My Portfolio Two (133), Portfolio Item (139)
+- [x] Stylish Portfolio 1.0.2 (158), Stylish Portfolio (161)
+- [x] Freelancer (154)
 
 ## Batch 6: photography
 

@@ -1,0 +1,44 @@
+---
+/* The nine pots with their sizes and what they are for. */
+import Pot from '../components/Pot.astro';
+import Layout from '../layouts/Layout.astro';
+import { litres, toQuery, widest } from '../lib/pot';
+import { glazes, site } from '../site.config';
+const holds = (value: number) => (value < 1 ? `${Math.round(value * 20) * 50} ml` : `${value.toFixed(1)} litres`);
+---
+
+<Layout title={`Shelf: ${site.name}`} description="Nine pots with their size, their glaze and what they are good for." current="/shelf.html">
+  <div class="wrap part" style="padding-top:1rem">
+    <h1>On the shelf</h1>
+    <div class="chips" role="group" aria-label="Show">{site.uses.map((use) => <label><input type="checkbox" name="use" value={use} checked /><span>{use}</span></label>)}<label><input type="checkbox" name="sale" /><span>Only what is for sale today</span></label></div>
+    <p role="status" data-count style="margin-bottom:2rem">9 pots</p>
+    <div class="pots">
+      {site.pots.map((pot) => (
+        <article class="pot" data-use={pot.use} data-state={pot.state}>
+          <div class="pot__stand"><Pot pot={pot} id={`shelf-${pot.id}`} label={`${pot.name}, glazed in ${glazes.find((glaze) => glaze.id === pot.glaze)!.name.toLowerCase()}`} /></div>
+          <div class="pot__text">
+            <h2>{pot.name}</h2><p>{pot.text}</p>
+            <p>{pot.shape.height} cm high, {Math.round(widest(pot.shape) * 2)} cm wide, holds {holds(litres(pot.shape))}. {glazes.find((glaze) => glaze.id === pot.glaze)!.name}, {pot.year}.</p>
+            <p><span class={pot.state === 'sold' ? 'state state--sold' : 'state'}>{pot.state === 'sold' ? 'for sale' : pot.state}</span>{pot.state === 'sold' && ' sold'}</p>
+            <p><a class="link" href={`/index.html${toQuery(pot.shape, pot.glaze)}`}>Put “{pot.name}” on the wheel</a></p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p data-empty hidden class="lead">Nothing here today. Tick another box, or have one made.</p>
+  </div>
+</Layout>
+
+<script>
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('.chips input')];
+  const pots = [...document.querySelectorAll<HTMLElement>('.pot')];
+  const show = () => {
+    const uses = boxes.filter((box) => box.name === 'use' && box.checked).map((box) => box.value);
+    const sale = boxes.find((box) => box.name === 'sale')!.checked;
+    for (const pot of pots) pot.hidden = !uses.includes(pot.dataset.use!) || (sale && pot.dataset.state !== 'for sale');
+    const count = pots.filter((pot) => !pot.hidden).length;
+    document.querySelector('[data-count]')!.textContent = `${count} ${count === 1 ? 'pot' : 'pots'}`;
+    document.querySelector<HTMLElement>('[data-empty]')!.hidden = count > 0;
+  };
+  for (const box of boxes) box.addEventListener('change', show);
+</script>

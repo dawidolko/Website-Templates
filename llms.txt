@@ -5,6 +5,7 @@
 ## Pages
 
 - [Template library](https://templateswebsite.dawidolko.pl/): The full list of 170 templates with a link to the live example of each one, the old and, where it exists, the new version.
+- [Three Rolls](https://templateswebsite.dawidolko.pl/modern/3-col-portfolio/): A wallpaper designer with three rolls to pull down: nine patterns in three colourways, tried on a wall of your size with the number of rolls. Built with Astro.
 - [Above](https://templateswebsite.dawidolko.pl/modern/above-educational-bootstrap-responsive-template/): Evening courses for web people, with a headline you pull into shape and take home as CSS. Built with Astro + Svelte.
 - [Add Life](https://templateswebsite.dawidolko.pl/modern/add-life-health-fitness-free-bootstrap-html5-template/): A gym with a barbell you load yourself, the first twelve weeks, a class planner and a price that follows it. Built with Astro.
 - [Aroma](https://templateswebsite.dawidolko.pl/modern/aroma-beauty-and-spa-responsive-bootstrap-template/): A small spa where you blend three oils on the water and put your own hour together on a dial. Built with Astro.
@@ -19,10 +20,13 @@
 - [Dream Night Trains](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-admin-template-dream/): A control room for sleeper trains: a graph of the line finds two trains on one track, beds are changed by click and the wake-ups follow every delay. Built with Astro + Svelte.
 - [Treehut](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-restaurant-website-treehut/): A restaurant in a tree. The page climbs down from the crown to the roots, and the season changes the menu. Built with Astro.
 - [Rockline Dry Stone](https://templateswebsite.dawidolko.pl/modern/free-bootstrap-template-rockline-business/): One page for a builder of dry stone walls: put five missing stones back, cut a wall open, and work out tonnes, days and price for your own. Built with Astro.
+- [Sam Arden](https://templateswebsite.dawidolko.pl/modern/free-portfolio-html5-responsive-website-sam/): A designer whose skills are the tools of a pocket knife: fold out what you need, and the work and the one-page CV follow. Built with Astro.
 - [GetDoctor](https://templateswebsite.dawidolko.pl/modern/getdoctor-free-bootstrap-responsive-website-template/): A clinic found by the line on the floor: six departments, doctors, a floor plan and an appointment form. Built with Astro + React.
 - [Golden Hotel](https://templateswebsite.dawidolko.pl/modern/golden-hotel-free-html5-bootstrap-web-template/): A seaside hotel that moves through the day, four rooms and a booking calendar. Built with Astro + Vue.
 - [Tile Street Baths](https://templateswebsite.dawidolko.pl/modern/html5-responsive-coming-soon-page/): A coming soon page for a public pool: the countdown is laid in tiles, with a lane plan for the week and a check how far you can stand. Built with Astro.
+- [I am Ida](https://templateswebsite.dawidolko.pl/modern/iam-html5-responsive-portfolio-resume-template/): A developer of till software whose CV is a receipt, as long as the time you have, with a real barcode and a check against your advert. Built with Astro.
 - [Indus Street Bridge](https://templateswebsite.dawidolko.pl/modern/indus-free-coming-soon-bootstrap-responsive-template/): A launch page where every day hangs one piece of a bridge, with a ferry timetable that knows the time and a name plate to order. Built with Astro.
+- [John Quill](https://templateswebsite.dawidolko.pl/modern/john-bootstrap-one-page-html5-free-resume-template/): A stage designer with a theatre on the page: change the play and the light, pick your seat, and print the CV as a programme. Built with Astro.
 - [Halden Lamps](https://templateswebsite.dawidolko.pl/modern/light-coming-soon-html-responsive-template/): A back soon page with a lamp on a pull cord that switches light and dark, what is open in the meantime and help for a broken lamp. Built with Astro.
 - [Mira and Oskar](https://templateswebsite.dawidolko.pl/modern/lovely-wedding-bootstrap-free-website-template/): A wedding page of two threads that tie a knot, with the programme, a guide for guests and an answer card. Built with Astro.
 - [The Second Chair](https://templateswebsite.dawidolko.pl/modern/mentor-free-html5-bootstrap-coming-soon-template/): A coming soon page for a service that already works: the headline is a sentence with gaps that finds the right mentor. Built with Astro.
@@ -40,6 +44,8 @@
 - [Stockroom](https://templateswebsite.dawidolko.pl/modern/sb-admin-2/): A working panel for a small shop: orders, a packing bench, shelves, customers and reports. Built with Astro + Svelte.
 - [Small Boat Admin](https://templateswebsite.dawidolko.pl/modern/sb-admin/): A harbour desk with a chart to scale and a working tide: it knows which boat will touch the ground tonight and which berth fits it. Built with Astro + Svelte.
 - [Margin Notes](https://templateswebsite.dawidolko.pl/modern/startbootstrap-clean-blog-1.0.2/): A blog about mending things, with an archive that searches, reading progress in the margin and drawings. Built with Astro.
+- [Freely Signs](https://templateswebsite.dawidolko.pl/modern/startbootstrap-freelancer-1.0.2/): A sign writer with the whole year on the wall: say what you need, and the planner finds the first free days and holds them. Built with Astro.
+- [Stina Lish](https://templateswebsite.dawidolko.pl/modern/stylish-portfolio/): A potter who lets you shape the pot: pull the clay, read how much it holds, choose a glaze and order it. Built with Astro.
 - [Thin Green Line](https://templateswebsite.dawidolko.pl/modern/thin-green-line/): A walking blog where every walk is a piece of one green line, with photos under it, a line that follows the reading and an archive with filters. Built with Astro.
 
 ## Source

@@ -1,0 +1,27 @@
+---
+/* Four projects, each shown as the piece of paper it prints. */
+import Barcode from '../components/Barcode.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Printed: I am Ida" description="Four projects shown as what comes out of them: a bus ticket, a price label, a kitchen order and a number for the queue." current="/work.html">
+  <div class="wrap" style="padding-block:clamp(1rem,3vw,2.5rem)"><h1>You have thrown my work away</h1><p style="max-width:36rem;margin-top:1.5rem">Most of it is paper, and most of it lives for a minute. These four pieces are what I am proud of.</p></div>
+  <div class="prints wrap">
+    <article class="print">
+      <div class="slip slip--ticket"><div><p>Sample Town, line 7</p><p class="slip__huge">14:32</p><p>Valid until, on every bus and across the river.</p><p class="muted">Bought at 13:32, Town Hall</p></div><div><p><strong>One adult</strong></p><p>€2.40</p></div></div>
+      <div class="print__text"><h2>A ticket that says when it ends</h2><p>The old ticket had the time you bought it. Everybody had to do the sum, the inspector too. Now the end is the largest thing on the paper.</p><p>Rust on a board with 256 kB of memory. The big digits are drawn, because the printer had none that size.</p></div>
+    </article>
+    <article class="print">
+      <div class="slip slip--label"><p class="line"><strong>Pears, Conference</strong><span>0.842 kg</span></p><p class="slip__huge">€2.10</p><Barcode text="PEAR 0842" /><p class="muted">€2.49 a kilogram, weighed at counter 2</p></div>
+      <div class="print__text"><h2>Labels for forty scales</h2><p>Forty scales in one market, each with its own prices by the end of the day. They now agree with each other within a second, and go on weighing when the network is gone.</p><p>SQLite on each scale, a small sync protocol, and a test that pulls the plug at random.</p></div>
+    </article>
+    <article class="print">
+      <div class="slip slip--kitchen"><p class="line"><span>Table 9</span><span>19:41</span></p><b>2 x soup</b><b>1 x dumplings</b><p>no onion, really none</p><b><s>1 x duck</s></b><p>changed to 1 x trout</p></div>
+      <div class="print__text"><h2>An order the cook can read from the stove</h2><p>Changes used to print as a new slip. Now the old line is crossed out on the same one, as a waiter would do it by hand.</p><p>TypeScript for the tablet, C for the printer, three evenings at the pass with a notebook.</p></div>
+    </article>
+    <article class="print">
+      <div class="slip slip--queue"><p>Your number</p><p class="slip__huge">58</p><p>4 people before you, about 12 minutes. The bakery next door is open.</p></div>
+      <div class="print__text"><h2>A number that lets you leave</h2><p>The office had numbers but nobody dared to go for a coffee. The slip now guesses the wait from the last ten visitors, and prints one honest sentence.</p><p>The guess is the slowest third, not the average. People forgive you when it goes faster.</p></div>
+    </article>
+  </div>
+</Layout>

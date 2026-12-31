@@ -1,0 +1,40 @@
+---
+/* A stage in numbers and a date: the first letter to John. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Hire: ${site.name}`} description="Tell John how large your stage is and when the curtain goes up." current="/hire.html">
+  <div class="wrap part two">
+    <div>
+      <h1>How big is the hole?</h1>
+      <p class="lead">Width, depth, height, and the date of the premiere. The play can wait until the second letter.</p>
+      <p class="lead" data-verdict role="status"></p>
+    </div>
+    <DemoForm button="Send to the stage door" label="Tell John about your stage" done="The letter would be at the stage door now. This is a template, so nothing was sent.">
+      <div class="sizes">
+        <Field id="wide" label="Width in metres" type="number" min="2" max="30" value="8" step="any" required />
+        <Field id="deep" label="Depth in metres" type="number" min="2" max="30" value="6" step="any" required />
+        <Field id="high" label="Height in metres" type="number" min="2" max="30" value="5" step="any" required />
+      </div>
+      <Field id="play" label="The play" autocomplete="off" />
+      <Field id="premiere" label="Premiere" type="date" required data-missing="A rough date is enough." />
+      <Field id="email" label="Your email" type="email" required autocomplete="email" data-missing="John answers by email." />
+    </DemoForm>
+  </div>
+</Layout>
+
+<script>
+  /* A rule of thumb about rows of flats: one for every metre and a half, less a metre to walk behind them. */
+  const verdict = document.querySelector('[data-verdict]')!;
+  const size = (id: string) => Number(document.querySelector<HTMLInputElement>(id)!.value);
+  const tell = () => {
+    const rows = Math.max(1, Math.floor((size('#deep') - 1) / 1.5));
+    const fly = size('#high') >= 9;
+    verdict.textContent = `Room for ${rows} ${rows === 1 ? 'row' : 'rows'} of flats, ${fly ? 'and high enough to lift them out of sight' : 'which slide to the sides, because the ceiling is too low to lift them'}.`;
+  };
+  for (const id of ['#wide', '#deep', '#high']) document.querySelector(id)!.addEventListener('input', tell);
+  tell();
+</script>

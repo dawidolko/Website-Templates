@@ -1,0 +1,26 @@
+---
+/* The CV as a folded programme: two pages on one sheet of A4 across. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Programme and CV: ${site.name}`} description="The CV as a theatre programme: a life in four acts, the plays, the props. Prints on one sheet." current="/cv.html">
+  <div class="wrap part">
+    <div class="cvtop"><h1>The programme</h1><button type="button" class="btn" data-print>Print it on one sheet</button></div>
+    <div class="fold">
+      <div>
+        <div><p class="fold__name">{site.name}</p><p>Stage designer<br />{site.address.slice(1).join(', ')}, {site.email}</p></div>
+        <section><h2>In four acts</h2><ol class="acts">{site.acts.map((act) => <li><strong>{act.act}: {act.title}</strong>, {act.years}<br />{act.text}</li>)}</ol></section>
+      </div>
+      <div>
+        <section><h2>The plays</h2><dl class="cast">{site.plays.map((play) => <div><dt>{play.title}</dt><dd>{play.house}, {play.year}</dd></div>)}</dl></section>
+        <section><h2>Props</h2><ul class="plainlist">{site.props.map((prop) => <li>{prop}</li>)}</ul></section>
+        <section><h2>Also in this production</h2><ul class="plainlist">{site.others.map((other) => <li>{other}</li>)}</ul></section>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.querySelector('[data-print]')!.addEventListener('click', () => print());
+</script>

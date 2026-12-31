@@ -1,0 +1,46 @@
+---
+/* The wheel in the middle, words on the left, sliders on the right; below it the shelf to start from. */
+import Clay from '../components/Clay.astro';
+import Pot from '../components/Pot.astro';
+import Layout from '../layouts/Layout.astro';
+import { draw } from '../lib/pot';
+import { glazes, site } from '../site.config';
+const first = site.pots[0]!;
+const start: Record<string, number> = { ...first.shape };
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="throw wrap" id="wheel" aria-label="The wheel">
+    <div class="throw__words">
+      <h1>Pull the clay</h1>
+      <p>Drag the points on the pot, or use the sliders. Stina Lish throws it as you leave it.</p>
+      <div class="says" role="status"><p>holds</p><strong data-holds>2 litres</strong><p data-wide></p><p><span data-for></span> <span data-price></span></p></div>
+      <p class="do"><a class="btn" href="/order.html" data-order>Ask for this pot</a></p>
+    </div>
+    <svg class="wheel" viewBox="-32 -61 64 72" role="img" aria-label="A pot on a potter’s wheel. Its shape follows the sliders." data-wheel={JSON.stringify({ glazes })}>
+      <ellipse cy="4" rx="27" ry="4.600" fill="var(--wheel2)"></ellipse><path d="M-27 4v2.500a27 4.600 0 0 0 54 0V4z" fill="var(--wheel2)"></path>
+      <ellipse cy="1.400" rx="20" ry="3.100" fill="var(--wheel2)"></ellipse><ellipse cy=".3" rx="20" ry="3.100" fill="var(--wheel)"></ellipse><ellipse cy=".3" rx="15" ry="2.250" fill="none" stroke="var(--wheel2)" stroke-width=".2"></ellipse>
+      <path data-high></path><text data-high-text text-anchor="end"></text>
+      <g data-ground>
+        <g data-pot set:html={draw(first.shape, glazes[0]!, 'wheel')}></g>
+        {['lip', 'neck', 'belly', 'foot'].map((key) => <g class="grip" data-grip={key}><circle r="2.600"></circle><circle r=".95"></circle></g>)}
+      </g>
+    </svg>
+    <div class="dials">
+      {site.dials.map((dial) => <div class="dial"><label for={dial.id}>{dial.label}</label><output for={dial.id}></output><input type="range" id={dial.id} min={dial.min} max={dial.max} step={dial.step} value={start[dial.id]} /></div>)}
+      <fieldset class="glazes"><legend>Glaze</legend>{glazes.map((glaze) => <label><input type="radio" name="glaze" value={glaze.id} checked={glaze.id === first.glaze} /><i style={`background:linear-gradient(${glaze.pour} 42%, ${glaze.base} 42%)`} aria-hidden="true"></i><span>{glaze.name}</span></label>)}</fieldset>
+    </div>
+  </section>
+  <section class="rack" aria-labelledby="rack">
+    <div class="wrap">
+      <div class="rack__head"><h2 id="rack">Or start from one of hers</h2><p>Nine pots, all in the same scale. Take one down and it goes on the wheel. <a class="link" href="/shelf.html">Read about them</a></p></div>
+      <ul class="board">{site.pots.map((pot) => <li><button type="button" data-start={JSON.stringify({ shape: pot.shape, glaze: pot.glaze })}><Pot pot={pot} id={`rack-${pot.id}`} /><span>{pot.name}</span></button></li>)}</ul>
+    </div>
+  </section>
+  <section class="wrap part" aria-labelledby="week">
+    <h2 id="week">Then it takes ten days</h2>
+    <ol class="week">{site.days.map((day) => <li><h3>{day.day}</h3><p>{day.text}</p></li>)}</ol>
+  </section>
+</Layout>
+
+<Clay />

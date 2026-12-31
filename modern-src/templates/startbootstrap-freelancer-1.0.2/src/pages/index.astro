@@ -1,0 +1,35 @@
+---
+/* The question, the answer and the year on the wall. Below it six signs. */
+import Planner from '../components/Planner.astro';
+import Sign from '../components/Sign.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+const kinds = site.kinds.filter((kind) => kind.bookable);
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="wrap">
+    <div class="ask">
+      <h1>When can Lou paint your sign?</h1>
+      <form data-find={JSON.stringify({ year: site.year, kinds, bookings: site.bookings.map(({ from, to }) => ({ from, to })) })} aria-label="Find free days">
+        <fieldset class="kinds"><legend>It is for</legend>{kinds.map((kind) => <label><input type="radio" name="kind" value={kind.id} checked={kind.id === 'window'} /><span class={`k-${kind.id}`}>{kind.name}</span></label>)}</fieldset>
+        <p class="after"><label for="after">Not before</label><input type="date" id="after" value={`${site.year}-01-01`} /></p>
+      </form>
+    </div>
+    <div class="answer">
+      <div role="status"><strong data-when>Looking</strong><span data-cost></span></div>
+      <p class="do" data-do><a class="btn" href="/book.html" data-book>Pencil it in</a><button type="button" class="link" data-later>Something later</button><button type="button" class="link" data-save>Save to my calendar</button></p>
+    </div>
+    <Planner />
+    <p class="key" aria-hidden="true">{site.kinds.map((kind) => <span class={`tape-key`}><i style={`--tape:var(--${kind.id})`}></i>{kind.text}</span>)}</p>
+  </div>
+  <section class="street" style="margin-top:clamp(2.5rem,6vw,5rem)" aria-labelledby="signs"><div class="wrap part">
+    <h2 id="signs">What the tape was for</h2>
+    <ul class="hang">{site.signs.map((sign) => <li><figure><Sign id={sign.id} name={sign.name} /><figcaption><strong>{sign.name}</strong>{sign.what}</figcaption></figure></li>)}</ul>
+    <p style="margin-top:2.5rem"><a class="link" href="/signs.html">The stories behind them</a></p>
+  </div></section>
+</Layout>
+
+<script>
+  import '../lib/find';
+</script>

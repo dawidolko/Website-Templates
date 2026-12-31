@@ -1,0 +1,52 @@
+---
+/* The theatre: choose a play, the light and a seat. Below it the short playbill. */
+import Layout from '../layouts/Layout.astro';
+import Stage from '../components/Stage.astro';
+import { site } from '../site.config';
+const [first] = site.plays;
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="house" data-plays={JSON.stringify(site.plays.map(({ id, light }) => ({ id, light })))}>
+    <div class="house__in wrap">
+      <div class="bill">
+        <h1><span>John</span> <span>Quill</span> <span>stage designer</span></h1>
+        <div class="bill__rule"></div>
+        <div class="bill__now" role="status">
+          {site.plays.map((play, index) => (
+            <div data-for={play.id} hidden={index > 0}><strong>{play.title}</strong><p>{play.house}, {play.year}</p><p>{play.answer}</p></div>
+          ))}
+        </div>
+        <p><a href="/plays.html">All about the four plays</a></p>
+      </div>
+      <div>
+        <Stage id="main-stage" plays={site.plays.map((play) => play.id)} light={first!.light} heads label="A theatre stage seen from the stalls. The set, the light and the seat follow the controls below." />
+        <div class="desk">
+          <fieldset class="desk__plays"><legend>Tonight</legend>{site.plays.map((play, index) => <label><input type="radio" name="play" value={play.id} checked={index === 0} /><span>{play.title}</span></label>)}</fieldset>
+          <div class="seat"><label for="seat">Your seat</label><output for="seat" data-seat>in the middle</output><input type="range" id="seat" min="-10" max="10" value="0" /></div>
+          <div>
+            <fieldset><legend>Light</legend>{site.lights.map((light) => <label><input type="radio" name="light" value={light.id} checked={light.id === first!.light} /><span>{light.name}</span></label>)}</fieldset>
+            <fieldset style="margin-top:.5rem"><legend>Row</legend><label><input type="radio" name="row" value="stalls" checked /><span>Stalls</span></label><label><input type="radio" name="row" value="circle" /><span>Circle</span></label></fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap part two">
+    <div><h2>A set has to work from seat 14, row 22</h2></div>
+    <div>
+      <p class="lead" style="margin-top:0">Move your seat and the flats slide past each other. That is how every model leaves the workshop: looked at from the worst chair in the house first.</p>
+      <p style="margin-top:1.5rem"><a class="btn" href="/hire.html">Tell John about your stage</a></p>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(2.5rem,6vw,5.5rem)" aria-labelledby="order">
+    <h2 id="order" style="margin-bottom:1.5rem">The order of the changes</h2>
+    <ol class="programme">
+      {site.plays.map((play) => <li><div><h3>{play.title}</h3><p>{play.by}</p></div><div><p>{play.problem}</p><p><strong>{play.change}</strong></p></div></li>)}
+    </ol>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/stage';
+</script>

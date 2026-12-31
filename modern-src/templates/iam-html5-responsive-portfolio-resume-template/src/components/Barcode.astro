@@ -1,0 +1,8 @@
+---
+/* A barcode that a scanner can read. */
+import { code39 } from '../lib/barcode';
+const { text } = Astro.props;
+const { path, width } = code39(text);
+---
+
+<figure class="barcode"><svg viewBox={`0 0 ${width} 40`} preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label={`Barcode that reads ${text}`}><path d={path} fill="currentColor"></path></svg><figcaption>{text}</figcaption></figure>

@@ -1,0 +1,39 @@
+---
+/* One job: what was stuck, which tool did what, and how it ended. */
+import Icon from '../../components/Icon.astro';
+import Knife from '../../components/Knife.astro';
+import Layout from '../../layouts/Layout.astro';
+import { site, tools, type Job } from '../../site.config';
+
+export const getStaticPaths = () => site.jobs.map((job, index) => ({ params: { id: job.id }, props: { job, next: site.jobs[(index + 1) % site.jobs.length]! } }));
+const { job, next } = Astro.props as { job: Job; next: Job };
+const used = tools.filter((tool) => tool.id in job.steps);
+---
+
+<Layout title={`${job.title}: ${site.name}`} description={job.short} current="/work.html">
+  <article>
+    <div class="case wrap">
+      <div>
+        <p class="case__facts">{job.client}, {job.year}</p>
+        <h1>{job.title}</h1>
+      </div>
+      <Knife open={Object.keys(job.steps)} label={`The knife with the tools of this job: ${used.map((tool) => tool.tool.toLowerCase()).join(', ')}.`} />
+      <div class="case__text">
+        <h2>What was stuck</h2>
+        <p>{job.stuck}</p>
+      </div>
+    </div>
+    <div class="band"><div class="wrap">
+      <div class="band__head"><h2>What came out of the pocket</h2></div>
+      <ol class="steps">
+        {used.map((tool) => (
+          <li><Icon id={tool.id} /><div class="case__text"><div><h3>{tool.skill}</h3><p>{job.steps[tool.id]}</p></div></div></li>
+        ))}
+      </ol>
+    </div></div>
+    <div class="wrap page-end" style="padding-block:clamp(3rem,7vw,6rem)">
+      <p class="end">{job.end}</p>
+      <p class="next"><a class="btn" href={`/index.html?tools=${Object.keys(job.steps).join(',')}#jobs`}>Other jobs with these tools</a><a class="plain" href={`/work/${next.id}.html`}>Next: {next.title}</a></p>
+    </div>
+  </article>
+</Layout>

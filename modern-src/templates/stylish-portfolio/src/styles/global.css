@@ -1,0 +1,62 @@
+/*
+ * The look of Stina Lish: letters drawn with a broad pen, round as a rim, on one cool colour. The pot stands
+ * in the middle of the window and everything else keeps to the edges. Boards of wood carry the rest.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Reem Kufi"; src: url("@fontsource-variable/reem-kufi/files/reem-kufi-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Sen"; src: url("@fontsource-variable/sen/files/sen-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+@theme inline { --color-*: initial; --color-bg: var(--bg); --color-ink: var(--ink); --font-sans: "Sen", "Segoe UI", sans-serif; --font-head: "Reem Kufi", "Gill Sans", sans-serif; }
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: .95; letter-spacing: -.02em; word-spacing: .14em; }
+  h1 { font-size: clamp(3rem, 1.6rem + 5.4vw, 6.6rem); } h2 { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 4.2rem); } h3 { font-size: 1.7rem; font-weight: 500; line-height: 1.1; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 4rem); }
+  .btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .5rem 1.7rem; background: var(--brand); color: var(--on-brand); font-weight: 700; border-radius: 2rem .6rem 2rem .6rem; } .btn:hover, .link:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .link { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: .8rem; position: relative; z-index: 2; } .top__name { font-family: var(--font-head); font-size: 1.7rem; margin-right: auto; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .top nav { display: flex; gap: clamp(1.1rem, 3vw, 1.9rem); } .top nav a { min-height: 2.75rem; display: inline-flex; align-items: center; } .top nav a:hover { text-decoration: underline; text-underline-offset: .3em; } .top nav a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .4em; }
+  @media (max-width: 47.99rem) { .top nav { order: 3; flex-basis: 100%; } }
+
+  .throw { display: grid; gap: 1rem clamp(1rem, 2vw, 2rem); padding-bottom: 2rem; }
+  .throw__words { display: grid; gap: 1.25rem; align-content: start; } .throw__words > p { max-width: 24rem; }
+  .says { display: grid; gap: .1rem; } .says strong { font-family: var(--font-head); font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3.2rem); line-height: 1; } .says p:last-child { font-size: 1.2rem; min-height: 3.2em; margin-top: .6rem; }
+  .wheel { width: 100%; height: auto; touch-action: pan-y; user-select: none; } .wheel text { font-size: 2.1px; fill: var(--ink); font-weight: 600; } .wheel [data-high] { stroke: var(--ink); stroke-width: .18; fill: none; }
+  .grip { cursor: ew-resize; touch-action: none; } .grip circle:first-child { fill: transparent; } .grip circle:last-child { fill: var(--surface); stroke: var(--ink); stroke-width: .35; } .grip:hover circle:last-child { fill: var(--brand); }
+  .dials { display: grid; gap: .3rem; align-content: start; } .dial { display: grid; grid-template-columns: 1fr auto; align-items: baseline; } .dial label { font-weight: 600; } .dial output { font-variant-numeric: tabular-nums; } .dial input { grid-column: 1 / -1; width: 100%; height: 1.9rem; margin: 0; accent-color: var(--brand); }
+  .glazes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem .2rem; margin-top: .8rem; } .glazes legend { font-weight: 600; float: left; width: 100%; } .glazes label { position: relative; display: grid; justify-items: center; font-size: .85rem; gap: .2rem; } .glazes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; } .glazes i { width: 2.7rem; height: 2.7rem; border-radius: 50%; border: 3px solid var(--bg); box-shadow: 0 0 0 1.5px var(--line); } .glazes :checked ~ i { box-shadow: 0 0 0 3px var(--ink); } .glazes :checked ~ span { font-weight: 700; } .glazes :focus-visible ~ i { outline: 3px solid var(--brand); outline-offset: 5px; } @media (min-width: 60rem) and (max-width: 80rem) { .glazes label { font-size: .75rem; } .glazes i { width: 2.2rem; height: 2.2rem; } }
+  @media (min-width: 64rem) { .throw { grid-template-columns: 21rem minmax(0, 1fr) 19rem; } .wheel { height: calc(100svh - 6rem); min-height: 36rem; max-height: 58rem; margin-top: -2.5rem; } .throw__words { padding-top: 1.5rem; } .dials { padding-top: 1.5rem; } }
+  @media (min-width: 64rem) and (max-width: 82rem) { .throw { grid-template-columns: 17.5rem minmax(0, 1fr) 15.5rem; } .throw h1 { font-size: 3.6rem; } }
+  @media (max-width: 63.99rem) { .wheel { max-height: 32rem; } .throw__words { display: contents; } .throw__words > * { order: 0; } .wheel { order: 1; } .says { order: 2; } .dials { order: 3; } .throw__words .do { order: 4; } }
+  .do { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+
+  .rack { background: var(--surface); padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); overflow: clip; } .rack__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .75rem 3rem; margin-bottom: 1.5rem; } .rack__head p { max-width: 27rem; }
+  .board { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; row-gap: 3.2rem; --cm: clamp(3.4px, .335vw, 6.2px); }
+  .board li { flex: 1 1 auto; display: grid; justify-items: center; align-content: end; position: relative; padding-inline: .3rem; } .board li::after { content: ""; position: absolute; inset: auto -100vw -1.15rem; height: 1.1rem; background: linear-gradient(var(--board) 55%, var(--board2) 55%); z-index: 0; }
+  .board button { display: grid; justify-items: center; align-content: end; position: relative; z-index: 1; min-width: 2.75rem; min-height: 2.75rem; } .board svg { width: calc(var(--w) * var(--cm)); height: calc(var(--h) * var(--cm)); max-width: none; transition: transform .3s; display: block; margin-bottom: -3px; } .board button:hover svg { transform: rotate(-3deg); }
+  .board span { position: absolute; top: calc(100% + 1.4rem); white-space: nowrap; font-size: .9rem; } @media (max-width: 63.99rem) { .board { --cm: clamp(3.6px, 1vw, 6px); row-gap: 4.2rem; } .board li { flex-basis: 30%; } } @media (max-width: 30rem) { .board span { white-space: normal; text-align: center; line-height: 1.15; } }
+
+  .week { display: grid; gap: 1.5rem 2.5rem; margin-top: 2rem; } @media (min-width: 50rem) { .week { grid-template-columns: 1fr 1fr; } } @media (min-width: 72rem) { .week { grid-template-columns: 1.3fr 1fr 1fr 1.2fr; } } .week li { border-top: 3px solid var(--ink); padding-top: .8rem; } .week h3 { margin-bottom: .4rem; }
+  .part { padding-block: clamp(3rem, 7vw, 6rem); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-block: 1.5rem .5rem; } .chips label { position: relative; min-height: 2.75rem; display: inline-flex; align-items: center; gap: .5rem; font-size: 1.15rem; } .chips input { width: 1.3rem; height: 1.3rem; accent-color: var(--brand); margin: 0; }
+  .pots { display: grid; } .pot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem clamp(1.25rem, 5vw, 5rem); align-items: end; border-bottom: 1.1rem solid var(--board); box-shadow: 0 .5rem var(--board2); margin-bottom: 3rem; } .pot__stand { display: grid; justify-items: center; align-items: end; } .pot__stand svg { width: min(100%, calc(var(--w) * 11px)); height: auto; max-height: 34rem; display: block; margin-bottom: -.5rem; } .pot__text { padding-bottom: 1.5rem; display: grid; gap: .4rem; min-width: 0; } .pot h2 { font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.8rem); } .pot:nth-child(even) .pot__stand { order: 2; }
+  .state { font-weight: 700; } .state--sold { text-decoration: line-through; }
+
+  .paper { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); } @media (min-width: 60rem) { .paper { grid-template-columns: 1.1fr 1fr; } } .paper section { display: grid; gap: 1rem; align-content: start; } .paper strong { font-weight: 700; } .lead { font-size: clamp(1.2rem, 1rem + .7vw, 1.55rem); line-height: 1.45; max-width: 36rem; }
+  .form { --field: var(--surface); --field-line: var(--ink); --field-radius: .6rem; } .yours { display: grid; justify-items: start; gap: 1rem; } .yours svg { height: min(24rem, 60vw); width: auto; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; padding-block: 2.5rem 3rem; font-size: 1rem; } .foot address { font-style: normal; display: grid; } .foot a { text-decoration: underline; text-underline-offset: .2em; } .foot > p { max-width: 24rem; } .foot__links { display: flex; gap: 1.5rem; }
+}
+
+@media print {
+  @page { size: A4; margin: 16mm; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :root { --bg: #fff !important; --surface: #fff !important; --ink: #000 !important; --muted: #333 !important; }
+  .top, .foot, .noprint, .skip { display: none !important; } body { font-size: 10.5pt; } .wrap, .part { padding: 0; max-width: none; } .rack { padding: 5mm 0 14mm; } .paper { grid-template-columns: 1.2fr 1fr; gap: 10mm; } .board { --cm: 2.15px; }
+}

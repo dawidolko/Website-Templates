@@ -1,0 +1,10 @@
+---
+/* The machine: a dark case with a small screen and the slot the paper comes out of. */
+const { screen } = Astro.props;
+---
+
+<div class="till">
+  <div class="till__case"><p class="till__screen" data-screen role="status">{screen}</p><span class="till__keys" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  <div class="till__slot" aria-hidden="true"></div>
+  <div class="till__out"><slot /></div>
+</div>

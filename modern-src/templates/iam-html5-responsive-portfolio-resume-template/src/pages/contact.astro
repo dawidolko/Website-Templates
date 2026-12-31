@@ -1,0 +1,18 @@
+---
+/* A short letter to Ida. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title="Contact: I am Ida" description="Write to Ida about a job, a talk or a paper jam." current="/contact.html">
+  <div class="wrap counter">
+    <div class="counter__ask"><h1>Next, please</h1><p>I answer within two days. For a paper jam: open the lid, take the roll out, put it back the other way round. That is it nine times out of ten.</p><p><strong>Free from {site.free}.</strong> Sample Town or anywhere with a train.</p></div>
+    <DemoForm button="Send it" label="Write to Ida" done="Ida would have it now. This is a template, so nothing was sent.">
+      <Field id="about" label="It is about" required options={['A job', 'A project for some weeks', 'A talk', 'A paper jam']} />
+      <Field id="text" label="In your words" type="textarea" required minlength="10" data-missing="One sentence is enough." />
+      <Field id="email" label="Your email" type="email" required autocomplete="email" data-missing="Ida needs an address to answer." />
+    </DemoForm>
+  </div>
+</Layout>
