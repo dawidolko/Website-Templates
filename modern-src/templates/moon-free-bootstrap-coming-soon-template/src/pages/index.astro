@@ -1,0 +1,182 @@
+---
+/* The coming soon page: the moon of the chosen night, the countdown, the almanac and the first nights. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Moon from '../components/Moon.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description}>
+  <div slot="sky" class="wrap grid items-center gap-x-12 pb-6 pt-4 lg:min-h-[36rem] lg:grid-cols-[1.08fr_1fr]">
+    <div class="order-2 lg:order-1">
+      <h1>{site.hero.title}</h1>
+      <p class="mt-6 max-w-lg text-xl">{site.hero.text}</p>
+      <p class="mt-7 font-sign text-2xl italic lg:text-3xl" data-opening-text>On a full moon this season</p>
+      <div class="clock mt-4" role="timer" aria-label="Time until the opening" data-clock={JSON.stringify(site.opening)}>
+        {['nights', 'hours', 'minutes', 'seconds'].map((unit) => <p><b data-unit={unit}>0</b>{unit}</p>)}
+      </div>
+      <a class="btn mt-7 !bg-[var(--on-sky)] !text-[var(--sky)]" href="#news">Tell me when it opens</a>
+    </div>
+    <div class="order-1 mx-auto w-[min(19rem,72vw)] lg:order-2 lg:w-full lg:max-w-[35rem]">
+      <Moon />
+      <p class="pb-8 pt-3 text-center lg:pb-0" aria-live="polite" data-moon-text>The moon tonight</p>
+    </div>
+  </div>
+
+  <section class="bg-deep pb-20 pt-4 text-on-deep [--focus:var(--accent)] lg:pt-6" id="almanac" style="--sky:var(--deep)">
+    <div class="wrap">
+      <div class="grid items-end gap-x-16 gap-y-4 pb-10 lg:grid-cols-2">
+        <h2>{site.almanac.title}</h2>
+        <p class="max-w-lg text-xl text-faint">{site.almanac.text}</p>
+      </div>
+      <div class="almanac" role="group" aria-label="Nights until the opening, arrow keys move between them" data-almanac>
+        <noscript><p>The almanac needs JavaScript.</p></noscript>
+      </div>
+      <p class="mt-6 text-faint">The framed night is the opening. Moons are drawn as seen from the northern half of the Earth at nine in the evening, your time.</p>
+    </div>
+  </section>
+
+  <section class="wrap py-20 lg:py-28" id="nights">
+    <h2>The first four nights</h2>
+    <ol class="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2">
+      {
+        site.nights.map((night) => (
+          <li class="grid grid-cols-[6.5rem_1fr] items-start gap-6 lg:grid-cols-[11rem_1fr]">
+            <div class="rounded-full bg-deep p-2" style="--sky:var(--deep)"><div class="moon"><img src={`/moon/${String(Math.round(night.angle / 12) % 30).padStart(2, '0')}.avif`} alt="" width="720" height="720" loading="lazy" /></div></div>
+            <div>
+              <h3>{night.title}</h3>
+              <p class="mt-1 font-bold" data-night={night.angle}>&nbsp;</p>
+              <p class="mt-2 max-w-sm text-muted">{night.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap grid gap-x-20 gap-y-10 border-t border-line pt-16 lg:grid-cols-2">
+    <div>
+      <h2>{site.about.title}</h2>
+      {site.about.text.map((text) => <p class="mt-5 max-w-xl text-xl">{text}</p>)}
+    </div>
+    <dl class="grid content-end gap-6">
+      {site.about.parts.map((part) => <div class="grid gap-x-6 border-t border-line pt-4 sm:grid-cols-[11rem_1fr]"><dt class="font-sign text-3xl italic leading-tight">{part.name}</dt><dd class="text-muted">{part.text}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="mt-24 bg-accent text-on-accent [--field:transparent] [--field-line:var(--on-accent)] [--focus:var(--on-accent)] [--ink:var(--on-accent)] [--muted:var(--on-accent)] [--error:#8c0f2e]" id="news">
+    <div class="wrap grid gap-x-20 gap-y-8 py-16 lg:grid-cols-2 lg:py-20">
+      <div>
+        <h2>One letter, on the day</h2>
+        <p class="mt-5 max-w-md text-xl">We write once, when the doors open. If clouds move the date, we write twice.</p>
+      </div>
+      <DemoForm button="Write to me" label="News about the opening" done="The address looks right. This is a template, so it was not saved and nobody will write." class="[&_.btn]:!bg-[var(--on-accent)] [&_.btn]:!text-[var(--accent)] [&_.form\_\_done]:!bg-[var(--on-accent)] [&_.form\_\_done]:!text-[var(--accent)]">
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for the letter." />
+        <Field id="interest" label="I would come for" options={['The opening night', 'The dark night', 'A class visit', 'Any clear night']} />
+      </DemoForm>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { addDays, elongation, evening, frame, lit, next, openingDate, phaseName } from '../lib/moon';
+
+  const one = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const clock = one('[data-clock]');
+  const now = new Date();
+  const opening = openingDate(JSON.parse(clock.dataset.clock ?? '""'), now);
+  const long: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
+  const same = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+
+  one('[data-opening-text]').textContent = opening > now ? `${opening.toLocaleDateString('en-GB', { ...long, year: 'numeric' })}, at dusk` : 'The doors are open';
+
+  const units = Object.fromEntries([...clock.querySelectorAll<HTMLElement>('[data-unit]')].map((unit) => [unit.dataset.unit, unit]));
+  const tick = () => {
+    const left = Math.max(0, Math.floor((opening.getTime() - Date.now()) / 1000));
+    const parts: Record<string, number> = { nights: Math.floor(left / 86400), hours: Math.floor(left / 3600) % 24, minutes: Math.floor(left / 60) % 60, seconds: left % 60 };
+    for (const [name, value] of Object.entries(parts)) units[name]!.textContent = name === 'nights' ? String(value) : String(value).padStart(2, '0');
+  };
+  tick();
+  setInterval(tick, 1000);
+
+  const holder = one('[data-moon]');
+  const picture = holder.querySelector('img')!;
+  const folder = holder.dataset.src!.replace('00.avif', '');
+  const describe = (date: Date) => `${same(date, now) ? 'Tonight' : date.toLocaleDateString('en-GB', long)}: ${phaseName(date)}, ${lit(date)}% lit`;
+
+  const show = (date: Date) => {
+    picture.src = `${folder}${String(frame(date)).padStart(2, '0')}.avif`;
+    picture.alt = `The moon, ${phaseName(date)}`;
+    one('[data-moon-text]').textContent = describe(date);
+  };
+
+  const almanac = one('[data-almanac]');
+  const buttons: HTMLButtonElement[] = [];
+  const pick = (index: number, focus: boolean) => {
+    const button = buttons[Math.min(Math.max(index, 0), buttons.length - 1)];
+    for (const other of buttons) {
+      other.setAttribute('aria-pressed', String(other === button));
+      other.tabIndex = other === button ? 0 : -1;
+    }
+    show(new Date(button.dataset.date!));
+    if (focus) button.focus();
+  };
+
+  let list: HTMLOListElement | null = null;
+  let month = -1;
+  const lastNight = opening > now ? evening(opening) : evening(addDays(now, 60));
+  for (let date = evening(now); date <= lastNight; date = addDays(date, 1)) {
+    if (date.getMonth() !== month || !list) {
+      month = date.getMonth();
+      const part = document.createElement('section');
+      part.className = 'month';
+      const title = document.createElement('h3');
+      title.textContent = date.toLocaleDateString('en-GB', { month: 'long' });
+      list = document.createElement('ol');
+      part.append(title, list);
+      almanac.append(part);
+    }
+    const item = document.createElement('li');
+    item.style.setProperty('--d', String(date.getDate()));
+    if (list.childElementCount === 0) item.style.gridColumn = String(((date.getDay() + 6) % 7) + 1);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'night';
+    button.dataset.date = date.toISOString();
+    if (same(date, opening)) button.dataset.opening = '';
+    const hold = document.createElement('span');
+    hold.className = 'tiny-hold';
+    const tiny = document.createElement('span');
+    tiny.className = 'tiny';
+    tiny.style.setProperty('--f', String(frame(date)));
+    hold.append(tiny);
+    const spoken = document.createElement('span');
+    spoken.className = 'sr-only';
+    spoken.textContent = ` ${date.toLocaleDateString('en-GB', { month: 'long' })}, ${phaseName(date)}, ${lit(date)}% lit${same(date, now) ? ', tonight' : ''}${same(date, opening) ? ', opening night' : ''}`;
+    button.append(hold, String(date.getDate()), spoken);
+    item.append(button);
+    list.append(item);
+    buttons.push(button);
+  }
+  almanac.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.night');
+    if (button) pick(buttons.indexOf(button), false);
+  });
+  almanac.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -999, End: 999 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    pick(buttons.indexOf(event.target as HTMLButtonElement) + step, true);
+  });
+  pick(0, false);
+
+  let from = opening;
+  for (const place of document.querySelectorAll<HTMLElement>('[data-night]')) {
+    const angle = Number(place.dataset.night);
+    const isFull = angle === 180 && Math.abs(elongation(opening) - 180) < 15;
+    const date = isFull ? opening : next(angle, from);
+    place.textContent = date.toLocaleDateString('en-GB', long);
+    from = date;
+  }
+</script>

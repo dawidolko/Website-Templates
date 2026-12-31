@@ -1,0 +1,8 @@
+---
+/* The big moon. The script asks for the picture of the right phase, one of thirty. */
+const { class: className } = Astro.props;
+---
+
+<div class:list={['moon', className]} data-moon data-src="/moon/00.avif">
+  <img src="/moon/15.avif" alt="The full moon" width="720" height="720" fetchpriority="high" />
+</div>
