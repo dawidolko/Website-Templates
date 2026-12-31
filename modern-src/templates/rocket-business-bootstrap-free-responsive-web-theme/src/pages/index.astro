@@ -1,0 +1,52 @@
+---
+/* The whole page: the sky with the score, the effects, the neighbours, shows, people, the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const { effects, fixed } = site;
+/* Roofs of the town on a line of 1440, height and width by a simple rhythm. */
+let x = 0;
+const houses = Array.from({ length: 40 }, (_, index) => {
+  const [wide, high] = [26 + ((index * 37) % 30), 22 + ((index * 53) % 38)];
+  const from = x;
+  x += wide;
+  return index === 13 ? { d: `M${from} 110V46h8L${from + 14} 4l6 42h8v64z`, lit: '' } : { d: `M${from} 110V${110 - high}l${wide / 2}-${8 + (index % 3) * 5} ${wide / 2} ${8 + (index % 3) * 5}V110z`, lit: index % 3 ? `M${from + 7} ${110 - high + 9}h6v8h-6z` : '' };
+});
+---
+
+<Layout>
+  <section class="night sky" id="compose" aria-labelledby="title" data-show={JSON.stringify({ effects: effects.map(({ id, name, price, far, loud }) => ({ id, name, price, far, loud })), fixed, shows: site.shows })}>
+    <div class="sky__view"><canvas data-sky role="img" aria-label="The sky with the fireworks from the score below"></canvas>
+      <div class="wrap sky__text"><h1 id="title">Write twelve minutes of sky</h1></div>
+      <svg class="town" viewBox="0 0 1440 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{houses.map((house) => <path d={house.d} />)}<path class="town__lit" d={houses.map((house) => house.lit).join('')} /></svg></div>
+    <div class="wrap score" data-score>
+      <div class="score__head"><p>Every field is a minute. Press it, and something goes up.</p><div><button type="button" class="btn" data-play>Play it</button><button type="button" class="link" data-clear>Empty the sky</button></div></div>
+      <div class="score__grid">{effects.map((effect, row) => <div class={`lane lane--${effect.id}`} role="group" aria-label={effect.name}><span aria-hidden="true">{effect.name}</span><div>{Array.from({ length: 12 }, (_, at) => <button type="button" data-row={row} data-cell={at} aria-pressed={String(site.shows[0]!.score[row]![at] === 'x')} aria-label={`${effect.name}, minute ${at + 1}`}></button>)}</div></div>)}</div>
+      <dl class="score__sum"><div><dt>Price, about</dt><dd data-price></dd></div><div><dt>Empty ground around it</dt><dd data-far></dd></div><div><dt>How loud</dt><dd data-loud></dd></div></dl>
+      <p class="sr-only" role="status" data-say></p>
+    </div>
+  </section>
+
+  <section class="wrap part" id="effects"><h2>What goes up</h2><ul class="effects">{effects.map((effect) => <li><div class="night"><canvas data-small={effect.id} aria-hidden="true"></canvas></div><h3>{effect.name}</h3><p>{effect.text}</p><p class="effects__line">{effect.high} m high, €{effect.price}</p></li>)}</ul></section>
+
+  <section class="surface" id="quiet"><div class="wrap part split"><div><h2>Dogs, swallows and the man next door</h2></div><div class="text"><p>Fireworks are loud, and not everybody asked for them. So we write to all houses within 500 metres, we never shoot between March and July near a colony of swallows, and we end before eleven.</p><p>It also goes without a bang. Comets and fountains only hiss. From 200 metres away you hear more of the people than of the show. <button type="button" class="link" data-load="2">Put the quiet one into the score</button></p></div></div>
+    <ol class="wrap steps">{site.steps.map(([when, text]) => <li><h3>{when}</h3><p>{text}</p></li>)}</ol></section>
+
+  <section class="wrap part" id="shows"><h2>Four nights, as one long exposure each</h2><ul class="shows">{site.shows.map((show, index) => <li><div class="night"><canvas data-small={show.score.join('|')} aria-hidden="true"></canvas></div><h3>{show.name}</h3><p class="shows__place">{show.place}</p><p>{show.text}</p><button type="button" class="link" data-load={index}>Put it into the score<span class="sr-only">: {show.name}</span></button></li>)}</ul></section>
+
+  <section class="wrap part people" id="people"><h2>Three people with ten fingers each</h2><ul>{site.people.map((person) => <li><h3>{person.name}</h3><p>{person.text}</p></li>)}</ul></section>
+
+  <section class="surface" id="ask"><div class="wrap part split"><div><h2>When is it dark enough?</h2><p class="lead">Tell us the day and the place. In June we start at half past ten, in December after tea.</p><p><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br /><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p></div>
+    <DemoForm button="Ask for this show" label="Ask for a show" done="Marguerite would sit down at the piano now. This is a template, so nothing was sent.">
+      <Field id="day" label="Day" type="date" required data-missing="Choose a day, even if it may still change." />
+      <Field id="place" label="Place" required placeholder="A field, a barge, a roof" data-missing="Where should it go up?" />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address for the offer." />
+      <Field id="note" label="Your show" type="textarea" />
+    </DemoForm></div></section>
+</Layout>
+
+<script>
+  import '../lib/show';
+</script>
