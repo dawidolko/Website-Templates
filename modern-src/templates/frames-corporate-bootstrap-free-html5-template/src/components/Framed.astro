@@ -1,0 +1,15 @@
+---
+/* One of our pictures in one of our frames. size is the longer side of the picture in centimetres. */
+import { art } from '../lib/art';
+import { drawn, frame, outer } from '../lib/frame';
+import { site } from '../site.config';
+
+interface Props { art: string; moulding: string; size: number; mount?: number; colour?: string; class?: string; label?: string }
+const { art: id, moulding: name, size, mount = 0, colour = 'white', class: className, label } = Astro.props;
+const picture = art(id);
+const big = Math.max(picture.w, picture.h);
+const look = { w: (size * picture.w) / big, h: (size * picture.h) / big, mount, colour: site.mounts.find((one) => one.id === colour)!.colour, moulding: site.mouldings.find((one) => one.id === name)!, inside: drawn(picture), key: id };
+const [w, h] = outer(look);
+---
+
+<svg class:list={['framed', className]} viewBox={`0 0 ${w} ${h}`} style={`--w:${w.toFixed(1)}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} set:html={frame(look)} />

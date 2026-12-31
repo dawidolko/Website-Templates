@@ -1,0 +1,19 @@
+{
+  "name": "frames-corporate-bootstrap-free-html5-template-modern",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/libre-franklin": "^6.0.2",
+    "@fontsource/libre-caslon-display": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.0"
+  }
+}

@@ -1,0 +1,58 @@
+---
+/* The whole page: a hung wall, the frame maker, other things, light, the workshop, the order. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Framed from '../components/Framed.astro';
+import Layout from '../layouts/Layout.astro';
+import { arts } from '../lib/art';
+import { site } from '../site.config';
+
+const { mouldings, mounts, glasses, work, mountSquare } = site;
+---
+
+<Layout>
+  <section class="wrap hang" aria-labelledby="title">
+    <div class="hang__title"><h1 id="title">Everything looks finished with an edge</h1></div>
+    <Framed art="heron" moulding="walnut" size={40} mount={4} class="hang__a" />
+    <Framed art="sea" moulding="gold" size={40} class="hang__b" />
+    <Framed art="night" moulding="black" size={32} class="hang__c" />
+    <Framed art="dog" moulding="red" size={24} mount={2.5} class="hang__d" />
+    <Framed art="pear" moulding="oak" size={16} mount={2} colour="cream" class="hang__e" />
+    <div class="hang__text"><p>We frame paintings, drawings by five-year-olds, letters and one football shirt a week. By hand, in a yard behind the station.</p><a class="btn" href="#yours">Frame yours</a></div>
+  </section>
+
+  <section class="paper" id="yours" data-shop={JSON.stringify({ mouldings, mounts, glasses, work, mountSquare })}><div class="wrap part make">
+    <div class="make__head"><h2>Try it on the wall first</h2><p>The sideboard is 140 cm wide, so the picture has its real size.</p></div>
+    <div class="make__see"><svg viewBox="0 0 240 190" role="img" aria-label="Your framed picture on a wall above a sideboard of 140 centimetres"><path class="room" d="M0 0h240v176H0z" /><path class="floor" d="M0 176h240v14H0z" /><g data-wall></g>
+        <path class="legs" d="M58 176l4 10M182 176l-4 10M66 172v14M174 172v14" /><path class="board" d="M50 146h140v28H50z" /><path class="gaps" d="M96.700 148v24M143.300 148v24M71 158h6M117 158h6M163 158h6" /><path fill="#f3efe6" d="M64 146c-7-3-8-14-3-19h12c5 5 4 16-3 19z" /><path class="stem" d="M66 128c-2-12-8-18-14-22M68 128c0-14 2-22 8-30M67 128c-1-10-1-20-2-26" /></svg>
+      <figure><svg data-corner viewBox="0 0 10 10" role="img" aria-label="The upper right corner of the frame, close"></svg><figcaption>The corner, close</figcaption></figure></div>
+    <div class="make__ask">
+      <fieldset class="arts"><legend>Picture</legend>{arts.map((picture, index) => <label><input type="radio" name="art" value={index} checked={index === 1} /><svg viewBox={`0 0 ${picture.w} ${picture.h}`} aria-hidden="true" set:html={picture.draw} /><span class="sr-only">{picture.name}</span></label>)}<label class="arts__own"><input type="radio" name="art" value={arts.length} data-mine disabled /><span>Yours</span></label></fieldset>
+      <div class="own"><label for="own">Take a picture of your own</label><input type="file" id="own" accept="image/*" /><p role="status" data-own>It stays on this device.</p></div>
+      <div class="slide"><label for="size">Size of the picture</label><output for="size" data-size></output><input type="range" id="size" min="15" max="100" value="60" /></div>
+      <fieldset class="picks"><legend>Frame</legend>{mouldings.map((moulding, index) => <label><input type="radio" name="moulding" value={index} checked={index === 2} /><i aria-hidden="true" style={`background:linear-gradient(${moulding.bands.map(([share, tone], place) => { const from = moulding.bands.slice(0, place).reduce((sum, [part]) => sum + part, 0) * 100; return `${tone} ${from}% ${from + share * 100}%`; }).join(',')})`}></i><span>{moulding.name}</span></label>)}</fieldset>
+      <div class="slide"><label for="mount">Mount around it</label><output for="mount" data-mount></output><input type="range" id="mount" min="0" max="12" value="7" /></div>
+      <fieldset class="picks"><legend>Colour of the mount</legend>{mounts.map((mount, index) => <label><input type="radio" name="colour" value={index} checked={!index} /><i aria-hidden="true" style={`background:${mount.colour}`}></i><span>{mount.name}</span></label>)}</fieldset>
+      <fieldset class="picks"><legend>Glass</legend>{glasses.map((glass, index) => <label><input type="radio" name="glass" value={index} checked={index === 1} /><span>{glass.name}</span></label>)}<p data-glass></p></fieldset>
+    </div>
+    <div class="make__sum" role="status"><p class="big" data-price></p><p data-outer></p><a class="btn" href="#order">Order this frame</a></div>
+  </div></section>
+
+  <section class="wrap part things" id="things"><h2>Not only pictures</h2><dl>{site.things.map((thing) => <div><dt>{thing.name}</dt><dd class="things__sum">{thing.price}</dd><dd>{thing.text}</dd></div>)}</dl></section>
+
+  <section class="paper" id="light"><div class="wrap part light"><div><h2>What a sunny wall does to paper</h2><p class="lead">Two prints of the same picture opposite the same window. Pull the years.</p><div class="slide"><label for="years">On the wall</label><output for="years" data-years></output><input type="range" id="years" min="0" max="30" value="14" /></div><p>Museum glass slows it down, no glass stops it. The best place for a watercolour is still the hall. How fast it goes depends on the paper and the ink, this is a drawing and not a measurement.</p></div>
+    <figure data-fade="1"><Framed art="sea" moulding="white" size={60} mount={5} label="The picture behind plain glass, paler with every year" /><figcaption>Plain glass</figcaption></figure><figure data-fade=".3"><Framed art="sea" moulding="white" size={60} mount={5} label="The same picture behind museum glass, almost as new" /><figcaption>Museum glass</figcaption></figure></div></section>
+
+  <section class="wrap part shop" id="people"><h2>Two people, one dog, a lot of dust</h2><ul class="shop__people">{site.people.map((person) => <li><h3>{person.name}</h3><p>{person.text}</p></li>)}</ul><dl class="facts">{site.facts.map(([number, text]) => <div><dt>{text}</dt><dd>{number}</dd></div>)}</dl></section>
+
+  <section class="paper" id="order"><div class="wrap part order"><div><h2>Bring it round, wrapped in a towel</h2><p class="lead">{site.hours}. Your choice from above is in the form already.</p><p><a href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+    <DemoForm button="Send the order" label="Order a frame" done="Ottilie would put a slip on the board now. This is a template, so nothing was sent.">
+      <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We send the final price there." />
+      <Field id="note" label="The frame" type="textarea" required data-missing="Tell us what you want to frame." />
+    </DemoForm></div></section>
+</Layout>
+
+<script>
+  import '../lib/shop';
+</script>
