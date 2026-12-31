@@ -2,12 +2,12 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 6 are done, 62 are left.
+170 old templates come down to 68 new ones. 12 are done, 56 are left.
 
 ## Batch 1: done
 
 - [x] Coffee Shop, Golden Hotel, SB Admin 2, GetDoctor, Clean Blog, Moon
-- [ ] Decide whether SB Admin 2 1.0.5 links to the new version of SB Admin 2 (it is the same template in an earlier release)
+- [x] SB Admin 2 1.0.5 links to the new version of SB Admin 2 in the README, like every template of one `family`
 
 ## Batch 2: food and travel
 
@@ -64,16 +64,16 @@ Galleries by keyboard, a story on scroll, the one shop. Covers 12 old templates.
 - [ ] One Page Wonder (135), Grayscale (155)
 - [ ] Funky Cool Blue (112)
 
-## Batch 7: coming soon
+## Batch 7: coming soon, done
 
 Five short pages, so one larger blog fits in. Covers 28 old templates.
 
-- [ ] Matrix Soon (37), Orange (57), Trendset (78), Vento (80), Ace (86), Jack (97), Endure (108)
-- [ ] Light (46), Simply (64), Tech City (70), Stylish Soon (160)
-- [ ] Indus (42), Blazer (89), Grandure (115)
-- [ ] Mentor (50), Alive (87), Viver (167)
-- [ ] Next (56), Glips (114)
-- [ ] Dreamy (105), Drifting (106), Grass Stains (116), Greenery (118), Lazydays (127), Metropolis (131), Missunderstood (132), Thin Green Line (162), Zenlike (169)
+- [x] Matrix Soon (37), Orange (57), Trendset (78), Vento (80), Ace (86), Jack (97), Endure (108)
+- [x] Light (46), Simply (64), Tech City (70), Stylish Soon (160)
+- [x] Indus (42), Blazer (89), Grandure (115)
+- [x] Mentor (50), Alive (87), Viver (167)
+- [x] Next (56), Glips (114)
+- [x] Dreamy (105), Drifting (106), Grass Stains (116), Greenery (118), Lazydays (127), Metropolis (131), Missunderstood (132), Thin Green Line (162), Zenlike (169)
 
 ## Batch 8: panels and apps
 

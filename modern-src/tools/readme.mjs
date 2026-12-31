@@ -13,6 +13,9 @@ const end = '<!-- templates:end -->';
 
 const { categories, templates } = JSON.parse(readFileSync(join(root, '_data', 'templates.json'), 'utf8'));
 const modern = templates.filter((template) => template.modern);
+/* Near-duplicates have the same family and share one new version. */
+const shared = (template) => template.family && modern.find((other) => other.family === template.family);
+const covered = templates.filter((template) => template.modern || shared(template));
 const oldLink = ({ slug }) => `${live}/${slug}/`;
 const newLink = ({ slug }) => `${live}/modern/${slug}/`;
 const picture = ({ slug }) => `assets/modern/${slug}.webp`;
@@ -29,12 +32,14 @@ const pairs = Array.from({ length: Math.ceil(modern.length / 2) }, (_, index) =>
 const row = (template) =>
   template.modern
     ? `| ${String(template.n).padStart(2, '0')} | **${template.name}**<br>${template.slug} | [open the old one](${oldLink(template)}) | [open the new one](${newLink(template)}) | ${template.modern.stack} | <a href="${newLink(template)}"><img src="${picture(template)}" alt="" width="160"></a> |`
-    : `| ${String(template.n).padStart(2, '0')} | **${template.name}**<br>${template.slug} | [open the old one](${oldLink(template)}) | planned | | |`;
+    : `| ${String(template.n).padStart(2, '0')} | **${template.name}**<br>${template.slug} | [open the old one](${oldLink(template)}) | ${shared(template) ? `[${shared(template).modern.name}](${newLink(shared(template))}), shared with ${shared(template).name} | ${shared(template).modern.stack}` : 'planned |'} | |`;
+
+const rank = (template) => (template.modern ? 0 : shared(template) ? 1 : 2);
 
 const list = [
   start,
   '',
-  `The old templates stay as they were made. Next to them grows a second set: the same kinds of site, designed again and written with Astro, Tailwind CSS 4 and TypeScript. ${modern.length} of ${templates.length} have a new version so far. Both are live, so open the two and take the one you like.`,
+  `The old templates stay as they were made. Next to them grows a second set: the same kinds of site, designed again and written with Astro, Tailwind CSS 4 and TypeScript. There are ${modern.length} new versions so far, and because near-duplicates share one, they stand for ${covered.length} of the ${templates.length} old templates. Both are live, so open the two and take the one you like.`,
   '',
   '### New versions',
   '',
@@ -43,7 +48,7 @@ const list = [
   '</table>',
   '',
   ...categories.flatMap(({ id, name }) => {
-    const inside = templates.filter((template) => template.category === id).sort((a, b) => Boolean(b.modern) - Boolean(a.modern) || a.n - b.n);
+    const inside = templates.filter((template) => template.category === id).sort((a, b) => rank(a) - rank(b) || a.n - b.n);
     return [`### ${name}`, '', '| No. | Template | Old version | New version | Built with | Preview |', '| --- | --- | --- | --- | --- | --- |', ...inside.map(row), ''];
   }),
   end,
