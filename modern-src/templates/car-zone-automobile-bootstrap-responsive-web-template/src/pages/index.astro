@@ -1,0 +1,52 @@
+---
+/* The whole page: the car park from above, own car or not, places, how it works, the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { car } from '../lib/cars';
+import { site } from '../site.config';
+---
+
+<Layout>
+  <section class="park" id="park" aria-labelledby="title">
+    <div class="wrap park__ask">
+      <h1 id="title">Take the one that fits</h1>
+      <div class="park__set">
+        <div class="count" role="group" aria-labelledby="who"><span id="who">People</span><button type="button" data-step="-1" aria-label="One person less">−</button><input type="hidden" id="people" value="2" /><output data-people aria-live="polite"></output><button type="button" data-step="1" aria-label="One person more">+</button></div>
+        <div class="slide"><label for="hours">How long</label><output for="hours" data-hours></output><input type="range" id="hours" min="0" max="13" value="3" /></div>
+        <div class="slide"><label for="km">How far in all</label><output for="km" data-km></output><input type="range" id="km" min="0" max="400" step="5" value="35" /></div>
+        <fieldset class="things"><legend>What comes along?</legend>{site.things.map((thing) => <label><input type="checkbox" name="thing" value={thing.id} checked={thing.id === 'dog'} /><span>{thing.name}</span></label>)}</fieldset>
+      </div>
+    </div>
+    <fieldset class="bays"><legend class="sr-only">Cars</legend>{site.cars.map((item) => <label class="bay"><input type="radio" name="car" value={item.id} /><svg viewBox="-125 -290 250 636" aria-hidden="true"><g class="bay__car" set:html={car(item.id)} /></svg><span class="bay__name">{item.name}</span><span class="bay__kind">{item.kind}</span><span class="bay__cost" data-cost></span></label>)}</fieldset>
+    <div class="lane"><div class="wrap lane__in"><div role="status"><p class="lane__best" data-best></p><p data-line></p></div><a class="btn btn--paint" href="#join" data-book>Take it</a></div></div>
+  </section>
+
+  <section class="wrap part own" id="own">
+    <div class="own__ask"><h2>Or do you need your own?</h2><p>Put in what your car costs you: loan, insurance, fuel, repairs, the parking permit. We calculate with Radish, four hours each time.</p>
+      <div class="slide"><label for="cost">Your car costs a month</label><output for="cost" data-cost-out></output><input type="range" id="cost" min="50" max="900" step="10" value="340" /></div>
+      <div class="slide"><label for="days">Days a month you need a car</label><output for="days" data-days-out></output><input type="range" id="days" min="1" max="30" value="6" /></div>
+      <div class="slide"><label for="far">Distance on such a day</label><output for="far" data-far-out></output><input type="range" id="far" min="5" max="200" step="5" value="30" /></div>
+      <div class="slide"><label for="drive">Minutes at the wheel, on average</label><output for="drive" data-drive-out></output><input type="range" id="drive" min="5" max="360" step="5" value="35" /></div></div>
+    <div class="own__say"><dl><div class="road" data-lane="mine"><dt>Your own car, a year</dt><dd data-mine></dd><i aria-hidden="true"></i></div><div class="road" data-lane="ours"><dt>Car Zone, a year</dt><dd data-ours></dd><i aria-hidden="true"></i></div></dl><p class="own__verdict" role="status" data-verdict></p>
+      <div class="disc"><svg viewBox="-110 -110 220 220" aria-hidden="true"><rect class="disc__card" x="-108" y="-108" width="216" height="216" rx="14" /><circle class="disc__face" r="92" /><g data-disc></g><circle class="disc__pin" r="7" /></svg><p data-stands></p></div></div>
+  </section>
+
+  <section class="town" id="places"><div class="wrap part town__in"><h2>Five places, all of them near a tram</h2>
+    <div class="town__plan"><svg viewBox="0 0 960 480" role="img" aria-label="Plan of the town with five car parks"><path class="town__water" d="M960 300C860 280 840 400 720 420S560 480 540 480H960z" /><g class="town__street"><path d="M0 250H620L760 90 960 60M210 0V480M470 0V390L430 480M0 390H560L770 330M620 250L770 330 960 250M690 0V170" /></g><path class="town__tram" d="M0 268H612L772 82 960 44" />{site.places.map((place) => <g class="sign" data-sign={place.id} transform={`translate(${place.at[0]} ${place.at[1]})`}><rect x="-26" y="-26" width="52" height="52" rx="7" /><text y="15" text-anchor="middle">P</text></g>)}</svg></div>
+    <div class="town__say"><fieldset><legend class="sr-only">Place</legend>{site.places.map((place, index) => <label><input type="radio" name="place" value={place.id} checked={!index} /><span>{place.name}</span></label>)}</fieldset><div role="status"><p class="town__text" data-place></p><ul class="there" data-there aria-label="Cars at this place"></ul></div></div>
+  </div></section>
+
+  <section class="wrap part how" id="how"><h2>How it works</h2><ol>{site.steps.map((step) => <li><svg viewBox="0 0 60 120" aria-hidden="true"><path d="M24 120V50H8L30 0l22 50H36v70z" /></svg><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol></section>
+
+  <section class="join" id="join"><div class="wrap part join__in"><div><h2>Join and drive off</h2><p>€25 once, nothing a month. Bring your licence, we bring the coffee.</p><p><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br /><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p></div>
+    <div class="join__form"><DemoForm button="Join" label="Join Car Zone" done="Your card would now be on its way. This is a template, so nothing was sent.">
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address for the answer." />
+      <Field id="since" label="Licence since" type="number" min="1950" max="2027" required data-missing="The year on your licence." />
+      <Field id="note" label="First trip" type="textarea" required data-missing="Choose a car above, or write where you want to go." />
+    </DemoForm></div></div></section>
+</Layout>
+
+<script>
+  import '../lib/zone';
+</script>
