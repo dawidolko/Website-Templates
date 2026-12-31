@@ -1,0 +1,16 @@
+---
+/* The two threads after the knot, twisted into one line that is as long as the text beside it. */
+const { id = 'twist' } = Astro.props;
+const [a1, a2] = ['M8 0C8 25 36 55 36 80', 'M36 80C36 105 8 135 8 160'];
+const [b1, b2] = ['M36 0C36 25 8 55 8 80', 'M8 80C8 105 36 135 36 160'];
+const layers: [string, string][] = [['one', a2], ['two', b1], ['gap', a1], ['one', a1], ['gap', b2], ['two', b2]];
+---
+
+<svg class="twist" width="44" height="100%" aria-hidden="true">
+  <defs>
+    <pattern id={id} width="44" height="160" patternUnits="userSpaceOnUse">
+      {layers.map(([thread, path]) => <path d={path} fill="none" stroke={thread === 'gap' ? 'var(--bg)' : `var(--${thread})`} stroke-width={thread === 'gap' ? 19 : 12} />)}
+    </pattern>
+  </defs>
+  <rect width="44" height="100%" fill={`url(#${id})`}></rect>
+</svg>
