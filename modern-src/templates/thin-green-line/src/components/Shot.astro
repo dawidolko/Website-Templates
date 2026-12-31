@@ -1,0 +1,20 @@
+---
+/* One photo: AVIF at three widths for everybody, one WebP for browsers without AVIF. */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+}
+const { src, alt, sizes, eager = false } = Astro.props;
+const avif = await getImage({ src, format: 'avif', quality: 42, width: 1440, widths: [480, 960, 1440] });
+const webp = await getImage({ src, format: 'webp', quality: 50, width: 800 });
+---
+
+<picture class="contents">
+  <source type="image/avif" srcset={avif.srcSet.attribute} {sizes} />
+  <img src={webp.src} {alt} width={webp.attributes.width} height={webp.attributes.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</picture>

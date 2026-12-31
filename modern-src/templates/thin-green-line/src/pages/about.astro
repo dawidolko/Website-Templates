@@ -1,0 +1,63 @@
+---
+/* Who walks, what is in the bag with its weight, and a form for news about a path. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import photo from '../assets/dunes.jpg';
+import { walks } from '../lib/walks';
+import { site } from '../site.config';
+
+const all = await walks();
+---
+
+<Layout title={`About: ${site.name}`} description="Who draws the line, what is in the bag and where to write when a path has moved." current="/about.html">
+  <div class="wrap page about">
+    <div>
+      <h1>I walk, then I draw</h1>
+      <div class="read about__text">
+        <p>My grandmother kept her knitting on one thread for a whole winter, scarf after sock after scarf, and cut it apart in spring. I do the same with walks.</p>
+        <p>Each one starts and ends about ten metres above the sea, because that is where stations are. So the ends fit, and the line goes on.</p>
+        <p>I am not fast. If you need the times on these pages, you will be there before me.</p>
+      </div>
+    </div>
+    <div class="about__photo"><Shot src={photo} alt="Footprints in pale sand between dunes with tall grass" sizes="(min-width: 64rem) 40vw, 92vw" eager /></div>
+  </div>
+
+  <section class="band" id="bag">
+    <div class="wrap bag" data-bag>
+      <div>
+        <h2>What is in the bag</h2>
+        <p class="read">Tick what you take. The first five I never leave at home.</p>
+        <p class="bag__sum" role="status"><b data-sum>1.9 kg</b><span data-say></span></p>
+      </div>
+      <fieldset>
+        <legend class="sr-only">Things for the bag</legend>
+        {site.bag.map((thing) => <label><input type="checkbox" value={thing.grams} checked={thing.always} /><span>{thing.name}</span><span>{thing.grams} g</span></label>)}
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="wrap page write" id="write">
+    <div>
+      <h2>Has a path moved?</h2>
+      <p class="read mt-4">A closed gate, a new bridge, a bakery that no longer opens at half past nine: tell me and I will redraw the line.</p>
+    </div>
+    <DemoForm button="Send the note" label="Note about a walk" done="The note is complete. This is a template, so it was not sent.">
+      <Field id="walk" label="Which walk?" options={all.map((walk) => walk.data.title)} required />
+      <Field id="note" label="What has changed?" type="textarea" required data-missing="Write what you saw, and roughly where." />
+      <Field id="email" label="Email" type="email" autocomplete="email" hint="Only if you want an answer." />
+    </DemoForm>
+  </section>
+</Layout>
+
+<script>
+  const bag = document.querySelector<HTMLElement>('[data-bag]')!;
+  const add = () => {
+    const grams = [...bag.querySelectorAll<HTMLInputElement>('input:checked')].reduce((sum, box) => sum + Number(box.value), 0);
+    bag.querySelector('[data-sum]')!.textContent = `${(grams / 1000).toFixed(1)} kg`;
+    bag.querySelector('[data-say]')!.textContent = grams < 1000 ? 'You will be thirsty.' : grams < 2600 ? 'You will forget that you carry it.' : grams < 4000 ? 'Fair for a cold day.' : 'That is a removal, not a walk.';
+  };
+  bag.addEventListener('change', add);
+  add();
+</script>

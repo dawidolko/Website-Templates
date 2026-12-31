@@ -1,0 +1,48 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+ditch.jpg
+  Author: https://wordpress.org/photos/author/helika/
+  Source: https://wordpress.org/photos/photo/13065c0acb/
+  Licence: CC0 1.0
+
+yellow.jpg
+  Author: https://wordpress.org/photos/author/huzaifaalmesbah/
+  Source: https://wordpress.org/photos/photo/4896b0bf2a/
+  Licence: CC0 1.0
+
+avenue.jpg
+  Author: https://wordpress.org/photos/author/jessicabs4/
+  Source: https://wordpress.org/photos/photo/4966b0511b/
+  Licence: CC0 1.0
+
+cloud.jpg
+  Author: https://wordpress.org/photos/author/hluna23/
+  Source: https://wordpress.org/photos/photo/1896adff1a/
+  Licence: CC0 1.0
+
+dunes.jpg
+  Author: https://wordpress.org/photos/author/ejoling/
+  Source: https://wordpress.org/photos/photo/917630a257/
+  Licence: CC0 1.0
+
+edge.jpg
+  Author: https://wordpress.org/photos/author/jenniferbourn/
+  Source: https://wordpress.org/photos/photo/88661f598b/
+  Licence: CC0 1.0
+
+town.jpg
+  Author: https://wordpress.org/photos/author/soyivan/
+  Source: https://wordpress.org/photos/photo/38069b16a9/
+  Licence: CC0 1.0
+
+The walks are made up. The photos show other places than the texts.
+
+FONTS
+National Park, copyright 2025 The National Park Project Authors.
+Faustina, copyright 2018 The Faustina Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

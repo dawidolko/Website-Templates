@@ -1,0 +1,61 @@
+---
+/* The start page: the whole line, the newest walk and the ones before it. */
+import Layout from '../layouts/Layout.astro';
+import Row from '../components/Row.astro';
+import Shot from '../components/Shot.astro';
+import Strip from '../components/Strip.astro';
+import { address, climb, highest, hours, length, walks, when } from '../lib/walks';
+import { site } from '../site.config';
+
+const all = await walks();
+const newest = all.at(-1)!;
+const longest = Math.max(...all.map(length));
+const total = all.reduce((sum, walk) => sum + length(walk), 0);
+const up = all.reduce((sum, walk) => sum + climb(walk), 0);
+const first = newest.body!.trim().split('\n\n')[0];
+const seasons = ['Winter', 'Spring', 'Summer', 'Autumn'];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="wrap hero">
+    <h1>{site.hero.title}</h1>
+    <div>
+      <p>{site.hero.text}</p>
+      <p class="hero__sum"><b>{total} km</b> long so far, <b>{up.toLocaleString('en-GB')} m</b> up and the same down again.</p>
+    </div>
+  </div>
+  <Strip />
+
+  <section class="wrap newest" aria-labelledby="newest">
+    <div class="newest__photo"><Shot src={newest.data.photo} alt={newest.data.alt} sizes="(min-width: 64rem) 55vw, 92vw" /></div>
+    <div>
+      <h2 id="newest"><a href={address(newest)}>{newest.data.title}</a></h2>
+      <p class="newest__date">The newest walk, <time datetime={newest.data.date.toISOString().slice(0, 10)}>{when(newest.data.date)}</time></p>
+      <p class="read">{first}</p>
+      <p class="newest__facts">{length(newest)} km, {hours(newest)}, highest point {highest(newest)} m</p>
+      <a class="btn" href={address(newest)}>Walk along</a>
+    </div>
+  </section>
+
+  <div class="wrap columns">
+    <section aria-labelledby="before">
+      <h2 id="before">Before that</h2>
+      <ol class="rows">{all.slice(0, -1).reverse().map((walk) => <Row walk={walk} longest={longest} />)}</ol>
+    </section>
+    <aside>
+      <h2>By season</h2>
+      <ul class="seasons">
+        {seasons.map((season) => <li><a href={`walks.html?season=${season}`}><span>{season}</span><span>{all.filter((walk) => walk.data.season === season).length}</span></a></li>)}
+      </ul>
+      <h2>How long have you got?</h2>
+      <ul class="seasons">
+        <li><a href="walks.html?km=8">A slow morning <span>up to 8 km</span></a></li>
+        <li><a href="walks.html?km=11">Until tea <span>up to 11 km</span></a></li>
+        <li><a href="walks.html?train=1">No car <span>station to station</span></a></li>
+      </ul>
+      <h2>House rules</h2>
+      <p class="read">I write down only what I walked myself. Gates are left as they were. If a path has moved, tell me and I will move the line.</p>
+      <p class="mt-3"><a class="link" href="/about.html#write">Tell me</a></p>
+    </aside>
+  </div>
+</Layout>

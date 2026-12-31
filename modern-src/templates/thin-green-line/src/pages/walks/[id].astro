@@ -1,0 +1,77 @@
+---
+/* One walk: the photo under its line, facts, and a line on top that moves along while you read. */
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Shot from '../../components/Shot.astro';
+import { address, clip, climb, highest, hours, length, path, points, walks, when } from '../../lib/walks';
+import { site } from '../../site.config';
+
+export const getStaticPaths = async () => {
+  const all = await walks();
+  return all.map((walk, index) => ({ params: { id: walk.id }, props: { walk, before: all[index - 1], after: all[index + 1] } }));
+};
+const { walk, before, after } = Astro.props;
+const { data } = walk;
+const { Content, headings } = await render(walk);
+const parts = headings.filter((heading) => heading.depth === 2);
+if (parts.length !== data.stops.length) throw new Error(`${walk.id}: ${parts.length} headings but ${data.stops.length} stops.`);
+const top = highest(walk) * 1.15;
+const height = (km: number) => {
+  const at = Math.max(1, data.line.findIndex(([x]) => x >= km));
+  const [[x0, h0], [x1, h1]] = [data.line[at - 1], data.line[at]];
+  return h0 + ((km - x0) / (x1 - x0)) * (h1 - h0);
+};
+const stops = data.stops.map((km, index) => {
+  const [, [x, y]] = points([[0, 0], [km, height(km)], [length(walk), 0]], top);
+  return { km, x, y, ...parts[index] };
+});
+---
+
+<Layout title={`${data.title}: ${site.name}`} description={data.summary}>
+  <article>
+    <header class="wrap walk__head">
+      <h1>{data.title}</h1>
+      <div><p class="walk__sum">{data.summary}</p><p><time datetime={data.date.toISOString().slice(0, 10)}>{when(data.date)}</time></p></div>
+    </header>
+    <div class="walk__photo">
+      <div style={`clip-path:${clip(data.line, top)}`}><Shot src={data.photo} alt={data.alt} sizes="100vw" eager /></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={path(data.line, top)}></path></svg>
+    </div>
+
+    <nav class="follow" aria-label="Stops on this walk" data-follow={JSON.stringify({ line: data.line, stops: data.stops, points: points(data.line, top) })}>
+      <div class="wrap follow__in">
+        <div class="follow__line">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="follow__all" d={path(data.line, top)}></path><path class="follow__done" d={path(data.line, top)} data-done></path></svg>
+          <span class="follow__dot" aria-hidden="true" data-dot></span>
+          {stops.map((stop) => <a href={`#${stop.slug}`} style={`left:${stop.x.toFixed(2)}%;top:${stop.y.toFixed(2)}%`} aria-label={`Kilometre ${stop.km}: ${stop.text}`} title={stop.text}></a>)}
+        </div>
+        <p class="follow__text" aria-hidden="true"><b data-km>0.0 km</b><span data-height>{data.line[0][1]} m</span></p>
+      </div>
+    </nav>
+
+    <div class="wrap walk__body">
+      <aside class="facts">
+        <h2 class="sr-only">Facts</h2>
+        <dl>
+          <div><dt>Length</dt><dd>{length(walk)} km</dd></div>
+          <div><dt>Up</dt><dd>{climb(walk)} m</dd></div>
+          <div><dt>Highest point</dt><dd>{highest(walk)} m</dd></div>
+          <div><dt>Time on foot</dt><dd>{hours(walk)}</dd></div>
+        </dl>
+        <p><b>Ground</b><br />{data.ground}.</p>
+        <p><b>Getting there</b><br />{data.arrive}</p>
+        <button type="button" class="link" data-print>Print this walk</button>
+      </aside>
+      <div class="prose" data-prose style={stops.map((stop, index) => `--km-${index + 1}:"${stop.km} km"`).join(';')}><Content /></div>
+    </div>
+  </article>
+
+  <nav class="wrap onward" aria-label="Other walks">
+    {before ? <a href={address(before)}><span>The line comes from</span><b>{before.data.title}</b></a> : <p>The line starts here.</p>}
+    {after ? <a href={address(after)}><span>and goes on to</span><b>{after.data.title}</b></a> : <p>and ends here, for now.</p>}
+  </nav>
+</Layout>
+
+<script>
+  import '../../lib/follow';
+</script>

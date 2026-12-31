@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en" data-palette="paper" data-theme="light"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>All walks: Thin Green Line</title><meta name="description" content="Every walk of the blog with its line, by length, season and train."><link rel="icon" href="./favicon.svg" type="image/svg+xml"><style>[data-palette="paper"]{color-scheme:light;--bg:#ffffff;--surface:#eef6f0;--ink:#14211a;--muted:#4f6057;--line:#cbdad0;--brand:#087a43;--on-brand:#ffffff;--green:#0a9c55;--error:#a8123a}[data-palette="paper"][data-theme="dark"]{color-scheme:dark;--bg:#101a15;--surface:#1a2921;--ink:#edf4ef;--muted:#a8bbb0;--line:#30463a;--brand:#74e2a5;--on-brand:#0b2617;--green:#35d784;--error:#ffb3c0}[data-palette="mist"]{color-scheme:light;--bg:#dfe7ec;--surface:#f3f7f9;--ink:#15222b;--muted:#465965;--line:#b5c4cd;--brand:#066b3c;--on-brand:#ffffff;--green:#08874a;--error:#a8123a}[data-palette="mist"][data-theme="dark"]{color-scheme:dark;--bg:#1c2830;--surface:#28373f;--ink:#ebf2f5;--muted:#afc0ca;--line:#41545f;--brand:#86e8b2;--on-brand:#0b2617;--green:#4be093;--error:#ffb3c0}[data-palette="heath"]{color-scheme:light;--bg:#f1dfea;--surface:#fbf3f8;--ink:#33152a;--muted:#684a5e;--line:#d8b9cc;--brand:#0a6b41;--on-brand:#ffffff;--green:#0b8a50;--error:#a8123a}[data-palette="heath"][data-theme="dark"]{color-scheme:dark;--bg:#2c1626;--surface:#3d2236;--ink:#faebf4;--muted:#d2b2c6;--line:#5e3a53;--brand:#84e6b0;--on-brand:#0b2617;--green:#4be093;--error:#ffd0d6}</style><script>(function(d,k,ids){
+var s={};try{s=JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){}
+var q=new URLSearchParams(location.search);
+var p=q.get('palette')||s.palette,t=q.get('theme')||s.theme;
+if(ids.indexOf(p)>-1)d.dataset.palette=p;
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.dataset.theme=t;d.classList.add('js')
+})(document.documentElement,"thin-green-line-look",["paper","mist","heath"])</script><link rel="stylesheet" href="./assets/walks.D9esZhvd.css"></head> <body> <a class="skip" href="#main">Skip to content</a> <header class="wrap top"> <a class="top__name" href="./index.html">Thin Green Line</a> <nav aria-label="Main"><a href="./index.html">The line</a><a href="./walks.html" aria-current="page">All walks</a><a href="./about.html">About and bag</a></nav> <div class="look"> <button type="button" class="look__open" popovertarget="look" aria-label="Colours and theme"> <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"> <circle cx="9" cy="9.5" r="6"></circle><circle cx="15" cy="14.5" r="6"></circle> </svg> <span class="look__word">Colours</span> </button> <div id="look" popover class="look__panel" data-look data-key="thin-green-line-look"> <fieldset> <legend>Palette</legend> <label> <input type="radio" name="look-palette" value="paper" checked> <span class="look__chips" aria-hidden="true"> <i style="background:#ffffff"></i><i style="background:#0a9c55"></i><i style="background:#14211a"></i> </span> <span>White paper</span> </label><label> <input type="radio" name="look-palette" value="mist"> <span class="look__chips" aria-hidden="true"> <i style="background:#dfe7ec"></i><i style="background:#08874a"></i><i style="background:#15222b"></i> </span> <span>Morning mist</span> </label><label> <input type="radio" name="look-palette" value="heath"> <span class="look__chips" aria-hidden="true"> <i style="background:#f1dfea"></i><i style="background:#0b8a50"></i><i style="background:#33152a"></i> </span> <span>Heath in August</span> </label> </fieldset> <fieldset> <legend>Theme</legend> <label><input type="radio" name="look-theme" value="light" checked> <span>Light</span></label> <label><input type="radio" name="look-theme" value="dark"> <span>Dark</span></label> </fieldset> </div> </div><script type="module">var e=document.documentElement;for(let t of document.querySelectorAll(`[data-look]`)){let n=[...t.querySelectorAll(`input[type="radio"]`)],r=e=>e.name.endsWith(`-theme`),i=()=>{for(let t of n)t.checked=t.value===(r(t)?e.dataset.theme:e.dataset.palette)};t.addEventListener(`change`,n=>{let i=n.target;e.dataset[r(i)?`theme`:`palette`]=i.value;try{localStorage.setItem(t.dataset.key??`look`,JSON.stringify({palette:e.dataset.palette,theme:e.dataset.theme}))}catch{}document.dispatchEvent(new CustomEvent(`lookchange`))}),t.addEventListener(`beforetoggle`,i),i()}</script> </header> <main id="main" tabindex="-1"> <div class="wrap page"> <h1>All walks</h1> <form class="find" data-find role="search"> <div class="field"><label for="words">Search in the walks</label><input id="words" name="words" type="search" placeholder="bridge, frost, dog" autocomplete="off"></div> <div class="field"><label for="km">No longer than <output for="km" data-km-text>16 km</output></label><input id="km" name="km" type="range" min="7" max="16" value="16"></div> <div class="field"><label for="season">Season</label><span class="field__select"><select id="season" name="season"><option value="">Any season</option><option>Winter</option><option>Spring</option><option>Summer</option><option>Autumn</option></select></span></div> <div class="field"><label for="order">Order</label><span class="field__select"><select id="order" name="order"><option value="date">Newest first</option><option value="km">Shortest first</option><option value="climb">Flattest first</option></select></span></div> <label class="find__tick"><input type="checkbox" name="train" value="1"> Starts and ends at a station</label> </form> <p class="find__count" role="status" data-count>7 walks</p> <ol class="rows" data-rows><li class="row" data-walk data-km="8" data-climb="47" data-date="1794009600000" data-season="Autumn" data-train="true" data-words="the town from behind eight kilometres along the river, where the houses keep their washing and their bicycles. quay walls, cobbles, one flight of steps autumn i have changed trains here for eleven years and never left the platform. on saturday the connection was cancelled. thank you, connection.
+
+## down to the water
+
+from the station you take the steps beside the bicycle shop. the town turns its best side to the market. down here you get the other one, with pipes, ladders, and a kitchen chair somebody lowers to the water on a rope to fish.
+
+## the low bridge
+
+three arches, and the middle one hums when the river is high. it was high. a woman with a trolley told me that this means rain on tuesday, and it did.
+
+## up among the bells
+
+the street behind the church climbs fifty metres in one breath. at noon you should be either well before the tower or well behind it. i was under it. i can still hear it a little.
+
+## the long way to the clock
+
+you could cross here and be on the platform in five minutes. go on to the lock instead. there is a man who sells chestnuts out of a pram, and the 16:12 is late anyway."> <a href="./walks/town-from-behind.html"> <h2 class="row__title">The town from behind</h2> <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="width:50%;height:2.28rem"><path d="M0.00 54.29L11.25 60.45L25.00 58.27L38.75 45.81L48.75 18.48L57.50 6.00L67.50 23.49L78.75 50.69L90.00 58.27L100.00 54.29"></path></svg> <p class="row__text">Eight kilometres along the river, where the houses keep their washing and their bicycles.</p> <p class="row__facts">8 km, 47 m up, autumn, by train</p> </a> </li><li class="row" data-walk data-km="16" data-climb="379" data-date="1789776000000" data-season="Autumn" data-train="true" data-words="sixteen kilometres of edge the coast path from harbour to harbour, up and down nine times. rock, steps, short grass autumn nobody tells you that a coast path is a hill walk cut into slices. i counted nine climbs. my knees counted twelve.
+
+## the first steps
+
+there are a hundred and eighteen of them, and the harbour master paints every tenth one white. at the white ones you may stop and pretend to look at the view. the view is good, so nobody will know.
+
+## reading the rock
+
+the cliff lies here in layers like a stack of newspapers. the dark band is one very bad week, long before anybody could complain about it. keep two metres away from the edge: the stack is not glued.
+
+## halfway bay
+
+a shingle beach, a hut, a tap with drinking water. fill the bottle. if you have had enough, the path inland reaches the road in twenty minutes, and there is no shame in a bus.
+
+## saint orla in the evening
+
+you hear the town first: masts, plates, a radio. the path ends beside a bench full of people who watch you arrive and guess how far you have come. tell them sixteen. they will have guessed ten."> <a href="./walks/cliff-edge.html"> <h2 class="row__title">Sixteen kilometres of edge</h2> <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="width:100%;height:3.28rem"><path d="M0.00 69.49L6.88 35.06L12.50 52.37L20.00 21.90L27.50 45.87L36.25 11.48L45.00 30.77L53.13 6.00L60.62 37.80L68.75 16.68L77.50 47.55L85.00 26.00L92.50 55.02L100.00 69.49"></path></svg> <p class="row__text">The coast path from harbour to harbour, up and down nine times.</p> <p class="row__facts">16 km, 379 m up, autumn, by train</p> </a> </li><li class="row" data-walk data-km="10" data-climb="50" data-date="1787961600000" data-season="Summer" data-train="false" data-words="walking on something that moves ten kilometres of sand, of which you walk about thirteen. soft sand, then hard sand, then soft again summer the path was forty metres further north when the map was made. the map is from 2019. this is not the fault of the map.
+
+## the last post
+
+after this wooden post there are no more signs, because the dune keeps eating them. you go towards the sound. if the sea is on your left and getting louder, all is well.
+
+## the blue moment
+
+you climb, you slide back, you climb. then your head comes over the top and there is all that water at once. i have seen grown people say &quot;oh&quot; here, me among them.
+
+## hard sand
+
+down by the waterline you can stride like somebody in an advertisement. two hours after high water is the best time. i took my shoes off at kilometre five and could not find a reason to put them on again.
+
+## back through the grass
+
+stay on the open sand. the grass is what holds the island together, and every footstep in it is a small hole for the wind. the council has asked nicely with a rope. the rope is under the dune as well."> <a href="./walks/dunes.html"> <h2 class="row__title">Walking on something that moves</h2> <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="width:62.5%;height:1.86rem"><path d="M0.00 39.66L7.00 19.86L14.00 45.19L22.00 6.00L30.00 37.11L41.00 63.33L60.00 68.59L73.00 58.90L82.00 10.92L91.00 32.33L100.00 39.66"></path></svg> <p class="row__text">Ten kilometres of sand, of which you walk about thirteen.</p> <p class="row__facts">10 km, 50 m up, summer</p> </a> </li><li class="row" data-walk data-km="14" data-climb="392" data-date="1784937600000" data-season="Summer" data-train="true" data-words="under the farm, over the cloud fourteen kilometres up through the weather and out on top of it. pasture, a cart road, one steep field summer at the station it was raining the way it rains in films. the man with the umbrella said i should wait. i should not have waited, and i did not.
+
+## the gate that sings
+
+it is a normal steel gate with holes for the bolts, and when the wind comes from the west it plays one note, a little under a. close it behind you. the note goes up.
+
+## inside the cloud
+
+for half an hour i saw my boots and about four sheep. the path is easy to follow: keep the wall on your left hand and do not argue with it.
+
+take a jacket even in july. i counted eleven degrees at this wall and twenty-three at the station.
+
+## the top, and nothing under it
+
+then the light changed, and two minutes later i was standing in the sun with a white sea below me. three other hilltops were out. we were all very quiet, the hilltops and i.
+
+it lasted until ten past one. i have been up here five times since and seen nothing but grass.
+
+## buttermilk
+
+the farm sells it from a fridge in the porch, with a tin for the money. bring coins. the dog is called bishop and wants to see what is in your bag."> <a href="./walks/cloud-farm.html"> <h2 class="row__title">Under the farm, over the cloud</h2> <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="width:87.5%;height:4.91rem"><path d="M0.00 78.44L9.29 61.07L18.57 45.41L28.57 35.10L38.57 22.57L48.57 11.98L55.00 6.00L62.86 14.08L72.86 26.11L82.86 41.07L91.43 59.33L100.00 78.44"></path></svg> <p class="row__text">Fourteen kilometres up through the weather and out on top of it.</p> <p class="row__facts">14 km, 392 m up, summer, by train</p> </a> </li><li class="row" data-walk data-km="7" data-climb="111" data-date="1781395200000" data-season="Summer" data-train="false" data-words="an avenue without a house seven kilometres to a double row of trees that leads, very grandly, to nothing. needles, sand and a few roots summer somebody planted two hundred trees in two straight rows, wide enough for a carriage with four horses. then the money ran out, or the love did, and the house was never built.
+
+## the sand pit
+
+leave the bicycle here, the next part is too soft for it. children have dug a harbour in the lower half, with real water and a ferry made from a sandal.
+
+## into the dark
+
+the wood closes behind you as if somebody had shut a door. it is three or four degrees cooler. on a hot day in june that is the reason to come, the trees are a bonus.
+
+## between the rows
+
+you will walk in the middle and you will walk slowly. everybody does. the needles swallow every step, and after a while you begin to nod to the trees on both sides.
+
+at the end there is a square of nettles, forty by thirty paces. that was to be the house. it would have had a lovely drive.
+
+## the way out
+
+take the path on the right, past the forester's woodpile. he numbers the stacks with chalk and somebody has been adding small faces to the numbers."> <a href="./walks/avenue.html"> <h2 class="row__title">An avenue without a house</h2> <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="width:43.75%;height:3.05rem"><path d="M0.00 67.28L11.43 48.47L22.86 32.46L37.14 15.40L50.00 6.00L61.43 7.07L74.29 20.35L87.14 41.94L100.00 67.28"></path></svg> <p class="row__text">Seven kilometres to a double row of trees that leads, very grandly, to nothing.</p> <p class="row__facts">7 km, 111 m up, summer</p> </a> </li><li class="row" data-walk data-km="11" data-climb="85" data-date="1777680000000" data-season="Spring" data-train="true" data-words="nobody owns this yellow eleven kilometres around three fields of mustard, with one very small bridge. field edges and a farm road spring there are ten days in the year when you can see these fields from the train and the whole carriage looks up from its telephones. this was day six.
+
+## the first edge
+
+the path follows the hedge, not the tractor line. keep to it. the farmer has left a metre of grass for us, and he did not have to.
+
+after a hundred steps your trousers are yellow to the knee. it does not come out in the first wash. wear the old ones.
+
+## a bench with somebody's name
+
+it stands at the corner of the second field and faces the wrong way, towards the road. i asked about it in the village. the man it is named after liked to watch the buses.
+
+## the small bridge
+
+two planks and a rail. in a wet spring the stream comes over it, and then you go back sixty metres and use the farm road. there was a wren under it, louder than the stream.
+
+## down to the tollgate
+
+the last part is a sunken lane, cool and green and suddenly without any yellow at all. your eyes need a minute. everything looks slightly violet, and then it does not."> <a href="./walks/yellow-field.html"> <h2 class="row__title">Nobody owns this yellow</h2> <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="width:68.75%;height:2.72rem"><path d="M0.00 63.01L10.91 43.49L21.82 29.82L32.73 34.75L43.64 14.75L56.36 6.00L68.18 19.81L78.18 28.48L89.09 46.16L100.00 63.01"></path></svg> <p class="row__text">Eleven kilometres around three fields of mustard, with one very small bridge.</p> <p class="row__facts">11 km, 85 m up, spring, by train</p> </a> </li><li class="row" data-walk data-km="9" data-climb="33" data-date="1768608000000" data-season="Winter" data-train="true" data-words="the ditch that shone nine flat kilometres in the first light, along water that nobody has ever given a name. field tracks, hard with frost winter i went out for the frost and came home with a ditch. on the map it is a blue hair. at ten to eight in the morning it is the brightest thing in the county.
+
+## behind the station
+
+you leave low halt over the level crossing and turn left at the first gate. the ground sounds like a wooden floor. if it does not, wait for a colder day: in february this path is soup, and i have lost a shoe to it.
+
+## where the ditch turns
+
+here the water makes four bends in the space of one field. somebody dug it straight, you can see the old edge. the water had other plans and a hundred years to carry them out.
+
+i stood here until the sun came over the wood. it takes about six minutes from the first red line to a colour you would not dare to paint.
+
+## the only hill
+
+thirty-four metres. i sat on top of it with a flask and felt like an explorer. from here you see both stations, the one you came from and the one with the warm waiting room.
+
+## mill end by the back door
+
+the path enters the village between a hen house and a wall. the hens will tell everybody. the bakery opens at half past nine, so there is no sense in hurrying the last kilometre."> <a href="./walks/frozen-ditch.html"> <h2 class="row__title">The ditch that shone</h2> <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="width:56.25%;height:1.99rem"><path d="M0.00 45.36L10.00 36.81L20.00 47.75L34.44 40.91L46.67 22.82L55.56 6.00L63.33 24.41L77.78 40.91L90.00 33.00L100.00 45.36"></path></svg> <p class="row__text">Nine flat kilometres in the first light, along water that nobody has ever given a name.</p> <p class="row__facts">9 km, 33 m up, winter, by train</p> </a> </li></ol> <div class="none" data-none hidden> <p>No walk fits. The line has to grow first, or you ask for less.</p> <button type="button" class="btn" data-reset>Show all walks</button> </div> </div> </main> <footer class="foot"> <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8h34l3-1 4-5 3 4 2-2 5 4h49"></path></svg> <div class="wrap foot__row"> <p>Sample content. The walks are made up, so please do not look for the singing gate.</p> <a href="mailto:walks@example.com">walks@example.com</a> <a href="./CREDITS.txt">Photo credits</a> <a href="https://templateswebsite.dawidolko.pl/">Free template by Dawid Olko</a> </div> </footer> </body> </html><script type="module">var e=document.querySelector(`[data-find]`),t=document.querySelector(`[data-rows]`),n=[...t.querySelectorAll(`[data-walk]`)],r=e.querySelector(`#km`),i=new URLSearchParams(location.search);i.has(`season`)&&(e.querySelector(`#season`).value=i.get(`season`)),i.has(`km`)&&(r.value=i.get(`km`)),i.has(`train`)&&(e.querySelector(`[name=train]`).checked=!0);var a=()=>{let i=new FormData(e),a=String(i.get(`words`)).toLowerCase().split(/\s+/).filter(Boolean),o=0;for(let e of n){let t=a.every(t=>e.dataset.words.includes(t))&&Number(e.dataset.km)<=Number(i.get(`km`))&&(!i.get(`season`)||e.dataset.season===i.get(`season`))&&(!i.get(`train`)||e.dataset.train===`true`);e.hidden=!t,o+=Number(t)}let s=String(i.get(`order`));n.sort((e,t)=>s===`date`?Number(t.dataset.date)-Number(e.dataset.date):Number(e.dataset[s])-Number(t.dataset[s])),t.append(...n),document.querySelector(`[data-km-text]`).textContent=`${r.value} km`,document.querySelector(`[data-count]`).textContent=o===1?`1 walk`:`${o} walks`,document.querySelector(`[data-none]`).hidden=o>0};e.addEventListener(`input`,a),e.addEventListener(`submit`,e=>e.preventDefault()),document.querySelector(`[data-reset]`).addEventListener(`click`,()=>{e.reset(),r.value=r.max,a(),e.querySelector(`#words`).focus()}),a();</script>

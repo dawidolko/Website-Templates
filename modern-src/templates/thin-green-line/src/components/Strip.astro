@@ -1,0 +1,24 @@
+---
+/* All walks side by side under one line. Every piece is as wide as the walk is long. */
+import Shot from './Shot.astro';
+import { address, clip, length, path, summit, walks } from '../lib/walks';
+
+const all = await walks();
+---
+
+<div class="strip" role="group" aria-label="All walks, from January to November" tabindex="0">
+  <ol class="strip__in" style={`grid-template-columns:${all.map((walk) => `${length(walk)}fr`).join(' ')}`}>
+    {all.map((walk, index) => (
+      <li>
+        <a href={address(walk)}>
+          <span class="strip__view">
+            <span class="strip__photo" style={`top:${summit(walk.data.line)}%;clip-path:${clip(walk.data.line, undefined, undefined, true)}`}><Shot src={walk.data.photo} alt="" sizes="(min-width: 64rem) 40vw, 26rem" eager={index < 4} /></span>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={path(walk.data.line)}></path></svg>
+          </span>
+          <span class="strip__name">{walk.data.title}</span>
+          <span class="strip__km">{length(walk)} km, {walk.data.date.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>

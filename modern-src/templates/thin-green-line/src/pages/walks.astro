@@ -1,0 +1,67 @@
+---
+/* All walks with a search, a limit for the length, season, train and order. */
+import Layout from '../layouts/Layout.astro';
+import Row from '../components/Row.astro';
+import { length, walks } from '../lib/walks';
+import { site } from '../site.config';
+
+const all = await walks();
+const lengths = all.map(length);
+const [shortest, longest] = [Math.min(...lengths), Math.max(...lengths)];
+---
+
+<Layout title={`All walks: ${site.name}`} description="Every walk of the blog with its line, by length, season and train." current="/walks.html">
+  <div class="wrap page">
+    <h1>All walks</h1>
+    <form class="find" data-find role="search">
+      <div class="field"><label for="words">Search in the walks</label><input id="words" name="words" type="search" placeholder="bridge, frost, dog" autocomplete="off" /></div>
+      <div class="field"><label for="km">No longer than <output for="km" data-km-text>{longest} km</output></label><input id="km" name="km" type="range" min={shortest} max={longest} value={longest} /></div>
+      <div class="field"><label for="season">Season</label><span class="field__select"><select id="season" name="season"><option value="">Any season</option>{['Winter', 'Spring', 'Summer', 'Autumn'].map((season) => <option>{season}</option>)}</select></span></div>
+      <div class="field"><label for="order">Order</label><span class="field__select"><select id="order" name="order"><option value="date">Newest first</option><option value="km">Shortest first</option><option value="climb">Flattest first</option></select></span></div>
+      <label class="find__tick"><input type="checkbox" name="train" value="1" /> Starts and ends at a station</label>
+    </form>
+    <p class="find__count" role="status" data-count>{all.length} walks</p>
+    <ol class="rows" data-rows>{[...all].reverse().map((walk) => <Row walk={walk} longest={longest} as="h2" />)}</ol>
+    <div class="none" data-none hidden>
+      <p>No walk fits. The line has to grow first, or you ask for less.</p>
+      <button type="button" class="btn" data-reset>Show all walks</button>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-find]')!;
+  const list = document.querySelector<HTMLElement>('[data-rows]')!;
+  const rows = [...list.querySelectorAll<HTMLElement>('[data-walk]')];
+  const range = form.querySelector<HTMLInputElement>('#km')!;
+  const asked = new URLSearchParams(location.search);
+  if (asked.has('season')) form.querySelector<HTMLSelectElement>('#season')!.value = asked.get('season')!;
+  if (asked.has('km')) range.value = asked.get('km')!;
+  if (asked.has('train')) form.querySelector<HTMLInputElement>('[name=train]')!.checked = true;
+
+  const show = () => {
+    const data = new FormData(form);
+    const words = String(data.get('words')).toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const row of rows) {
+      const fits = words.every((word) => row.dataset.words!.includes(word)) && Number(row.dataset.km) <= Number(data.get('km')) && (!data.get('season') || row.dataset.season === data.get('season')) && (!data.get('train') || row.dataset.train === 'true');
+      row.hidden = !fits;
+      count += Number(fits);
+    }
+    const order = String(data.get('order'));
+    rows.sort((a, b) => (order === 'date' ? Number(b.dataset.date) - Number(a.dataset.date) : Number(a.dataset[order]) - Number(b.dataset[order])));
+    list.append(...rows);
+    document.querySelector('[data-km-text]')!.textContent = `${range.value} km`;
+    document.querySelector('[data-count]')!.textContent = count === 1 ? '1 walk' : `${count} walks`;
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = count > 0;
+  };
+  form.addEventListener('input', show);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  document.querySelector('[data-reset]')!.addEventListener('click', () => {
+    form.reset();
+    range.value = range.max;
+    show();
+    form.querySelector<HTMLInputElement>('#words')!.focus();
+  });
+  show();
+</script>
