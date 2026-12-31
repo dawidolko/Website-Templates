@@ -1,0 +1,55 @@
+---
+/* Contact: the form knows the home or the house you put together; next to it stands the drawing. */
+import DemoForm from '../components/DemoForm.astro';
+import Drawing from '../components/Drawing.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { homes, site } from '../site.config';
+---
+
+<Layout title="Your plot | Aerosky" description="Tell us about your plot or ask to visit a home." current="/contact.html">
+  <div class="wrap page">
+    <h1>Where should it stand?</h1>
+    <div class="two">
+      <DemoForm button="Send it" done="All filled in. A real builder would ring you with a tape measure in the hand. Here nothing left your device." label="Tell us about your plot">
+        <div class="pair">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+          <Field id="phone" label="Phone" type="tel" required autocomplete="tel" data-missing="We ring rather than write." />
+          <Field id="about" label="It is about" options={['A house on my plot', 'I am still looking for a plot', ...homes.map((home) => `Visiting ${home.name}`)]} required />
+          <Field id="when" label="When shall we ring?" options={['In the morning', 'At lunch', 'After five']} required />
+        </div>
+        <Field id="plot" label="The plot" type="textarea" hint="Street or number of the parcel, a slope, a tree that must stay." />
+      </DemoForm>
+      <div class="yours">
+        <Drawing house={{ floors: 2, width: 10, roof: 'gable', wall: 'chalk' }} month={99} label="The house you ask about" />
+        <p id="yours">Two floors, ten metres, a pitched roof. <a class="link" href="/index.html">Change it</a></p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { area, at, draw, price, trees, view, type House } from '../lib/house';
+  import { homes, roofs, site, walls, widths } from '../site.config';
+
+  const query = new URLSearchParams(location.search);
+  const home = homes.find((entry) => entry.id === query.get('home'));
+  const floors = Number(query.get('floors'));
+  const made: House | undefined = floors >= 1 && floors <= 3 && widths.includes(Number(query.get('width')))
+    ? { floors, width: Number(query.get('width')), roof: roofs.find((entry) => entry.id === query.get('roof'))?.id ?? 'gable', wall: walls.find((entry) => entry.id === query.get('wall'))?.id ?? 'chalk' }
+    : undefined;
+  const house = home?.house ?? made;
+  if (home) document.querySelector<HTMLSelectElement>('#about')!.value = `Visiting ${home.name}`;
+  if (house) {
+    const paint = walls.find((entry) => entry.id === house.wall)!;
+    const svg = document.querySelector<SVGSVGElement>('.yours .draw')!;
+    svg.setAttribute('viewBox', view(house));
+    svg.style.cssText = `--front:${paint.front};--side:${paint.side}`;
+    const month = home?.month ?? 99;
+    svg.innerHTML = draw(house, month).map((shape) => `<polygon class="${shape.kind}" points="${shape.points}"/>`).join('')
+      + (month > 90 ? trees(house).map(([x, y, scale]) => `<g class="tree" transform="translate(${at(x, y, 0).join(' ')}) scale(${scale})"><path d="M-3 0h6v-30h-6z"/><circle cy="-52" r="30"/><circle class="tree__lit" cx="-8" cy="-60" r="18"/></g>`).join('') : '');
+    const text = document.querySelector('#yours')!;
+    const cost = (home?.money ?? price(house)).toLocaleString('en').replaceAll(',', ' ');
+    text.firstChild!.textContent = home ? `${home.name}, ${home.street}. ${site.currency}${cost}${home.deal === 'rent' ? ' a month' : ''}. ` : `${floors === 1 ? 'One floor' : `${floors} floors`}, ${house.width} metres wide, ${area(house)} m². ${site.currency}${cost}. `;
+  }
+</script>

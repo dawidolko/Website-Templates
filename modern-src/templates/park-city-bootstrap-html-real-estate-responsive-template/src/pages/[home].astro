@@ -1,0 +1,77 @@
+---
+/* One home: its house, the walk to every place on the map and what it costs a month. */
+import Facade from '../components/Facade';
+import Town from '../components/Town';
+import Layout from '../layouts/Layout.astro';
+import { at, nearest, places, route, toPlace } from '../lib/city';
+import { cost, homes, roomsOf, site, type Home } from '../site.config';
+
+export const getStaticPaths = () => homes.map((home) => ({ params: { home: home.id }, props: { home } }));
+const { home } = Astro.props as { home: Home };
+const [x, y] = at(home.at);
+const near = nearest(home.at);
+const goals = [...near.slice(0, 2).map((entry) => ({ name: entry.park.name, minutes: entry.minutes, park: true, path: route(home.at, entry.gate) })), ...places.map((place) => ({ name: place.name, minutes: toPlace(home.at, place.at), park: false, path: route(home.at, place.at) }))].sort((one, two) => one.minutes - two.minutes);
+const longest = Math.max(...goals.map((goal) => goal.minutes));
+---
+
+<Layout title={`${home.street} | Park City`} description={`${roomsOf(home.rooms)}, ${home.size} square metres, ${near[0].minutes} minutes from ${near[0].park.name}.`} current="/index.html">
+  <div class="wrap page">
+    <div class="home">
+      <div class="home__house"><Facade home={home} /></div>
+      <div>
+        <h1>{home.street}</h1>
+        <p class="home__price">{cost(home)}</p>
+        <p class="home__text">{home.text}</p>
+        <ul class="home__facts"><li>{roomsOf(home.rooms)}</li><li>{home.size} m²</li><li>Floor {home.floor} of {home.floors}</li>{home.has.map((item) => <li>{item}</li>)}</ul>
+        <p class="home__do"><a class="btn" href={`/contact.html?home=${home.id}`}>Come and see</a><a class="link" href={`/index.html?deal=${home.deal}`}>Back to the map</a></p>
+      </div>
+    </div>
+  </div>
+  <section class="walks">
+    <div class="walks__map">
+      <Town label={`Map with the routes from ${home.street}`}>
+        {goals.map((goal) => <path class:list={['town__way', goal.park && 'town__way--park']} d={goal.path} />)}
+        <circle class="town__here" cx={x} cy={y} r="17" />
+      </Town>
+    </div>
+    <div class="walks__list">
+      <h2>On foot from the door</h2>
+      <ul>{goals.map((goal) => <li data-park={goal.park}><span>{goal.name}</span><b>{goal.minutes} min</b><i style={`--part:${goal.minutes / longest}`}></i></li>)}</ul>
+    </div>
+  </section>
+  {home.deal === 'buy' && (
+    <section class="wrap loan" data-price={home.price}>
+      <h2>What a month would cost</h2>
+      <form>
+        <div class="ask"><label for="own">Money of your own <output></output></label><input id="own" name="own" type="range" min="0" max="80" step="5" value="20" /></div>
+        <div class="ask"><label for="years">Years <output></output></label><input id="years" name="years" type="range" min="5" max="35" value="25" /></div>
+        <div class="ask"><label for="rate">Interest <output></output></label><input id="rate" name="rate" type="range" min="1" max="9" step="0.1" value="4.5" /></div>
+      </form>
+      <div class="loan__sum" role="status"><strong></strong><p></p></div>
+    </section>
+  )}
+  <section class="wrap how"><h2>{near[0].park.name} is yours, too</h2><p>{near[0].park.text}</p><p class="mt-4"><a class="link" href={`/parks.html#${near[0].park.id}`}>What you find there</a></p></section>
+</Layout>
+
+<script>
+  import { money } from '../site.config';
+
+  const loan = document.querySelector<HTMLElement>('.loan');
+  if (loan) {
+    const form = loan.querySelector('form')!;
+    const show = () => {
+      const [own, years, rate] = ['own', 'years', 'rate'].map((name) => Number((form.elements.namedItem(name) as HTMLInputElement).value));
+      const debt = Number(loan.dataset.price) * (1 - own / 100);
+      const part = rate / 1200;
+      const month = (debt * part) / (1 - (1 + part) ** (-years * 12));
+      for (const [index, text] of [`${own}%`, String(years), `${rate.toFixed(1)}%`].entries()) {
+        form.querySelectorAll('output')[index].textContent = text;
+        form.querySelectorAll('input')[index].setAttribute('aria-valuetext', text);
+      }
+      loan.querySelector('strong')!.textContent = `${money(Math.round(month))} a month`;
+      loan.querySelector('p')!.textContent = `You borrow ${money(Math.round(debt))} and give back ${money(Math.round(month * years * 12))}. This is arithmetic, not an offer. A bank will add its own ideas.`;
+    };
+    form.addEventListener('input', show);
+    show();
+  }
+</script>

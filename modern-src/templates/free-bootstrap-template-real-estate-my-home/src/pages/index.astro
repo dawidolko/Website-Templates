@@ -1,0 +1,65 @@
+---
+/* The start page: the street. Pressing a door opens it and shows the home below. */
+import Door from '../components/Door.astro';
+import Light from '../components/Light.astro';
+import Layout from '../layouts/Layout.astro';
+import { homes, money, site } from '../site.config';
+
+const first = homes[0].id;
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="street">
+    <div class="wrap street__head">
+      <h1>Knock</h1>
+      <p>Six doors, six homes. The seventh has no colour yet, that one is for you.</p>
+    </div>
+    <ul class="wrap street__doors">
+      {homes.map((home) => (
+        <li><button type="button" aria-pressed={String(home.id === first)} data-door={home.id}><Door door={home.door} number={home.number} /><span class="street__name">{home.street} {home.number}<span>{money(home.price)}</span></span></button></li>
+      ))}
+      <li><a href="/paint.html"><Door door={{ color: '#d9b48c', panels: 'four', glass: 'fan', knock: 'ring' }} number="?" hall={false} /><span class="street__name">Rope Walk<span>Paint it</span></span></a></li>
+    </ul>
+  </section>
+  <div id="inside" tabindex="-1">
+    {homes.map((home) => (
+      <section class="wrap inside" data-home={home.id} hidden={home.id !== first} aria-label={`${home.street} ${home.number}`}>
+        <div class="inside__text">
+          <h2>{home.line}</h2>
+          <p>{home.text}</p>
+          <dl>
+            <div><dt>{home.floor}</dt><dd>{home.size} m²</dd></div>
+            <div><dt>Good to know</dt><dd>{home.good}</dd></div>
+            <div><dt>Also good to know</dt><dd>{home.bad}</dd></div>
+          </dl>
+          <p class="inside__price">{money(home.price)}</p>
+          <p class="inside__do"><a class="btn" href={`/contact.html?home=${home.id}`}>Visit number {home.number}</a><a class="link" href={`/${home.id}.html`}>Rooms and costs</a></p>
+        </div>
+        <Light home={home} hour={home.plan.panes.some((pane) => pane.side === 'e') && !home.plan.panes.some((pane) => pane.side === 'w' && pane.tall) ? 8.5 : 18} />
+      </section>
+    ))}
+  </div>
+  <section class="wrap manners">
+    <h2>How we sell</h2>
+    <ul>
+      <li><strong>You come twice.</strong> Once when the sun is there, once when it is not.</li>
+      <li><strong>You sleep on it.</strong> Nobody signs on the day of a visit, also if they want to.</li>
+      <li><strong>You meet the neighbours.</strong> They decide more about a home than the kitchen does.</li>
+    </ul>
+  </section>
+</Layout>
+
+<script>
+  const doors = [...document.querySelectorAll<HTMLButtonElement>('[data-door]')];
+  const open = (id: string) => {
+    for (const door of doors) door.setAttribute('aria-pressed', String(door.dataset.door === id));
+    for (const home of document.querySelectorAll<HTMLElement>('[data-home]')) home.hidden = home.dataset.home !== id;
+  };
+  for (const door of doors) {
+    door.addEventListener('click', () => {
+      open(door.dataset.door!);
+      history.replaceState(null, '', `#${door.dataset.door}`);
+    });
+  }
+  if (doors.some((door) => door.dataset.door === location.hash.slice(1))) open(location.hash.slice(1));
+</script>

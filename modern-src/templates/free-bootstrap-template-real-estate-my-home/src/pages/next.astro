@@ -1,0 +1,27 @@
+---
+/* The next streets: what is being built, how far it is and which doors are still bare. */
+import Door from '../components/Door.astro';
+import Layout from '../layouts/Layout.astro';
+import { coming, homes } from '../site.config';
+
+const bare = { color: '#d9b48c', panels: 'four', glass: 'fan', knock: 'ring' } as const;
+---
+
+<Layout title="Next streets | My Home" description="Three streets that are being built. The bare doors are still free." current="/next.html">
+  <div class="wrap page">
+    <h1>Bare doors are still free</h1>
+    {coming.map((street, place) => (
+      <section class="coming">
+        <div class="coming__text">
+          <h2>{street.name}</h2>
+          <p class="coming__when">{street.when}. {street.state}.</p>
+          <p>{street.text}</p>
+          <p class="inside__do"><a class="btn" href={`/paint.html?street=${place}`}>Paint a door here</a></p>
+        </div>
+        <ul class="coming__doors" aria-label={`${street.left} of ${street.homes} are free`}>
+          {Array.from({ length: street.homes }, (_, index) => <li><Door door={index < street.homes - street.left ? homes[(index * 2 + place) % homes.length].door : bare} number={index + 1} hall={false} /></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>

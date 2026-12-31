@@ -1,0 +1,22 @@
+---
+/* Three floor plans in metres: rooms as boxes, walls, doors and windows as lines. */
+interface Props { kind: 'long' | 'square' | 'tall'; name: string }
+const { kind, name } = Astro.props;
+const plans = {
+  square: { w: 10, h: 9, rooms: [['Living', 0, 4, 6, 5], ['Kitchen', 6, 4, 4, 5], ['Hall', 3.6, 0, 2.4, 4], ['Room', 0, 0, 3.6, 4], ['Bath', 6, 0, 4, 4]], glass: ['M.8 9h4', 'M7 9h2.200', 'M.9 0h1.800', 'M10 5v3', 'M7.400 0h1.200'], gaps: ['M4.300 0h1', 'M4.300 4h1', 'M3.600 1.500v.9', 'M6 1.500v.9', 'M6 6v1.600'] },
+  long: { w: 13, h: 9, rooms: [['Living', 0, 4.2, 7, 4.8], ['Kitchen', 7, 4.2, 6, 4.8], ['Studio', 0, 0, 5, 4.2], ['Hall', 5, 0, 3, 4.2], ['Room', 8, 0, 5, 4.2]], glass: ['M1 9h5', 'M8 9h4', 'M1 0h3', 'M9 0h3', 'M13 5v3'], gaps: ['M6 0h1.100', 'M6 4.200h1.100', 'M5 1.600v.9', 'M8 1.600v.9', 'M7 6v1.800'] },
+  tall: { w: 8, h: 9, rooms: [['Kitchen', 0, 4.4, 8, 4.6], ['Hall', 0, 0, 3, 4.4], ['Room', 3, 1.8, 5, 2.6], ['Bath', 3, 0, 5, 1.8]], glass: ['M1 9h2.500', 'M4.500 9h2.500', 'M8 2.400v1.300', 'M8 5.500v2.500'], gaps: ['M1 0h1', 'M1 4.400h1', 'M3 2.600v.9', 'M3 .5v.9'] },
+} as const;
+const plan = plans[kind];
+---
+
+<div class="plan">
+  <svg viewBox={`-.5 -.5 ${plan.w + 1} ${plan.h + 1}`} role="img" aria-label={`Ground floor of ${name}: ${plan.rooms.map((room) => `${room[0]} ${Math.round(room[3] * room[4])} square metres`).join(', ')}`}>
+    <rect width={plan.w} height={plan.h} />
+    {plan.rooms.map(([, x, y, w, h]) => <path class="plan__in" d={`M${x} ${y}h${w}v${h}h${-w}z`} />)}
+    <path d={`M0 0h${plan.w}v${plan.h}H0z`} />
+    <g style="--ink:var(--surface)">{plan.gaps.map((gap) => <path d={gap} />)}</g>
+    {plan.glass.map((line) => <path class="plan__glass" d={line} />)}
+    {plan.rooms.map(([label, x, y, w, h]) => <><text x={x + w / 2} y={y + h / 2}>{label}</text><text class="plan__m" x={x + w / 2} y={y + h / 2 + 0.75}>{Math.round(w * h)} m²</text></>)}
+  </svg>
+</div>

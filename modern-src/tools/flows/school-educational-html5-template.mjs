@@ -1,0 +1,36 @@
+/* School: hops by press, key and stone, the week, the bag, clubs with a clash, dinners, the class for a birthday. */
+export const walk = async ({ open, is, shot }) => {
+  const page = await open('index.html');
+  const name = () => page.locator('.hop__card h2').textContent();
+  await page.locator('.hop__6 button').click();
+  await is('square six is reading', async () => (await name()) === 'Reading');
+  await page.keyboard.press('ArrowRight');
+  await is('an arrow hops on', async () => (await name()) === 'Dinner, first table');
+  await page.locator('#throw').click();
+  await is('the stone lands somewhere else', async () => (await name()) !== 'Dinner, first table');
+  await page.waitForTimeout(700);
+  await shot(page, 'stone');
+  const week = await open('lessons.html');
+  await week.locator('input[name=class][value="6"]').check({ force: true });
+  await week.locator('input[name=subject][value=G]').check({ force: true });
+  await is('class six has games twice', async () => (await week.locator('.week__say').textContent()) === 'Games: twice a week.');
+  await week.locator('input[name=day][value="1"]').check({ force: true });
+  await is('gym shoes go in the bag on Tuesday', async () => /gym shoes/.test(await week.locator('.bag ul').textContent()));
+  await shot(week, 'games');
+  const clubs = await open('clubs.html');
+  await clubs.locator('input[value=bike]').check();
+  await clubs.locator('input[value=choir]').check();
+  await is('two clubs at once are noticed', async () => /at the same time/.test(await clubs.locator('.clubs__sum').textContent()));
+  await clubs.locator('input[name=class][value="1"]').check({ force: true });
+  await is('class one loses the bicycles', async () => /^One club, €8/.test((await clubs.locator('.clubs__sum').textContent()).trim()));
+  await clubs.locator('.clubs__mine .btn').click();
+  await is('the office knows the club', async () => /Choir/.test(await clubs.locator('#text').inputValue()));
+  const dinner = await open('dinner.html');
+  await dinner.locator('input[value=d]').check({ force: true });
+  await is('plates without milk change', async () => (await dinner.locator('.plates .is-other').count()) > 0);
+  const enter = await open('admission.html');
+  await enter.locator('#birthday').fill(`${new Date().getFullYear() - 7}-03-05`);
+  await is('a birthday gives a class', async () => /^Class [123] in September/.test(await enter.locator('#which-answer').textContent()));
+  await enter.locator('form .btn[type=submit]').click();
+  await is('an empty form shows an error', async () => (await enter.locator('.field__error:visible').count()) > 0);
+};

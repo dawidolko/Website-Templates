@@ -1,0 +1,7 @@
+Aerosky, a free website template
+Code, texts and drawings: Dawid Olko, MIT License
+The houses are drawn by the page itself (src/lib/house.ts).
+
+Font
+Wix Madefor Display, The Wix Madefor Project Authors, SIL Open Font License 1.1
+https://github.com/wix-incubator/wixmadefor (licence in licenses/)

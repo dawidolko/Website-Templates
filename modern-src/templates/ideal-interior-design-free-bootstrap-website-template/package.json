@@ -1,0 +1,20 @@
+{
+  "name": "ideal-interior",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/vue": "^7.1.7",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.0",
+    "vue": "^3.5.48"
+  }
+}

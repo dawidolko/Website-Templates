@@ -1,0 +1,22 @@
+---
+/* Three rooms before and after, with what left and what was new. */
+import Halves from '../components/Halves.astro';
+import Layout from '../layouts/Layout.astro';
+import { work } from '../site.config';
+---
+
+<Layout title="Before, after | Ideal Interior" description="Three rooms before and after. Pull the handle and count." current="/work.html">
+  <div class="wrap page">
+    <h1>Before, after</h1>
+    {work.map((room) => (
+      <section class="case">
+        <Halves id={room.id} name={room.name} />
+        <div class="case__text">
+          <div><h2>{room.name}</h2><p>{room.place}</p></div>
+          <p class="case__story">{room.text}</p>
+          <dl><div><dt>Things before</dt><dd>{room.before}</dd></div><div><dt>Things after</dt><dd>{room.after}</dd></div><div><dt>Days</dt><dd>{room.days}</dd></div><div class="case__new"><dt>New</dt><dd>{room.new}</dd></div></dl>
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>

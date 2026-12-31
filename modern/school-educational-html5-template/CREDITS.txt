@@ -1,0 +1,7 @@
+School, a free website template
+Code, texts and drawings: Dawid Olko, MIT License
+There are no photos: the yard, the lines and the signs are drawn by the page itself.
+
+Fonts, SIL Open Font License 1.1 (licences in licenses/)
+Saira Stencil One, The Saira Project Authors, https://github.com/Omnibus-Type/Saira
+Andika, SIL International, https://software.sil.org/andika

@@ -1,0 +1,48 @@
+---
+/* Contact: the form on the painted wall. */
+import Chair from '../components/Chair.astro';
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { services, site } from '../site.config';
+---
+
+<Layout title="Write | Interio" description="Ask the studio over. The colour you chose comes with your letter." current="/contact.html">
+  <div class="write">
+    <div class="write__wall"><p id="with"></p><Chair /></div>
+    <div class="write__form">
+      <h1>Ask us over</h1>
+      <DemoForm button="Send it" done="All filled in. A real studio would now look for the lamp. Here nothing left your device." label="Write to the studio">
+        <div class="tins__two">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+          <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+          <Field id="what" label="It is about" options={[...services.map((service) => service.name), 'A sample of paper', 'Tins to the door']} required />
+          <Field id="room" label="Which room?" required data-missing="Name the room." />
+        </div>
+        <Field id="hate" label="Which colour do you hate?" type="textarea" hint="It is often the right one, two steps lighter." />
+      </DemoForm>
+      <address>
+        {site.address.map((line) => <span>{line}</span>)}
+        <span>Wednesday to Saturday, 11:00 to 18:00</span>
+      </address>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { chosen, put } from '../lib/wall';
+  import { papers } from '../site.config';
+
+  const query = new URLSearchParams(location.search);
+  const paper = papers.find((entry) => entry.id === query.get('paper'));
+  const select = document.querySelector<HTMLSelectElement>('#what')!;
+  const show = () => {
+    const paint = chosen();
+    put(paint.hex);
+    document.querySelector('#with')!.textContent = paper ? `${paper.name}, on ${paint.name}` : paint.name;
+  };
+  if (paper) select.value = 'A sample of paper';
+  else if (query.has('colour')) select.value = 'Tins to the door';
+  document.addEventListener('lookchange', show);
+  show();
+</script>

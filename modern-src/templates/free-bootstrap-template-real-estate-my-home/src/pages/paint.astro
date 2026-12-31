@@ -1,0 +1,70 @@
+---
+/* The paint shop: a door to put together. The choice stays in the address, so it can be sent to somebody. */
+import Door from '../components/Door.astro';
+import Layout from '../layouts/Layout.astro';
+import { colors, coming, glassNames, knockNames, panelNames } from '../site.config';
+---
+
+<Layout title="Paint yours | My Home" description="Choose the colour, the panels, the glass, the knocker and the number of your front door." current="/paint.html">
+  <div class="shop">
+    <div class="shop__wall"><Door door={{ color: colors[7].value, panels: 'four', glass: 'fan', knock: 'fish' }} number={4} hall={false} /></div>
+    <form class="shop__form" id="shop">
+      <h1>Paint your door</h1>
+      <fieldset><legend>Colour</legend><div class="pots">{colors.map((color) => <label><input type="radio" name="color" value={color.id} checked={color.id === 'mint'} /><span style={`background:${color.value}`}></span><b>{color.name}</b></label>)}</div></fieldset>
+      <fieldset><legend>Wood</legend>{panelNames.map(([id, name]) => <label class="pick"><input type="radio" name="panels" value={id} checked={id === 'four'} /><span>{name}</span></label>)}</fieldset>
+      <fieldset><legend>Glass</legend>{glassNames.map(([id, name]) => <label class="pick"><input type="radio" name="glass" value={id} checked={id === 'fan'} /><span>{name}</span></label>)}</fieldset>
+      <fieldset><legend>Knocker</legend>{knockNames.map(([id, name]) => <label class="pick"><input type="radio" name="knock" value={id} checked={id === 'fish'} /><span>{name}</span></label>)}</fieldset>
+      <div class="shop__row">
+        <div class="field"><label for="street">Street</label><span class="field__select"><select id="street" name="street">{coming.map((street, index) => <option value={index}>{street.name}</option>)}</select></span></div>
+        <div class="field"><label for="number">Number</label><span class="field__select"><select id="number" name="number">{Array.from({ length: coming[0].homes }, (_, index) => <option selected={index === 3}>{index + 1}</option>)}</select></span></div>
+      </div>
+      <p class="shop__say" role="status"></p>
+      <p class="inside__do"><a class="btn" id="keep" href="/contact.html">Keep this door for me</a><button type="button" class="link" id="dice">Surprise me</button></p>
+    </form>
+  </div>
+</Layout>
+
+<script>
+  import { leaf } from '../lib/door';
+  import { colors, coming, glassNames, knockNames, panelNames, type Door } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#shop')!;
+  const door = document.querySelector<HTMLElement>('.shop .door')!;
+  const numbers = form.querySelector<HTMLSelectElement>('#number')!;
+  const query = new URLSearchParams(location.search);
+  const fill = () => {
+    const { homes, left } = coming[Number(form.street.value)];
+    const old = Number(numbers.value);
+    numbers.replaceChildren(...Array.from({ length: homes }, (_, index) => index + 1).filter((number) => number > homes - left).map((number) => new Option(String(number))));
+    if ([...numbers.options].some((option) => Number(option.value) === old)) numbers.value = String(old);
+  };
+  const show = () => {
+    const pick = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const color = colors.find((entry) => entry.id === pick.color)!;
+    const made = { color: color.value, panels: pick.panels, glass: pick.glass, knock: pick.knock } as Door;
+    door.style.setProperty('--door', made.color);
+    door.dataset.glass = made.glass;
+    door.querySelector('.door__leaf')!.innerHTML = leaf(made, pick.number);
+    form.querySelector('.shop__say')!.textContent = `${color.name}, number ${pick.number}, ${coming[Number(pick.street)].name}. ${coming[Number(pick.street)].when}.`;
+    const address = new URLSearchParams(pick).toString();
+    form.querySelector<HTMLAnchorElement>('#keep')!.setAttribute('href', `contact.html?${address}`);
+    history.replaceState(null, '', `?${address}`);
+  };
+  for (const [name, value] of query) {
+    const field = form.elements.namedItem(name);
+    if (field instanceof RadioNodeList && [...field].some((radio) => (radio as HTMLInputElement).value === value)) field.value = value;
+    if (field instanceof HTMLSelectElement && [...field.options].some((option) => option.value === value)) field.value = value;
+  }
+  fill();
+  if (query.has('number') && [...numbers.options].some((option) => option.value === query.get('number'))) numbers.value = query.get('number')!;
+  form.addEventListener('change', (event) => {
+    if ((event.target as HTMLElement).id === 'street') fill();
+    show();
+  });
+  form.querySelector('#dice')!.addEventListener('click', () => {
+    const any = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+    for (const [name, value] of [['color', any(colors).id], ['panels', any(panelNames)[0]], ['glass', any(glassNames)[0]], ['knock', any(knockNames)[0]]]) (form.elements.namedItem(name) as RadioNodeList).value = value;
+    show();
+  });
+  show();
+</script>

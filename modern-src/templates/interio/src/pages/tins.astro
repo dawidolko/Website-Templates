@@ -1,0 +1,91 @@
+---
+/* The tins: walls, doors, windows and coats give the litres, the tins and the price. */
+import Layout from '../layouts/Layout.astro';
+import { paints } from '../site.config';
+
+const fields = [['wide', 'Length of all walls, m', 1, 60, 0.1, 14], ['high', 'Height, m', 1.8, 6, 0.05, 2.6], ['doors', 'Doors', 0, 9, 1, 1], ['windows', 'Windows', 0, 12, 1, 2]] as const;
+---
+
+<Layout title="Tins | Interio" description="How many litres and tins your room needs, with doors and windows taken off." current="/tins.html">
+  <div class="tins">
+    <form class="tins__form" id="tins">
+      <h1>How many tins?</h1>
+      <div class="field"><label for="colour">Colour</label><span class="field__select"><select id="colour" name="colour">{paints.map((paint) => <option value={paint.id}>{paint.name}</option>)}</select></span></div>
+      <div class="tins__two">{fields.map(([name, label, min, max, step, value]) => <div class="field"><label for={name}>{label}</label><input id={name} name={name} type="number" min={min} max={max} step={step} value={value} inputmode="decimal" required aria-describedby={`${name}-error`} /><p class="field__error" id={`${name}-error`}></p></div>)}</div>
+      <fieldset><legend>What is on the wall now?</legend>{[['1', 'The same or lighter'], ['2', 'Something else'], ['3', 'Something dark, or bare plaster']].map(([value, label]) => <label class="pick"><input type="radio" name="coats" value={value} checked={value === '2'} /><span>{label}</span></label>)}</fieldset>
+    </form>
+    <div class="tins__wall">
+      <p class="tins__name"></p>
+      <ul class="tins__row" aria-hidden="true"></ul>
+      <p class="tins__sum" role="status"></p>
+      <p class="tins__say"></p>
+      <ul class="tins__with" aria-label="Goes with"></ul>
+      <a class="btn btn--wall" href="/contact.html">Bring them to me</a>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { letters, partners } from '../lib/paint';
+  import { chosen, keep, put } from '../lib/wall';
+  import { paintOf, paints, site } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#tins')!;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const part = (name: string) => document.querySelector<HTMLElement>(`.tins__${name}`)!;
+  const show = () => {
+    const paint = paintOf(field('colour').value)!;
+    put(paint.hex);
+    const numbers = ['wide', 'high', 'doors', 'windows'].map(field);
+    let fine = true;
+    for (const input of numbers) {
+      const wrong = !input.validity.valid;
+      fine &&= !wrong;
+      input.setAttribute('aria-invalid', String(wrong));
+      document.querySelector(`#${input.id}-error`)!.textContent = wrong ? `A number from ${input.min} to ${input.max}.` : '';
+    }
+    part('name').textContent = `${paint.name}. ${paint.say}`;
+    const { quiet, accent } = partners(paint, paints);
+    part('with').replaceChildren(...[quiet, accent].map((entry) => {
+      const item = document.createElement('li');
+      item.style.cssText = `background:${entry.hex};color:${letters(entry.hex)}`;
+      item.textContent = entry.name;
+      return item;
+    }));
+    document.querySelector('.tins .btn')!.setAttribute('href', `contact.html?colour=${paint.id}`);
+    if (!fine) {
+      part('sum').textContent = 'One number is missing';
+      part('say').textContent = 'Then we can count.';
+      part('row').replaceChildren();
+      return;
+    }
+    const [wide, high, doors, windows] = numbers.map((input) => Number(input.value));
+    const area = Math.max(1, wide * high - doors * 1.8 - windows * 1.6);
+    const coats = Number(field('coats').value);
+    const litres = (area * coats) / 9;
+    let large = Math.floor(litres / 2.5);
+    let small = Math.ceil(litres - large * 2.5 - 0.001);
+    if (small > 1) {
+      large += 1;
+      small = 0;
+    }
+    small = Math.max(0, small);
+    part('sum').textContent = `${litres.toFixed(1)} litres`;
+    part('say').textContent = `${Math.round(area)} m², ${coats === 1 ? 'one coat' : `${coats} coats`}, 9 m² to a litre. That is ${[large && `${large} of 2.5 l`, small && `${small} of 1 l`].filter(Boolean).join(' and ')}: ${site.currency}${large * 58 + small * 29}.`;
+    part('row').replaceChildren(...[...Array(Math.min(large, 24)).fill('large'), ...Array(small).fill('small')].map((size) => {
+      const item = document.createElement('li');
+      item.className = `tin tin--${size}`;
+      return item;
+    }));
+  };
+  form.addEventListener('input', () => {
+    keep(field('colour').value);
+    show();
+  });
+  document.addEventListener('lookchange', () => {
+    field('colour').value = chosen().id;
+    show();
+  });
+  field('colour').value = chosen().id;
+  show();
+</script>

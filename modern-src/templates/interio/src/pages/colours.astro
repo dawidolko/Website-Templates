@@ -1,0 +1,35 @@
+---
+/* All paints as bands across the page, with two filters. A band leads to the tins. */
+import Layout from '../layouts/Layout.astro';
+import { family, letters, throws } from '../lib/paint';
+import { paints } from '../site.config';
+
+const level = (hex: string) => (throws(hex) > 45 ? 'light' : throws(hex) > 12 ? 'middle' : 'dark');
+---
+
+<Layout title="Colours | Interio" description="Twenty-four paints as bands, sorted by the light they throw back." current="/colours.html">
+  <div class="wrap page">
+    <h1>These and no more</h1>
+    <form id="sift" class="sift">
+      <fieldset><legend>Warmth</legend>{[['', 'All'], ['warm', 'Warm'], ['cool', 'Cool'], ['quiet', 'Quiet']].map(([value, label]) => <label class="pick"><input type="radio" name="family" value={value} checked={!value} /><span>{label}</span></label>)}</fieldset>
+      <fieldset><legend>Light it throws back</legend>{[['', 'All'], ['light', 'A lot'], ['middle', 'Some'], ['dark', 'Hardly any']].map(([value, label]) => <label class="pick"><input type="radio" name="level" value={value} checked={!value} /><span>{label}</span></label>)}</fieldset>
+      <p role="status" id="count">24 colours</p>
+    </form>
+  </div>
+  <ul class="bands">
+    {[...paints].sort((one, two) => throws(two.hex) - throws(one.hex)).map((paint) => (
+      <li data-family={family(paint.hex)} data-level={level(paint.hex)}><a href={`/tins.html?colour=${paint.id}`} style={`background:${paint.hex};color:${letters(paint.hex)}`}><strong>{paint.name}</strong><span>{paint.say}</span><b>{throws(paint.hex)}%</b></a></li>
+    ))}
+  </ul>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#sift')!;
+  const bands = [...document.querySelectorAll<HTMLElement>('.bands li')];
+  form.addEventListener('change', () => {
+    const { family, level } = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    for (const band of bands) band.hidden = Boolean((family && band.dataset.family !== family) || (level && band.dataset.level !== level));
+    const left = bands.filter((band) => !band.hidden).length;
+    document.querySelector('#count')!.textContent = left === 0 ? 'None. That would be a new colour.' : left === 1 ? '1 colour' : `${left} colours`;
+  });
+</script>

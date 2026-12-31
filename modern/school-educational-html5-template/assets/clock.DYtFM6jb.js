@@ -1,0 +1,1 @@
+var e=e=>Number(e.slice(0,2))*60+Number(e.slice(3)),t=()=>{let e=new Date;return{day:e.getDay()-1,minute:e.getHours()*60+e.getMinutes()}},n=()=>{let{day:e,minute:n}=t(),r=n>=840?e+1:e;return r<0||r>4?0:r},r=()=>{let e=new Date,t=Date.UTC(e.getFullYear(),e.getMonth(),e.getDate()-(e.getDay()+6)%7)/864e5;return Math.floor((t+3)/7)%2};export{t as i,e as n,n as r,r as t};

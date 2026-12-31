@@ -1,0 +1,39 @@
+---
+/* Contact: meetings are held on a bench, or indoors when it rains. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Town from '../components/Town';
+import Layout from '../layouts/Layout.astro';
+import { at } from '../lib/city';
+import { homes, site } from '../site.config';
+
+const [x, y] = at([3, 4]);
+---
+
+<Layout title="Meet us | Park City" description="We meet on a bench in Lime Square. Say which home it is about, or that you want to sell yours." current="/contact.html">
+  <div class="wrap page meet">
+    <div>
+      <h1>Meet us on the bench</h1>
+      <DemoForm button="Ask for a walk" done="All filled in. In a real town we would now look for two umbrellas. Here nothing left your device." label="Ask for a meeting">
+        <div class="meet__two">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+          <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+          <Field id="about" label="It is about" options={['A home I have not found yet', 'Selling my home', ...homes.map((home) => home.street)]} required />
+          <Field id="day" label="Day" type="date" required data-missing="Choose a day." />
+        </div>
+        <Field id="walk" label="Who walks with you?" type="textarea" hint="Children, a dog, somebody slow. We choose the way to fit." />
+      </DemoForm>
+    </div>
+    <div class="meet__map">
+      <Town label="Map of Lime Square with our bench" strong="lime" box="190 270 420 460"><circle class="town__here" cx={x + 46} cy={y + 52} r="13" /></Town>
+      <p><b>{site.address[0]}.</b> Tuesday to Saturday, 9:00 to 17:00. When it rains, the café behind it.</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { homes } from '../site.config';
+
+  const home = homes.find((entry) => entry.id === new URLSearchParams(location.search).get('home'));
+  if (home) document.querySelector<HTMLSelectElement>('#about')!.value = home.street;
+</script>

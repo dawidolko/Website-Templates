@@ -1,0 +1,57 @@
+---
+/* The frame of every page: head, saved colours, header and a footer that ends in a row of trees. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/index.html" aria-current={current === '/index.html' ? 'page' : undefined}><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M11.500 16h3v14h-3z" /><circle cx="13" cy="11" r="10.500" /></svg>{site.name}</a>
+      <nav aria-label="Main">
+        <ul>
+          {site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <p class="foot__say">Shoes with thin soles are fine. All paths are paved, except the good ones.</p>
+        <address>
+          {site.address.map((line) => <span>{line}</span>)}
+          <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
+          <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <div class="foot__small">
+          <p>Sample content. The town, its parks and its homes are made up for this template.</p>
+          <p><a class="link" href="/CREDITS.txt">Font credits</a><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+      <svg class="foot__trees" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        {Array.from({ length: 26 }, (_, index) => { const x = 12 + index * 47 + ((index * 17) % 13); const r = 17 + ((index * 7) % 5) * 3; return <><path d={`M${x - 2} 90h4V${88 - r}h-4z`} /><circle class={index % 3 === 1 ? 'is-green' : undefined} cx={x} cy={74 - r} r={r} /></>; })}
+      </svg>
+    </footer>
+  </body>
+</html>

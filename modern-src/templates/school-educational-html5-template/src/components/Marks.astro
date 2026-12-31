@@ -1,0 +1,13 @@
+---
+/* Court lines under a page, seen from above. They mean nothing on their own and are hidden from screen readers. */
+interface Props { kind: 'centre' | 'corner' | 'key' | 'lanes' }
+const { kind } = Astro.props;
+const lines = {
+  centre: '<circle cx="450" cy="300" r="190"/><path d="M450-20v640"/><circle cx="450" cy="300" r="14" fill="currentColor"/>',
+  corner: '<path d="M-20 60h860v600"/><path d="M640 60a200 200 0 0 0 200 200"/><path class="marks__two" d="M-20 130h560v560"/>',
+  key: '<path d="M300-20v340h300V-20"/><circle cx="450" cy="320" r="150"/><path class="marks__two" d="M60-20v180a390 390 0 0 0 780 0V-20"/>',
+  lanes: '<path d="M-20 520c360 0 420-60 520-240S700-20 920-20M-20 600c420 0 520-90 620-270S760 60 920 60"/><path class="marks__two" d="M-20 440c300 0 340-40 430-210S620-90 920-100"/>',
+};
+---
+
+<svg class="marks" viewBox="0 0 900 600" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" set:html={lines[kind]} />

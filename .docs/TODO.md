@@ -2,7 +2,7 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 56 are done, 12 are left.
+170 old templates come down to 68 new ones. 62 are done, 6 are left.
 
 ## Batch 1: done
 
@@ -31,16 +31,16 @@ Class timetable, treatment list, ward finder, courses. Covers 12 old templates.
 - [x] B-School (9), Victory (83)
 - [x] Above (2), Learn (128)
 
-## Batch 4: homes
+## Batch 4: homes, done
 
 Search with a map drawn in SVG, floor plans, before and after. Covers 11 old templates.
 
-- [ ] Aerosky (4), Icon (40), Real Estate Builders (59)
-- [ ] My Home (29)
-- [ ] Park City (58)
-- [ ] Ideal Interior (41), Relax Interior (60), StyleInn (66), Smart Interior (150)
-- [ ] Interio (124)
-- [ ] School (146)
+- [x] Aerosky (4), Icon (40), Real Estate Builders (59)
+- [x] My Home (29)
+- [x] Park City (58)
+- [x] Ideal Interior (41), Relax Interior (60), StyleInn (66), Smart Interior (150)
+- [x] Interio (124)
+- [x] School (146)
 
 ## Batch 5: people and pictures, done
 

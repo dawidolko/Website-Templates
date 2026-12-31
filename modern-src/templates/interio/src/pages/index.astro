@@ -1,0 +1,80 @@
+---
+/* The start page: the wall and the fan, colours found in photos, and what the studio does. */
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import { hours } from '../lib/paint';
+import { first, found, paintOf, paints, services, site } from '../site.config';
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const start = paintOf(first[site.palette])!;
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <form class="wall" id="wall">
+    <div class="wrap wall__in">
+      <div class="wall__text">
+        <h1>What colour is Tuesday?</h1>
+        <p class="wall__name" role="status"><strong>{start.name}</strong> <span>{start.say}</span></p>
+        <fieldset class="hours"><legend>Look at it</legend>{hours.map((hour, index) => <label><input type="radio" name="hour" value={hour.id} checked={index === 0} /><span>{hour.name}</span></label>)}</fieldset>
+        <p class="wall__hour">{hours[0].say}</p>
+        <p class="wall__do"><a class="btn btn--wall" id="tins" href="/tins.html">Count the tins</a><a class="link" href="/papers.html">Lay a paper over it</a></p>
+      </div>
+      <fieldset class="fan"><legend class="sr-only">24 colours</legend>
+        {paints.map((paint, index) => <label style={`--n:${index};--c:${paint.hex}`}><input type="radio" name="paint" value={paint.id} checked={paint.id === start.id} /><span class="sr-only">{paint.name}</span><i aria-hidden="true"></i></label>)}
+        <b aria-hidden="true"></b>
+      </fieldset>
+    </div>
+  </form>
+  <section class="wrap part">
+    <h2>Colours are found, not made</h2>
+    <div class="found">
+      {found.map((entry) => { const paint = paintOf(entry.paint)!; return (
+        <figure class={`found__one found__one--${entry.photo}`}>
+          <Shot src={shots[`../assets/${entry.photo}.jpg`].default} alt={entry.alt} sizes="(min-width: 60rem) 45vw, 92vw" />
+          <figcaption><button type="button" data-paint={paint.id} style={`--c:${paint.hex}`}><i aria-hidden="true"></i>{paint.name}</button><span>{entry.text}</span></figcaption>
+        </figure>
+      ); })}
+    </div>
+  </section>
+  <section class="wrap part offers">
+    <h2>We come with a fan and a lamp</h2>
+    <ul>{services.map((service) => <li><h3>{service.name}</h3><p>{service.text}</p><b>{site.currency}{service.price}</b></li>)}</ul>
+    <p><a class="btn" href="/contact.html">Ask us over</a></p>
+  </section>
+</Layout>
+
+<script>
+  import { hours, throws } from '../lib/paint';
+  import { chosen, keep, put } from '../lib/wall';
+  import { paintOf } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#wall')!;
+  const show = () => {
+    const paint = paintOf((form.elements.namedItem('paint') as RadioNodeList).value)!;
+    const hour = (form.elements.namedItem('hour') as RadioNodeList).value;
+    put(paint.hex, hour);
+    form.querySelector('.wall__name strong')!.textContent = paint.name;
+    form.querySelector('.wall__name span')!.textContent = `${paint.say} It throws back ${throws(paint.hex)}% of the light.`;
+    form.querySelector('.wall__hour')!.textContent = hours.find((entry) => entry.id === hour)!.say;
+    form.querySelector('#tins')!.setAttribute('href', `tins.html?colour=${paint.id}`);
+  };
+  const pick = (id: string) => {
+    (form.elements.namedItem('paint') as RadioNodeList).value = id;
+    show();
+  };
+  form.addEventListener('change', (event) => {
+    const field = event.target as HTMLInputElement;
+    if (field.name === 'paint') keep(field.value);
+    show();
+  });
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-paint]')) {
+    button.addEventListener('click', () => {
+      keep(button.dataset.paint!);
+      pick(button.dataset.paint!);
+      scrollTo({ top: 0 });
+      form.querySelector<HTMLInputElement>('[name="paint"]:checked')!.focus({ preventScroll: true });
+    });
+  }
+  document.addEventListener('lookchange', () => pick(chosen().id));
+  pick(chosen().id);
+</script>

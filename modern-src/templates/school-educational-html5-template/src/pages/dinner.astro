@@ -1,0 +1,49 @@
+---
+/* Dinner: two weeks on plates painted on the ground. Say what you leave out and the plate changes. */
+import Marks from '../components/Marks.astro';
+import Layout from '../layouts/Layout.astro';
+import { days, dinners, without } from '../site.config';
+---
+
+<Layout title="Dinner | Sample Street School" description="Two weeks of dinners, with another plate for whoever leaves out meat, milk, gluten or egg." current="/dinner.html">
+  <div class="page">
+    <Marks kind="centre" />
+    <form class="wrap" id="dinner">
+      <h1>Are there peas?</h1>
+      <div class="week__ask">
+        <fieldset><legend>Week</legend>{['This week', 'Next week'].map((name, index) => <label class="pick"><input type="radio" name="week" value={index} checked={index === 0} /><span>{name}</span></label>)}</fieldset>
+        <fieldset><legend>I do not eat</legend>{Object.entries(without).map(([key, name]) => <label class="pick"><input type="checkbox" name="without" value={key} /><span>{name}</span></label>)}</fieldset>
+      </div>
+      <p class="week__say" role="status"></p>
+      <ol class="plates">{days.map((day, index) => <li><h2>{day}</h2><p>{dinners[0][index].name}</p><small></small></li>)}</ol>
+      <p class="plates__note">Water and fruit are on the table every day. The kitchen has no nuts. A serious allergy goes to the office on paper, not only into this page.</p>
+    </form>
+  </div>
+</Layout>
+
+<script>
+  import { menuWeek } from '../lib/clock';
+  import { dinners, without } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#dinner')!;
+  const show = () => {
+    const data = new FormData(form);
+    const menu = dinners[(menuWeek() + Number(data.get('week'))) % 2];
+    const leave = data.getAll('without').map(String);
+    let changed = 0;
+    let peas = 0;
+    form.querySelectorAll<HTMLElement>('.plates li').forEach((plate, day) => {
+      const dinner = menu[day];
+      const other = leave.some((key) => dinner.has.includes(key));
+      const text = other ? dinner.instead : dinner.name;
+      changed += Number(other);
+      peas += Number(/\bpeas\b/.test(text));
+      plate.classList.toggle('is-other', other);
+      plate.querySelector('p')!.textContent = text;
+      plate.querySelector('small')!.textContent = other ? 'Your own plate' : [...dinner.has].map((key) => without[key as keyof typeof without].toLowerCase()).join(', ').replace(/^./, (first) => `Has ${first}`) || 'For everybody';
+    });
+    form.querySelector('.week__say')!.textContent = `${peas ? 'Yes, there are peas.' : 'No peas.'} ${leave.length ? `${changed === 0 ? 'You eat what everybody eats.' : changed === 1 ? 'One plate is different for you.' : `${changed} plates are different for you.`}` : ''}`.trim();
+  };
+  form.addEventListener('change', show);
+  show();
+</script>

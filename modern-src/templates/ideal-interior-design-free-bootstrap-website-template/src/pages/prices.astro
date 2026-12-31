@@ -1,0 +1,40 @@
+---
+/* Prices: three ways to begin and a sum for the rooms of a home. */
+import Layout from '../layouts/Layout.astro';
+import { money, ways } from '../site.config';
+
+const rooms = ['Living room', 'Kitchen', 'Bedroom', 'Second bedroom', 'Hall', 'Study', 'Cellar'];
+---
+
+<Layout title="Prices | Ideal Interior" description="An afternoon, a room or a home. Tick the rooms and see the sum." current="/prices.html">
+  <div class="wrap page">
+    <h1>You pay for hours, not for things</h1>
+    <ol class="ways">
+      {ways.map((way) => <li><h2>{way.name}</h2><p class="ways__price">{money(way.price)}<span>{way.unit}</span></p><p class="ways__text">{way.text}</p></li>)}
+    </ol>
+    <section class="part tally">
+      <form id="tally">
+        <h2>Which rooms are too full?</h2>
+        <fieldset><legend class="sr-only">Rooms</legend>{rooms.map((room, index) => <label class="tick"><input type="checkbox" name="room" value={room} checked={index === 2} /><span>{room}</span></label>)}</fieldset>
+      </form>
+      <div class="tally__sum" role="status"><p class="tally__money"></p><p class="tally__say"></p><a class="btn" href="/contact.html">Begin with it</a></div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  import { money, ways } from '../site.config';
+
+  const form = document.querySelector<HTMLFormElement>('#tally')!;
+  const show = () => {
+    const rooms = new FormData(form).getAll('room').map(String);
+    const [, room, home] = ways;
+    const whole = rooms.length >= 3;
+    const sum = rooms.length * (whole ? home.price : room.price);
+    document.querySelector('.tally__money')!.textContent = rooms.length ? money(sum) : 'Nothing';
+    document.querySelector('.tally__say')!.textContent = !rooms.length ? 'Then you do not need us. It happens, and we are glad.' : whole ? `${rooms.length} rooms count as a home: ${money(home.price)} each. About ${rooms.length * 2 - 1} weeks with the rests.` : `${rooms.join(' and ')}, about ${rooms.length * 4} days. From three rooms each one is cheaper.`;
+    document.querySelector('.tally .btn')!.setAttribute('href', `contact.html${rooms.length ? `?rooms=${encodeURIComponent(rooms.join(', '))}` : ''}`);
+  };
+  form.addEventListener('change', show);
+  show();
+</script>

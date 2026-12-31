@@ -1,0 +1,28 @@
+---
+/* The seven stages: a drawing of each, what you do in it and what may go wrong. */
+import Drawing from '../components/Drawing.astro';
+import Layout from '../layouts/Layout.astro';
+import { lengths, stages, type House } from '../lib/house';
+import { steps } from '../site.config';
+
+const house: House = { floors: 2, width: 10, roof: 'gable', wall: 'brick' };
+const long = lengths(house);
+const starts = long.map((_, index) => long.slice(0, index).reduce((sum, length) => sum + length, 0));
+---
+
+<Layout title="Seven stages | Aerosky" description="What happens on the site from the first hole to the grass, what you decide and what may go wrong." current="/stages.html">
+  <div class="wrap page">
+    <h1>Seven stages, and what may go wrong</h1>
+    {steps.map((step, index) => (
+      <section class="stage">
+        <div class="stage__draw"><Drawing house={house} month={starts[index] + long[index] * (index === 6 ? 1 : 0.62)} label={`The house during stage ${stages[index].name}`} /></div>
+        <div>
+          <p class="stage__month">{long[index] === 1 ? `Month ${starts[index] + 1}` : `Months ${starts[index] + 1} to ${starts[index] + long[index]}`}, {Math.round(stages[index].share * 100)}% of the price</p>
+          <h2>{stages[index].name}</h2>
+          <dl><dt>What you do</dt><dd>{step.you}</dd><dt>What may go wrong</dt><dd>{step.wrong}</dd></dl>
+        </div>
+      </section>
+    ))}
+    <p class="mt-6"><a class="btn" href="/contact.html">Show us your plot</a></p>
+  </div>
+</Layout>

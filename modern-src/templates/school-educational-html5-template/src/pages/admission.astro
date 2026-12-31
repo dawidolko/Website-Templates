@@ -1,0 +1,61 @@
+---
+/* New here: four steps as footprints, the class for a birthday, and the form. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Marks from '../components/Marks.astro';
+import Layout from '../layouts/Layout.astro';
+import { steps } from '../site.config';
+---
+
+<Layout title="New here | Sample Street School" description="Four steps to the first day, the class for a birthday and the form." current="/admission.html">
+  <div class="page">
+    <Marks kind="lanes" />
+    <div class="wrap">
+      <h1>From the gate to a peg with your name</h1>
+      <ol class="steps">{steps.map((step, index) => <li><span aria-hidden="true">{index + 1}</span><h2>{step.name}</h2><p>{step.text}</p></li>)}</ol>
+    </div>
+  </div>
+  <section class="wrap part enter">
+    <form id="which" class="which" novalidate>
+      <h2>Which class?</h2>
+      <div class="field"><label for="birthday">Birthday of the child</label><input id="birthday" name="birthday" type="date" aria-describedby="which-answer" /></div>
+      <p id="which-answer" role="status">We count the years on the first of September.</p>
+      <p class="which__no" aria-hidden="true">?</p>
+    </form>
+    <div>
+      <h2>The form</h2>
+      <DemoForm button="Hand it in" done="Everything is there. A real office would now ring a small bell. Here nothing was sent and nobody was told your names." label="Ask for a place">
+        <div class="two">
+          <Field id="child" label="First name of the child" required data-missing="How do we call the child?" />
+          <Field id="start" label="Class" options={['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6']} required />
+          <Field id="adult" label="Your name" required autocomplete="name" data-missing="Write your name." />
+          <Field id="email" label="Your email" type="email" required autocomplete="email" data-missing="We need an address to answer to." />
+        </div>
+        <Field id="likes" label="What does your child like?" type="textarea" hint="Trains, worms, silence. Everything counts." />
+      </DemoForm>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#birthday')!;
+  document.querySelector('#which')!.addEventListener('submit', (event) => event.preventDefault());
+  input.addEventListener('input', () => {
+    const answer = document.querySelector('#which-answer')!;
+    const sign = document.querySelector('.which__no')!;
+    const born = input.valueAsDate;
+    const today = new Date();
+    const first = today.getMonth() > 7 ? today.getFullYear() + 1 : today.getFullYear();
+    if (!born || Number.isNaN(born.getTime())) {
+      answer.textContent = 'We count the years on the first of September.';
+      sign.textContent = '?';
+      return;
+    }
+    const age = first - born.getUTCFullYear() - (born.getUTCMonth() > 8 || (born.getUTCMonth() === 8 && born.getUTCDate() > 1) ? 1 : 0);
+    const level = age - 5;
+    const fits = level >= 1 && level <= 6;
+    sign.textContent = fits ? String(level) : level < 1 ? '…' : '!';
+    answer.textContent = fits ? `Class ${level} in September ${first}. Your child will be ${age} then.` : level < 1 ? (age < 0 ? 'That birthday is still to come.' : `Not yet. Class 1 starts in September ${first + 1 - level}.`) : 'Too big for our small chairs. Our school ends with class 6.';
+    if (fits) document.querySelector<HTMLSelectElement>('#start')!.value = `Class ${level}`;
+  });
+</script>

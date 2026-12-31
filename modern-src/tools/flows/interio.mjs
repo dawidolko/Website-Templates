@@ -1,0 +1,35 @@
+/* Interio: the wall takes a colour, the filters, a paper on it, the test, the tins and the form that knows both. */
+export const walk = async ({ open, is, shot }) => {
+  const page = await open('index.html');
+  const wall = () => page.locator('.wall').evaluate((node) => getComputedStyle(node).getPropertyValue('--pick').trim());
+  await page.locator('input[name=paint][value=letter]').focus();
+  await page.keyboard.press('ArrowLeft');
+  await is('the wall is blue', async () => (await wall()) === '#23398a');
+  await is('the name follows', async () => (await page.locator('.wall__name strong').textContent()) === 'Last tram');
+  await page.locator('input[name=hour][value=lamp]').check({ force: true });
+  await is('under a lamp it is darker', async () => (await wall()) !== '#23398a');
+  await page.waitForTimeout(600);
+  await shot(page, 'lamp');
+  await page.locator('#tins').click();
+  await is('the tins know the colour', async () => (await page.locator('#colour').inputValue()) === 'night');
+  await is('14 m of wall need 7 litres', async () => (await page.locator('.tins__sum').textContent()) === '7.0 litres');
+  await page.locator('#high').fill('90');
+  await is('a wall of 90 m is refused', async () => /1.8 to 6/.test(await page.locator('#high-error').textContent()));
+  const list = await open('colours.html');
+  await list.locator('input[name=family][value=cool]').check({ force: true });
+  await list.locator('input[name=level][value=dark]').check({ force: true });
+  await is('few colours are cool and dark', async () => (await list.locator('.bands li:visible').count()) < 6 && (await list.locator('.bands li:visible').count()) > 0);
+  const papers = await open('papers.html');
+  await papers.locator('input[value=moons]').check({ force: true });
+  await papers.locator('#wide').fill('6');
+  await is('six metres need four rolls', async () => /4 rolls for 6 m/.test(await papers.locator('.papers__say').textContent()));
+  await shot(papers, 'moons');
+  await papers.locator('.btn').click();
+  await is('the form knows the paper', async () => /Four in the morning/.test(await papers.locator('#with').textContent()));
+  await papers.locator('form .btn[type=submit]').click();
+  await is('an empty form shows an error', async () => (await papers.locator('.field__error:visible').count()) > 0);
+  const test = await open('test.html');
+  for (const name of ['sun', 'use', 'size', 'coat', 'dare']) await test.locator(`input[name=${name}]`).first().check({ force: true });
+  await is('five answers give a scheme', async () => (await test.locator('.scheme__do').isVisible()) && /Sixty parts/.test(await test.locator('.scheme p').first().textContent()));
+  await shot(test, 'scheme');
+};
