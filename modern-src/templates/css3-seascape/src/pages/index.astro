@@ -1,0 +1,60 @@
+---
+/* The scale: a sea that follows the slider, what it means, a converter and who may go out. */
+import Layout from '../layouts/Layout.astro';
+import Water from '../components/Water.astro';
+import { barb, scale, speed, units } from '../lib/scale';
+import { log } from '../lib/log';
+import { site } from '../site.config';
+
+const step = scale[site.start];
+const mark = (craft: (typeof site.crafts)[number], force: number) => (force >= craft.go[0] && force <= craft.go[1] ? 'go' : force >= craft.care[0] && force <= craft.care[1] ? 'care' : 'no');
+const words = { go: 'yes', care: 'with care', no: 'no' };
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="sea" aria-labelledby="title">
+    <canvas data-sea aria-hidden="true"></canvas>
+    <div class="sea__head">
+      <h1 id="title"><label for="force"><span>What does force</span> <b data-say="force">{site.start}</b> <span>look like?</span></label></h1>
+    </div>
+    <div class="sea__rule">
+      <input type="range" id="force" min="0" max="12" step="1" value={site.start} />
+      <p aria-hidden="true">{scale.map((_, index) => <span>{index}</span>)}</p>
+    </div>
+  </section>
+
+  <section class="reading wrap" aria-label="What the force means" aria-live="polite">
+    <div class="reading__name"><svg viewBox="-10 0 110 54" aria-hidden="true"><path data-barb d={barb(site.start)}></path></svg><h2 data-say="name">{step.name}</h2></div>
+    <p class="reading__big" data-say="sea">{step.sea}</p>
+    <div class="reading__land"><h3>On land</h3><p data-say="land">{step.land}</p></div>
+    <dl><div><dt>km/h</dt><dd data-say="kmh">{speed(step, 'kmh')}</dd></div><div><dt>Knots</dt><dd data-say="knots">{speed(step, 'knots')}</dd></div><div><dt>Waves on the open sea</dt><dd data-say="waves">about {step.waves} m</dd></div></dl>
+    <button type="button" class="btn btn--line" data-stop>Hold the sea still</button>
+  </section>
+
+  <section class="convert" aria-labelledby="convert-title">
+    <div class="wrap">
+      <h2 id="convert-title">Your forecast says</h2>
+      <div class="convert__ask"><label class="sr-only" for="speed">Wind speed</label><input id="speed" type="number" min="0" max="400" step="any" value="45" inputmode="decimal" /><label class="sr-only" for="unit">Unit</label><select id="unit">{units.map(([name]) => <option>{name}</option>)}</select></div>
+      <p class="convert__say" data-say="converted" role="status">That is force {site.start}, {step.name.toLowerCase()}.</p>
+    </div>
+  </section>
+
+  <section class="who wrap" aria-labelledby="who-title">
+    <div class="who__head"><h2 id="who-title">Who goes out</h2><p data-say="out"></p></div>
+    <table>
+      <caption class="sr-only">Which boats go out at which force</caption>
+      <thead><tr><th scope="col"><span class="sr-only">Who</span></th>{scale.map((_, index) => <th scope="col" data-col={index} data-now={index === site.start ? '' : undefined}>{index}</th>)}<th scope="col" class="who__why"><span class="sr-only">Rule</span></th></tr></thead>
+      <tbody>{site.crafts.map((craft) => <tr><th scope="row">{craft.name}</th>{scale.map((_, index) => <td class={`mark mark--${mark(craft, index)}`}><span class="sr-only">{words[mark(craft, index)]}</span></td>)}<td class="who__why">{craft.why}</td></tr>)}</tbody>
+    </table>
+    <p class="who__key" aria-hidden="true"><span><i class="mark mark--go"></i> goes out</span><span><i class="mark mark--care"></i> with care</span><span><i class="mark mark--no"></i> stays in</span></p>
+  </section>
+
+  <section class="last wrap" aria-labelledby="last-title">
+    <div class="last__head"><h2 id="last-title">Last seen from the window</h2><a href="/log.html">Read the whole log</a></div>
+    <ol>{log.slice(0, 3).map((entry, index) => <li><Water force={entry.force} seed={index * 3 + 1} thing={entry.thing} /><p class="last__when">{entry.date}, {entry.watch}. Force {entry.force}</p><p>{entry.text}</p></li>)}</ol>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/sea';
+</script>

@@ -1,0 +1,14 @@
+PICTURES
+None. The packets and the cabinet are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Caprasimo
+Nunito
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+The seed library is made up. The sowing weeks are common rules of thumb; the packet and your neighbours know better.

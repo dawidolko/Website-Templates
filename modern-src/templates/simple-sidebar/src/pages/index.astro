@@ -1,0 +1,82 @@
+---
+/* The library: a cabinet as the sidebar, and beside it the week, the open drawer and the box to take home. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Foot from '../components/Foot.astro';
+import LookSwitch from '../components/LookSwitch.astro';
+import Plant from '../components/Plant.astro';
+import Layout from '../layouts/Layout.astro';
+import { seeds } from '../lib/seeds';
+import { site } from '../site.config';
+
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const back = Object.fromEntries(site.back.map((item) => [item.id, item.title]));
+---
+
+<Layout title={site.title} description={site.description}>
+  <div class="house">
+    <aside class="cabinet" aria-label="Cabinet">
+      <div class="cabinet__top"><a href="/index.html">{site.name}</a><button type="button" data-fold aria-expanded="true" aria-label="Names on the drawers"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"></path></svg></button></div>
+      <nav aria-label="Drawers"><ul>{site.drawers.map((drawer) => <li><a class="drawer" href={`#${drawer.id}`} data-open={drawer.id}><span class="drawer__plate"><Plant id={drawer.id} /><b>{drawer.name}</b></span><i aria-hidden="true"></i></a></li>)}</ul></nav>
+      <p class="cabinet__box"><a href="#box">Your box <b data-count>0 of 5</b></a></p>
+    </aside>
+
+    <div class="room">
+      <header class="bar"><nav aria-label="Main"><a href="/index.html" aria-current="page">Cabinet</a><a href="#box">Your box</a><a href="/how.html">How it works</a></nav><LookSwitch /></header>
+      <main id="main" tabindex="-1">
+        <section class="intro" aria-labelledby="title">
+          <h1 id="title">Borrow seeds. Bring seeds back.</h1>
+          <div class="now">
+            <div class="now__ask"><label for="frost">Last frost in my garden</label><input type="date" id="frost" /></div>
+            <div class="now__ask"><label for="week">Week of <b data-week-of>1 January</b></label><input type="range" id="week" min="0" max="51" value="0" /></div>
+            <div class="now__say" data-now aria-live="polite"></div>
+          </div>
+        </section>
+
+        <div class="inside" data-inside>
+          {site.drawers.map((drawer) => {
+            const inside = seeds.filter((seed) => seed.drawer === drawer.id);
+            return (
+              <section id={drawer.id} data-drawer={drawer.id} aria-labelledby={`${drawer.id}-title`}>
+                <div class="inside__head"><h2 id={`${drawer.id}-title`} tabindex="-1">{drawer.name}</h2><p>{drawer.text}</p></div>
+                <div class="pulled">
+                  <ul>{inside.map((seed) => <li><button type="button" class="packet" data-packet={seed.id} aria-pressed="false" style={`--packet:${seed.packet}`}><b>{seed.name}</b><Plant id={seed.id} /></button></li>)}</ul>
+                  <i class="pulled__front" aria-hidden="true"><span>{drawer.name}</span></i>
+                </div>
+                <div class="year">
+                  <p class="year__months" aria-hidden="true">{months.map((month) => <span><b>{month.slice(0, 1)}</b><em>{month.slice(1, 3)}</em></span>)}</p>
+                  {inside.map((seed) => (
+                    <div class="year__row" aria-hidden="true"><p>{seed.name}</p><div class="year__bars" data-bars={seed.id}>{(['pick', 'out', 'under', 'move'] as const).map((kind) => seed[kind] && <i class={`bar-${kind}`} data-span={seed[kind]!.join(' ')}></i>)}</div></div>
+                  ))}
+                  <ul class="year__key" aria-hidden="true"><li><i class="bar-under"></i>window sill</li><li><i class="bar-out"></i>sow outside</li><li><i class="bar-move"></i>plant out</li><li><i class="bar-pick"></i>{drawer.id === 'flowers' ? 'in flower' : 'pick'}</li><li><i class="year__frost"></i>last frost</li><li><i class="year__now"></i>your week</li></ul>
+                </div>
+                {inside.map((seed) => (
+                  <article class="card" data-card={seed.id}>
+                    <div><h3>{seed.name}</h3><p>{seed.tip}</p><button type="button" class="btn" data-take={seed.id}>Take this packet</button></div>
+                    <dl data-dates={seed.id}></dl>
+                    <dl><div><dt>How deep</dt><dd>{seed.deep} cm</dd></div><div><dt>How far apart</dt><dd>{seed.apart} cm</dd></div><div><dt>Seeds of your own</dt><dd>{back[seed.back]}</dd></div></dl>
+                  </article>
+                ))}
+              </section>
+            );
+          })}
+        </div>
+
+        <section class="box" id="box" aria-labelledby="box-title">
+          <div><h2 id="box-title">Your box, <span data-count>0 of 5</span></h2><p data-empty>It is empty. Open a drawer, choose a packet and take it.</p><ol data-plan></ol></div>
+          <DemoForm button="Put them aside for me" label="Borrow seeds" done="Your packets would be waiting on the counter. This is a template, so nothing was sent.">
+            <Field id="packets" label="Packets" required readonly data-missing="Take at least one packet out of a drawer." />
+            <Field id="name" label="Name" required autocomplete="name" data-missing="Write a name for the book." />
+            <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our note." />
+            <Field id="autumn" label="In autumn I will bring back" options={['Seeds', 'Seeds, if the slugs allow it', 'At least a good story']} />
+          </DemoForm>
+        </section>
+      </main>
+      <Foot />
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import '../lib/garden';
+</script>

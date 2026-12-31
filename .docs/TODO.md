@@ -2,7 +2,7 @@
 
 New versions of the old templates, in batches of six. The recipe is in [modern-templates.md](modern-templates.md). Templates in one line share one new version: they have the same purpose, and most of them were built on the same markup. The proposal is in `family` in `_data/templates.json`.
 
-170 old templates come down to 68 new ones. 48 are done, 20 are left.
+170 old templates come down to 68 new ones. 56 are done, 12 are left.
 
 ## Batch 1: done
 
@@ -108,23 +108,23 @@ Each with a trade of its own, so that they do not look alike. Covers 16 old temp
 - [x] Reveal (170)
 - [x] Car Zone (94)
 
-## Batch 11: small and old ones
+## Batch 11: small and old ones, done
 
 Layout studies become working examples of grid and container queries. Covers 15 old templates.
 
-- [ ] Businessr (91)
-- [ ] Midway (51)
-- [ ] Droll (107)
-- [ ] Extent (109), Gunmetal (119), Internet Portal (125), Relic (141)
-- [ ] Gila (113), Plain (138), Prosimii (140), Sinorca (148)
-- [ ] CSS3 Black and White (98), CSS3 Photo Two (101), CSS3 Seascape Two (102), CSS3 Seascape (103)
+- [x] Businessr (91)
+- [x] Midway (51)
+- [x] Droll (107)
+- [x] Extent (109), Gunmetal (119), Internet Portal (125), Relic (141)
+- [x] Gila (113), Plain (138), Prosimii (140), Sinorca (148)
+- [x] CSS3 Black and White (98), CSS3 Photo Two (101), CSS3 Seascape Two (102), CSS3 Seascape (103)
 
-## Batch 12: the last two
+## Batch 12: the last two, done
 
 Shadows, theme changer, sidebar layouts. Covers 3 old templates.
 
-- [ ] CSS3 Drop Shadows (99), Theme Changer (100)
-- [ ] Simple Sidebar (147)
+- [x] CSS3 Drop Shadows (99), Theme Changer (100)
+- [x] Simple Sidebar (147)
 
 ## Also open
 

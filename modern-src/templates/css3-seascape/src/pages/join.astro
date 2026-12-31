@@ -1,0 +1,25 @@
+---
+/* For people who want to sit at the window: what a watch is and a form to ask for one. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Water from '../components/Water.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Keep watch | Watch House" description="Four hours at the window: what a watch is and how to ask for one." current="/join.html">
+  <div class="join">
+    <div class="join__sea"><Water force={5} seed={8} /></div>
+    <div class="wrap join__in">
+      <div class="join__words"><h1>Four hours at the window</h1>
+        <p>You sit, you look, you write down what you see. There is a stove, a pair of binoculars and a book with rings from forty years of teacups.</p>
+        <dl><div><dt>Who can come</dt><dd>Everybody from 16 on. The first three watches you sit beside somebody who knows the rocks by name.</dd></div><div><dt>What we need</dt><dd>One watch a month. Winter counts double, in thanks if not in hours.</dd></div><div><dt>What it is not</dt><dd>We are no rescue service. We see, we write, and when it matters we ring those who are.</dd></div></dl>
+      </div>
+      <DemoForm button="Ask for a watch" label="Ask for a watch" done="We would write you into the book. This is a template, so nothing was sent.">
+        <Field id="name" label="Name" required autocomplete="name" data-missing="Write a name for the book." />
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our answer." />
+        <Field id="when" label="Which watch?" options={['06:00 to 10:00, with sunrise', '10:00 to 14:00, with visitors', '14:00 to 18:00, with tea', '18:00 to 22:00, with stars']} />
+        <Field id="until" label="Up to which force would you walk here?" type="number" min="0" max="12" value="7" required inputmode="numeric" hint="From 0 to 12. Be honest, the path is open to the west." />
+      </DemoForm>
+    </div>
+  </div>
+</Layout>

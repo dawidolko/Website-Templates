@@ -1,0 +1,82 @@
+---
+/* The fair on one page: the wheel, the alley with the token strip, ten nights, the field and a form for showmen. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Stall from '../components/Stall.astro';
+import Wheel from '../components/Wheel.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const filters = [['all', 'All ten'], ['quiet', 'Quiet hours'], ['cheap', 'Cheap nights'], ['late', 'Open until late']];
+const hours = [14, 16, 18, 20, 22];
+---
+
+<Layout title={site.title} description={site.description}>
+  <section class="hero" aria-labelledby="title">
+    <Wheel />
+    <div class="hero__words">
+      <h1 id="title">Twelve rides, ten nights, one field</h1>
+      <p>The Midway comes to Mill Field from 4 to 13 June. You walk in for nothing and pay with tokens.</p>
+      <p class="hero__do"><a class="btn" href="#rides">Plan your evening</a><button type="button" class="btn btn--line" data-push>Push the wheel</button></p>
+    </div>
+    <p class="sign" aria-hidden="true">MIDWAY</p>
+    <svg class="tents" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 120V84l60-34 60 34 0 12h40V70l44-44 44 44v26h70l90-50 90 50h60V62h20V40h30v22h20v34h90l50-60 50 60h120l70-40 70 40h60V56l36-36 36 36v40h90l60-30 80 30v24z"></path></svg>
+  </section>
+
+  <section class="alley" id="rides" aria-labelledby="rides-title">
+    <div class="alley__head"><h2 id="rides-title">Tear off an evening</h2><p>A strip has {site.strip} tokens. Press what you want to do. We put it in the order that is good for your stomach.</p></div>
+    <div class="alley__both">
+      <ul class="stalls">
+        {site.rides.map((ride) => (
+          <li><button type="button" data-ride={ride.id} aria-pressed={String(site.first.includes(ride.id))}><Stall id={ride.id} /><span class="stalls__price"><b>{ride.tokens}</b><span class="sr-only">{ride.tokens === 1 ? ' token, ' : ' tokens, '}</span></span><span class="stalls__name"><b>{ride.name}</b><small>{ride.text}</small></span></button></li>
+        ))}
+      </ul>
+      <div class="plan" aria-live="polite">
+        <h3>Your evening</h3>
+        <p class="plan__advice" data-say="advice"></p>
+        <ol data-order></ol>
+        <dl><div><dt>Together</dt><dd data-say="tokens"></dd></div><div><dt>Cheapest in packs</dt><dd data-say="price"></dd></div><div><dt>With queues</dt><dd data-say="time"></dd></div></dl>
+        <button type="button" class="btn btn--line" data-clear>Start again</button>
+      </div>
+    </div>
+    <div class="strip"><p data-say="left"></p><div class="strip__run" aria-hidden="true">{Array.from({ length: site.strip }, (_, index) => <i data-ticket>{index + 1}</i>)}</div></div>
+  </section>
+
+  <section class="nights" id="nights" aria-labelledby="nights-title">
+    <h2 id="nights-title">Which night is yours?</h2>
+    <fieldset class="tabs"><legend class="sr-only">Show</legend>{filters.map(([value, label], index) => <label><input type="radio" name="night" value={value} checked={index === 0} /><span>{label}</span></label>)}</fieldset>
+    <ol class="calendar">
+      <li class="calendar__hours" aria-hidden="true"><span class="calendar__scale">{hours.map((hour) => <i style={`--at:${hour - 13}`}>{hour}:00</i>)}</span></li>
+      {site.nights.map((night) => (
+        <li data-tags={night.tags.join(' ')}>
+          <h3>{night.day}<small>{night.date}</small></h3>
+          <p class="calendar__scale"><span style={`--from:${night.from - 13};--to:${night.to - 13}`}>{night.from}:00 to {night.to}:00</span></p>
+          <p>{night.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="field-map" id="field" aria-labelledby="field-title">
+    <h2 id="field-title">Behind the old mill</h2>
+    <div>{site.field.map((part) => <div><h3>{part.title}</h3><p>{part.text}</p></div>)}</div>
+  </section>
+
+  <section class="showmen" id="showmen" aria-labelledby="showmen-title">
+    <div><h2 id="showmen-title">You have a ride and no field?</h2><p>There are 18 metres free between the ghost train and the chips. Tell us how wide you stand and how much power you pull, and we answer within a week.</p>
+      <div class="gap" data-gap aria-hidden="true"><Stall id="ghost" /><div class="gap__free"><i></i></div><Stall id="chips" /></div>
+      <p class="gap__say" data-gap-say role="status">18 metres free</p>
+    </div>
+    <DemoForm button="Ask for a place" label="Ask for a place on the field" done="We would write back within a week. This is a template, so nothing was sent.">
+      <Field id="ride" label="What do you bring?" required data-missing="Write what it is, even if it is only a tent." />
+      <Field id="front" label="Front, in metres" type="number" min="2" max="18" step="0.5" required inputmode="decimal" hint="From 2 to 18 metres." data-missing="Write how wide you stand." />
+      <Field id="power" label="Power" options={['No power', 'A socket, up to 3 kW', 'A big plug, up to 22 kW', 'I bring a generator']} />
+      <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write the address for our answer." />
+    </DemoForm>
+  </section>
+</Layout>
+
+<script>
+  import '../lib/evening';
+  import '../lib/gap';
+</script>

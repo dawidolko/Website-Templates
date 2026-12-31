@@ -1,0 +1,18 @@
+---
+/* A piece of corrugated board from the side, drawn at sixteen times its size. */
+interface Props { mm: number; waves: number; double?: boolean }
+const { mm, waves, double = false } = Astro.props;
+const wide = 420;
+const layer = (top: number, high: number, count: number) => {
+  const step = wide / count;
+  return `M0 ${top + high / 2}` + Array.from({ length: count + 1 }, (_, index) => `q${step / 4} ${-high * 0.95} ${step / 2} 0t${step / 2} 0`).join('');
+};
+const k = 13;
+const high = mm * k;
+const mid = (high * 3) / 7;
+---
+
+<svg class="wave" viewBox={`0 -4 ${wide} ${high + 8}`} width={wide} height={high + 8} aria-hidden="true" preserveAspectRatio="xMinYMid slice">
+  {double ? <path class="wave__in" d={`${layer(0, mid, 24)}${layer(mid, high - mid, 16)}`}></path> : <path class="wave__in" d={layer(0, high, waves)}></path>}
+  <path class="wave__out" d={`M0 0H${wide}M0 ${high}H${wide}${double ? `M0 ${mid}H${wide}` : ''}`}></path>
+</svg>

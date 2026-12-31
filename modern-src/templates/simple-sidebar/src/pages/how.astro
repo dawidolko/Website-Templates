@@ -1,0 +1,31 @@
+---
+/* How the library works, and which seeds can be brought back easily. */
+import Foot from '../components/Foot.astro';
+import LookSwitch from '../components/LookSwitch.astro';
+import Plant from '../components/Plant.astro';
+import Layout from '../layouts/Layout.astro';
+import { seeds } from '../lib/seeds';
+import { site } from '../site.config';
+---
+
+<Layout title="How it works | Seed Library" description="Take up to five packets, grow them, bring seeds back. Which seeds are easy to save and which take two years.">
+  <div class="house">
+    <aside class="cabinet" aria-label="Cabinet">
+      <div class="cabinet__top"><a href="/index.html">{site.name}</a></div>
+      <nav aria-label="Drawers"><ul>{site.drawers.map((drawer) => <li><a class="drawer" href={`/index.html#${drawer.id}`}><span class="drawer__plate"><Plant id={drawer.id} /><b>{drawer.name}</b></span><i aria-hidden="true"></i></a></li>)}</ul></nav>
+    </aside>
+    <div class="room">
+      <header class="bar"><nav aria-label="Main"><a href="/index.html">Cabinet</a><a href="/index.html#box">Your box</a><a href="/how.html" aria-current="page">How it works</a></nav><LookSwitch /></header>
+      <main id="main" tabindex="-1" class="how">
+        <h1>One packet out, one paper bag in</h1>
+        <ol class="how__rules">{site.rules.map((rule) => <li><h2>{rule.title}</h2><p>{rule.text}</p></li>)}</ol>
+        <div class="how__back">
+          {site.back.map((group) => (
+            <section><h2>{group.title}</h2><p>{group.text}</p><ul>{seeds.filter((seed) => seed.back === group.id).map((seed) => <li><a href={`/index.html#${seed.drawer}`}><Plant id={seed.id} />{seed.name}</a></li>)}</ul></section>
+          ))}
+        </div>
+      </main>
+      <Foot />
+    </div>
+  </div>
+</Layout>

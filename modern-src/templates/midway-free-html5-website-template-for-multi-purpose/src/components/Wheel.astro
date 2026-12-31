@@ -1,0 +1,24 @@
+---
+/* The big wheel behind the headline. Scrolling turns it, and so does the button. The cabins stay upright. */
+const count = 14;
+const at = (index: number, radius: number) => {
+  const angle = (index / count) * Math.PI * 2;
+  return [Math.cos(angle) * radius, Math.sin(angle) * radius].map((value) => Number(value.toFixed(1)));
+};
+const spokes = Array.from({ length: count }, (_, index) => at(index, 400));
+const lamps = Array.from({ length: count * 4 }, (_, index) => at(index / 4, 420));
+const colours = ['b', 'c', 'a', 'c'];
+---
+
+<svg class="wheel" viewBox="-500 -500 1000 1040" aria-hidden="true">
+  <path class="wheel__legs" d="M0 0L-210 540M0 0L210 540M-120 308H120"></path>
+  <g class="wheel__turn">
+    <circle r="420" class="wheel__rim"></circle><circle r="330" class="wheel__ring"></circle><circle r="120" class="wheel__ring"></circle>
+    {spokes.map(([x, y]) => <path class="wheel__spoke" d={`M0 0L${x} ${y}`}></path>)}
+    {lamps.map(([x, y]) => <circle class="wheel__lamp" cx={x} cy={y} r="6"></circle>)}
+    {spokes.map(([x, y], index) => (
+      <g transform={`translate(${x * 1.05} ${y * 1.05})`}><g class="wheel__cabin"><path fill="var(--d)" d="M-4 0h8v18h-8zM-44 44q44-50 88 0z"></path><path fill={`var(--${colours[index % 4]})`} d="M-38 44h76l-8 48q-30 14-60 0z"></path><path fill="var(--d)" d="M-30 50h60l-3 18h-54z"></path></g></g>
+    ))}
+  </g>
+  <circle r="42" fill="var(--b)"></circle><circle r="16" fill="var(--d)"></circle>
+</svg>

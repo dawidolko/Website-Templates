@@ -1,0 +1,19 @@
+{
+  "name": "midway-free-html5-website-template-for-multi-purpose-modern",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/bungee": "^6.0.0",
+    "@fontsource-variable/nunito-sans": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.0"
+  }
+}

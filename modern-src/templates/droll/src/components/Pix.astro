@@ -1,0 +1,20 @@
+---
+/* Icons drawn as rows of dots: # is ink, o is paper, a dot is nothing. */
+interface Props { name: string; class?: string }
+const { name, class: className } = Astro.props;
+const icons: Record<string, string> = {
+  face: `..########..|.#oooooooo#.|#oooooooooo#|#oo##oo##oo#|#oo##oo##oo#|#oooooooooo#|#oooooooooo#|#o#oooooo#o#|#oo######oo#|#oooooooooo#|.#oooooooo#.|..########..`,
+  coin: `....####....|..##oooo##..|.#oooooooo#.|.#ooo##ooo#.|#ooo#oo#ooo#|#ooooooo#oo#|#oooooo#ooo#|#ooooo#oooo#|.#oooooooo#.|.#ooo##ooo#.|..##oooo##..|....####....`,
+  bill: `.#########..|.#ooooooo#..|.#o###ooo#..|.#ooooooo#..|.#o#####o#..|.#ooooooo#..|.#o####oo#..|.#ooooooo#..|.#oooo###o#.|.#ooooooo#..|.#o#o#o#o#..|.##.#.#.##..`,
+  page: `.#######....|.#oooooo#...|.#oooooo##..|.#o####ooo#.|.#oooooooo#.|.#o######o#.|.#oooooooo#.|.#o######o#.|.#oooooooo#.|.#o###oooo#.|.#oooooooo#.|.##########.`,
+  moon: `....#####...|..##ooo#....|.#oooo#...#.|.#ooo#...###|#oooo#....#.|#oooo#......|#oooo#......|#ooooo#....#|.#ooooo####.|.#oooooooo#.|..##oooo##..|....####....`,
+  cat: `.#.......#..|###.....###.|#o#######o#.|#ooooooooo#.|#o##ooo##o#.|#o##ooo##o#.|#oooo#oooo#.|#oo#o#o#oo#.|#ooo###ooo#.|.#ooooooo#..|..#######...|............`,
+  key: `............|..####......|.#oooo#.....|#oo##oo#####|#o#..#oooooo|#o#..#oooooo|#oo##oo#####|.#oooo#.#o#o|..####..#.#.|............|............|............`,
+  mail: `............|############|##oooooooo##|#o#oooooo#o#|#oo#oooo#oo#|#ooo#oo#ooo#|#oooo##oooo#|#ooo#oo#ooo#|#oo#oooo#oo#|#o#oooooo#o#|############|............`,
+  sitting: `..........#.#.....|..........###.....|.........#####....|.........#o#o#....|..#......#####....|.#........###.....|.#.....#######.....|.#...##########....|.#..###########....|..#############....|...#############...|...#############...|...###..####.##...|...###..####.##...|..####.#####.###..`,
+};
+const rows = icons[name].split('|');
+const cells = (mark: string) => rows.flatMap((row, y) => [...row.matchAll(new RegExp(`${mark}+`, 'g'))].map((run) => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`)).join('');
+---
+
+<svg class:list={['pix', className]} viewBox={`0 0 ${Math.max(...rows.map((row) => row.length))} ${rows.length}`} shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--paper)" d={cells('o')}></path><path fill="var(--ink)" d={cells('#')}></path></svg>

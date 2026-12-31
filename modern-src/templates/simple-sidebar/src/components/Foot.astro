@@ -1,0 +1,10 @@
+---
+/* The footer. */
+import { site } from '../site.config';
+---
+
+<footer class="foot">
+  <address>{site.address.map((line) => <span>{line}</span>)}<a href={`mailto:${site.email}`}>{site.email}</a></address>
+  <p>Sample content. The library is made up. The weeks are rules of thumb, and your neighbours know better.</p>
+  <p class="foot__links"><a href="/CREDITS.txt">Credits</a><a href={site.credit.href}>{site.credit.text}</a></p>
+</footer>

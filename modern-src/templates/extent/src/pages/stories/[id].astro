@@ -1,0 +1,27 @@
+---
+/* One story in full, with its two shorter versions beside it and the way to the next one. */
+import Photo from '../../components/Photo.astro';
+import Layout from '../../layouts/Layout.astro';
+import { lengths, stories, words } from '../../lib/stories';
+
+export const getStaticPaths = () => stories.map((story, index) => ({ params: { id: story.id }, props: { story, next: [1, 2, 3].map((step) => stories[(index + step) % stories.length]) } }));
+const { story, next } = Astro.props;
+const seconds = Math.round((lengths(story).full / 200) * 6) * 10;
+---
+
+<Layout title={`${story.line} | The Extent`} description={story.breath}>
+  <article class="article">
+    <header>
+      <p class="story__topic">{story.topic}</p>
+      <h1>{story.line}</h1>
+      <p class="article__breath">{story.breath}</p>
+    </header>
+    {story.photo && <figure><Photo name={story.photo} alt={story.alt ?? ''} eager /><figcaption>Sample photo. It was not taken in the valley.</figcaption></figure>}
+    <div class="article__text">{story.text.map((text) => <p>{text}</p>)}</div>
+    <aside aria-label="About this story"><dl><div><dt>As a headline</dt><dd>{words(story.line)} words</dd></div><div><dt>In one breath</dt><dd>{words(story.breath)} words</dd></div><div><dt>In full</dt><dd>{lengths(story).full} words, about {seconds} seconds</dd></div></dl><p><a href="/write.html">Were you there? Tell us more</a></p></aside>
+  </article>
+  <nav class="more" aria-label="More stories">
+    <h2>Read on</h2>
+    <ul>{next.map((other) => <li><p class="story__topic">{other.topic}</p><h3><a href={`/stories/${other.id}.html`}>{other.line}</a></h3><p>{other.breath}</p></li>)}</ul>
+  </nav>
+</Layout>

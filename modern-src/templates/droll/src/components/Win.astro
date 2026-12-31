@@ -1,0 +1,15 @@
+---
+/* A window: a bar to hold it by, a button for three sizes, a button to close it and a corner to pull. */
+interface Props { id: string; title: string; level?: 1 | 2 }
+const { id, title } = Astro.props;
+---
+
+<section class:list={['win', `win--${id}`]} id={id} data-win={id} aria-labelledby={`${id}-title`} tabindex="-1">
+  <div class="win__bar" data-bar>
+    <button type="button" class="win__key win__move" data-move aria-label={`Move ${title} with the arrow keys`}><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v11h-1zM0 5h11v1h-11zM4 1h3v1h-3zM4 9h3v1h-3zM1 4h1v3h-1zM9 4h1v3h-1z"></path></svg></button>
+    <h2 id={`${id}-title`}>{title}</h2>
+    <button type="button" class="win__key win__size" data-size aria-label={`Change the size of ${title}`}><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h11v11H0zM1 2v8h9V2zM1 2h5v5H1zM2 3v3h3V3z" fill-rule="evenodd"></path></svg></button>
+    <button type="button" class="win__key" data-close aria-label={`Close ${title}`}><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1v1h1v-1h1v-1h1v-1h2v2h-1v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-1h1v-1h1v-1h-1v-1h-1v-1h-1v-1h-1z"></path></svg></button>
+  </div>
+  <div class="win__in"><slot /></div>
+</section>
