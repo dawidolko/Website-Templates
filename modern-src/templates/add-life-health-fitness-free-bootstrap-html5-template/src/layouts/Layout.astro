@@ -1,0 +1,58 @@
+---
+/* The frame of every page: head, saved colours, header with the menu, footer with the hours. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href="/index.html" aria-current={current === '/index.html' ? 'page' : undefined}>
+        <svg viewBox="0 0 64 28" width="64" height="28" aria-hidden="true"><path d="M0 12h64v4H0z" fill="var(--steel)"></path><path d="M12 0h8v28h-8zM44 0h8v28h-8z" fill="var(--p25)"></path><path d="M5 5h5v18H5zM54 5h5v18h-5z" fill="var(--p20)"></path></svg>
+        {site.name}
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          {site.nav.map((item) => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <LookSwitch />
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="foot__bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap foot__in">
+        <dl>{site.hours.map(([day, open]) => <div><dt>{day}</dt><dd>{open}</dd></div>)}</dl>
+        <address>
+          {site.address.map((line) => <span>{line}</span>)}
+          <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
+          <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <div class="foot__small">
+          <p>Sample content. The gym, its classes and its prices are made up for this template.</p>
+          <p><a class="link" href="/CREDITS.txt">Picture and font credits</a><a class="link" href={site.credit.href}>{site.credit.text}</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

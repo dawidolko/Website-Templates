@@ -1,0 +1,125 @@
+---
+/* The week of classes: a grid by the hour on a wide screen, one day at a time on a phone. */
+import Layout from '../layouts/Layout.astro';
+import { classes, days, kinds, levels, site } from '../site.config';
+import { clock } from '../lib/bar';
+
+const [from, to] = [360, 1260];
+const hours = Array.from({ length: (to - from) / 60 }, (_, index) => from + index * 60);
+---
+
+<Layout title={`Timetable: ${site.name}`} description="All classes of the week, with a filter, and a week of your own that stays on your device." current="/timetable.html">
+  <div class="wrap page" data-plan data-key="add-life-week">
+    <div class="page__head">
+      <h1>The week</h1>
+      <p class="lead">Press the classes you like. They become your week and stay on this device.</p>
+    </div>
+    <div class="sift">
+      <fieldset class="picks">
+        <legend>Show</legend>
+        <label><input type="radio" name="kind" value="" checked /><span>Everything</span></label>
+        {kinds.map((kind) => <label><input type="radio" name="kind" value={kind.id} /><span><i class={`dot dot--${kind.id}`} aria-hidden="true"></i>{kind.name}</span></label>)}
+      </fieldset>
+      <label class="tick"><input type="checkbox" data-new /> <span>Good for the first time</span></label>
+    </div>
+    <div class="days" role="group" aria-label="Day">
+      {days.map((day, index) => <button type="button" data-show={index} aria-pressed={String(index === 0)}>{day.slice(0, 3)}<span class="sr-only">{day.slice(3)}</span></button>)}
+    </div>
+    <div class="grid7">
+      <ol class="grid7__hours" aria-hidden="true">{hours.map((hour) => <li>{clock(hour)}</li>)}</ol>
+      {days.map((day, index) => (
+        <section class:list={['day', { 'day--on': index === 0 }]} data-column={index} aria-label={day}>
+          <h2>{day}</h2>
+          <ul style={`--rows:${(to - from) / 15}`}>
+            {classes.map((item, id) => item.day === index && (
+              <li data-kind={item.kind} data-level={item.level} style={`--row:${(item.start - from) / 15 + 1};--span:${item.length / 15}`}>
+                <button type="button" class={`class class--${item.kind}`} aria-pressed="false" data-class={id} data-length={item.length}>
+                  <span class="class__time">{clock(item.start)}</span>
+                  <span class="class__name">{item.name}</span>
+                  <span class="class__more">{item.length} min, {levels[item.level]}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p class="day__none" hidden>Nothing of this kind.</p>
+        </section>
+      ))}
+    </div>
+    <div class="mine" role="status">
+      <p><strong data-count>No class yet</strong><span data-minutes>Your week is empty. So is the bar, at first.</span></p>
+      <a class="btn" href="/membership.html" data-price>See what it costs</a>
+      <button type="button" class="link" data-clear hidden>Start again</button>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const plan = document.querySelector<HTMLElement>('[data-plan]')!;
+  const buttons = [...plan.querySelectorAll<HTMLButtonElement>('[data-class]')];
+  const key = plan.dataset.key ?? 'week';
+  let mine = new Set<string>();
+  try {
+    mine = new Set(JSON.parse(localStorage.getItem(key) ?? '[]'));
+  } catch {
+    /* Without storage the week lasts until the page is left. */
+  }
+
+  const show = () => {
+    let minutes = 0;
+    const daysUsed = new Set<string>();
+    for (const button of buttons) {
+      const on = mine.has(button.dataset.class!);
+      button.setAttribute('aria-pressed', String(on));
+      if (on) {
+        minutes += Number(button.dataset.length);
+        daysUsed.add(button.closest<HTMLElement>('[data-column]')!.dataset.column!);
+      }
+    }
+    const count = mine.size;
+    plan.querySelector('[data-count]')!.textContent = count ? `${count} ${count === 1 ? 'class' : 'classes'} a week` : 'No class yet';
+    plan.querySelector('[data-minutes]')!.textContent = count ? `${Math.floor(minutes / 60)} h ${minutes % 60} min, on ${daysUsed.size} ${daysUsed.size === 1 ? 'day' : 'days'}` : 'Your week is empty. So is the bar, at first.';
+    plan.querySelector<HTMLAnchorElement>('[data-price]')!.href = count ? `membership.html?visits=${Math.min(count, 5)}` : 'membership.html';
+    plan.querySelector<HTMLElement>('[data-clear]')!.hidden = !count;
+    try {
+      localStorage.setItem(key, JSON.stringify([...mine]));
+    } catch {
+      /* See above. */
+    }
+  };
+
+  const sift = () => {
+    const kind = plan.querySelector<HTMLInputElement>('input[name="kind"]:checked')!.value;
+    const fresh = plan.querySelector<HTMLInputElement>('[data-new]')!.checked;
+    for (const column of plan.querySelectorAll<HTMLElement>('[data-column]')) {
+      let left = 0;
+      for (const item of column.querySelectorAll<HTMLElement>('li')) {
+        item.hidden = Boolean((kind && item.dataset.kind !== kind) || (fresh && item.dataset.level === 'used'));
+        if (!item.hidden) left += 1;
+      }
+      column.querySelector<HTMLElement>('.day__none')!.hidden = left > 0;
+    }
+  };
+
+  const open = (day: string) => {
+    for (const button of plan.querySelectorAll<HTMLElement>('[data-show]')) button.setAttribute('aria-pressed', String(button.dataset.show === day));
+    for (const column of plan.querySelectorAll<HTMLElement>('[data-column]')) column.classList.toggle('day--on', column.dataset.column === day);
+  };
+
+  plan.addEventListener('change', sift);
+  plan.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!button) return;
+    if (button.dataset.class) {
+      if (!mine.delete(button.dataset.class)) mine.add(button.dataset.class);
+      show();
+    } else if (button.dataset.show) {
+      open(button.dataset.show);
+    } else if ('clear' in button.dataset) {
+      mine.clear();
+      show();
+      buttons[0]?.focus();
+    }
+  });
+  open(String((new Date().getDay() + 6) % 7));
+  show();
+</script>

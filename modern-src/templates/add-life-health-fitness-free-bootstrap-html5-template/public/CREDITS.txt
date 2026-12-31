@@ -1,0 +1,34 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+hall.jpg
+  Author: https://profiles.wordpress.org/diaz827/
+  Source: https://wordpress.org/photos/photo/816a9e93ef/
+  Licence: CC0 1.0
+
+rack.jpg
+  Author: https://profiles.wordpress.org/faisalahammad/
+  Source: https://wordpress.org/photos/photo/4556a04d02/
+  Licence: CC0 1.0
+
+floor.jpg
+  Author: https://profiles.wordpress.org/diaz827/
+  Source: https://wordpress.org/photos/photo/8856a9e742/
+  Licence: CC0 1.0
+
+treadmill.jpg
+  Author: https://profiles.wordpress.org/wprashed/
+  Source: https://wordpress.org/photos/photo/7396a27d86/
+  Licence: CC0 1.0
+
+DRAWINGS
+The barbell, the plates and the week were drawn for this template.
+Licence: MIT.
+
+FONTS
+Saira, copyright 2020 The Saira Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

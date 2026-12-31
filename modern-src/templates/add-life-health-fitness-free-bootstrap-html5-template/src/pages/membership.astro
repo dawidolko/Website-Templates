@@ -1,0 +1,91 @@
+---
+/* The price: how often, who and with what. The bar chart says from which visit a membership pays off. */
+import Layout from '../layouts/Layout.astro';
+import { prices, site } from '../site.config';
+
+const money = (value: number) => `${site.currency}${value}`;
+const questions = [
+  ['Can I stop?', 'Any month, by email. We do not ring you to talk you out of it.'],
+  ['What if I am ill?', 'Tell us, and the month moves on by the days you missed.'],
+  ['May I bring a friend?', 'Once a month, free. After that they know the way.'],
+  ['Is there a fee to join?', 'No. The first visit is free, too.'],
+];
+---
+
+<Layout title={`Prices: ${site.name}`} description="Say how often you come and see the price for a month." current="/membership.html">
+  <div class="wrap page" data-cost data-prices={JSON.stringify(prices)} data-currency={site.currency}>
+    <h1>What it costs</h1>
+    <div class="cost">
+      <form class="cost__form" aria-label="Your month">
+        <div>
+          <p class="cost__often"><label for="visits">Visits a week</label><output for="visits" data-visits>2</output></p>
+          <input id="visits" type="range" min="1" max="5" step="1" value="2" />
+        </div>
+        <fieldset class="picks">
+          <legend>Who trains</legend>
+          {prices.people.map((person, index) => <label><input type="radio" name="person" value={person.id} checked={index === 0} /><span>{person.name}</span></label>)}
+        </fieldset>
+        <fieldset class="extras">
+          <legend>And also</legend>
+          {prices.extras.map((extra) => <label><input type="checkbox" name="extra" value={extra.id} /><span>{extra.name}</span><strong>{money(extra.price)}</strong></label>)}
+        </fieldset>
+      </form>
+      <div class="cost__sum">
+        <p class="cost__price"><output data-price>{money(42)}</output><span>a month</span></p>
+        <p data-each>That is about €4.85 for each visit.</p>
+        <p data-compare>Paid one by one, the same visits cost €78.</p>
+        <a class="btn btn--paper" href="/visit.html">Try it first, for nothing</a>
+      </div>
+    </div>
+    <section class="mt-24 lg:mt-32">
+      <h2>One visit or a month?</h2>
+      <p class="lead mt-4 max-w-2xl">The dark line is paying each time. The colour is the membership. Where the line climbs over the colour, the membership is cheaper.</p>
+      <ol class="meet" data-meet>
+        {Array.from({ length: 10 }, (_, index) => (
+          <li style={`--single:${((index + 1) * prices.single) / 90};--month:${42 / 90}`}>
+            <i class="meet__month" aria-hidden="true"></i><i class="meet__single" aria-hidden="true"></i>
+            <span class="meet__label">{index + 1}<span class="sr-only"> visits a month: {money((index + 1) * prices.single)} one by one</span></span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-3 font-semibold" data-from>Cheaper from the fifth visit in a month.</p>
+    </section>
+    <section class="mt-24 lg:mt-32 ask">
+      <h2>Small print, in large letters</h2>
+      <div class="mt-8">
+        {questions.map(([question, answer], index) => <details open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const cost = document.querySelector<HTMLElement>('[data-cost]')!;
+  const prices = JSON.parse(cost.dataset.prices ?? '{}');
+  const visits = cost.querySelector<HTMLInputElement>('#visits')!;
+  const money = (value: number) => `${cost.dataset.currency}${Number.isInteger(value) ? value : value.toFixed(2)}`;
+  const put = (name: string, text: string) => (cost.querySelector(`[data-${name}]`)!.textContent = text);
+  const order = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+
+  const wished = Number(new URLSearchParams(location.search).get('visits'));
+  if (wished >= 1 && wished <= 5) visits.value = String(wished);
+
+  const show = () => {
+    const often = Number(visits.value);
+    const person = prices.people.find((item: { id: string }) => item.id === cost.querySelector<HTMLInputElement>('[name="person"]:checked')!.value);
+    const chosen = new Set([...cost.querySelectorAll<HTMLInputElement>('[name="extra"]:checked')].map((box) => box.value));
+    const extras = prices.extras.filter((item: { id: string }) => chosen.has(item.id)).reduce((sum: number, item: { price: number }) => sum + item.price, 0);
+    const base = Math.round(prices.steps.find((step: { visits: number }) => step.visits === often).price * person.part);
+    const month = base + extras;
+    const times = (often * 52) / 12;
+    put('visits', often === 5 ? '5 or more' : String(often));
+    put('price', money(month));
+    put('each', `That is about ${money(Math.round((month / times) * 100) / 100)} for each visit.`);
+    put('compare', `Paid one by one, the same visits cost ${money(Math.round(times * prices.single))}${extras ? ', without the extras' : ''}.`);
+    for (const item of cost.querySelectorAll<HTMLElement>('[data-meet] li')) item.style.setProperty('--month', String(base / 90));
+    const from = Math.floor(base / prices.single);
+    put('from', order[from] ? `Cheaper from the ${order[from]} visit in a month.` : 'Cheaper when you come more than ten times a month.');
+  };
+  cost.addEventListener('input', show);
+  show();
+</script>
