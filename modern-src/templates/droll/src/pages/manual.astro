@@ -1,0 +1,28 @@
+---
+/* The manual: one page to read or to print, with a short list of what each program does not do. */
+import Pix from '../components/Pix.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const icon = (id: string) => site.windows.find((win) => win.id === id)!.icon;
+---
+
+<Layout title="Manual: how to use the five programs of Droll" description="Three steps for each program of Droll and one thing it does not do." current="/manual.html">
+  <div class="manual">
+    <nav aria-label="On this page"><ul>{site.manual.map((part) => <li><a href={`#${part.id}`}><Pix name={icon(part.id)} />{part.title}</a></li>)}<li><a href="#questions"><Pix name="face" />Questions</a></li></ul></nav>
+    <article>
+      <h1>The whole manual</h1>
+      <p class="manual__lead">It has one page because the programs have one button. You can print it. The dots will not use up your ink.</p>
+      {site.manual.map((part) => (
+        <section id={part.id} aria-labelledby={`${part.id}-h`}>
+          <Pix name={icon(part.id)} class="manual__icon" />
+          <div><h2 id={`${part.id}-h`}>{part.title}</h2><p><strong>{part.does}</strong></p><ol>{part.steps.map((step) => <li>{step}</li>)}</ol><p class="manual__not">{part.not}</p><p><a href={`/index.html#${part.id}`}>Open {part.title}</a></p></div>
+        </section>
+      ))}
+      <section id="questions" aria-labelledby="questions-h">
+        <Pix name="face" class="manual__icon" />
+        <div><h2 id="questions-h">Questions</h2>{site.questions.map((item) => <details><summary>{item.ask}</summary><p>{item.say}</p></details>)}</div>
+      </section>
+    </article>
+  </div>
+</Layout>

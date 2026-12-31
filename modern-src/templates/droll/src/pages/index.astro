@@ -1,0 +1,81 @@
+---
+/* The desktop with its windows. On a phone the windows stand under each other. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Pix from '../components/Pix.astro';
+import Win from '../components/Win.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const naps = [[20, '20 minutes'], [45, '45 minutes'], [90, 'An hour and a half']];
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <button type="button" class="top__tidy" data-tidy slot="menu">Tidy up</button>
+  <div class="desk" data-desk>
+    <ul class="icons" aria-label="Windows">
+      {site.windows.map((win) => <li><button type="button" data-open={win.id} aria-pressed="true"><Pix name={win.icon} /><span>{win.title}</span></button></li>)}
+    </ul>
+
+    <Win id="welcome" title="Read me first">
+      <div class="welcome">
+        <button type="button" class="welcome__face" data-laugh aria-pressed="false" aria-label="Make it laugh"><canvas data-face width="112" height="112"></canvas></button>
+        <div><h1>Programs that do one thing</h1><p>Droll is three people and five programs. All five are open on this page. Use them, move them about, pull them by the corner.</p><p><a class="btn" href="#price">What they cost</a></p></div>
+      </div>
+    </Win>
+
+    <Win id="cats" title="In Cats">
+      <div class="prog">
+        <div class="prog__ask prog__ask--two"><div class="field"><label for="cats-number">Length</label><input id="cats-number" type="number" min="0" step="any" value="5" inputmode="decimal" /></div><div class="field"><label for="cats-unit">Unit</label><select id="cats-unit"><option value="1">metres</option><option value="0.01">centimetres</option><option value="1000">kilometres</option><option value="0.3048">feet</option></select></div></div>
+        <div class="prog__say" aria-live="polite"><p class="prog__big" data-at="cats"></p><p data-at="cats-note"></p></div>
+        <div class="cats" data-at="cats-row" aria-hidden="true">{Array.from({ length: 24 }, () => <Pix name="sitting" />)}</div>
+      </div>
+    </Win>
+
+    <Win id="either" title="Either">
+      <div class="prog">
+        <div class="prog__ask"><div class="field"><label for="either-list">One thing on each line</label><textarea id="either-list" rows="3">{'Stay in\nGo out'}</textarea></div><button type="button" class="btn" data-at="either-go">Decide</button></div>
+        <div class="prog__say" aria-live="polite"><p class="prog__big" data-at="either">Ready</p><p data-at="either-note">It takes no time at all.</p></div>
+      </div>
+    </Win>
+
+    <Win id="split" title="Split">
+      <div class="prog">
+        <div class="prog__ask prog__ask--three"><div class="field"><label for="split-sum">Bill, €</label><input id="split-sum" type="number" min="0" step="0.01" value="86.50" inputmode="decimal" /></div><div class="field"><label for="split-people">People</label><input id="split-people" type="number" min="1" step="1" value="7" inputmode="numeric" /></div><div class="field"><label for="split-tip">Tip, %</label><input id="split-tip" type="number" min="0" step="1" value="10" inputmode="numeric" /></div></div>
+        <div class="prog__say" aria-live="polite"><p class="prog__big" data-at="split"></p><p data-at="split-note"></p></div>
+      </div>
+    </Win>
+
+    <Win id="nap" title="Nap">
+      <div class="prog">
+        <fieldset class="prog__ask radio"><legend>If I lie down now, for</legend>{naps.map(([minutes, label], index) => <label><input type="radio" name="nap" value={minutes} checked={index === 0} /><span>{label}</span></label>)}</fieldset>
+        <div class="prog__say" aria-live="polite"><p>Get up at</p><p class="prog__big prog__big--clock" data-at="nap"></p></div>
+      </div>
+    </Win>
+
+    <Win id="enough" title="Enough">
+      <div class="prog">
+        <div class="prog__ask"><div class="field"><label for="enough-goal">Words I need</label><input id="enough-goal" type="number" min="1" value="50" inputmode="numeric" /></div><div class="field"><label for="enough-text">Write here</label><textarea id="enough-text" rows="4">{'Dear neighbour, your drum kit is very good and so is your son.'}</textarea></div></div>
+        <div class="prog__say"><div class="bar" data-at="enough-bar" aria-hidden="true"></div><p class="prog__big" data-at="enough"></p><p data-at="enough-note" aria-live="polite"></p></div>
+      </div>
+    </Win>
+
+    <Win id="price" title="What it costs">
+      <dl class="prices">{site.prices.map((item) => <div><dt>{item.name}</dt><dd><b>{item.price}</b> {item.text}</dd></div>)}</dl>
+    </Win>
+
+    <Win id="complain" title="Complain">
+      <DemoForm button="Complain" label="Write to us" done="We would be sorry by now. This is a template, so nothing was sent.">
+        <Field id="what" label="Which program was not funny?" options={['Either', 'Split', 'Enough', 'Nap', 'In Cats', 'This form']} />
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write an address, or we cannot say sorry." />
+        <Field id="why" label="What happened?" type="textarea" rows="3" required maxlength="500" data-missing="One sentence is enough." />
+      </DemoForm>
+    </Win>
+  </div>
+</Layout>
+
+<script>
+  import '../lib/desk';
+  import '../lib/face';
+  import '../lib/programs';
+</script>
