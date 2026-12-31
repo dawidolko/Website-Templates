@@ -1,0 +1,32 @@
+/* Retro: tune the radio, find a fault, look up a ticket. */
+export const alone = true;
+export const walk = async ({ open, is, shot }) => {
+  const page = await open('index.html');
+  const title = page.locator('[data-say] h2');
+  await page.locator('#dial').fill('300');
+  await is('between two stations there is noise', async () => (await title.textContent()) === 'Only noise here');
+  await shot(page, 'noise');
+  await page.getByRole('button', { name: 'Car radios' }).click();
+  await page.waitForTimeout(1200);
+  await is('a name on the dial tunes in', async () => (await title.textContent()) === 'Car radios');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.waitForTimeout(1500);
+  await is('after the last station comes the first', async () => (await title.textContent()) === 'Valves');
+  const sound = page.getByRole('button', { name: 'Sound' });
+  await sound.click();
+  await is('the sound can be switched on', async () => (await sound.getAttribute('aria-pressed')) === 'true');
+  await sound.click();
+  const faults = await open('faults.html');
+  await faults.getByText('It tickles when I touch it').click();
+  await is('a live case says unplug', async () => (await faults.locator('[data-stop]').isVisible()) && (await faults.locator('[data-cause]').textContent()) === 'The case is live');
+  await faults.getByRole('link', { name: 'Bring it in' }).click();
+  await is('the fault is in the form', async () => (await faults.locator('#fault').inputValue()) === 'It tickles when I touch it.');
+  const ticket = await open('ticket.html');
+  await ticket.locator('#number').fill('9999');
+  await ticket.getByRole('button', { name: 'Look' }).click();
+  await is('an unknown number is said plainly', async () => /no ticket RT-9999/.test(await ticket.locator('[data-none]').textContent()));
+  await ticket.locator('#number').fill('rt 412');
+  await ticket.getByRole('button', { name: 'Look' }).click();
+  await is('a number is found however it is typed', async () => (await ticket.locator('[aria-current="step"]').textContent()) === 'Played for eight hours');
+  await shot(ticket, 'ticket');
+};
