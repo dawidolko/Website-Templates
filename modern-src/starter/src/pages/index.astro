@@ -1,0 +1,9 @@
+---
+/* The start page. */
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <h1>{site.name}</h1>
+</Layout>

@@ -1,0 +1,3 @@
+Pictures: none.
+Fonts: none.
+Code: MIT, see LICENSE of the repository.
