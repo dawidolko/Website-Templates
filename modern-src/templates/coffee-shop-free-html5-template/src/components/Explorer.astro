@@ -1,0 +1,86 @@
+---
+/* The hero: a list of drinks and the chosen one drawn layer by layer. */
+import Cup from './Cup.astro';
+import { site } from '../site.config';
+
+const first = site.drinks[3];
+const words = { espresso: 'espresso', coffee: 'coffee', water: 'hot water', milk: 'warm milk', foam: 'milk foam', chocolate: 'dark chocolate', ice: 'ice', tea: 'tea', mint: 'mint', lemon: 'lemon' };
+const data = site.drinks.map((drink) => ({ ...drink, layers: drink.layers.map(([layer, part]) => ({ layer, part, word: words[layer] })) }));
+---
+
+<div class="grid items-end gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,.95fr)]" data-explorer={JSON.stringify(data)}>
+  <fieldset>
+    <legend class="sr-only">Choose a drink</legend>
+    <div class="flex flex-wrap gap-1 lg:grid">
+      {
+        site.drinks.map((drink) => (
+          <label class="drink">
+            <input type="radio" name="drink" value={drink.id} checked={drink.id === first.id} />
+            <span class="drink__name">{drink.name}</span>
+            <span class="hidden tabular-nums lg:block">{site.currency}{drink.price.toFixed(2)}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="mx-auto w-full max-w-xl max-lg:px-6"><Cup id="hero" layers={first.layers} /></div>
+  <div class="lg:pb-4" aria-live="polite" data-about>
+    <p class="font-sign text-4xl leading-none lg:text-5xl" data-name>{first.name}</p>
+    <p class="mt-3 max-w-sm text-lg" data-text>{first.text}</p>
+    <ul class="mt-5 grid max-w-sm" data-layers>
+      {
+        [...first.layers].reverse().map(([layer, part]) => (
+          <li class="flex justify-between gap-4 border-t border-current/30 py-2"><span>{words[layer]}</span><span class="tabular-nums">{Math.round((first.ml * part) / 100)} ml</span></li>
+        ))
+      }
+    </ul>
+    <p class="max-w-sm border-t border-current/30 pt-2 font-bold"><span class="flex justify-between"><span>In the cup</span><span class="tabular-nums" data-ml>{first.ml} ml</span></span></p>
+  </div>
+</div>
+
+<script>
+  interface Part {
+    layer: string;
+    part: number;
+    word: string;
+  }
+  const place = document.querySelector<HTMLElement>('[data-explorer]');
+  if (place) {
+    const drinks: { id: string; name: string; ml: number; text: string; layers: Part[] }[] = JSON.parse(place.dataset.explorer ?? '[]');
+    const at = (name: string) => place.querySelector<HTMLElement>(`[data-${name}]`);
+    const layers = [...place.querySelectorAll<SVGRectElement>('[data-cup] [data-layer]')];
+
+    place.addEventListener('change', (event) => {
+      const drink = drinks.find(({ id }) => id === (event.target as HTMLInputElement).value);
+      if (!drink) return;
+      for (const rect of layers) {
+        let from = 0;
+        let part = 0;
+        for (const entry of drink.layers) {
+          if (entry.layer === rect.dataset.layer) {
+            part = entry.part;
+            break;
+          }
+          from += entry.part;
+        }
+        rect.style.transform = `translateY(${-(from / 100) * 272}px) scaleY(${part / 100})`;
+      }
+      at('name')!.textContent = drink.name;
+      at('text')!.textContent = drink.text;
+      at('ml')!.textContent = `${drink.ml} ml`;
+      at('layers')!.replaceChildren(
+        ...[...drink.layers].reverse().map((entry) => {
+          const row = document.createElement('li');
+          row.className = 'flex justify-between gap-4 border-t border-current/30 py-2';
+          const word = document.createElement('span');
+          word.textContent = entry.word;
+          const amount = document.createElement('span');
+          amount.className = 'tabular-nums';
+          amount.textContent = `${Math.round((drink.ml * entry.part) / 100)} ml`;
+          row.append(word, amount);
+          return row;
+        }),
+      );
+    });
+  }
+</script>

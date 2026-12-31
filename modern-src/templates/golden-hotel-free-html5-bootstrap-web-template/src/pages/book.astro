@@ -1,0 +1,17 @@
+---
+/* The booking page. The calendar depends on today's date, so it is drawn in the browser. */
+import Booking from '../components/Booking.vue';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Book a room: ${site.name}`} description="Choose a room and dates and see the price of the stay. A working sample that sends nothing." current="/book.html">
+  <div class="wrap pt-6">
+    <h1>Book a room</h1>
+    <div class="mt-10 min-h-[44rem]">
+      <Booking client:only="vue">
+        <p slot="fallback" class="text-lg">The calendar is loading. If it does not appear, call the desk: {site.phone}.</p>
+      </Booking>
+    </div>
+  </div>
+</Layout>

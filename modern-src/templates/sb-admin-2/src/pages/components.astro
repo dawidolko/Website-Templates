@@ -1,0 +1,80 @@
+---
+/* Every part of the panel on one page, to copy from. */
+import Icon from '../components/Icon.astro';
+import State from '../components/State.svelte';
+import Layout from '../layouts/Layout.astro';
+import { icons, type IconName } from '../lib/icons';
+import { steps } from '../lib/data';
+
+const tokens = ['bg', 'surface', 'line', 'muted', 'ink', 'brand', 'accent', 'side', 'ok', 'warn', 'error'];
+---
+
+<Layout title="Components" current="/components.html">
+  <div class="lead"><h1>Components</h1><p>The classes are in <code>src/styles/global.css</code>. Copy the markup you need.</p></div>
+  <div class="split">
+    <section class="pane" aria-labelledby="c-buttons">
+      <div class="pane__top"><h2 id="c-buttons">Buttons</h2></div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" class="btn">Main action</button>
+        <button type="button" class="btn" data-quiet>Second action</button>
+        <button type="button" class="btn" disabled>Not now</button>
+        <button type="button" class="btn btn--small">Small</button>
+        <button type="button" class="btn btn--small" data-quiet><Icon name="download" />With icon</button>
+        <button type="button" class="iconbtn" aria-label="Add"><Icon name="plus" /></button>
+        <button type="button" class="textbtn">Text only</button>
+      </div>
+    </section>
+    <section class="pane" aria-labelledby="c-states">
+      <div class="pane__top"><h2 id="c-states">States and labels</h2></div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">{steps.map((step) => <State status={step.id} />)}<span class="tag">C-3-1</span><span class="tag tag--big">A-1-2</span></div>
+    </section>
+  </div>
+  <div class="split">
+    <section class="pane" aria-labelledby="c-type">
+      <div class="pane__top"><h2 id="c-type">Type</h2></div>
+      <div class="grid gap-3">
+        <p class="text-5xl font-extrabold leading-none tracking-tight">Page title</p>
+        <p class="text-2xl font-bold leading-tight">Title of a pane</p>
+        <p class="text-lg font-bold">Title inside a pane</p>
+        <p class="max-w-prose">Running text is set in Atkinson Hyperlegible Next, a typeface in which 0 and O, 1, l and I cannot be mixed up. <a class="link" href="#c-type">A link looks like this.</a></p>
+        <p class="text-muted">Muted text for things that can wait.</p>
+      </div>
+    </section>
+    <section class="pane" aria-labelledby="c-notes">
+      <div class="pane__top"><h2 id="c-notes">Notices</h2></div>
+      <div class="grid gap-3">
+        <p class="alert" data-kind="info"><Icon name="clock" /><span><b>The courier comes at 16:00.</b> Parcels packed later leave tomorrow.</span></p>
+        <p class="alert" data-kind="ok"><Icon name="check" /><span><b>The list is saved.</b> You can close the page.</span></p>
+        <p class="alert" data-kind="warn"><Icon name="alert" /><span><b>Seven bins are below the minimum.</b> Look at the shelves.</span></p>
+        <p class="alert" data-kind="error"><Icon name="close" /><span><b>The label did not print.</b> Check the paper and print again.</span></p>
+      </div>
+    </section>
+  </div>
+  <div class="split">
+    <section class="pane" aria-labelledby="c-fields">
+      <div class="pane__top"><h2 id="c-fields">Fields</h2></div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="field"><label for="c-text">Text</label><input id="c-text" type="text" value="Inner tube" /></div>
+        <div class="field"><label for="c-select">Choice</label><span class="field__select"><select id="c-select"><option>Bay A</option><option>Bay B</option></select></span></div>
+        <div class="field"><label for="c-wrong">With an error</label><input id="c-wrong" type="text" value="A-9-9" aria-invalid="true" aria-describedby="c-wrong-note" /><p class="field__error" id="c-wrong-note">There is no bin A-9-9.</p></div>
+        <div class="field"><label for="c-off">Switched off</label><input id="c-off" type="text" value="Locked" disabled /></div>
+        <label class="tick"><input type="checkbox" checked />A box to tick</label>
+        <label class="switch"><input type="checkbox" role="switch" checked /><span>A switch</span></label>
+      </div>
+    </section>
+    <section class="pane" aria-labelledby="c-more">
+      <div class="pane__top"><h2 id="c-more">Folds and progress</h2></div>
+      <details class="fold" name="fold" open><summary>How do I add a bay?</summary><p>Add a group to the list in <code>src/lib/data.ts</code>. The rack draws itself.</p></details>
+      <details class="fold" name="fold"><summary>Can I connect my own shop?</summary><p>Yes. Replace the exported lists in the same file with data from your server.</p></details>
+      <div class="mt-6 grid gap-2"><p class="flex justify-between"><label for="c-progress" class="font-bold">Packed today</label><span>9 of 14</span></p><progress id="c-progress" max="14" value="9">9 of 14</progress></div>
+    </section>
+  </div>
+  <section class="pane" aria-labelledby="c-colours">
+    <div class="pane__top"><h2 id="c-colours">Colours</h2><p class="text-muted">They follow the palette you choose at the top</p></div>
+    <ul class="grid grid-cols-3 gap-x-px gap-y-4 sm:grid-cols-6 lg:grid-cols-11">{tokens.map((token) => <li><i class="block h-16 border border-line" style={`background:var(--${token})`}></i>{token}</li>)}</ul>
+  </section>
+  <section class="pane" aria-labelledby="c-icons">
+    <div class="pane__top"><h2 id="c-icons">Icons</h2></div>
+    <ul class="grid grid-cols-4 gap-y-5 sm:grid-cols-8 lg:grid-cols-12">{(Object.keys(icons) as IconName[]).map((name) => <li class="grid justify-items-center gap-1 text-sm"><Icon name={name} size={28} />{name}</li>)}</ul>
+  </section>
+</Layout>

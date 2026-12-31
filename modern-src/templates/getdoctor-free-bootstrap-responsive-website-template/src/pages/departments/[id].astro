@@ -1,0 +1,40 @@
+---
+/* One department: its line runs along the page from the sign to the button at the end. */
+import DoorPlate from '../../components/DoorPlate.astro';
+import Sign from '../../components/Sign.astro';
+import Layout from '../../layouts/Layout.astro';
+import { departments, doctors, floorName, site, type Department } from '../../site.config';
+
+export const getStaticPaths = () => departments.map((department) => ({ params: { id: department.id }, props: { department } }));
+
+const { department } = Astro.props as { department: Department };
+const team = doctors.filter((doctor) => doctor.department === department.id);
+---
+
+<Layout title={`${department.name}: ${site.name}`} description={department.text} current="/index.html#departments">
+  <div style={`--l:var(--${department.line})`}>
+    <div class="bg-[var(--l)] text-bg [--focus:var(--bg)]">
+      <div class="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-6 py-10 lg:py-16">
+        <div>
+          <Sign id={department.id} class="h-16 w-16 lg:h-24 lg:w-24" />
+          <h1 class="mt-5">{department.name}</h1>
+        </div>
+        <p class="text-right leading-none"><span class="block text-[clamp(5rem,12vw,10rem)] font-light leading-[.85] tabular-nums tracking-tighter">{department.room}</span><span class="text-xl font-semibold">{floorName(department.floor)}</span></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="lead pb-14 pt-12 lg:pt-16">
+        <p class="max-w-3xl text-2xl font-light leading-snug lg:text-4xl lg:leading-tight">{department.text}</p>
+        <div class="mt-16 grid gap-x-16 gap-y-12 lg:grid-cols-2">
+          <section><h2 class="!text-3xl">Come to us with</h2><ul class="mt-5">{department.treats.map((thing) => <li class="border-t border-line py-3 text-xl">{thing}</li>)}</ul></section>
+          <section><h2 class="!text-3xl">How to prepare</h2><ul class="mt-5">{department.prepare.map((thing) => <li class="border-t border-line py-3 text-xl">{thing}</li>)}</ul></section>
+        </div>
+        <section class="mt-16"><h2 class="!text-3xl">Doctors on this line</h2><ul class="plates mt-6">{team.map((doctor) => <li><DoorPlate doctor={doctor} heading="h3" /></li>)}</ul></section>
+      </div>
+      <a class="btn !min-h-16 !bg-[var(--l)] !px-8 !text-2xl !text-bg" href={`/book.html?department=${department.id}`}>Book a visit on this line</a>
+      <nav class="mt-20 border-t border-line pt-6" aria-label="Other departments">
+        <ul class="flex flex-wrap gap-x-8 gap-y-3">{departments.filter((other) => other !== department).map((other) => <li><a class="flex min-h-11 items-center gap-3 font-bold hover:underline" href={`/departments/${other.id}.html`}><span class="h-7 w-2.5" style={`background:var(--${other.line})`} />{other.name}</a></li>)}</ul>
+      </nav>
+    </div>
+  </div>
+</Layout>

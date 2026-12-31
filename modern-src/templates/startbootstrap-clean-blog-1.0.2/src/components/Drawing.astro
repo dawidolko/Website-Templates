@@ -1,0 +1,65 @@
+---
+/* The objects from the notes, drawn with one pen. A small filter makes the line a little unsteady. */
+const { name, class: className } = Astro.props;
+const spokes = Array.from({ length: 18 }, (_, i) => i * 20);
+---
+
+<svg viewBox="0 0 240 200" class:list={['drawing', className]} aria-hidden="true" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  {
+    name === 'kettle' && (
+      <>
+        <path d="M66 168q-18-70 34-88h36q52 18 34 88Z" />
+        <path d="M168 138q34-6 38-44l14-6q-6 66-50 74M100 80q0-14 18-14t18 14M118 66V56" />
+        <circle cx="118" cy="50" r="6" /><path d="M78 92q-10-62 40-64t40 60M88 94q-8-50 30-54t30 46" />
+        <path d="M206 88l8-14 14 6-8 12M218 60q8-8 0-18t2-20M232 62q8-8 0-18" />
+        <path d="M84 150q-6-30 10-46M58 176h120" />
+      </>
+    )
+  }
+  {
+    name === 'chair' && (
+      <>
+        <path d="M84 20q36-10 72 0l-4 78H88ZM98 36l2 48M120 33v52M142 36l-2 48" />
+        <path d="M76 100h88l12 18H64ZM70 118l-8 66M170 118l8 66M92 118l-2 48M148 118l2 48M68 148l100 0" />
+        <path d="M178 184l10 8M196 150q10 14 2 28M206 144q14 20 4 40" stroke-dasharray="7 7" />
+      </>
+    )
+  }
+  {
+    name === 'button' && (
+      <>
+        <circle cx="96" cy="108" r="58" /><circle cx="96" cy="108" r="46" />
+        <circle cx="82" cy="94" r="7" /><circle cx="110" cy="94" r="7" /><circle cx="82" cy="122" r="7" /><circle cx="110" cy="122" r="7" />
+        <path d="M82 94l28 28M80 98l26 28M110 94l-28 28" />
+        <path d="M112 90q24-54 56-40t18 46 30 10M226 24l-66 128q-4 6-6 0t2-10L218 20q10-6 8 4ZM214 34l-6 12" />
+      </>
+    )
+  }
+  {
+    name === 'radio' && (
+      <>
+        <rect x="26" y="66" width="188" height="112" rx="14" /><path d="M58 66l96-44M150 24l8-4M44 178v8M196 178v8" />
+        <circle cx="82" cy="122" r="36" /><path d="M58 110h48M54 122h56M58 134h48M68 98h28M68 146h28" />
+        <path d="M136 84h60v24h-60ZM148 96v12M162 90v18M176 96v12" /><circle cx="154" cy="142" r="15" /><path d="M154 142l9-10" /><circle cx="188" cy="148" r="7" />
+      </>
+    )
+  }
+  {
+    name === 'umbrella' && (
+      <>
+        <path d="M26 104Q40 26 120 24t94 80q-14-14-30 0-16-14-32 0-16-14-32 0-16-14-32 0-16-14-32 0-14-14-30 0Z" />
+        <path d="M120 24V12M120 24q-34 24-32 80M120 24q34 24 32 80M120 24q-60 22-64 80M120 24q60 22 64 80M120 100v72q0 16-15 16t-15-14" />
+        <path d="M196 126l-6 16M210 140l-6 16M184 156l-6 16M44 128l-6 16M58 150l-6 16" />
+      </>
+    )
+  }
+  {
+    name === 'wheel' && (
+      <>
+        <circle cx="116" cy="102" r="84" /><circle cx="116" cy="102" r="74" /><circle cx="116" cy="102" r="11" />
+        {spokes.map((angle) => <path d="M116 92 122 28" stroke-width="2" transform={`rotate(${angle} 116 102)`} />)}
+        <path d="M204 92l28-4M206 104l28 4M196 56l24-14" />
+      </>
+    )
+  }
+</svg>

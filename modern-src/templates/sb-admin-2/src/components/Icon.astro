@@ -1,0 +1,8 @@
+---
+/* One icon of lib/icons.ts for the static parts of the page. */
+import { icons, type IconName } from '../lib/icons';
+
+const { name, size = 20 } = Astro.props as { name: IconName; size?: number };
+---
+
+<svg class="icon" viewBox="0 0 20 20" width={size} height={size} aria-hidden="true"><path d={icons[name]}></path></svg>

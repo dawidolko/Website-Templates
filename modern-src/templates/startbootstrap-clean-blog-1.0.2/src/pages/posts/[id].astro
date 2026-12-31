@@ -1,0 +1,94 @@
+---
+/* One note: text with remarks in the margin, size of the letters, the neighbours at the end. */
+import { render } from 'astro:content';
+import Drawing from '../../components/Drawing.astro';
+import Layout from '../../layouts/Layout.astro';
+import { address, minutes, posts, when } from '../../lib/posts';
+import { site } from '../../site.config';
+
+export const getStaticPaths = async () => {
+  const all = await posts();
+  return all.map((post, index) => ({ params: { id: post.id }, props: { post, newer: all[index - 1], older: all[index + 1] } }));
+};
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title}: ${site.name}`} description={post.data.summary} reading>
+  <article data-note>
+    <header class="row pt-8 lg:pt-14">
+      <div>
+        <h1 class="max-w-[14ch]">{post.data.title}</h1>
+        <p class="mt-6 max-w-2xl text-2xl leading-snug">{post.data.summary}</p>
+      </div>
+      <div class="side grid content-end gap-1 text-muted">
+        <p><time datetime={post.data.date.toISOString().slice(0, 10)}>{when(post.data.date)}</time></p>
+        <p>{minutes(post)} min to read</p>
+        <p>About {post.data.tags.map((tag, index) => <>{index > 0 && ' and '}<a class="link" href={`/archive.html#${tag}`}>{tag}</a></>)}</p>
+        <div class="mt-2 flex items-center gap-2" role="group" aria-label="Size of the letters">
+          <button type="button" class="tag justify-center !min-w-11" data-size="-1" aria-label="Smaller letters"><span class="text-base">A</span></button>
+          <button type="button" class="tag justify-center !min-w-11" data-size="1" aria-label="Larger letters"><span class="text-2xl leading-none">A</span></button>
+        </div>
+      </div>
+    </header>
+    <div class="row py-10 lg:py-14">
+      <div class="squares border border-line px-6 py-8"><Drawing name={post.data.drawing} class="mx-auto h-64 w-auto max-w-full lg:h-80" /></div>
+      <p class="hand self-end">{post.data.margin}</p>
+    </div>
+    <div class="row"><div class="prose"><Content /></div></div>
+  </article>
+  <nav class="row mt-20 border-t border-line pt-8" aria-label="More notes">
+    <div class="grid gap-8 sm:grid-cols-2">
+      {newer && <a class="group" href={address(newer)}><span class="text-muted">Newer</span><span class="mt-1 block text-2xl font-semibold leading-tight group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{newer.data.title}</span></a>}
+      {older && <a class="group" href={address(older)}><span class="text-muted">Older</span><span class="mt-1 block text-2xl font-semibold leading-tight group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{older.data.title}</span></a>}
+    </div>
+    <p class="hand">Something went differently? <a class="link" href="/contact.html">Tell me.</a></p>
+  </nav>
+</Layout>
+
+<script>
+  const line = document.querySelector<HTMLElement>('[data-progress]');
+  const note = document.querySelector<HTMLElement>('[data-note]');
+  if (line && note) {
+    let waiting = false;
+    const draw = () => {
+      waiting = false;
+      const box = note.getBoundingClientRect();
+      const done = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - innerHeight)));
+      line.style.setProperty('--done', done.toFixed(3));
+    };
+    addEventListener('scroll', () => {
+      if (!waiting) requestAnimationFrame(draw);
+      waiting = true;
+    }, { passive: true });
+    draw();
+  }
+
+  const sizes = [1.0625, 1.1875, 1.3125, 1.4375];
+  const key = 'margin-notes-size';
+  let at = 1;
+  try {
+    at = Number(localStorage.getItem(key) ?? 1);
+  } catch {
+    at = 1;
+  }
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-size]')];
+  const apply = () => {
+    at = Math.min(sizes.length - 1, Math.max(0, at || 0));
+    document.documentElement.style.setProperty('--read', `${sizes[at]}rem`);
+    for (const button of buttons) button.setAttribute('aria-disabled', String(button.dataset.size === '-1' ? at === 0 : at === sizes.length - 1));
+  };
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      at += Number(button.dataset.size);
+      apply();
+      try {
+        localStorage.setItem(key, String(at));
+      } catch {
+        /* Without storage the size lasts until the page is left. */
+      }
+    });
+  }
+  if (at !== 1) apply();
+</script>

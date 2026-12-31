@@ -1,0 +1,27 @@
+---
+/* Who writes and the rules of the table. */
+import Drawing from '../components/Drawing.astro';
+import Stroke from '../components/Stroke.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`About: ${site.name}`} description="Who writes the notes and five rules for the repair table." current="/about.html">
+  <div class="row pt-8 lg:pt-14">
+    <div><h1>{site.about.title}</h1><Stroke /></div>
+  </div>
+  <div class="row mt-10">
+    <div class="prose">{site.about.text.map((text) => <p>{text}</p>)}</div>
+    <p class="hand self-center">No portrait on purpose: put your own here.</p>
+  </div>
+  <div class="row mt-16">
+    <div class="squares grid items-center gap-8 border border-line p-6 md:grid-cols-[1fr_1.3fr] lg:p-10">
+      <Drawing name="chair" class="h-auto w-full max-w-xs justify-self-center" />
+      <div class="bg-bg p-6">
+        <h2>Five rules of the table</h2>
+        <ol class="mt-5 grid list-decimal gap-2 pl-6 text-xl marker:font-bold marker:text-brand">{site.about.rules.map((rule) => <li>{rule}</li>)}</ol>
+      </div>
+    </div>
+    <p class="hand self-end">Rule four cost me a teapot.</p>
+  </div>
+</Layout>

@@ -1,0 +1,15 @@
+---
+/* The appointment page. The free hours depend on today's date, so the form is drawn in the browser. */
+import Appointment from '../components/Appointment';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Book a visit: ${site.name}`} description="Department, doctor, hour: an appointment in four steps. A working sample that sends nothing." current="/book.html">
+  <div class="wrap min-h-[52rem] pt-10 lg:pt-14">
+    <h1>Book a visit</h1>
+    <div class="mt-10">
+      <Appointment client:only="react"><p slot="fallback" class="text-xl">The form is loading. If it does not appear, call the desk: {site.phone}.</p></Appointment>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,45 @@
+---
+/* The way inside the building, hours, fees and a message to the desk. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Plan from '../components/Plan.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Your visit: ${site.name}`} description="The plan of the building, opening hours, fees and a form for questions." current="/visit.html">
+  <div class="wrap pt-10 lg:pt-16">
+    <h1>Your visit</h1>
+    <div class="mt-12"><Plan /></div>
+
+    <section class="mt-28 grid gap-x-20 gap-y-12 lg:grid-cols-[1.4fr_1fr]" id="fees">
+      <div>
+        <h2>Fees</h2>
+        <p class="mt-4 max-w-lg text-muted">You pay at the desk after the visit, by card or in cash. Sample prices.</p>
+        <table class="mt-6 w-full">
+          <caption class="sr-only">Fees</caption>
+          <tbody>{site.fees.map((fee) => <tr class="border-t border-line"><th scope="row" class="py-4 pr-4 text-left text-xl font-bold">{fee.name}<span class="block text-lg font-normal text-muted">{fee.text}</span></th><td class="py-4 text-right align-top text-2xl font-light tabular-nums">{site.currency}{fee.price}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <dl class="mt-8">{site.hours.map((entry) => <div class="flex justify-between gap-4 border-t border-line py-4 text-xl"><dt>{entry.days}</dt><dd class="font-bold">{entry.time}</dd></div>)}</dl>
+        <p class="mt-6 rounded bg-surface p-5"><strong>When it cannot wait:</strong> outside these hours go to the nearest emergency department or call your local emergency number.</p>
+      </div>
+    </section>
+
+    <section class="mt-28 grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.4fr]" id="contact">
+      <div>
+        <h2>Ask the desk</h2>
+        <p class="mt-5 max-w-sm text-muted">For appointments, papers and bills. Please do not write about symptoms here, call us instead.</p>
+        <p class="mt-5 text-xl"><a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a><br /><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <DemoForm button="Send to the desk" label="Ask the desk" done="Everything is filled in. This is a template, so nothing was sent." class="sm:grid-cols-2 [&>.form\_\_done]:col-span-full [&>.form\_\_end]:col-span-full">
+        <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write your email, so the desk could answer." />
+        <Field id="topic" label="About" options={['An appointment', 'Papers and certificates', 'A bill', 'Something else']} class="col-span-full" />
+        <Field id="message" label="Your question" type="textarea" required minlength="10" class="col-span-full" data-missing="Write your question." />
+      </DemoForm>
+    </section>
+  </div>
+</Layout>

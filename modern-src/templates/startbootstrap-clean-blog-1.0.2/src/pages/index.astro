@@ -1,0 +1,52 @@
+---
+/* The start page: the newest note large, the others as a list with a remark in the margin. */
+import Drawing from '../components/Drawing.astro';
+import Stroke from '../components/Stroke.astro';
+import Layout from '../layouts/Layout.astro';
+import { address, posts, when } from '../lib/posts';
+import { site } from '../site.config';
+
+const [first, ...rest] = await posts();
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <div class="row pb-12 pt-8 lg:pb-16 lg:pt-14">
+    <div>
+      <h1>{site.hero.title}</h1>
+      <Stroke />
+    </div>
+    <p class="hand self-end !text-[1.35rem]">{site.hero.text}</p>
+  </div>
+
+  <article class="row">
+    <div class="grid items-center gap-8 md:grid-cols-[1.1fr_1fr]">
+      <a href={address(first)} class="squares block border border-line p-6 lg:p-9" tabindex="-1" aria-hidden="true"><Drawing name={first.data.drawing} class="h-auto w-full" /></a>
+      <div>
+        <h2 class="!text-[clamp(2rem,1.4rem+2.4vw,3.4rem)]"><a class="title" href={address(first)}>{first.data.title}</a></h2>
+        <p class="mt-4 text-xl">{first.data.summary}</p>
+        <p class="mt-4 text-muted"><time datetime={first.data.date.toISOString().slice(0, 10)}>{when(first.data.date)}</time></p>
+        <a class="btn mt-6" href={address(first)}>Read the newest note</a>
+      </div>
+    </div>
+    <p class="hand self-center">{first.data.margin}</p>
+  </article>
+
+  <h2 class="row pb-2 pt-20"><span>Earlier</span></h2>
+  <ul>
+    {
+      rest.map((post) => (
+        <li class="row border-t border-line py-7">
+          <article class="grid grid-cols-[4.75rem_1fr] items-center gap-5 md:grid-cols-[9rem_1fr] md:gap-9">
+            <Drawing name={post.data.drawing} class="h-auto w-full" />
+            <div>
+              <h3 class="text-[clamp(1.45rem,1.2rem+1vw,2.1rem)]"><a class="title" href={address(post)}>{post.data.title}</a></h3>
+              <p class="mt-2">{post.data.summary}</p>
+              <p class="mt-1.5 text-muted"><time datetime={post.data.date.toISOString().slice(0, 10)}>{when(post.data.date)}</time></p>
+            </div>
+          </article>
+          <p class="hand self-center">{post.data.margin}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

@@ -1,0 +1,132 @@
+/*
+ * The look of GetDoctor: the signs and floor lines of a hospital. Road-sign letters, white walls,
+ * thick coloured lines that lead somewhere, doctors as plates beside a door.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Overpass"; src: url("@fontsource-variable/overpass/files/overpass-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Overpass"; src: url("@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --font-sans: "Overpass", "Interstate", "Highway Gothic", ui-sans-serif, sans-serif;
+}
+
+:root { --field: var(--bg); --field-radius: .3rem; }
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.55; }
+  h1, h2, h3 { font-weight: 800; line-height: 1.02; letter-spacing: -.03em; }
+  h1 { font-size: clamp(3.1rem, 1.6rem + 6.2vw, 7.4rem); line-height: .92; }
+  h2 { font-size: clamp(2.1rem, 1.6rem + 2vw, 3.6rem); }
+  h3 { font-size: 1.5rem; letter-spacing: -.015em; }
+  ::selection { background: var(--brand); color: var(--on-brand); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .35rem 1.6rem .2rem; border-radius: .3rem; background: var(--brand); color: var(--on-brand); font-weight: 700; }
+  .btn:hover { box-shadow: inset 0 0 0 3px var(--bg), 0 0 0 3px var(--brand); }
+  .btn--line { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .btn--line:hover { box-shadow: inset 0 0 0 4px currentColor; }
+  .link { font-weight: 700; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+  .link:hover { text-decoration-thickness: 4px; }
+
+  .top { background: var(--brand); color: var(--on-brand); --focus: var(--on-brand); }
+  .top__row { display: flex; align-items: center; gap: .25rem 1.5rem; min-height: 4.5rem; flex-wrap: wrap; padding-block: .6rem; }
+  .top__name { display: inline-flex; align-items: center; gap: .6rem; font-weight: 900; font-size: 1.5rem; letter-spacing: -.03em; margin-right: auto; }
+  .top nav { display: flex; gap: 0 1.6rem; flex-wrap: wrap; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; padding-top: .15rem; border-block: 3px solid transparent; }
+  .top nav a:hover, .top nav a[aria-current] { border-bottom-color: currentColor; }
+  .top .btn { background: var(--on-brand); color: var(--brand); min-height: 2.75rem; }
+  .look__word { display: none; }
+  .look__panel { border-radius: .4rem; }
+  .look__chips i { width: .6rem; height: 1.5rem; border: 0; }
+  @media (max-width: 47.99rem) { .top__row { column-gap: .5rem; } .top nav { order: 4; width: 100%; justify-content: space-between; } .top .btn { padding-inline: .9rem; } .top .look__word { display: none; } }
+
+  /* The floor. */
+  .floor { position: relative; }
+  .floor > svg { position: absolute; overflow: visible; pointer-events: none; }
+  .floor > svg path { fill: none; stroke-width: 9; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: opacity .2s, stroke-width .2s; }
+  .floor > svg path[data-off] { opacity: .16; }
+  .floor > svg path[data-on] { stroke-width: 15; }
+  .floor__wide { display: none; }
+  .floor__narrow { left: -1.25rem; top: -1.5rem; width: 5rem; height: calc(100% + 1.5rem); }
+  .floor__here { display: none; }
+  .floor__doors { margin-left: 3.75rem; display: grid; grid-auto-rows: 1fr; }
+  .door { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; height: 100%; min-height: 6.25rem; padding-block: .5rem; transition: opacity .2s; }
+  .door[data-off] { opacity: .55; }
+  .door__sign { display: grid; place-content: center; width: 3.5rem; height: 3.5rem; background: var(--l); color: var(--bg); border-radius: .3rem; }
+  .door__name { display: block; font-weight: 800; font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2.1rem); line-height: 1.05; letter-spacing: -.025em; }
+  .door__text { display: block; color: var(--muted); line-height: 1.3; margin-top: .2rem; }
+  .door__room { font-weight: 300; font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3.2rem); line-height: 1; font-variant-numeric: tabular-nums; padding-top: .1em; }
+  .door:hover .door__name, .door:focus-visible .door__name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+  @media (max-width: 30rem) { .door__sign { width: 2.75rem; height: 2.75rem; } .door__sign svg { width: 1.6rem; } }
+  @media (min-width: 64rem) {
+    .floor__narrow { display: none; }
+    .floor__wide { display: block; left: calc(50% - 50vw); top: 0; width: calc(50vw - 1.5rem); height: 100%; }
+    .floor__doors { margin-left: calc(50% + 0px); }
+    .door { min-height: 6.1rem; }
+    .floor__here { display: block; position: absolute; left: 0; top: 26%; z-index: 1; font-weight: 800; background: var(--ink); color: var(--bg); padding: .45rem .8rem .3rem; border-radius: .3rem; }
+  }
+
+  /* The steps of a visit, on one line. */
+  .stops { display: grid; gap: 2rem; }
+  .stops li { position: relative; padding-left: 3.5rem; }
+  .stops li::before { content: ""; position: absolute; left: .85rem; top: 0; bottom: -2rem; width: 9px; background: var(--line-blue); }
+  .stops li:last-child::before { bottom: auto; height: 1.4rem; }
+  .stops li::after { content: ""; position: absolute; left: .35rem; top: .1rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--bg); border: 7px solid var(--line-blue); }
+  @media (min-width: 60rem) {
+    .stops { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+    .stops li { padding: 3.25rem 0 0; }
+    .stops li::before { left: 0; right: -2.5rem; top: .75rem; bottom: auto; width: auto; height: 9px; }
+    .stops li:last-child::before { right: auto; width: 1rem; height: 9px; }
+    .stops li::after { left: 0; }
+  }
+
+  .plates > li { border-top: 2px solid var(--line); }
+  .plates > li:last-child { border-bottom: 2px solid var(--line); }
+  .plate { display: grid; grid-template: "room who" auto "room where" auto "days book" auto / auto minmax(0, 1fr); align-items: center; gap: .5rem 1.25rem; padding: 1.1rem 0; }
+  .plate__room { grid-area: room; align-self: start; display: grid; place-content: center; width: 5rem; height: 5rem; background: var(--l); color: var(--bg); border-radius: .3rem; font-weight: 400; font-size: 2.9rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; padding-top: .12em; }
+  .plate__who { grid-area: who; min-width: 0; }
+  .plate__where { grid-area: where; line-height: 1.4; }
+  .plate .days { grid-area: days; }
+  .plate__book { grid-area: book; justify-self: end; }
+  .plate__name { font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; }
+  @media (max-width: 47.99rem) { .plate { grid-template-areas: "room who" "room where" "days days" "book book"; } .plate__book { justify-self: start; } }
+  @media (min-width: 24rem) and (max-width: 47.99rem) { .plate { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "room who who" "room where where" "days days book"; } }
+  @media (min-width: 64rem) { .plate { grid-template: "room who where days book" auto / auto minmax(0, 1.2fr) minmax(0, 1.2fr) auto auto; gap: 0 2rem; } .plate__room { align-self: center; } }
+  .days { display: flex; gap: .25rem; font-size: .9rem; }
+  .days span:not(.sr-only) { display: grid; place-content: center; width: 1.9rem; height: 1.9rem; padding-top: .15rem; border-radius: .2rem; color: var(--muted); text-decoration: line-through; }
+  .days span[data-in] { background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
+
+  .tick, .slot, .choice { position: relative; }
+  .tick input, .slot input, .choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .tick, .slot { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .2rem 1rem 0; border-radius: .3rem; box-shadow: inset 0 0 0 1.5px var(--muted); font-weight: 600; }
+  .tick:hover, .slot:hover, .choice:hover { box-shadow: inset 0 0 0 2.5px var(--ink); }
+  .tick:has(:checked), .slot:has(:checked) { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .tick:has(:focus-visible), .slot:has(:focus-visible), .choice:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .choice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; align-items: center; padding: .9rem 1rem; border-radius: .3rem; box-shadow: inset 0 0 0 1.5px var(--line); border-left: 9px solid var(--l, var(--muted)); }
+  .choice:has(:checked) { background: var(--surface); box-shadow: inset 0 0 0 2.5px var(--ink); }
+
+  .lead { border-left: 9px solid var(--l); padding-left: clamp(1.25rem, 4vw, 3.5rem); }
+  details.ask { border-top: 1px solid var(--line); }
+  details.ask summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; font-weight: 700; font-size: 1.25rem; }
+  details.ask summary::-webkit-details-marker { display: none; }
+  details.ask summary::after { content: ""; flex: none; width: .8rem; height: .8rem; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform .2s; }
+  details.ask[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+
+  .plan .route { fill: none; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; opacity: .14; transition: opacity .25s, stroke-width .25s; }
+  .plan .route[data-on] { opacity: 1; stroke-width: 12; }
+  .plan .roomshape { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .plan [data-on] .roomshape { fill: var(--l); stroke: var(--l); }
+  .plan [data-on] text { fill: var(--bg); }
+}

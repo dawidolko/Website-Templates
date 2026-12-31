@@ -1,0 +1,51 @@
+---
+/* The frame of every page: head, saved colours, header, the ruled edge and the footer. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  reading?: boolean;
+}
+const { title, description, current, reading = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" class="absolute" aria-hidden="true"><filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="5"></feDisplacementMap></filter></svg>
+    <div class="book">
+      <div class="edge" aria-hidden="true">{reading && <i data-progress />}</div>
+      <div class="row">
+        <header class="top">
+          <a class="top__name" href="/index.html">{site.name}</a>
+          <nav aria-label="Main">
+            {site.nav.map((item) => <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>)}
+          </nav>
+          <LookSwitch />
+        </header>
+      </div>
+      <main id="main" tabindex="-1"><slot /></main>
+      <footer class="row mt-24 border-t border-line py-10">
+        <div>
+          <p class="max-w-lg text-muted">Sample content. The notes were written for this template and the person behind them is made up. <a class="link" href={site.credit.href}>{site.credit.text}</a>, <a class="link" href="/CREDITS.txt">font credits</a>.</p>
+        </div>
+        <p class="hand">Thank you for reading to the very bottom.</p>
+      </footer>
+    </div>
+  </body>
+</html>

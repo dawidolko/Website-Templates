@@ -1,0 +1,62 @@
+---
+/* The frame of both pages: head, saved colours, the sky with the header, the hills and the footer. */
+import '../styles/global.css';
+import LookSwitch from '../components/LookSwitch.astro';
+import { lookScript, paletteCss } from '../lib/look';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+let seed = 7;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 110 }, () => [Math.round(random() * 1600), Math.round(random() * 800), (0.8 + random() ** 3 * 2.4).toFixed(1)]);
+---
+
+<!doctype html>
+<html lang={site.lang} data-palette={site.palette} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={paletteCss(site.palettes)}></style>
+    <script is:inline set:html={lookScript(site.key, site.palettes)}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top__row">
+        <a class="top__name" href="/index.html">{site.name}</a>
+        <nav aria-label="Main">{site.nav.map((item) => <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>)}</nav>
+        <LookSwitch />
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+    <div class="hero">
+      <svg class="stars" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</svg>
+      <slot name="sky" />
+      <svg class="hill" viewBox="0 0 1600 210" aria-hidden="true">
+        <path d="M0 120q260-96 560-52t520-22 520 30v134H0Z" fill="var(--hill)"></path>
+        <g transform="translate(1186 30)" fill="var(--hill-near)"><path d="M-46 74V28h92v46Z"></path><path d="M-54 28a54 54 0 0 1 108 0Z"></path><path d="M6-25 26-60l12 7-18 34Z"></path><path d="M54 74V46h64v28Z"></path></g>
+        <path d="M0 168q340-70 760-30t840-46v118H0Z" fill="var(--hill-near)"></path>
+      </svg>
+    </div>
+    <slot />
+    </main>
+    <footer class="bg-deep text-on-deep [--focus:var(--on-deep)]">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div>
+          <p class="font-sign text-4xl leading-none">{site.name}</p>
+          <p class="mt-3 max-w-sm text-faint">Sample content. The hill and its telescopes are made up for this template; the phases of the moon are real.</p>
+        </div>
+        <address class="not-italic">{site.address.map((line) => <span class="block">{line}</span>)}<a class="link" href={`mailto:${site.email}`}>{site.email}</a></address>
+        <ul class="grid content-start gap-1"><li><a class="link" href="/visit.html">Plan a visit</a></li><li><a class="link" href="/CREDITS.txt">Moon picture and font credits</a></li><li><a class="link" href={site.credit.href}>{site.credit.text}</a></li></ul>
+      </div>
+    </footer>
+  </body>
+</html>

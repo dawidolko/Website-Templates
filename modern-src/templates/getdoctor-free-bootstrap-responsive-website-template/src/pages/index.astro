@@ -1,0 +1,33 @@
+---
+/* The start page: the floor with its lines, how a visit goes, three doors, fees and questions. */
+import DoorPlate from '../components/DoorPlate.astro';
+import Finder from '../components/Finder.astro';
+import Layout from '../layouts/Layout.astro';
+import { doctors, site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description}>
+  <section class="wrap overflow-visible pt-10 lg:pt-16"><Finder /></section>
+
+  <section class="wrap mt-28">
+    <h2>How a visit goes</h2>
+    <ol class="stops mt-12">{site.steps.map((step) => <li><h3>{step.title}</h3><p class="mt-2 max-w-sm text-muted">{step.text}</p></li>)}</ol>
+  </section>
+
+  <section class="wrap mt-28">
+    <div class="flex flex-wrap items-end justify-between gap-6"><h2>Who is behind the door</h2><a class="link" href="/doctors.html">All {doctors.length} doctors</a></div>
+    <ul class="plates mt-10">{[doctors[0], doctors[2], doctors[4]].map((doctor) => <li><DoorPlate doctor={doctor} heading="h3" /></li>)}</ul>
+  </section>
+
+  <section class="wrap mt-28 grid gap-x-20 gap-y-14 lg:grid-cols-2">
+    <div>
+      <h2>What it costs</h2>
+      <dl class="mt-8">{site.fees.slice(0, 4).map((fee) => <div class="grid grid-cols-[1fr_auto] gap-x-6 border-t border-line py-4"><dt class="text-xl font-bold">{fee.name}</dt><dd class="text-2xl font-light tabular-nums">{site.currency}{fee.price}</dd><dd class="col-span-2 text-muted">{fee.text}</dd></div>)}</dl>
+      <a class="link mt-4 inline-block" href="/visit.html#fees">All fees</a>
+    </div>
+    <div>
+      <h2>Before you come</h2>
+      <div class="mt-8">{site.questions.map((entry) => <details class="ask" name="faq"><summary>{entry.q}</summary><p class="max-w-lg pb-5 text-muted">{entry.a}</p></details>)}</div>
+    </div>
+  </section>
+</Layout>

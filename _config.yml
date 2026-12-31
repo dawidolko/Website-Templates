@@ -11,3 +11,5 @@ show_downloads: true
 theme: jekyll-theme-midnight
 url: https://templateswebsite.dawidolko.pl
 lang: en
+exclude:
+  - modern-src

@@ -1,0 +1,55 @@
+---
+/* The start page: the house by the hour, the rooms, the terrace, services and a way to book. */
+import House from '../components/House.astro';
+import Shot from '../components/Shot.astro';
+import Layout from '../layouts/Layout.astro';
+import { photo } from '../lib/photos';
+import { site } from '../site.config';
+
+const lead = site.rooms[3];
+---
+
+<Layout title={site.title} description={site.description}>
+  <div class="wrap grid items-end gap-x-16 gap-y-4 pb-10 pt-4 lg:grid-cols-[1.7fr_1fr] lg:pb-14 lg:pt-8">
+    <h1>{site.hero.title}</h1>
+    <p class="max-w-md text-lg lg:pb-2">{site.hero.text}</p>
+  </div>
+  <House />
+
+  <section class="wrap mt-28 grid gap-10 lg:grid-cols-12">
+    <div class="photo h-[26rem] lg:col-span-7 lg:h-[40rem]"><Shot src={photo(lead.photo)} alt="A wide bed against a wooden wall with small lamps" sizes="(min-width: 64rem) 58vw, 92vw" /></div>
+    <div class="flex flex-col justify-between gap-10 lg:col-span-5">
+      <div>
+        <h2>{lead.name}</h2>
+        <p class="mt-5 max-w-md text-lg">{lead.text}</p>
+        <a class="btn mt-7" href={`/rooms/${lead.id}.html`}>Look inside</a>
+      </div>
+      <div class="photo h-64 lg:h-72 lg:w-4/5"><Shot src={photo('room-family')} alt="A bright room with a low bed and an orange cover" /></div>
+    </div>
+  </section>
+
+  <section class="mt-28 bg-brand text-on-brand [--focus:var(--on-brand)]">
+    <div class="wrap grid gap-x-16 gap-y-10 py-16 lg:grid-cols-[1fr_1.4fr] lg:py-24">
+      <h2>What the house does for you</h2>
+      <dl class="grid gap-x-12 gap-y-7 sm:grid-cols-2">
+        {site.services.map((service) => (
+          <div>
+            <dt class="font-sign text-2xl leading-tight">{service.name}</dt>
+            <dd class="mt-1.5">{service.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="grid lg:grid-cols-[1.25fr_1fr]">
+    <div class="photo h-80 lg:h-[36rem]"><Shot src={photo('cove')} alt="A turquoise cove between dark rocks" sizes="(min-width: 64rem) 56vw, 100vw" /></div>
+    <div class="flex items-center">
+      <div class="px-5 py-14 lg:px-16">
+        <h2>Ten steps to the water</h2>
+        <p class="mt-5 max-w-md text-lg">The path starts behind the kitchen and ends at a small cove. We keep masks, towels and a tide table by the back door.</p>
+        <a class="link mt-6 inline-block" href="/house.html">Walk around the house</a>
+      </div>
+    </div>
+  </section>
+</Layout>

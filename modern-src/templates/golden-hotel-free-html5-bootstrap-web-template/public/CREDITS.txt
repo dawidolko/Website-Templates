@@ -1,0 +1,75 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+room-wood.jpg
+  Author: https://profiles.wordpress.org/martinsauter/
+  Source: https://wordpress.org/photos/photo/13561ef8ec/
+  Licence: CC0 1.0
+
+room-bay.jpg
+  Author: https://profiles.wordpress.org/umesh84/
+  Source: https://wordpress.org/photos/photo/603624d41c/
+  Licence: CC0 1.0
+
+room-family.jpg
+  Author: https://profiles.wordpress.org/rubel_miah/
+  Source: https://wordpress.org/photos/photo/24689419ca/
+  Licence: CC0 1.0
+
+room-view.jpg
+  Author: https://profiles.wordpress.org/morenoca3/
+  Source: https://wordpress.org/photos/photo/226ae161ca/
+  Licence: CC0 1.0
+
+pool.jpg
+  Author: https://profiles.wordpress.org/dilip2615/
+  Source: https://wordpress.org/photos/photo/6996ac0960/
+  Licence: CC0 1.0
+
+umbrella.jpg
+  Author: https://profiles.wordpress.org/cmondragon7014/
+  Source: https://wordpress.org/photos/photo/7506a58ede/
+  Licence: CC0 1.0
+
+loungers.jpg
+  Author: https://profiles.wordpress.org/13994457/
+  Source: https://wordpress.org/photos/photo/441688c872/
+  Licence: CC0 1.0
+
+cove.jpg
+  Author: https://profiles.wordpress.org/damianponte09/
+  Source: https://wordpress.org/photos/photo/666a84374e/
+  Licence: CC0 1.0
+
+breakfast.jpg
+  Author: https://profiles.wordpress.org/13994457/
+  Source: https://wordpress.org/photos/photo/432679faad/
+  Licence: CC0 1.0
+
+table.jpg
+  Author: https://profiles.wordpress.org/13994457/
+  Source: https://wordpress.org/photos/photo/93367865aa/
+  Licence: CC0 1.0
+
+stairs.jpg
+  Author: https://profiles.wordpress.org/olgakuligina/
+  Source: https://wordpress.org/photos/photo/43869a8121/
+  Licence: CC0 1.0
+
+terrace.jpg
+  Author: https://profiles.wordpress.org/muroki/
+  Source: https://wordpress.org/photos/photo/4746b1eeef/
+  Licence: CC0 1.0
+
+DRAWINGS
+The house, the plan and the signs were drawn for this template. Licence: MIT.
+
+FONTS
+Josefin Sans, copyright 2010 The Josefin Sans Project Authors, with Reserved Font Name "Josefin Sans".
+Hanken Grotesk, copyright 2021 The Hanken Grotesk Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+The calendar runs on Vue, copyright Yuxi (Evan) You and contributors. Licence: MIT.
+The template: MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

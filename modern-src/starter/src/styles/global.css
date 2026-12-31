@@ -1,0 +1,20 @@
+/* The look of the template: fonts, the palette as Tailwind colours and the parts with a character of their own. */
+@import "tailwindcss";
+@import "./base.css";
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; background: var(--brand); color: var(--on-brand); font-weight: 700; }
+}

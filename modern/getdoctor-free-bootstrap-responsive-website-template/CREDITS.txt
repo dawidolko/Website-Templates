@@ -1,0 +1,11 @@
+PICTURES
+None. The signs, lines and the plan were drawn for this template. Licence: MIT.
+No portraits: the doctors are made up and shown as door plates.
+
+FONTS
+Overpass, copyright 2021 The Overpass Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+React, MIT, copyright Meta Platforms, Inc. and affiliates.

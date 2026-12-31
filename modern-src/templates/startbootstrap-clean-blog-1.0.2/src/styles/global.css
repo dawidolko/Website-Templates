@@ -1,0 +1,95 @@
+/*
+ * The look of Margin Notes: an exercise book. One text face for reading, one hand for the margin,
+ * a ruled edge that doubles as the reading progress, drawings on squared paper.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Literata"; src: url("@fontsource-variable/literata/files/literata-latin-ext-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Literata"; src: url("@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Klee One"; src: url("@fontsource/klee-one/files/klee-one-latin-ext-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Klee One"; src: url("@fontsource/klee-one/files/klee-one-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --font-sans: "Literata", "Charter", "Georgia", serif;
+  --font-hand: "Klee One", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+:root { --margin: 1.1rem; --gutter: 1.35rem; --read: 1.1875rem; }
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.6; font-optical-sizing: auto; }
+  h1, h2, h3 { font-weight: 620; line-height: 1.08; letter-spacing: -.022em; }
+  h1 { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem); line-height: 1; }
+  h2 { font-size: clamp(1.7rem, 1.4rem + 1.3vw, 2.6rem); }
+  ::selection { background: var(--mark); color: var(--ink); }
+}
+
+@layer components {
+  /* The page has one ruled edge. On a phone it runs on the left, on a wide screen it opens the margin on the right. */
+  .book { position: relative; width: min(100%, 78rem); margin-inline: auto; padding-inline: calc(var(--margin) + var(--gutter)) 1.25rem; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+  .edge { position: absolute; inset-block: 0; left: var(--margin); width: 2px; background: var(--edge); }
+  .edge i { position: sticky; top: 0; display: block; width: 6px; height: 100dvh; margin-left: -2px; background: var(--brand); transform-origin: 0 0; transform: scaleY(var(--done, 0)); }
+  .row { display: grid; gap: 1rem 0; min-width: 0; }
+  .hand { font-family: var(--font-hand); font-weight: 600; color: var(--brand); font-size: 1.2rem; line-height: 1.4; }
+  @media (min-width: 64rem) {
+    .book { --side: 18rem; padding-inline: 2rem 0; }
+    .edge { left: auto; right: calc(var(--side) + 0px); }
+    .row { grid-template-columns: minmax(0, 1fr) var(--side); column-gap: 0; }
+    .row > .hand, .row > .side { padding-inline: 1.75rem 1.25rem; }
+    .row > :first-child { padding-right: 3.5rem; }
+  }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; padding-block: 1.1rem; }
+  .top__name { font-family: var(--font-hand); font-weight: 600; font-size: 1.7rem; color: var(--brand); margin-right: auto; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+  .top nav a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .top nav a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: .3em; }
+  .top nav a[aria-current] { color: var(--brand); font-weight: 700; }
+  @media (max-width: 47.99rem) { .top nav { order: 3; width: 100%; justify-content: space-between; gap: 0 .75rem; font-size: 1.05rem; } }
+  .look__word { display: none; }
+  .look__open { color: var(--brand); }
+  .look__panel { border: 2px solid var(--brand); border-radius: .4rem; }
+  .look__chips i { height: 1.4rem; width: .7rem; border: 0; margin-right: 3px; }
+
+  .stroke { display: block; width: min(100%, var(--stroke, 34rem)); height: 1.4rem; margin-top: .35rem; overflow: visible; }
+  .js .stroke path { stroke-dasharray: 1400; animation: draw .9s .15s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+
+  .squares { background: linear-gradient(var(--line) 1px, transparent 1px) 0 -1px / 1.25rem 1.25rem, linear-gradient(90deg, var(--line) 1px, transparent 1px) -1px 0 / 1.25rem 1.25rem, var(--bg); }
+  .drawing { filter: url(#wobble); overflow: visible; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .3rem 1.5rem; background: var(--brand); color: var(--on-brand); font-weight: 700; border-radius: .35rem; }
+  .btn:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .link { color: var(--brand); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+  .link:hover { background: var(--mark); color: var(--ink); }
+  .title:hover { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: .15em; text-decoration-thickness: 3px; }
+
+  .tag { position: relative; display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 .9rem; border: 1.5px solid var(--line); border-radius: .35rem; }
+  .tag:hover { border-color: var(--brand); }
+  .tag:has(:checked) { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+  .tag:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .tag input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+
+  .prose { font-size: var(--read); line-height: 1.68; max-width: 41rem; }
+  .prose > * + * { margin-top: 1.15em; }
+  .prose h2 { font-size: 1.55em; margin-top: 1.9em; }
+  .prose ol, .prose ul { display: grid; gap: .55em; padding-left: 1.5em; list-style: decimal; }
+  .prose ul { list-style: disc; }
+  .prose li::marker { color: var(--brand); font-weight: 700; }
+  .prose .note { display: block; margin: .6em 0; padding-left: 1rem; border-left: 3px solid var(--brand); font-family: var(--font-hand); font-weight: 600; font-size: 1.05em; line-height: 1.4; color: var(--brand); }
+  @media (min-width: 64rem) {
+    .prose { max-width: none; }
+    .prose > * { max-width: 41rem; margin-left: auto; }
+    .prose :is(p, li):has(> .note) { position: relative; }
+    .prose .note { position: absolute; left: calc(100% + 5.25rem); top: .1em; width: 14.5rem; margin: 0; padding: 0; border: 0; font-size: 1.15rem; }
+  }
+}

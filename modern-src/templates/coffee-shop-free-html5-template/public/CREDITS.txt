@@ -1,0 +1,59 @@
+PICTURES
+All photos come from the WordPress Photo Directory and are released under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). They were cropped and scaled.
+
+cups.jpg
+  Author: https://profiles.wordpress.org/shreyadhakal/
+  Source: https://wordpress.org/photos/photo/2436a2ad86/
+  Licence: CC0 1.0
+
+machine.jpg
+  Author: https://profiles.wordpress.org/13994457/
+  Source: https://wordpress.org/photos/photo/97767858db/
+  Licence: CC0 1.0
+
+bar.jpg
+  Author: https://profiles.wordpress.org/wprashed/
+  Source: https://wordpress.org/photos/photo/7966a1eae2/
+  Licence: CC0 1.0
+
+croissants.jpg
+  Author: https://profiles.wordpress.org/9239930/
+  Source: https://wordpress.org/photos/photo/1856aff5d2/
+  Licence: CC0 1.0
+
+mug.jpg
+  Author: https://profiles.wordpress.org/robblackberry/
+  Source: https://wordpress.org/photos/photo/3996acf821/
+  Licence: CC0 1.0
+
+hopper.jpg
+  Author: https://profiles.wordpress.org/manjil2008/
+  Source: https://wordpress.org/photos/photo/14468c297e/
+  Licence: CC0 1.0
+
+bench.jpg
+  Author: https://profiles.wordpress.org/qennedy/
+  Source: https://wordpress.org/photos/photo/5386a30566/
+  Licence: CC0 1.0
+
+flatwhite.jpg
+  Author: https://profiles.wordpress.org/14143647/
+  Source: https://wordpress.org/photos/photo/903692bc6d/
+  Licence: CC0 1.0
+
+iced.jpg
+  Author: https://profiles.wordpress.org/15653534/
+  Source: https://wordpress.org/photos/photo/64169ecf35/
+  Licence: CC0 1.0
+
+DRAWINGS
+Cups, bags, tools and the map were drawn for this template. Licence: MIT.
+
+FONTS
+Bagel Fat One, copyright 2022 The Bagel Fat Project Authors.
+Onest, copyright 2021 The Onest Project Authors.
+Licence: SIL Open Font License 1.1, full text in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE

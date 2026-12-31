@@ -1,0 +1,58 @@
+---
+/* Prices, the way up, common questions and a form for groups. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={`Plan a visit: ${site.name}`} description="Prices, the way up the hill, what to bring and a form for class visits." current="/visit.html">
+  <div slot="sky" class="wrap pb-2 pt-8 lg:pt-14">
+    <h1>Bring a coat</h1>
+    <p class="mt-6 max-w-xl text-xl">We open one hour after sunset and close when the last question is answered, or at two.</p>
+  </div>
+
+  <div class="wrap pb-24 pt-14">
+    <section class="grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.4fr]">
+      <h2>Prices</h2>
+      <dl>
+        {site.prices.map((entry) => (
+          <div class="grid grid-cols-[1fr_auto] gap-x-8 border-t border-line py-5">
+            <dt class="font-sign text-3xl italic leading-tight">{entry.name}</dt>
+            <dd class="font-sign text-4xl leading-none">{entry.price}</dd>
+            <dd class="col-span-2 mt-1 text-muted">{entry.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-20 grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.4fr]">
+      <h2>The way up</h2>
+      <div class="grid gap-8">
+        <svg viewBox="0 0 760 300" role="img" aria-label="The path climbs from the bus stop past the barn to the dome, 1.2 kilometres and 140 metres up" class="h-auto w-full">
+          <path d="M0 262q120-8 190-46t150-34 130-70 130-60 160-4v252H0Z" fill="var(--line)"></path>
+          <path d="M28 258q110-10 168-46t146-32 128-68 112-56" fill="none" stroke="var(--brand)" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"></path>
+          <g fill="var(--brand)"><circle cx="28" cy="256" r="9"></circle><path d="M322 176v-28l18-14 18 14v28Z"></path><path d="M590 48V26h52v22Z"></path><path d="M584 26a32 32 0 0 1 64 0Z"></path></g>
+          <g fill="var(--ink)" font-weight="700" class="text-[26px] sm:text-[20px]"><text x="16" y="230">Bus stop</text><text x="270" y="116">Barn, lights off here</text><text x="584" y="96">The dome</text></g>
+        </svg>
+        <p class="max-w-xl text-xl">From the last bus stop it is 1.2 kilometres on a gravel path, about twenty minutes. Cars stop at the barn, and headlights go off there.</p>
+      </div>
+    </section>
+
+    <section class="mt-20 grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.4fr]">
+      <h2>Questions</h2>
+      <div>{site.faq.map((entry) => <details class="ask" name="faq"><summary>{entry.q}</summary><p class="max-w-xl pb-5 text-muted">{entry.a}</p></details>)}</div>
+    </section>
+
+    <section class="mt-20 grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.4fr]" id="groups">
+      <div><h2>Bring a class</h2><p class="mt-5 max-w-sm text-muted">Tell us how many you are. Afternoon groups look at the sun through a safe filter.</p></div>
+      <DemoForm button="Ask for a date" label="Class visit" done="Everything is filled in. This is a template, so nothing was sent." class="sm:grid-cols-2 [&>.form\_\_done]:col-span-full [&>.form\_\_end]:col-span-full">
+        <Field id="name" label="Name" required autocomplete="name" data-missing="Write your name." />
+        <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write your email, so we could answer." />
+        <Field id="pupils" label="Pupils" type="number" min="5" max="30" value="20" required inputmode="numeric" />
+        <Field id="part" label="Time of day" options={['Afternoon', 'Evening']} />
+        <Field id="message" label="What are you learning about?" type="textarea" class="col-span-full" />
+      </DemoForm>
+    </section>
+  </div>
+</Layout>

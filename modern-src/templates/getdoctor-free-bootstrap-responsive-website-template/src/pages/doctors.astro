@@ -1,0 +1,50 @@
+---
+/* All doctors with filters by department, day and language. */
+import DoorPlate from '../components/DoorPlate.astro';
+import Layout from '../layouts/Layout.astro';
+import { departments, doctors, site } from '../site.config';
+
+const languages = [...new Set(doctors.flatMap((doctor) => doctor.languages))].sort();
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+---
+
+<Layout title={`Doctors: ${site.name}`} description="Ten sample doctors with their room, days and languages." current="/doctors.html">
+  <div class="wrap pt-10 lg:pt-16" data-doctors>
+    <h1>Doctors</h1>
+    <form class="mt-10 grid items-start gap-5 sm:grid-cols-3 lg:max-w-4xl" aria-label="Filter the doctors">
+      <div class="field"><label for="department">Department</label><span class="field__select"><select id="department" name="department"><option value="">All departments</option>{departments.map((entry) => <option value={entry.id}>{entry.name}</option>)}</select></span></div>
+      <div class="field"><label for="day">In on</label><span class="field__select"><select id="day" name="day"><option value="">Any day</option>{days.map((day, index) => <option value={index + 1}>{day}</option>)}</select></span></div>
+      <div class="field"><label for="language">Speaks</label><span class="field__select"><select id="language" name="language"><option value="">Any language</option>{languages.map((language) => <option>{language}</option>)}</select></span></div>
+    </form>
+    <p class="mt-6 font-semibold" role="status" data-count>{doctors.length} doctors</p>
+    <ul class="plates mt-6">
+      {doctors.map((doctor) => <li data-department={doctor.department} data-days={doctor.days.join(' ')} data-languages={doctor.languages.join(' ')}><DoorPlate doctor={doctor} /></li>)}
+    </ul>
+    <div class="mt-6 max-w-xl" data-none hidden><p class="text-2xl font-bold">Nobody matches all three.</p><p class="mt-2">Try another day, or ask the desk for an interpreter. They are free of charge.</p><button type="button" class="btn mt-5" data-reset>Clear the filters</button></div>
+  </div>
+</Layout>
+
+<script>
+  const place = document.querySelector<HTMLElement>('[data-doctors]');
+  const form = place?.querySelector('form');
+  if (place && form) {
+    const rows = [...place.querySelectorAll<HTMLElement>('[data-department]')];
+    const none = place.querySelector<HTMLElement>('[data-none]')!;
+    const apply = () => {
+      const { department, day, language } = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      let shown = 0;
+      for (const row of rows) {
+        row.hidden = Boolean((department && row.dataset.department !== department) || (day && !row.dataset.days!.split(' ').includes(day)) || (language && !row.dataset.languages!.split(' ').includes(language)));
+        if (!row.hidden) shown += 1;
+      }
+      none.hidden = shown > 0;
+      place.querySelector('[data-count]')!.textContent = shown === 1 ? '1 doctor' : `${shown} doctors`;
+    };
+    form.addEventListener('change', apply);
+    place.querySelector('[data-reset]')?.addEventListener('click', () => {
+      form.reset();
+      apply();
+      form.querySelector('select')?.focus();
+    });
+  }
+</script>

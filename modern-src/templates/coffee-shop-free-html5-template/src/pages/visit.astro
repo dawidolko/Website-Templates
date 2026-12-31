@@ -1,0 +1,111 @@
+---
+/* Hours, a drawn map, pictures, the table form and common questions. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Gallery from '../components/Gallery.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+import bar from '../assets/bar.jpg';
+import croissants from '../assets/croissants.jpg';
+import hopper from '../assets/hopper.jpg';
+import iced from '../assets/iced.jpg';
+import bench from '../assets/bench.jpg';
+import cups from '../assets/cups.jpg';
+import flatwhite from '../assets/flatwhite.jpg';
+import machine from '../assets/machine.jpg';
+import mug from '../assets/mug.jpg';
+
+const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, '0')}:${hour % 1 ? '30' : '00'}`;
+const week = [...site.hours.slice(1), site.hours[0]];
+const shots = [
+  { src: bench, alt: 'The long blue bench by the wall', class: 'col-span-2' },
+  { src: bar, alt: 'Stools at the green tiled bar', class: 'row-span-2' },
+  { src: mug, alt: 'Black coffee and a jar of beans on a green table', class: '' },
+  { src: cups, alt: 'Eight small cups with milk hearts', class: '' },
+  { src: flatwhite, alt: 'A red cup beside a croissant', class: '' },
+  { src: iced, alt: 'Iced coffee by the window', class: '' },
+  { src: machine, alt: 'The espresso machine with a steel jug', class: 'col-span-2' },
+  { src: croissants, alt: 'Croissants on a white plate', class: '' },
+  { src: hopper, alt: 'Beans in the hopper of the grinder', class: '' },
+];
+---
+
+<Layout title={`Visit: ${site.name}`} description="Opening hours, the way here, pictures of the shop and a form for a table." current="/visit.html">
+  <div class="wrap pt-12 lg:pt-16">
+    <h1>Visit</h1>
+    <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16" id="hours">
+      <div>
+        <p class="open-state !text-lg font-bold" data-hours={JSON.stringify(site.hours.map((entry) => entry.open))}></p>
+        <table class="mt-4 w-full">
+          <caption class="sr-only">Opening hours</caption>
+          <tbody data-week>
+            {
+              week.map((entry) => (
+                <tr class="border-t-2 border-line [&[data-today]]:font-bold">
+                  <th scope="row" class="py-2.5 text-left font-[inherit]">{entry.day}</th>
+                  <td class="py-2.5 text-right tabular-nums">{entry.open.length ? `${clock(entry.open[0])} to ${clock(entry.open[1])}` : 'Closed, we roast'}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <address class="mt-6 text-lg not-italic">
+          {site.address.map((line) => <span class="block">{line}</span>)}
+          <a class="link" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
+        </address>
+      </div>
+      <figure>
+        <svg viewBox="0 0 640 430" class="h-auto w-full rounded-[2rem]" role="img" aria-labelledby="map-title">
+          <title id="map-title">Drawn map: the shop stands on the corner of Sample Street and Mill Lane, across the river from the station</title>
+          <rect width="640" height="430" fill="var(--line)"></rect>
+          <path d="M-20 330q150-70 300-20t380-50v200H-20Z" fill="#8fcbe0"></path>
+          <path d="M70 60h110v90H70zM210 40h150v110H210zM400 60h180v90H400zM70 190h110v70H70zM400 190h70v60h-70zM500 190h90v40h-90z" fill="var(--surface)"></path>
+          <path d="M210 190h150v72q-70 0-150 10Z" fill="var(--surface)"></path>
+          <path d="M70 60h50v90H70zM400 60q40 45 0 90Z" fill="#9ed29a"></path>
+          <path d="M385-10v450M195-10v300M-10 170h660" stroke="var(--bg)" stroke-width="22" fill="none"></path>
+          <path d="M385 262v84" stroke="var(--muted)" stroke-width="30"></path><path d="M385 256v96" stroke="var(--bg)" stroke-width="20"></path>
+          <path d="M470 372H396V182h-22" fill="none" stroke="var(--brand)" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round"></path>
+          <rect x="450" y="350" width="150" height="46" rx="23" fill="var(--ink)"></rect><text x="525" y="379" text-anchor="middle" fill="var(--bg)" font-size="18" font-weight="700">Station</text>
+          <g transform="translate(352 176)"><path d="M0 0c-46-42-62-66-62-94a62 62 0 0 1 124 0c0 28-16 52-62 94Z" fill="var(--brand)"></path><path d="M-27-116h48l-5 36q-2 11-11 11h-16q-9 0-11-11Zm48 8h6q10 0 9 9t-12 9h-5" fill="var(--on-brand)"></path></g>
+          <text x="80" y="176" font-size="15" font-weight="700" fill="var(--ink)">Sample Street</text>
+          <text transform="translate(200 60) rotate(90)" font-size="15" font-weight="700" fill="var(--ink)">Mill Lane</text>
+        </svg>
+        <figcaption class="mt-3 text-muted">Six minutes on foot from the station. Bicycle racks are in the courtyard.</figcaption>
+      </figure>
+    </div>
+
+    <h2 class="mt-20">Look around</h2>
+    <div class="mt-8"><Gallery shots={shots} /></div>
+
+    <div class="mt-20 grid gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+      <section id="table">
+        <h2>Book a table</h2>
+        <p class="mb-8 mt-4 max-w-lg text-muted">For two or for the whole long table. We keep it for fifteen minutes.</p>
+        <DemoForm button="Ask for this table" label="Book a table" done="Your answers are complete. This is a template, so nothing was sent and no table is booked." class="sm:grid-cols-2 [&>.form__done]:col-span-full [&>.form__end]:col-span-full">
+          <Field id="name" label="Name" required autocomplete="name" data-missing="Write the name for the table." />
+          <Field id="email" label="Email" type="email" required autocomplete="email" data-missing="Write your email, so we could answer." />
+          <Field id="day" label="Day" type="date" required data-missing="Choose a day." hint="Not Mondays." />
+          <Field id="time" label="Time" type="time" min="08:00" max="17:00" required data-missing="Choose a time." hint="Between 08:00 and 17:00." />
+          <Field id="people" label="People" type="number" min="1" max="12" value="2" required inputmode="numeric" />
+          <Field id="where" label="Where" options={['Anywhere', 'By the window', 'Long table', 'Courtyard']} />
+          <Field id="note" label="Anything we should know" type="textarea" class="col-span-full" />
+        </DemoForm>
+      </section>
+      <section>
+        <h2>Good to know</h2>
+        <div class="mt-6">
+          {site.faq.map((entry) => <details class="ask" name="faq"><summary>{entry.q}</summary><p class="max-w-md pb-5 text-muted">{entry.a}</p></details>)}
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-week] tr')];
+  const today = rows[(new Date().getDay() + 6) % 7];
+  today?.setAttribute('data-today', '');
+  today?.setAttribute('aria-current', 'date');
+  const day = document.querySelector<HTMLInputElement>('#day');
+  if (day) day.min = new Date().toISOString().slice(0, 10);
+</script>

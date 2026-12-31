@@ -1,0 +1,95 @@
+/*
+ * The look of Moon Hill: an old printed almanac held against a flat sky. Fell type, a real moon
+ * that is added to the light of the sky, hills as cut paper.
+ */
+@import "tailwindcss";
+@import "./base.css";
+
+@font-face { font-family: "Fell"; src: url("@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fell"; src: url("@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("@fontsource/alegreya-sans/files/alegreya-sans-latin-ext-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Alegreya Sans"; src: url("@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Alegreya Sans"; src: url("@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
+  --color-faint: var(--faint);
+  --font-sans: "Alegreya Sans", "Gill Sans", "Optima", sans-serif;
+  --font-sign: "Fell", "Hoefler Text", "Garamond", serif;
+}
+
+@layer base {
+  body { font-family: var(--font-sans); font-size: 1.2rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-sign); font-weight: 400; line-height: 1; letter-spacing: -.01em; }
+  h1 { font-size: clamp(3.3rem, 1.6rem + 6vw, 7.6rem); line-height: .92; }
+  h2 { font-size: clamp(2.5rem, 1.7rem + 3vw, 4.9rem); }
+  h3 { font-size: clamp(1.7rem, 1.5rem + .8vw, 2.2rem); font-style: italic; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .25rem 1.75rem; border-radius: .2rem; background: var(--brand); color: var(--on-brand); font-weight: 700; font-size: 1.15rem; }
+  .btn:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--brand); }
+  .link { text-decoration: underline; text-underline-offset: .22em; font-weight: 700; }
+  .link:hover { text-decoration-thickness: 3px; }
+
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-top: 5.25rem; background: var(--sky); color: var(--on-sky); --focus: var(--on-sky); }
+  .top { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--on-sky); --focus: var(--on-sky); }
+  .top__row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; padding-block: 1.1rem; }
+  .top__name { font-family: var(--font-sign); font-size: 1.9rem; line-height: 1.2; margin-right: auto; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+  .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
+  @media (max-width: 47.99rem) { .hero { padding-top: 8rem; } .stars circle:nth-child(n+45) { display: none; } .top nav { order: 3; width: 100%; justify-content: space-between; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); } }
+  .look__word { font-weight: 700; }
+  .look__panel { border-radius: .3rem; font-size: 1.1rem; }
+  .look__chips i { border-radius: 50%; }
+
+  .moon { position: relative; aspect-ratio: 1; border-radius: 50%; }
+  .moon::before { content: ""; position: absolute; inset: 1%; border-radius: 50%; background: color-mix(in srgb, var(--sky) 90%, #fff); }
+  .moon img { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; transition: opacity .35s; }
+  .stars { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: var(--stars); fill: #fff; transition: opacity .5s; mask-image: linear-gradient(90deg, rgb(0 0 0 / .25) 38%, #000 52%); }
+  @media (max-width: 63.99rem) { .stars { mask-image: linear-gradient(#000 34%, transparent 42%); } }
+  .hill { display: block; width: 100%; min-width: 64rem; height: auto; position: relative; left: 50%; transform: translateX(-50%); margin-bottom: -2px; }
+
+  .tiny { display: block; width: 100%; aspect-ratio: 1; background: url("/moon/strip.webp") calc(var(--f) / 29 * 100%) 0 / 3000% 100%; border-radius: 50%; mix-blend-mode: screen; }
+  .almanac { display: grid; gap: 1.5rem; }
+  .month { display: grid; gap: .5rem 1rem; }
+  .month h3 { color: var(--on-deep); }
+  .month ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+  .night { position: relative; display: grid; gap: .1rem; width: 100%; padding: .3rem .25rem .1rem; text-align: center; border-radius: .3rem; font-size: 1rem; line-height: 1.3; font-variant-numeric: lining-nums tabular-nums; color: var(--on-deep); }
+  .night:hover { background: color-mix(in srgb, var(--on-deep) 14%, transparent); }
+  .night[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .night[aria-pressed="true"] .tiny { mix-blend-mode: normal; }
+  .night[data-opening]:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 2px var(--accent); }
+  .tiny-hold { display: block; padding: 0 12%; }
+  @media (min-width: 40rem) { .month ol { grid-template-columns: repeat(12, minmax(0, 1fr)); } .month li { grid-column: auto !important; } }
+  @media (min-width: 70rem) {
+    .month { grid-template-columns: 7.5rem 1fr; align-items: center; }
+    .month ol { grid-template-columns: repeat(31, minmax(0, 1fr)); gap: 0; }
+    .month li { grid-column: var(--d) !important; }
+    .night { font-size: .95rem; padding-inline: 0; }
+    .tiny-hold { padding: 0 6%; }
+  }
+
+  .clock { display: flex; gap: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
+  .clock b { display: block; font-family: var(--font-sign); font-weight: 400; font-size: 2.6rem; line-height: 1; min-width: 2ch; }
+
+  details.ask { border-top: 1px solid var(--line); }
+  details.ask summary { list-style: none; padding: 1rem 0; font-family: var(--font-sign); font-style: italic; font-size: 1.7rem; line-height: 1.15; display: flex; justify-content: space-between; gap: 1rem; }
+  details.ask summary::-webkit-details-marker { display: none; }
+  details.ask summary::after { content: ""; flex: none; width: 1.4rem; height: 1.4rem; margin-top: .25rem; border-radius: 50%; border: 2px solid currentColor; background: linear-gradient(90deg, transparent 50%, currentColor 50%); transition: background .2s; }
+  details.ask[open] summary::after { background: currentColor; }
+}

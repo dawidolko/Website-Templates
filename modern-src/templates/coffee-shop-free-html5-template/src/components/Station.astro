@@ -1,0 +1,37 @@
+---
+/* Three drawn tools, one for each corner of the shop. */
+const { tool } = Astro.props;
+---
+
+<svg viewBox="0 0 160 130" class="h-28 w-auto" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  {
+    tool === 'drum' && (
+      <>
+        <path d="M58 8h44l-10 26H68Z" fill="var(--pop)" />
+        <circle cx="80" cy="72" r="38" fill="var(--accent)" />
+        <circle cx="80" cy="72" r="19" fill="var(--bg)" />
+        <path d="M80 56v32M64 72h32M46 104l-10 20M114 104l10 20M118 72h26v34" />
+      </>
+    )
+  }
+  {
+    tool === 'lever' && (
+      <>
+        <path d="M22 124h116M36 124V62h88v62" fill="var(--accent)" />
+        <path d="M60 62V38h40v24" fill="var(--pop)" />
+        <path d="M80 38V24l44-16M66 84h28v10H66zM72 104h16v14H72z" fill="var(--bg)" />
+        <circle cx="126" cy="8" r="5" fill="currentColor" />
+      </>
+    )
+  }
+  {
+    tool === 'pin' && (
+      <>
+        <path d="M20 106q0-46 60-46t60 46q0 14-60 14t-60-14Z" fill="var(--pop)" />
+        <path d="M54 70l-10 34M80 62v44M106 70l10 34" />
+        <rect x="42" y="18" width="76" height="24" rx="12" fill="var(--accent)" />
+        <path d="M42 30H22M118 30h20" />
+      </>
+    )
+  }
+</svg>

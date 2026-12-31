@@ -1,0 +1,83 @@
+---
+/* The start page: the drink explorer, today's counter, the shop, the crew by station and the beans. */
+import Bag from '../components/Bag.astro';
+import Explorer from '../components/Explorer.astro';
+import Shot from '../components/Shot.astro';
+import Station from '../components/Station.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+import bar from '../assets/bar.jpg';
+import croissants from '../assets/croissants.jpg';
+import cups from '../assets/cups.jpg';
+import machine from '../assets/machine.jpg';
+---
+
+<Layout title={site.title} description={site.description}>
+  <section class="bite bg-brand text-on-brand [--focus:var(--on-brand)]">
+    <div class="wrap pt-8 lg:pt-12">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <h1 class="max-w-[9ch] md:max-w-none">{site.hero.title}</h1>
+        <p class="max-w-md text-lg lg:pb-2">{site.hero.text}</p>
+      </div>
+      <Explorer />
+      <p class="mt-10 flex flex-wrap gap-3">
+        <a class="btn btn--sun" href="/menu.html">See the whole menu</a>
+        <a class="btn btn--line" href="/visit.html#table">Book a table</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap grid items-center gap-10 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:py-24">
+    <div class="blob aspect-[5/4] w-full"><Shot src={croissants} alt="Three glossy croissants on a white plate" /></div>
+    <div>
+      <h2>{site.special.title}</h2>
+      <p class="mt-5 max-w-md text-lg text-muted">{site.special.text}</p>
+      <ul class="mt-7 grid gap-3 font-sign text-2xl leading-tight lg:text-3xl">
+        {site.special.items.map((item) => <li class="border-b-2 border-line pb-3">{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap grid grid-cols-2 gap-4 lg:grid-cols-12 lg:gap-6">
+    <div class="pane col-span-2 h-72 lg:col-span-7 lg:h-[32rem]"><Shot src={machine} alt="Two group handles and a milk jug on a green espresso machine" sizes="(min-width: 64rem) 58vw, 92vw" /></div>
+    <div class="col-span-2 flex flex-col justify-center rounded-[2rem] bg-accent p-7 text-on-accent lg:col-span-5 lg:p-10">
+      <h2>{site.about.title}</h2>
+      {site.about.text.map((text) => <p class="mt-4 text-lg">{text}</p>)}
+    </div>
+    <div class="pane h-52 lg:col-span-4 lg:h-80"><Shot src={cups} alt="Eight cups with milk hearts on a speckled stone counter" sizes="(min-width: 64rem) 33vw, 46vw" /></div>
+    <div class="pane h-52 lg:col-span-8 lg:h-80"><Shot src={bar} alt="The bar with four wooden stools, green tiles and brass lamps" sizes="(min-width: 64rem) 66vw, 46vw" class="object-[50%_60%]" /></div>
+  </section>
+
+  <section class="wrap py-16 lg:py-24">
+    <h2>Three corners of the shop</h2>
+    <ul class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
+      {
+        site.stations.map((station) => (
+          <li>
+            <Station tool={station.tool} />
+            <h3 class="mt-5">{station.name}</h3>
+            <p class="mt-2 max-w-xs text-muted">{station.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2>Beans to take home</h2>
+      <a class="link" href="/beans.html">Choose a grind and a size</a>
+    </div>
+    <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+      {
+        site.beans.map((bean) => (
+          <li>
+            <Bag bean={bean} class="w-full" />
+            <p class="mt-4 font-bold">{bean.origin}</p>
+            <p class="text-muted">{bean.taste}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
