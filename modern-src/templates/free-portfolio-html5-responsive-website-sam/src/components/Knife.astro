@@ -1,0 +1,20 @@
+---
+/* The knife. Tools named in `open` stand out, the others are folded behind the scales. */
+import { shapes } from '../lib/tools';
+interface Props { open: string[]; label: string; class?: string }
+const { open, label, class: className } = Astro.props;
+const place = { top: [500, 322], bottom: [500, 700] };
+---
+
+<svg class:list={['knife', className]} viewBox="100 0 800 1000" role="img" aria-label={label} data-knife>
+  <g transform="rotate(9 500 510)">
+    {Object.entries(shapes).map(([id, shape]) => (
+      <g transform={`translate(${place[shape.at].join(' ')})`}><g class="tool" data-tool={id} data-open={open.includes(id) ? '' : undefined} style={`--open:${shape.open}deg;--shut:${shape.shut}deg`} set:html={shape.draw}></g></g>
+    ))}
+    <path d="M500 262a64 64 0 0 1 64 64v370a64 64 0 0 1-128 0V326a64 64 0 0 1 64-64z" fill="var(--scale)"></path>
+    <path d="M470 290q-18 12-18 40v362q0 24 14 38" fill="none" stroke="var(--scale2)" stroke-width="10" stroke-linecap="round"></path>
+    <circle cx="500" cy="322" r="11" fill="var(--steel)"></circle><circle cx="500" cy="700" r="11" fill="var(--steel)"></circle>
+    <path d="M500 462l44 20v44q0 32-44 48-44-16-44-48v-44z" fill="var(--steel)"></path>
+    <text x="500" y="545" text-anchor="middle" class="knife__s">S</text>
+  </g>
+</svg>

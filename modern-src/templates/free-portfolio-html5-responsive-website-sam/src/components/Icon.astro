@@ -1,0 +1,7 @@
+---
+/* One tool, small, lying on its side. */
+import { shapes } from '../lib/tools';
+const { id } = Astro.props;
+---
+
+<svg class="icon" viewBox="0 -62 350 124" aria-hidden="true" set:html={shapes[id]!.draw}></svg>

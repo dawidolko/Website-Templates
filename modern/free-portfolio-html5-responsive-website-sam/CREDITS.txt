@@ -1,0 +1,14 @@
+PICTURES
+None. The knife and its tools are drawn in code for this template.
+Licence: MIT.
+
+FONTS
+Darker Grotesque, copyright 2019 The Darker Grotesque Project Authors.
+Golos Text, copyright 2019 The Golos Text Project Authors.
+Licence: SIL Open Font License 1.1, full texts in the folder "licenses".
+
+CODE
+MIT, https://github.com/dawidolko/Website-Templates/blob/master/LICENSE
+
+DATA
+Sam Arden, the clients and the jobs are made up.

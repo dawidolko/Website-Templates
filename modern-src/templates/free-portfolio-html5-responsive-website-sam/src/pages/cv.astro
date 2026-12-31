@@ -1,0 +1,23 @@
+---
+/* The CV as one sheet of paper. It keeps only the chosen skills and prints on A4. */
+import Picker from '../components/Picker.astro';
+import Layout from '../layouts/Layout.astro';
+import { site, tools } from '../site.config';
+---
+
+<Layout title={`CV: ${site.name}`} description="A one page CV that keeps only the skills you need. Print it or save it as a PDF." current="/cv.html">
+  <div class="cv wrap">
+    <div class="cv__side">
+      <h1>The paper one</h1>
+      <Picker legend="Keep on the page" />
+      <p class="hero__do"><button type="button" class="btn" data-print>Print or save as PDF</button><button type="button" class="plain" data-every="open">Keep everything</button></p>
+    </div>
+    <div class="sheet">
+      <div class="sheet__head"><p class="sheet__name">{site.name}</p><address>{site.address.slice(1).join(', ')}<br />{site.email}</address></div>
+      <section class="sheet__part"><h2>Can do</h2><dl>{tools.map((tool) => <div data-skill={tool.id}><dt>{tool.skill} <span>since {tool.since}</span></dt><dd>{tool.text}</dd></div>)}</dl></section>
+      <section class="sheet__part"><h2>Did</h2><ul data-jobs>{site.jobs.map((job) => <li data-job={Object.keys(job.steps).join(',')} data-year={job.year}><strong>{job.title}</strong>, {job.client}, {job.year}. {job.short}</li>)}</ul></section>
+      <section class="sheet__part"><h2>Worked at</h2><ul>{site.past.map((job) => <li><strong>{job.title}</strong>, {job.place}, {job.from} to {job.to}. {job.text}</li>)}</ul></section>
+      <section class="sheet__part"><h2>Learned</h2><ul>{site.school.map((item) => <li><strong>{item.title}</strong>, {item.place}, {item.from === item.to ? item.to : `${item.from} to ${item.to}`}</li>)}<li><strong>Languages</strong>: {site.languages}</li></ul></section>
+    </div>
+  </div>
+</Layout>

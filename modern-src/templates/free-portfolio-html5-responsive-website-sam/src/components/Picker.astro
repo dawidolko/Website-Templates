@@ -1,0 +1,17 @@
+---
+/* The seven tools as checkboxes. Used beside the knife and above the CV. */
+import Icon from './Icon.astro';
+import { site, tools } from '../site.config';
+const { legend } = Astro.props;
+---
+
+<fieldset class="picker" data-picker>
+  <legend>{legend}</legend>
+  {tools.map((tool) => (
+    <label><input type="checkbox" value={tool.id} checked={site.open.includes(tool.id)} /><Icon id={tool.id} /><span><b>{tool.skill}</b> <i>{tool.tool}</i></span></label>
+  ))}
+</fieldset>
+
+<script>
+  import '../lib/pick';
+</script>

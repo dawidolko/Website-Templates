@@ -1,0 +1,35 @@
+---
+/* The knife, its tools as checkboxes, and the jobs that needed them. */
+import Icon from '../components/Icon.astro';
+import Knife from '../components/Knife.astro';
+import Picker from '../components/Picker.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout title={site.title} description={site.description} current="/index.html">
+  <section class="hero wrap">
+    <div class="hero__words">
+      <h1>Open what you need</h1>
+      <p class="hero__lead">Sam Arden designs, writes, codes and saws. Few jobs need all of it. Fold out the tools for yours and see where they were used before.</p>
+      <Picker legend="Tools in this knife" />
+      <p class="hero__do"><a class="btn" href="/cv.html" data-keep="cv.html">CV with these tools</a><button type="button" class="plain" data-every="open">Open all</button><button type="button" class="plain" data-every="shut">Shut the knife</button></p>
+    </div>
+    <Knife open={site.open} label="A pocket knife with seven tools. The tools you choose in the list are folded out." />
+  </section>
+  <section class="band" aria-labelledby="jobs">
+    <div class="wrap">
+      <div class="band__head"><h2 id="jobs">Used for</h2><p role="status" data-count></p></div>
+      <ol class="jobs" data-jobs data-sort>
+        {site.jobs.map((job) => (
+          <li data-job={Object.keys(job.steps).join(',')} data-year={job.year}>
+            <a href={`/work/${job.id}.html`}>
+              <span>{job.year}</span><strong>{job.title}</strong><span>{job.short}</span>
+              <span class="jobs__uses">{Object.keys(job.steps).map((id) => <span data-uses={id} data-on><Icon id={id} /></span>)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Layout>

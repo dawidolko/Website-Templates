@@ -1,0 +1,24 @@
+---
+/* A letter to Sam: what is stuck and until when. */
+import DemoForm from '../components/DemoForm.astro';
+import Field from '../components/Field.astro';
+import Knife from '../components/Knife.astro';
+import Layout from '../layouts/Layout.astro';
+import { site, tools } from '../site.config';
+---
+
+<Layout title={`Write to Sam: ${site.name}`} description="Tell Sam what is stuck. Three lines are enough." current="/write.html">
+  <div class="case wrap">
+    <div>
+      <h1>What is stuck?</h1>
+      <p class="hero__lead" style="margin-block:1.5rem 2rem">Three lines are enough. Sam answers within two working days and says so when somebody else would be better.</p>
+      <DemoForm button="Send it" label="Write to Sam" done="Sam would have your letter now. This is a template, so nothing was sent.">
+        <Field id="stuck" label="What is stuck" type="textarea" required minlength="10" data-missing="Write what is stuck, in your own words." />
+        <Field id="tool" label="What it might need" required options={['I do not know yet', ...tools.map((tool) => tool.skill)]} />
+        <Field id="until" label="When it has to work" type="date" />
+        <Field id="email" label="Your email" type="email" required autocomplete="email" data-missing="Without an address Sam cannot answer." />
+      </DemoForm>
+    </div>
+    <Knife open={['cork']} label="The knife with only the corkscrew out." />
+  </div>
+</Layout>
